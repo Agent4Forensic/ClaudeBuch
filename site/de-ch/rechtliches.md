@@ -10,7 +10,7 @@ Was du über Haftung, Datenschutz, KI-Einsatz, Lizenz und Marken dieses Handbuch
 
 ### Unentgeltliches Lernprojekt
 
-Das ClaudeBuch ist ein unentgeltliches, privates und nichtkommerzielles Lernprojekt. Die Inhalte sind sorgfältig recherchiert und mit Primärquellen belegt, können aber Fehler enthalten oder veralten; der Stand steht in der Fusszeile jeder Seite. Sie ersetzen keine Fach-, Sicherheits- oder Rechtsberatung. Alle Angaben ohne Gewähr.
+Das ClaudeBuch ist ein unentgeltliches, privates und nichtkommerzielles Lernprojekt. Die Inhalte sind sorgfältig recherchiert und mit Primärquellen belegt, können aber Fehler enthalten oder veralten; der Stand steht in der Fusszeile jeder Seite. Sie ersetzen keine Fach-, Sicherheits- oder Rechtsberatung. Alle Angaben ohne Gewähr. Verantwortlich: Jan (Agent4Forensic); Kontakt über die Adresse im GitHub-Profil [github.com/Agent4Forensic](https://github.com/Agent4Forensic).
 
 ### Befehle, Skripte und Konfigurationen
 

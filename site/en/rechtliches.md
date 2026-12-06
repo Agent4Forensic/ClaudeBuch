@@ -10,7 +10,7 @@ What you should know about liability, privacy, use of AI, licence and trademarks
 
 ### A free learning project
 
-ClaudeBuch is a free, private and non-commercial learning project. Its content is carefully researched and backed by primary sources, but it may contain errors or become outdated; the date of the information is shown in the footer of every page. It does not replace professional, security or legal advice. All information without guarantee.
+ClaudeBuch is a free, private and non-commercial learning project. Its content is carefully researched and backed by primary sources, but it may contain errors or become outdated; the date of the information is shown in the footer of every page. It does not replace professional, security or legal advice. All information without guarantee. Responsible: Jan (Agent4Forensic); contact via the address on the GitHub profile [github.com/Agent4Forensic](https://github.com/Agent4Forensic).
 
 ### Commands, scripts and configurations
 

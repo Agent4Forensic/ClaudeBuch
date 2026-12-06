@@ -10,7 +10,7 @@ Ce qu'il faut savoir sur la responsabilité, la protection des données, l'usage
 
 ### Un projet d'apprentissage gratuit
 
-Le ClaudeBuch est un projet d'apprentissage gratuit, privé et non commercial. Son contenu est soigneusement recherché et appuyé sur des sources primaires, mais il peut contenir des erreurs ou devenir obsolète ; la date des informations figure en pied de chaque page. Il ne remplace pas un conseil professionnel, de sécurité ou juridique. Toutes les informations sont fournies sans garantie.
+Le ClaudeBuch est un projet d'apprentissage gratuit, privé et non commercial. Son contenu est soigneusement recherché et appuyé sur des sources primaires, mais il peut contenir des erreurs ou devenir obsolète ; la date des informations figure en pied de chaque page. Il ne remplace pas un conseil professionnel, de sécurité ou juridique. Toutes les informations sont fournies sans garantie. Responsable : Jan (Agent4Forensic) ; contact via l’adresse indiquée sur le profil GitHub [github.com/Agent4Forensic](https://github.com/Agent4Forensic).
 
 ### Commandes, scripts et configurations
 

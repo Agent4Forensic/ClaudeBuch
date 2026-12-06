@@ -18,7 +18,7 @@ Das ClaudeBuch ist eine statische Website. Sicherheitskorrekturen fließen aussc
 Bitte **keine öffentlichen Issues** für Sicherheitslücken anlegen.
 
 1. Bevorzugt: **[Private Meldung über GitHub](https://github.com/Agent4Forensic/ClaudeBuch/security/advisories/new)** (Reiter *Security* → *Report a vulnerability*).
-2. Falls dieser Weg nicht verfügbar ist: ein Issue mit dem Titel „Sicherheitskontakt erbeten“ anlegen, **ohne Details**. Der Betreiber meldet sich dann für einen vertraulichen Austausch.
+2. Falls dieser Weg nicht verfügbar ist: an die Kontaktadresse im [GitHub-Profil von @Agent4Forensic](https://github.com/Agent4Forensic) schreiben, oder ein Issue mit dem Titel „Sicherheitskontakt erbeten“ anlegen, **ohne Details**.
 
 Hilfreich sind: betroffene Datei oder URL, Schritte zum Nachvollziehen, erwartetes und tatsächliches Verhalten, mögliche Auswirkung. Bitte keine personenbezogenen Daten Dritter mitschicken.
 
@@ -73,7 +73,7 @@ ClaudeBuch is a static website. Security fixes go only into the current `main` b
 Please **do not open public issues** for security vulnerabilities.
 
 1. Preferred: **[private report via GitHub](https://github.com/Agent4Forensic/ClaudeBuch/security/advisories/new)** (*Security* tab → *Report a vulnerability*).
-2. If that is not available: open an issue titled "Security contact requested" **without any details**, and the maintainer will get in touch.
+2. If that is not available: write to the contact address on the [GitHub profile of @Agent4Forensic](https://github.com/Agent4Forensic), or open an issue titled "Security contact requested" **without any details**.
 
 Please include the affected file or URL, steps to reproduce, expected and actual behaviour, and the possible impact. ClaudeBuch is a free single-maintainer project. The aim is to acknowledge reports within 7 days and to fix confirmed issues as quickly as possible. There is no bug bounty. Please do not run load or denial-of-service tests, do not access other people's data and do not disclose the issue before it is fixed.
 

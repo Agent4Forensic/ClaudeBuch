@@ -18,6 +18,7 @@ Ergebnis einer Gesamtprüfung durch 20 parallele Prüf-Agenten (Text, Fakten, Da
 - Darstellung auf schmalen Bildschirmen (320–600 px): Raster mit `min(100%, …)`, Schlüssel-Wert-Raster einspaltig, Abb. 1.1, 4.2 und 7.2 umbrechend, Codebäume scrollbar, Burger-Menü im Fluss statt über dem Inhalt.
 
 ### Geändert
+- Kontakt: Seite „Rechtliches“ nennt den Verantwortlichen und verweist für den Kontakt auf das GitHub-Profil; `SECURITY.md` nennt diese Adresse als zweiten Meldeweg.
 - Barrierefreiheit: Textfarbe mit höherem Kontrast (#A8481F), scrollbare Bereiche per Tastatur erreichbar und benannt, reine Pfeile für Screenreader ausgeblendet, beschriftetes Burger-Menü und Sprachlinks, sanftes Scrollen nur ohne `prefers-reduced-motion`, größere Zeilenhöhe in Quellenzeilen.
 - Rechtliches: konkrete Länderliste der Sperre (EU, CH, US, CA; ohne Land 403), „wertet keine Besucherdaten aus“, Rechtsgrundlage für EU und Schweiz getrennt, EDÖB und Art. 21 DSGVO genannt, Lizenzhinweis mit ©, Namensnennung und Skill-Builder, „ohne Gewähr“.
 - Kennzeichnungen „Empfehlung/Einschätzung des Handbuchs“ und „Stand“ an mehreren Stellen ergänzt.
