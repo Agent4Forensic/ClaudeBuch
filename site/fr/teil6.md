@@ -34,7 +34,7 @@ Résume les longs historiques – selon la doc, la stratégie principale pour le
 
 Context Editing
 
-Supprime automatiquement les anciens résultats d'outils et blocs de réflexion et les remplace par des marqueurs.
+Supprime automatiquement les anciens résultats d'outils (remplacés par un texte de substitution) et, sur demande, les anciens blocs de réflexion. Bêta.
 
 Memory Tool
 
@@ -100,7 +100,7 @@ Radar 5 · Autonomie avec sandbox
 
 Claude Code intègre une sandbox Bash avec isolation des fichiers et du réseau au niveau du système d'exploitation : Seatbelt sous macOS, bubblewrap (+ socat) sous Linux et WSL2. Commande : /sandbox.
 
-- Par défaut, écriture uniquement dans le répertoire de travail, nouveaux domaines seulement après validation.
+- Par défaut, écriture uniquement dans le répertoire de travail, un répertoire temporaire propre et les répertoires ajoutés explicitement ; nouveaux domaines seulement après validation.
 
 - Selon Anthropic, environ 84 % de demandes d'autorisation en moins en usage interne.
 
@@ -205,7 +205,7 @@ Claude écrit un script JavaScript qui orchestre de nombreux sous-agents. Le run
 
 - Quand : audits à l'échelle du dépôt, migrations sur des centaines de fichiers, recherche avec des sources recoupées, plans sous plusieurs angles.
 
-- Démarrer : ultracode: devant le prompt ou « use a workflow ». /effort ultracode laisse Claude décider lui-même pour chaque tâche d'une certaine ampleur.
+- Démarrer : ultracode dans le prompt ou « use a workflow ». /effort ultracode laisse Claude décider lui-même pour chaque tâche d'une certaine ampleur.
 
 - Inclus : /deep-research <question> – recouper les sources, les confronter, rapport avec preuves.
 
@@ -263,7 +263,7 @@ Sources : [MCP servers now deliver skills](https://claude.com/changelog/mcp-serv
 
 Radar 11 · Mémoire en couches, Dreaming
 
-Un article d'Anthropic du 6 novembre 2026 classe la mémoire des agents entre les sessions en quatre couches :
+Un article d'Anthropic du 6 novembre 2026 classe la mémoire des agents entre les sessions en une hiérarchie de quatre composants :
 
 Contexte injecté – petit, se charge dans chaque session
 

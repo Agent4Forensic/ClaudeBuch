@@ -34,7 +34,7 @@ Fasst lange Verläufe zusammen – laut Doku die primäre Strategie für lange G
 
 Context Editing
 
-Entfernt alte Tool-Ergebnisse und Denkblöcke automatisch und ersetzt sie durch Platzhalter.
+Entfernt alte Tool-Ergebnisse (ersetzt durch Platzhaltertext) und auf Wunsch alte Denkblöcke automatisch. Beta.
 
 Memory Tool
 
@@ -100,7 +100,7 @@ Radar 5 · Autonomie mit Sandbox
 
 Claude Code bringt eine eingebaute Bash-Sandbox mit Datei- und Netzwerkisolation auf Betriebssystemebene: Seatbelt unter macOS, bubblewrap (+ socat) unter Linux und WSL2. Befehl: /sandbox.
 
-- Schreiben standardmässig nur im Arbeitsverzeichnis, neue Domains erst nach Freigabe.
+- Schreiben standardmässig nur im Arbeitsverzeichnis, in einem eigenen Temp-Verzeichnis und in ausdrücklich hinzugefügten Verzeichnissen; neue Domains erst nach Freigabe.
 
 - Laut Anthropic rund 84 % weniger Rückfragen im internen Einsatz.
 
@@ -205,7 +205,7 @@ Claude schreibt ein JavaScript-Skript, das viele Subagenten orchestriert. Die La
 
 - Wann: repoweite Audits, Migrationen über hunderte Dateien, Recherche mit gegengeprüften Quellen, Pläne aus mehreren Blickwinkeln.
 
-- Starten: ultracode: vor den Prompt oder „use a workflow“. /effort ultracode lässt Claude bei jeder grösseren Aufgabe selbst entscheiden.
+- Starten: ultracode im Prompt oder „use a workflow“. /effort ultracode lässt Claude bei jeder grösseren Aufgabe selbst entscheiden.
 
 - Mitgeliefert: /deep-research <Frage> – Quellen gegenprüfen, abstimmen, Bericht mit Belegen.
 
@@ -263,7 +263,7 @@ Quellen: [MCP servers now deliver skills](https://claude.com/changelog/mcp-serve
 
 Radar 11 · Gedächtnis in Schichten, Dreaming
 
-Ein Anthropic-Artikel vom 6.11.2026 ordnet Agenten-Gedächtnis zwischen Sitzungen in vier Schichten:
+Ein Anthropic-Artikel vom 6.11.2026 ordnet Agenten-Gedächtnis zwischen Sitzungen in eine Hierarchie aus vier Bausteinen:
 
 Injizierter Kontext – klein, lädt in jede Sitzung
 

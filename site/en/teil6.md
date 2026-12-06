@@ -34,7 +34,7 @@ Summarises long histories – per the docs, the primary strategy for long conver
 
 Context Editing
 
-Automatically removes old tool results and thinking blocks and replaces them with placeholders.
+Automatically removes old tool results (replaced with placeholder text) and, if configured, old thinking blocks. Beta.
 
 Memory Tool
 
@@ -100,7 +100,7 @@ Radar 5 · Autonomy with a sandbox
 
 Claude Code includes a built-in Bash sandbox with file and network isolation at operating-system level: Seatbelt on macOS, bubblewrap (+ socat) on Linux and WSL2. Command: /sandbox.
 
-- By default, writes only in the working directory, new domains only after approval.
+- By default, writes only in the working directory, a per-user temp directory and explicitly added directories; new domains only after approval.
 
 - According to Anthropic, around 84% fewer permission prompts in internal use.
 
@@ -205,7 +205,7 @@ Claude writes a JavaScript script that orchestrates many subagents. The runtime 
 
 - When: repo-wide audits, migrations across hundreds of files, research with cross-checked sources, plans from several perspectives.
 
-- Starting: ultracode: before the prompt, or “use a workflow”. /effort ultracode lets Claude decide for itself on every larger task.
+- Starting: ultracode in the prompt, or “use a workflow”. /effort ultracode lets Claude decide for itself on every larger task.
 
 - Included by default: /deep-research <question> – cross-check sources, reconcile, report with evidence.
 
@@ -263,7 +263,7 @@ Sources: [MCP servers now deliver skills](https://claude.com/changelog/mcp-serve
 
 Radar 11 · Layered memory, dreaming
 
-An Anthropic article from 6 November 2026 arranges agent memory between sessions into four layers:
+An Anthropic article from 6 November 2026 arranges agent memory between sessions into a hierarchy of four components:
 
 Injected context – small, loads into every session
 
