@@ -50,7 +50,7 @@ Jede neue Sitzung startet leer. Wiederkehrendes Wissen gehört in Memory, CLAUDE
 
 FOLGE 4
 
-Aktuelles Wissen endet am Trainingsstand. Für Gegenwart: Websuche, Connectors oder deine Dateien.
+Das eingebaute Wissen endet am Stichtag der Trainingsdaten. Für Gegenwart: Websuche, Connectors oder deine Dateien.
 
 Stärken
 - Lange Dokumente und Codebasen lesen und verdichten
@@ -61,7 +61,7 @@ Stärken
 
 - Mehrstufige Aufgaben mit Werkzeugen selbstständig abarbeiten
 
-Schwächen kennen
+Schwächen kennen (Einschätzung des Handbuchs)
 - Kann überzeugt klingen und trotzdem irren
 
 - Exaktes Rechnen im Kopf – besser Code ausführen lassen
@@ -79,7 +79,7 @@ Daraus folgt
 
 - Pro Aufgabe frischer, sauberer Kontext
 
-Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 02 — Die Werkzeugkiste
 
@@ -117,7 +117,7 @@ Agentisches Arbeiten direkt in deinem Repository.
 
 - Hooks – automatische Aktionen vor/nach Werkzeugaufrufen
 
-- Sandbox & Checkpoints – sicher autonom arbeiten, Änderungen zurückdrehen
+- Sandbox & Checkpoints – Risiko beim autonomen Arbeiten begrenzen, Änderungen zurückdrehen
 
 - Plugins – Skills, Agenten, Hooks, MCP gebündelt teilen
 
@@ -138,6 +138,8 @@ Claude in eigene Software und Pipelines einbauen.
 - Agent SDK – die Claude-Code-Schleife als Baukasten
 
 Faustregel einmalige Frage → App· wiederkehrendes Thema → Projekt· Code & Dateien → Claude Code· Produkt / Pipeline → API
+
+Quellen: [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 
 03 — Kommunikation
 
@@ -200,7 +202,7 @@ NACHHERpräzise · überprüfbar
 ```
 <kontext>
 Der angehängte Bericht geht an die Abteilungsleitung,
-die morgen über Budget für Phase 2 entscheidet.
+die morgen über das Budget für Phase 2 entscheidet.
 </kontext>
 
 <aufgabe>
@@ -232,7 +234,7 @@ T-03 · STRUKTUR
 
 ### XML-Tags
 
-Trenne Anweisung, Daten und Beispiele mit Tags wie <dokument>, <beispiel>. Verhindert, dass Daten als Befehl gelesen werden.
+Trenne Anweisung, Daten und Beispiele mit Tags wie <dokument>, <beispiel>. Verringert, dass Claude Anweisungen und Daten verwechselt – allein aber kein Schutz gegen Manipulation (Kapitel 12).
 
 T-04 · BEISPIELE
 
@@ -244,25 +246,25 @@ T-05 · DENKEN
 
 ### Raum zum Nachdenken
 
-Bei komplexen Aufgaben Extended Thinking nutzen oder „überlege zuerst, dann antworte“ verlangen.
+Bei komplexen Aufgaben adaptives Denken bzw. einen höheren Effort nutzen oder „überlege zuerst, dann antworte“ verlangen.
 
 T-06 · REIHENFOLGE
 
 ### Daten oben, Frage unten
 
-Lange Dokumente zuerst, die eigentliche Aufgabe ans Ende. Laut Anthropic-Doku in Tests bis zu 30 % bessere Antworten, vor allem bei mehreren Dokumenten.
+Lange Dokumente zuerst, die eigentliche Aufgabe ans Ende. Laut Anthropic-Doku in Tests bis zu 30 % bessere Antworten (Stand Dezember 2026), vor allem bei mehreren Dokumenten.
 
 T-07 · ZITATE
 
 ### Erst belegen, dann folgern
 
-„Extrahiere zuerst die relevanten Stellen wörtlich in <zitate>, dann analysiere.“ Senkt Halluzinationen.
+„Extrahiere zuerst die relevanten Stellen wörtlich in <zitate>, dann analysiere.“ Senkt bei langen Dokumenten Halluzinationen.
 
 T-08 · ERLAUBNIS
 
 ### „Weiß ich nicht“ erlauben
 
-Ausdrücklich sagen: Unsicherheit benennen ist besser als raten. Claude nutzt das dann auch.
+Ausdrücklich sagen: Unsicherheit benennen ist besser als raten. Laut Anthropic-Doku senkt das Halluzinationen.
 
 T-09 · STIL
 
@@ -272,7 +274,7 @@ Ein Prompt in Fließtext erzeugt eher Fließtext, Markdown-Prompts eher Markdown
 
 T-10 · ITERATION
 
-### Korrigieren statt neu
+### Gezielt korrigieren statt neu
 
 Sag konkret, was nicht passt („Abschnitt 2 zu technisch, Zielgruppe Laien“). Bei Sackgassen: neue Sitzung mit besserem Briefing.
 
@@ -292,7 +294,7 @@ Claude ist darauf ausgelegt, direkt und ehrlich zu antworten, Unsicherheit zu be
 
 - Dauerhaft festlegen: Stil-Wünsche in Präferenzen / Projekt-Anweisungen.
 
-Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
+Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 
 [Weiter: Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)
 
@@ -558,7 +560,7 @@ jede Entscheidung schwer ist – dann gleich das große Modell
 
 Rollenbasierte „Firmen“ aus Agenten mit CEO, CTO, Programmierer und Tester wurden in der Forschung untersucht (ChatDev, MetaGPT). MetaGPT verbesserte die Kohärenz vor allem durch festgelegte Arbeitsabläufe (SOPs) zwischen den Rollen – die Titel allein sind nicht der Hebel, sondern klare Übergaben und Prüfungen.
 
-Quellen: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Quellen: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 05 — Kontext & Gedächtnis
 
@@ -634,7 +636,7 @@ Neue Aufgabe → neuer Chat bzw. /clear. Lange Läufe mit /compact verdichten.
 
 Bei langen Projekten Fortschritt in einer Notizdatei festhalten lassen – die nächste Sitzung liest dort weiter.
 
-Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [Doku Claude Code](https://code.claude.com/docs/en/claude_code_docs_map)
+Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Doku Claude Code](https://code.claude.com/docs/en/claude_code_docs_map)
 
 ### Projektstart: Was du Claude zu Beginn sagst, was du anlegst und wie du strukturierst
 
@@ -749,7 +751,7 @@ Stand in Dateien, nicht im Verlauf. Anthropics Harness für lange Agentenläufe 
 
 „Ohne Freigabe nie“ ist nur ein Wunsch. Ein Satz im Gespräch kann bei der Verdichtung verloren gehen. Was wirklich nie passieren darf, gehört in deny-Regeln oder Hooks (siehe unten).
 
-Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
 ### Was du anlegst
 
@@ -1118,7 +1120,7 @@ Wie Claude mit Software spricht, wann Code das bessere Werkzeug ist, welches Mod
 
 ## Claude mit Software arbeiten lassen
 
-Claude handelt über Werkzeuge. Je strukturierter die Schnittstelle, desto schneller, günstiger und verlässlicher die Arbeit. Wähle immer die höchste Stufe der Leiter, die die Software anbietet.
+Claude handelt über Werkzeuge. Je strukturierter die Schnittstelle, desto schneller, günstiger und verlässlicher die Arbeit. Empfehlung des Handbuchs: Wähle die oberste Stufe der Leiter (① ist die oberste), die die Software anbietet.
 
 Abb. 7.1 · Die Schnittstellen-Leiter – von verlässlich zu notfalls
 
@@ -1144,17 +1146,17 @@ HOST
 
 Claude App / Code
 
-⇄
+⇅
 
 stdio · HTTP
 
-⇄
+⇅
 
 MCP-SERVER
 
 Tools · Ressourcen · Prompts
 
-→
+↓
 
 Datenbank, Dateien, Dienst
 
@@ -1169,10 +1171,10 @@ Datenbank, Dateien, Dienst
 server.py · minimaler MCP-ServerPython-SDK
 
 ```
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 import sqlite3
 
-mcp = FastMCP("sqlite-tools")
+mcp = MCPServer("sqlite-tools")
 
 @mcp.tool()
 def list_tables(db_path: str) -> list[str]:
@@ -1199,7 +1201,7 @@ TOOL-01
 
 ### Beschreibung = Prompt
 
-Docstring und Parameternamen sind alles, was Claude sieht. Erkläre wann, wozu und mit welchen Grenzen – wie für eine neue Kollegin.
+Name, Beschreibung (Docstring) und Parameterschema mit Typen sind alles, was Claude vom Tool sieht. Erkläre wann, wozu und mit welchen Grenzen – wie für eine neue Kollegin.
 
 TOOL-02
 
@@ -1231,7 +1233,7 @@ TOOL-06
 
 „Nutze für Abfragen das Tool query_db, nicht Python.“ Oder in CLAUDE.md: Befehle, Pfade, Konventionen.
 
-Quellen: [Doku MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+Quellen: [Doku MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) · [MCP Python SDK: Migration Guide](https://py.sdk.modelcontextprotocol.io/migration/)
 
 08 — Code, Agent oder eigenes Modell
 
@@ -1275,7 +1277,7 @@ Agent
 
 Plant, nutzt Tools, prüft sich – mit klaren Grenzen.
 
-zusätzlich ↓
+nein → Aufgabe neu zuschneiden oder von Hand erledigen · Querfrage für jeden Zweig ↓
 
 FRAGE 4
 
@@ -1327,11 +1329,11 @@ die optimierte Version gegen die Referenz prüfen.
 
 ### Welches Claude-Modell für welche Aufgabe?
 
-Anthropic empfiehlt, für die meisten Coding- und Wissensaufgaben mit Opus 5.5 zu starten und je nach Umfang zu Fable auf- oder zu Sonnet bzw. Haiku abzusteigen. Bei großen Stückzahlen lohnt das kleinste Modell, das die Abnahmekriterien zuverlässig erfüllt – an echten Beispielen getestet.
+Anthropic empfiehlt, für die meisten Coding- und Wissensaufgaben mit Opus 5.5 zu starten und je nach Umfang zu Fable auf- oder zu Sonnet bzw. Haiku abzusteigen. Bei großen Stückzahlen lohnt das kleinste Modell, das die Abnahmekriterien zuverlässig erfüllt – an echten Beispielen getestet (Empfehlung des Handbuchs). Modellversionen: Stand Dezember 2026.
 
 KLEIN · SCHNELL
 
-### Haiku
+### Haiku 5.5
 
 - Klassifizieren, Extrahieren, Routing
 
@@ -1341,7 +1343,7 @@ KLEIN · SCHNELL
 
 AUSGEWOGEN
 
-### Sonnet
+### Sonnet 5.5
 
 - Standardaufgaben mit Blick auf Kosten
 
@@ -1361,19 +1363,19 @@ STARTPUNKT LAUT ANTHROPIC
 
 SPITZENKLASSE
 
-### Fable
+### Fable 5.2
 
 - Die schwersten Probleme
 
 - Auch als Berater oder Orchestrator kleinerer Modelle
 
-- Schutzmechanismen blockieren die meisten Cybersecurity- und viele Biologie-Aufgaben
+- Schutzmechanismen blockieren die meisten Cybersecurity-Aufgaben und die meisten Aufgaben der Forschungsbiologie
 
 Kombination Haiku sortiert vor→Opus plant→Sonnet arbeitet→Opus prüft
 
 ### Eine eigene KI bauen lassen – offline, in einer VM
 
-Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, lässt du Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS oder Google Cloud. Claude baut die Lösung, das lokale Modell betreibt sie ohne Verbindung nach außen.
+Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, lässt du Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS, Google Cloud oder Microsoft Azure. Claude baut die Lösung, das lokale Modell betreibt sie ohne Verbindung nach außen.
 
 Abb. 8.2 · Pipeline vom Problem zum eingebundenen lokalen Modell
 
@@ -1391,7 +1393,7 @@ Regeln oder klassisches ML – reicht das schon?
 
 4 · MODELL
 
-Offenes Modell wählen; Prompting, dann ggf. Fine-Tuning (LoRA)
+Offenes Modell wählen; Prompting, dann ggf. Fine-Tuning (LoRA: trainiert nur kleine Zusatzgewichte)
 
 5 · EVALUIEREN
 
@@ -1427,7 +1429,7 @@ Einbindung: als MCP-Server mit Tool [name(params)].
 2. Nur wenn sie nicht reicht: kleinstes offenes
 Modell wählen, Lizenz prüfen, begründen.
 3. Prompting vor Fine-Tuning.
-4. Paketieren, Netzwerk im Image sperren, testen.
+4. Paketieren, zur Laufzeit ohne Netzwerk starten (z. B. docker run --network none), testen.
 Frag nach, bevor du Trainingsdaten veränderst.
 </vorgehen>
 ```
@@ -1456,7 +1458,7 @@ Ziel, Eval-Labels, Freigabe für den Einsatz.
 
 Warnsignal: Wenn du das Eval-Set nicht definieren kannst, ist das Problem noch nicht reif für ein eigenes Modell – zurück zu Kapitel 04.
 
-Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
+Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
 [← Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)[Weiter: Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)
 
@@ -1660,7 +1662,7 @@ Ergebnis, Protokoll, Kennzahlen
 
 Wo ein Workflow lebt SkillSlash-CommandSubagentHookgeplante Aufgabeclaude -p im Skript / CI
 
-Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/subagents) · [Doku Hooks](https://code.claude.com/docs/en/hooks)
+Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Doku Hooks](https://code.claude.com/docs/en/hooks)
 
 10 — Qualität: Unslop, Review, Selbstverbesserung
 
@@ -1830,7 +1832,7 @@ LEITPLANKEN
 
 Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger oder schleicht Fehler ein.
 
-Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 [← Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)
 
@@ -1920,7 +1922,7 @@ Ergebnis · geprüft
 
 Schematisch, nicht maßstäblich. Je mehr die erste Stufe aussortiert, desto weniger Tokens braucht das große Modell.
 
-Quellen: [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+Quellen: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 12 — Sicherheit & Isolation
 
@@ -2167,7 +2169,7 @@ GEGENMITTEL
 
 Vorgeschlagene Befehle vor der Freigabe lesen (Anthropic). Kreuzprüfung und menschliche Kontrolle (OWASP LLM09). Empfehlung: Je dringlicher die Begründung, desto genauer hinsehen.
 
-Quellen: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security.md) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/discover-plugins) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Quellen: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
 
 Abb. 12.3 · Verteidigung in Schichten – jede Schicht fängt ab, was die vorige durchlässt
 
@@ -2211,7 +2213,7 @@ Tool-Aufrufe protokollieren (MCP-Spezifikation, OWASP LLM06); in Claude Code üb
 
 Empfehlung: Ein Agent liest Fremdinhalt ohne Schreib- und Netzrechte und liefert strukturierte Ergebnisse; ein zweiter mit Schreibrechten sieht nur diese Ergebnisse, nie den Rohinhalt.
 
-Quellen: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/discover-plugins)
+Quellen: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Prüfliste vor dem Installieren
 
@@ -2448,7 +2450,7 @@ Claude-App (claude.ai)
 
 - Frischer Chat: Faustregel (aus der Claude-Code-Doku übertragen): Thema gewechselt oder zweimal erfolglos korrigiert? Neuer Chat mit einem besseren Prompt, der das Gelernte enthält.
 
-Quellen: [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) · [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices.md) · [Web search, extended thinking, research](https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research.md) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for prompt engineering](https://claude.com/blog/best-practices-for-prompt-engineering) · [My prompt isn't giving a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-a-helpful-answer) · [What are artifacts?](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them.md)
+Quellen: [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) · [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) · [Web search, extended thinking, research](https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for prompt engineering](https://claude.com/blog/best-practices-for-prompt-engineering) · [My prompt isn't giving a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer) · [What are artifacts?](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)
 
 Claude Code
 
@@ -2759,7 +2761,7 @@ Anthropic beschreibt Kontext als endliches Aufmerksamkeitsbudget (Originalbegrif
 
 - Subagenten: Suche und Detailarbeit isoliert, zurück kommt nur die Verdichtung.
 
-Quelle: [Anthropic Engineering – Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+Quelle: [Anthropic Engineering – Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 
 API-BAUSTEINE
 
@@ -2775,7 +2777,7 @@ Memory Tool
 
 Dateibasiertes Gedächtnis auf deiner Infrastruktur. Zusammen mit Context Editing in Anthropics Test +39 % gegenüber Baseline.
 
-Quelle: [Anthropic – Managing context; Doku Context editing](https://www.anthropic.com/news/context-management)
+Quelle: [Anthropic – Managing context; Doku Context editing](https://claude.com/blog/context-management)
 
 Radar 2 · Advanced Tool Use
 
@@ -2793,7 +2795,7 @@ Tool Use Examples
 
 Beispielaufrufe direkt an der Tool-Definition zeigen korrekte Parameter.
 
-Quelle: [Anthropic Engineering – Introducing advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+Quelle: [Anthropic Engineering – Introducing advanced tool use](https://www.anthropic.com/research/advanced-tool-use)
 
 Radar 3 · Code Execution mit MCP
 
@@ -2805,7 +2807,7 @@ als Code: 2 000 Tokens
 
 Beispiel aus Anthropics Artikel (−98,7 %). Preis: Agenten-Code braucht eine sichere Sandbox mit Limits und Überwachung (Kapitel 12).
 
-Quelle: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+Quelle: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 Radar 4 · Harnesses für Langläufer
 
@@ -2829,7 +2831,7 @@ Strukturierte Artefakte (JSON-Status, Git-Log, Notizen) tragen den Kontext in di
 
 Weiterentwicklung: Planer → Generator → Evaluator erzeugte bei Anthropic vollständige Full-Stack-Anwendungen in mehrstündigen autonomen Läufen. Faustregel dazu: Ein Gerüst kodiert Annahmen darüber, was das Modell nicht allein kann – diese Annahmen mit jeder Modellgeneration neu testen.
 
-Quellen: [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) · [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
+Quellen: [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) · [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) · [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
 
 Radar 5 · Autonomie mit Sandbox
 
@@ -2843,7 +2845,7 @@ Claude Code bringt eine eingebaute Bash-Sandbox mit Datei- und Netzwerkisolation
 
 - Rechte setzt Claude Code durch, nicht das Modell – Anweisungen in CLAUDE.md erweitern keine Rechte.
 
-Quellen: [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/news/claude-code-sandboxing) · [Doku Permissions](https://code.claude.com/docs/en/permissions)
+Quellen: [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Doku Permissions](https://code.claude.com/docs/en/permissions)
 
 Radar 6 · Teilen und Standardisieren
 - Agent Skills als offener Standard (agentskills.io): dasselbe Format funktioniert über Werkzeuge hinweg.
@@ -2856,7 +2858,7 @@ Radar 6 · Teilen und Standardisieren
 
 - Modellspezifische Prompting-Guides: Jede Modellgeneration hat eigene Hinweise (z. B. Effort-Kalibrierung) – vor neuen Projekten lesen.
 
-Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Doku Plugins](https://code.claude.com/docs/en/plugins-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/subagents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### Neu seit Herbst 2026
 
@@ -3402,7 +3404,7 @@ npx skills add https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/cla
 
 Die CLI von Vercel Labs braucht Node.js, sucht Skills unter anderem in skills/<name>/SKILL.md und kennt Claude Code als Ziel. Sie ist Software eines Drittanbieters, nicht von Anthropic – wie jede Installationsquelle vorher prüfen.
 
-Quellen: [Use skills in Claude (Help Center)](https://support.claude.com/en/articles/12512180-using-skills-in-claude) · [How to create custom skills (Help Center)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills](https://claude.com/docs/skills/how-to) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills) · [skills CLI: Commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [skills CLI: Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [skills CLI: Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
+Quellen: [Use skills in Claude (Help Center)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [How to create custom skills (Help Center)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills](https://claude.com/docs/skills/how-to) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills) · [skills CLI: Commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [skills CLI: Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [skills CLI: Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
 
 ### So nutzt du ihn
 
@@ -3475,7 +3477,7 @@ Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktue
 
 - [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
-- [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 
 - [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -3485,17 +3487,17 @@ Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktue
 
 - [Agent Skills Specification](https://agentskills.io/specification)
 
-- [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+- [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use)
 
-- [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+- [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 ### Agenten & Claude Code
 
-- [Harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+- [Harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
-- [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+- [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
-- [Subagents](https://code.claude.com/docs/en/subagents) · [Hooks](https://code.claude.com/docs/en/hooks)
+- [Subagents](https://code.claude.com/docs/en/sub-agents) · [Hooks](https://code.claude.com/docs/en/hooks)
 
 - [Sandboxing](https://code.claude.com/docs/en/sandboxing)
 
@@ -3503,7 +3505,7 @@ Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktue
 
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) (Orchestrierungsmuster)
 
-- [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
+- [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
 
 - [Claude Fable 5.2 & Mythos 5.2](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
 
@@ -3579,7 +3581,7 @@ Every new session starts empty. Recurring knowledge belongs in memory, CLAUDE.md
 
 CONSEQUENCE 4
 
-Built-in knowledge ends at the training cutoff. For the present: web search, connectors or your files.
+Built-in knowledge ends at the training-data cutoff. For the present: web search, connectors or your files.
 
 Strengths
 - Reading and condensing long documents and codebases
@@ -3590,7 +3592,7 @@ Strengths
 
 - Working through multi-step tasks with tools independently
 
-Know the weaknesses
+Know the weaknesses (the handbook's assessment)
 - Can sound confident and still be wrong
 
 - Exact mental arithmetic – better to have code run it
@@ -3608,7 +3610,7 @@ What follows
 
 - A fresh, clean context per task
 
-Sources: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+Sources: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 02 — The toolbox
 
@@ -3646,7 +3648,7 @@ Agentic work directly in your repository.
 
 - Hooks – automatic actions before/after tool calls
 
-- Sandbox & Checkpoints – work autonomously and safely, roll back changes
+- Sandbox & Checkpoints – limit the risk of autonomous work, roll back changes
 
 - Plugins – share skills, agents, hooks, MCP as a bundle
 
@@ -3667,6 +3669,8 @@ Build Claude into your own software and pipelines.
 - Agent SDK – the Claude Code loop as a toolkit
 
 Rule of thumb one-off question → app· recurring topic → project· code & files → Claude Code· product / pipeline → API
+
+Sources: [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 
 03 — Communication
 
@@ -3761,7 +3765,7 @@ T-03 · STRUCTURE
 
 ### XML tags
 
-Separate instructions, data and examples with tags like <document>, <example>. Prevents data from being read as commands.
+Separate instructions, data and examples with tags like <document>, <example>. Reduces the chance that Claude confuses instructions and data – but on its own it is no protection against manipulation (chapter 12).
 
 T-04 · EXAMPLES
 
@@ -3773,25 +3777,25 @@ T-05 · THINKING
 
 ### Room to think
 
-For complex tasks, use extended thinking or ask Claude to “think first, then answer”.
+For complex tasks, use adaptive thinking or a higher effort or ask Claude to “think first, then answer”.
 
 T-06 · ORDER
 
 ### Data on top, question at the bottom
 
-Long documents first, the actual task at the end. According to Anthropic's docs, up to 30% better responses in tests, especially with multiple documents.
+Long documents first, the actual task at the end. According to Anthropic's docs, up to 30% better responses in tests (as of December 2026), especially with multiple documents.
 
 T-07 · QUOTES
 
 ### Evidence first, then conclusions
 
-“First extract the relevant passages verbatim into <quotes>, then analyse.” Reduces hallucinations.
+“First extract the relevant passages verbatim into <quotes>, then analyse.” Reduces hallucinations with long documents.
 
 T-08 · PERMISSION
 
 ### Allow “I don't know”
 
-Say it explicitly: naming uncertainty is better than guessing. Claude will then actually do it.
+Say it explicitly: naming uncertainty is better than guessing. According to Anthropic's docs this reduces hallucinations.
 
 T-09 · STYLE
 
@@ -3801,7 +3805,7 @@ A prompt in prose tends to produce prose, Markdown prompts tend to produce Markd
 
 T-10 · ITERATION
 
-### Correct instead of restarting
+### Correct precisely instead of restarting
 
 Say concretely what doesn't fit (“Section 2 too technical, audience is lay people”). If stuck: a new session with a better briefing.
 
@@ -3821,7 +3825,7 @@ Claude is designed to answer directly and honestly, to name uncertainty and to a
 
 - Set it permanently: Style wishes in preferences / project instructions.
 
-Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
+Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 
 [Next: Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)
 
@@ -4087,7 +4091,7 @@ every decision is hard – then use the large model straight away
 
 Role-based agent “companies” with a CEO, CTO, programmer and tester have been studied in research (ChatDev, MetaGPT). MetaGPT improved coherence mainly through defined workflows (SOPs) between the roles – the titles alone are not the lever, clear handovers and checks are.
 
-Sources: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Sources: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 05 — Context & memory
 
@@ -4163,7 +4167,7 @@ New task → new chat or /clear. Condense long runs with /compact .
 
 For long projects, have progress recorded in a notes file – the next session picks up from there.
 
-Sources: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [Claude Code docs](https://code.claude.com/docs/en/claude_code_docs_map)
+Sources: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Claude Code docs](https://code.claude.com/docs/en/claude_code_docs_map)
 
 ### Project kickoff: what you tell Claude at the start, what you set up and how you structure it
 
@@ -4278,7 +4282,7 @@ Status in files, not in the conversation history. Anthropic's harness for long a
 
 “Never without approval” is only a wish. A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in denyrules or hooks (see below).
 
-Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
 ### What you set up
 
@@ -4647,7 +4651,7 @@ How Claude talks to software, when code is the better tool, which model fits –
 
 ## Let Claude work with software
 
-Claude acts through tools. The more structured the interface, the faster, cheaper and more reliable the work. Always choose the highest rung of the ladder that the software offers.
+Claude acts through tools. The more structured the interface, the faster, cheaper and more reliable the work. The handbook recommends: choose the top rung of the ladder (① is the top) that the software offers.
 
 Fig. 7.1 · The interface ladder – from reliable to last resort
 
@@ -4673,17 +4677,17 @@ HOST
 
 Claude App / Code
 
-⇄
+⇅
 
 stdio · HTTP
 
-⇄
+⇅
 
 MCP SERVER
 
 Tools · resources · prompts
 
-→
+↓
 
 Database, files, service
 
@@ -4698,10 +4702,10 @@ Database, files, service
 server.py · minimal MCP serverPython SDK
 
 ```
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 import sqlite3
 
-mcp = FastMCP("sqlite-tools")
+mcp = MCPServer("sqlite-tools")
 
 @mcp.tool()
 def list_tables(db_path: str) -> list[str]:
@@ -4728,7 +4732,7 @@ TOOL-01
 
 ### Description = prompt
 
-The docstring and parameter names are all Claude sees. Explain when, what for and within which limits – as for a new colleague.
+Name, description (docstring) and the typed parameter schema are all Claude sees of the tool. Explain when, what for and within which limits – as for a new colleague.
 
 TOOL-02
 
@@ -4760,7 +4764,7 @@ TOOL-06
 
 “Use the query_db tool for queries, not Python.” Or in CLAUDE.md: commands, paths, conventions.
 
-Sources: [Docs: MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+Sources: [Docs: MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) · [MCP Python SDK: Migration Guide](https://py.sdk.modelcontextprotocol.io/migration/)
 
 08 — Code, agent or your own model
 
@@ -4804,7 +4808,7 @@ Agent
 
 Plans, uses tools, checks itself – within clear limits.
 
-additionally ↓
+no → re-scope the task or do it by hand · cross-question for every branch ↓
 
 QUESTION 4
 
@@ -4856,11 +4860,11 @@ check the optimised version against the reference.
 
 ### Which Claude model for which task?
 
-Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria pays off – tested on real examples.
+Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria pays off – tested on real examples (the handbook's recommendation). Model versions as of December 2026.
 
 SMALL · FAST
 
-### Haiku
+### Haiku 5.5
 
 - Classifying, extracting, routing
 
@@ -4870,7 +4874,7 @@ SMALL · FAST
 
 BALANCED
 
-### Sonnet
+### Sonnet 5.5
 
 - Standard tasks with an eye on cost
 
@@ -4890,19 +4894,19 @@ STARTING POINT PER ANTHROPIC
 
 TOP TIER
 
-### Fable
+### Fable 5.2
 
 - The hardest problems
 
 - Also as advisor or orchestrator for smaller models
 
-- Safeguards block most cybersecurity and many biology tasks
+- Safeguards block most cybersecurity tasks and most research-biology tasks
 
 Combination Haiku pre-sorts→Opus plans→Sonnet works→Opus reviews
 
 ### Have your own AI built – offline, in a VM
 
-If data must not leave the environment or a very specific task occurs millions of times, have Claude develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS or Google Cloud. Claude builds the solution, the local model runs it without any outside connection.
+If data must not leave the environment or a very specific task occurs millions of times, have Claude develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS, Google Cloud or Microsoft Azure. Claude builds the solution, the local model runs it without any outside connection.
 
 Fig. 8.2 · Pipeline from problem to integrated local model
 
@@ -4920,7 +4924,7 @@ Rules or classic ML – is that already enough?
 
 4 · MODEL
 
-Choose an open model; prompting, then fine-tuning (LoRA) if needed
+Choose an open model; prompting, then fine-tuning (LoRA: trains only small add-on weights) if needed
 
 5 · EVALUATE
 
@@ -4956,7 +4960,7 @@ Integration: as an MCP server with tool [name(params)].
 2. Only if it isn't enough: choose the smallest open
 model, check the licence, justify the choice.
 3. Prompting before fine-tuning.
-4. Package, block the network in the image, test.
+4. Package, run without network at runtime (e.g. docker run --network none), test.
 Ask before you change training data.
 </approach>
 ```
@@ -4985,7 +4989,7 @@ Goal, eval labels, approval for deployment.
 
 Warning sign: If you can't define the eval set, the problem isn't ready for your own model yet – back to chapter 04.
 
-Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
+Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
 [← Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)
 
@@ -5189,7 +5193,7 @@ Result, log, metrics
 
 Where a workflow lives SkillSlash commandSubagentHookscheduled taskclaude -p in a script / CI
 
-Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/subagents) · [Docs: hooks](https://code.claude.com/docs/en/hooks)
+Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Docs: hooks](https://code.claude.com/docs/en/hooks)
 
 10 — Quality: unslop, review, self-improvement
 
@@ -5359,7 +5363,7 @@ GUARDRAILS
 
 Self-improvement needs a fixed eval set, a round limit and human approval. Without these three, the system optimises for the wrong goal, keeps getting longer or lets errors creep in.
 
-Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 [← Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)
 
@@ -5449,7 +5453,7 @@ Result · checked
 
 Schematic, not to scale. The more the first stage filters out, the fewer tokens the large model needs.
 
-Sources: [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+Sources: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 12 — Security & isolation
 
@@ -5696,7 +5700,7 @@ COUNTERMEASURE
 
 Read suggested commands before approving them (Anthropic). Cross-checking and human oversight (OWASP LLM09). Recommendation: the more urgent the justification, the closer you look.
 
-Sources: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security.md) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/discover-plugins) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Sources: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
 
 Fig. 12.3 · Defence in layers – each layer catches what the previous one lets through
 
@@ -5740,7 +5744,7 @@ Log tool calls (MCP specification, OWASP LLM06); in Claude Code via OpenTelemetr
 
 Recommendation: one agent reads untrusted content without write or network permissions and delivers structured results; a second one with write permissions sees only those results, never the raw content.
 
-Sources: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/discover-plugins)
+Sources: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Checklist before installing
 
@@ -5977,7 +5981,7 @@ Claude-App (claude.ai)
 
 - Fresh chat: Rule of thumb (carried over from the Claude Code docs): changed topic or corrected twice without success? New chat with a better prompt that contains what you've learned.
 
-Sources: [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) · [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices.md) · [Web search, extended thinking, research](https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research.md) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for prompt engineering](https://claude.com/blog/best-practices-for-prompt-engineering) · [My prompt isn't giving a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-a-helpful-answer) · [What are artifacts?](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them.md)
+Sources: [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) · [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) · [Web search, extended thinking, research](https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for prompt engineering](https://claude.com/blog/best-practices-for-prompt-engineering) · [My prompt isn't giving a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer) · [What are artifacts?](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)
 
 Claude Code
 
@@ -6288,7 +6292,7 @@ Anthropic describes context as a finite “attention budget”: as the token cou
 
 - Subagents: search and detailed work in isolation, only the condensed result comes back.
 
-Source: [Anthropic Engineering – Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+Source: [Anthropic Engineering – Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 
 API BUILDING BLOCKS
 
@@ -6304,7 +6308,7 @@ Memory Tool
 
 File-based memory on your own infrastructure. Combined with context editing, +39% over baseline in Anthropic's test.
 
-Source: [Anthropic – Managing context; docs: context editing](https://www.anthropic.com/news/context-management)
+Source: [Anthropic – Managing context; docs: context editing](https://claude.com/blog/context-management)
 
 Radar 2 · Advanced Tool Use
 
@@ -6322,7 +6326,7 @@ Tool Use Examples
 
 Example calls attached directly to the tool definition show correct parameters.
 
-Source: [Anthropic Engineering – Introducing advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+Source: [Anthropic Engineering – Introducing advanced tool use](https://www.anthropic.com/research/advanced-tool-use)
 
 Radar 3 · Code execution with MCP
 
@@ -6334,7 +6338,7 @@ as code: 2,000 tokens
 
 Example from Anthropic's article (−98.7%). The price: agent code needs a secure sandbox with limits and monitoring (chapter 12).
 
-Source: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+Source: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 Radar 4 · Harnesses for long runs
 
@@ -6358,7 +6362,7 @@ Structured artefacts (JSON status, Git log, notes) carry the context into the ne
 
 Further development: planner → generator → evaluator produced complete full-stack applications at Anthropic in autonomous runs lasting several hours. Rule of thumb: a scaffold encodes assumptions about what the model can't do on its own – re-test those assumptions with every model generation.
 
-Sources: [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) · [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
+Sources: [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) · [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) · [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
 
 Radar 5 · Autonomy with a sandbox
 
@@ -6372,7 +6376,7 @@ Claude Code includes a built-in Bash sandbox with file and network isolation at 
 
 - Claude Code enforces permissions, not the model – instructions in CLAUDE.md don't grant any permissions.
 
-Sources: [Docs: sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/news/claude-code-sandboxing) · [Docs: permissions](https://code.claude.com/docs/en/permissions)
+Sources: [Docs: sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Docs: permissions](https://code.claude.com/docs/en/permissions)
 
 Radar 6 · Sharing and standardising
 - Agent Skills as an open standard (agentskills.io): the same format works across tools.
@@ -6385,7 +6389,7 @@ Radar 6 · Sharing and standardising
 
 - Model-specific prompting guides: every model generation has its own guidance (e.g. effort calibration) – read it before new projects.
 
-Sources: [Agent Skills Specification](https://agentskills.io/specification) · [Docs: plugins](https://code.claude.com/docs/en/plugins-reference) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Docs: subagents](https://code.claude.com/docs/en/subagents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+Sources: [Agent Skills Specification](https://agentskills.io/specification) · [Docs: plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### New since autumn 2026
 
@@ -6931,7 +6935,7 @@ npx skills add https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/cla
 
 The Vercel Labs CLI requires Node.js, looks for skills in places including skills/<name>/SKILL.md and knows Claude Code as a target. It is third-party software, not from Anthropic – check it beforehand like any installation source.
 
-Sources: [Use skills in Claude (Help Center)](https://support.claude.com/en/articles/12512180-using-skills-in-claude) · [How to create custom skills (Help Center)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills](https://claude.com/docs/skills/how-to) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills) · [skills CLI: Commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [skills CLI: Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [skills CLI: Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
+Sources: [Use skills in Claude (Help Center)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [How to create custom skills (Help Center)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills](https://claude.com/docs/skills/how-to) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills) · [skills CLI: Commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [skills CLI: Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [skills CLI: Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
 
 ### How to use it
 
@@ -7004,7 +7008,7 @@ Products change quickly. Check details in the current documentation before using
 
 - [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
-- [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 
 - [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -7014,17 +7018,17 @@ Products change quickly. Check details in the current documentation before using
 
 - [Agent Skills Specification](https://agentskills.io/specification)
 
-- [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+- [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use)
 
-- [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+- [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 ### Agents & Claude Code
 
-- [Harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+- [Harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
-- [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+- [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
-- [Subagents](https://code.claude.com/docs/en/subagents) · [Hooks](https://code.claude.com/docs/en/hooks)
+- [Subagents](https://code.claude.com/docs/en/sub-agents) · [Hooks](https://code.claude.com/docs/en/hooks)
 
 - [Sandboxing](https://code.claude.com/docs/en/sandboxing)
 
@@ -7032,7 +7036,7 @@ Products change quickly. Check details in the current documentation before using
 
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) (orchestration patterns)
 
-- [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
+- [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
 
 - [Claude Fable 5.2 & Mythos 5.2](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
 

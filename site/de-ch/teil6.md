@@ -24,7 +24,7 @@ Anthropic beschreibt Kontext als endliches Aufmerksamkeitsbudget (Originalbegrif
 
 - Subagenten: Suche und Detailarbeit isoliert, zurück kommt nur die Verdichtung.
 
-Quelle: [Anthropic Engineering – Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+Quelle: [Anthropic Engineering – Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 
 API-BAUSTEINE
 
@@ -40,7 +40,7 @@ Memory Tool
 
 Dateibasiertes Gedächtnis auf deiner Infrastruktur. Zusammen mit Context Editing in Anthropics Test +39 % gegenüber Baseline.
 
-Quelle: [Anthropic – Managing context; Doku Context editing](https://www.anthropic.com/news/context-management)
+Quelle: [Anthropic – Managing context; Doku Context editing](https://claude.com/blog/context-management)
 
 Radar 2 · Advanced Tool Use
 
@@ -58,7 +58,7 @@ Tool Use Examples
 
 Beispielaufrufe direkt an der Tool-Definition zeigen korrekte Parameter.
 
-Quelle: [Anthropic Engineering – Introducing advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+Quelle: [Anthropic Engineering – Introducing advanced tool use](https://www.anthropic.com/research/advanced-tool-use)
 
 Radar 3 · Code Execution mit MCP
 
@@ -70,7 +70,7 @@ als Code: 2 000 Tokens
 
 Beispiel aus Anthropics Artikel (−98,7 %). Preis: Agenten-Code braucht eine sichere Sandbox mit Limits und Überwachung (Kapitel 12).
 
-Quelle: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+Quelle: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 Radar 4 · Harnesses für Langläufer
 
@@ -94,7 +94,7 @@ Strukturierte Artefakte (JSON-Status, Git-Log, Notizen) tragen den Kontext in di
 
 Weiterentwicklung: Planer → Generator → Evaluator erzeugte bei Anthropic vollständige Full-Stack-Anwendungen in mehrstündigen autonomen Läufen. Faustregel dazu: Ein Gerüst kodiert Annahmen darüber, was das Modell nicht allein kann – diese Annahmen mit jeder Modellgeneration neu testen.
 
-Quellen: [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) · [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
+Quellen: [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) · [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) · [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
 
 Radar 5 · Autonomie mit Sandbox
 
@@ -108,7 +108,7 @@ Claude Code bringt eine eingebaute Bash-Sandbox mit Datei- und Netzwerkisolation
 
 - Rechte setzt Claude Code durch, nicht das Modell – Anweisungen in CLAUDE.md erweitern keine Rechte.
 
-Quellen: [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/news/claude-code-sandboxing) · [Doku Permissions](https://code.claude.com/docs/en/permissions)
+Quellen: [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Doku Permissions](https://code.claude.com/docs/en/permissions)
 
 Radar 6 · Teilen und Standardisieren
 - Agent Skills als offener Standard (agentskills.io): dasselbe Format funktioniert über Werkzeuge hinweg.
@@ -121,7 +121,7 @@ Radar 6 · Teilen und Standardisieren
 
 - Modellspezifische Prompting-Guides: Jede Modellgeneration hat eigene Hinweise (z. B. Effort-Kalibrierung) – vor neuen Projekten lesen.
 
-Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Doku Plugins](https://code.claude.com/docs/en/plugins-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/subagents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### Neu seit Herbst 2026
 
@@ -667,7 +667,7 @@ npx skills add https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/cla
 
 Die CLI von Vercel Labs braucht Node.js, sucht Skills unter anderem in skills/<name>/SKILL.md und kennt Claude Code als Ziel. Sie ist Software eines Drittanbieters, nicht von Anthropic – wie jede Installationsquelle vorher prüfen.
 
-Quellen: [Use skills in Claude (Help Center)](https://support.claude.com/en/articles/12512180-using-skills-in-claude) · [How to create custom skills (Help Center)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills](https://claude.com/docs/skills/how-to) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills) · [skills CLI: Commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [skills CLI: Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [skills CLI: Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
+Quellen: [Use skills in Claude (Help Center)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [How to create custom skills (Help Center)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills](https://claude.com/docs/skills/how-to) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills) · [skills CLI: Commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [skills CLI: Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [skills CLI: Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
 
 ### So nutzt du ihn
 
@@ -740,7 +740,7 @@ Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktue
 
 - [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
-- [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+- [Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 
 - [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -750,17 +750,17 @@ Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktue
 
 - [Agent Skills Specification](https://agentskills.io/specification)
 
-- [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+- [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use)
 
-- [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+- [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 ### Agenten & Claude Code
 
-- [Harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+- [Harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
-- [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+- [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
-- [Subagents](https://code.claude.com/docs/en/subagents) · [Hooks](https://code.claude.com/docs/en/hooks)
+- [Subagents](https://code.claude.com/docs/en/sub-agents) · [Hooks](https://code.claude.com/docs/en/hooks)
 
 - [Sandboxing](https://code.claude.com/docs/en/sandboxing)
 
@@ -768,7 +768,7 @@ Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktue
 
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) (Orchestrierungsmuster)
 
-- [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
+- [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations)
 
 - [Claude Fable 5.2 & Mythos 5.2](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
 

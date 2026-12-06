@@ -12,7 +12,7 @@ How Claude talks to software, when code is the better tool, which model fits –
 
 ## Let Claude work with software
 
-Claude acts through tools. The more structured the interface, the faster, cheaper and more reliable the work. Always choose the highest rung of the ladder that the software offers.
+Claude acts through tools. The more structured the interface, the faster, cheaper and more reliable the work. The handbook recommends: choose the top rung of the ladder (① is the top) that the software offers.
 
 Fig. 7.1 · The interface ladder – from reliable to last resort
 
@@ -38,17 +38,17 @@ HOST
 
 Claude App / Code
 
-⇄
+⇅
 
 stdio · HTTP
 
-⇄
+⇅
 
 MCP SERVER
 
 Tools · resources · prompts
 
-→
+↓
 
 Database, files, service
 
@@ -63,10 +63,10 @@ Database, files, service
 server.py · minimal MCP serverPython SDK
 
 ```
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 import sqlite3
 
-mcp = FastMCP("sqlite-tools")
+mcp = MCPServer("sqlite-tools")
 
 @mcp.tool()
 def list_tables(db_path: str) -> list[str]:
@@ -93,7 +93,7 @@ TOOL-01
 
 ### Description = prompt
 
-The docstring and parameter names are all Claude sees. Explain when, what for and within which limits – as for a new colleague.
+Name, description (docstring) and the typed parameter schema are all Claude sees of the tool. Explain when, what for and within which limits – as for a new colleague.
 
 TOOL-02
 
@@ -125,7 +125,7 @@ TOOL-06
 
 “Use the query_db tool for queries, not Python.” Or in CLAUDE.md: commands, paths, conventions.
 
-Sources: [Docs: MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+Sources: [Docs: MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) · [MCP Python SDK: Migration Guide](https://py.sdk.modelcontextprotocol.io/migration/)
 
 08 — Code, agent or your own model
 
@@ -169,7 +169,7 @@ Agent
 
 Plans, uses tools, checks itself – within clear limits.
 
-additionally ↓
+no → re-scope the task or do it by hand · cross-question for every branch ↓
 
 QUESTION 4
 
@@ -221,11 +221,11 @@ check the optimised version against the reference.
 
 ### Which Claude model for which task?
 
-Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria pays off – tested on real examples.
+Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria pays off – tested on real examples (the handbook's recommendation). Model versions as of December 2026.
 
 SMALL · FAST
 
-### Haiku
+### Haiku 5.5
 
 - Classifying, extracting, routing
 
@@ -235,7 +235,7 @@ SMALL · FAST
 
 BALANCED
 
-### Sonnet
+### Sonnet 5.5
 
 - Standard tasks with an eye on cost
 
@@ -255,19 +255,19 @@ STARTING POINT PER ANTHROPIC
 
 TOP TIER
 
-### Fable
+### Fable 5.2
 
 - The hardest problems
 
 - Also as advisor or orchestrator for smaller models
 
-- Safeguards block most cybersecurity and many biology tasks
+- Safeguards block most cybersecurity tasks and most research-biology tasks
 
 Combination Haiku pre-sorts→Opus plans→Sonnet works→Opus reviews
 
 ### Have your own AI built – offline, in a VM
 
-If data must not leave the environment or a very specific task occurs millions of times, have Claude develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS or Google Cloud. Claude builds the solution, the local model runs it without any outside connection.
+If data must not leave the environment or a very specific task occurs millions of times, have Claude develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS, Google Cloud or Microsoft Azure. Claude builds the solution, the local model runs it without any outside connection.
 
 Fig. 8.2 · Pipeline from problem to integrated local model
 
@@ -285,7 +285,7 @@ Rules or classic ML – is that already enough?
 
 4 · MODEL
 
-Choose an open model; prompting, then fine-tuning (LoRA) if needed
+Choose an open model; prompting, then fine-tuning (LoRA: trains only small add-on weights) if needed
 
 5 · EVALUATE
 
@@ -321,7 +321,7 @@ Integration: as an MCP server with tool [name(params)].
 2. Only if it isn't enough: choose the smallest open
 model, check the licence, justify the choice.
 3. Prompting before fine-tuning.
-4. Package, block the network in the image, test.
+4. Package, run without network at runtime (e.g. docker run --network none), test.
 Ask before you change training data.
 </approach>
 ```
@@ -350,7 +350,7 @@ Goal, eval labels, approval for deployment.
 
 Warning sign: If you can't define the eval set, the problem isn't ready for your own model yet – back to chapter 04.
 
-Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
+Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
 [← Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)
 

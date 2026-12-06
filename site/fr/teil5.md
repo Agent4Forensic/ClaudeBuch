@@ -78,7 +78,7 @@ Résultat · vérifié
 
 Schématique, pas à l’échelle. Plus la première étape écarte d’entrées, moins le grand modèle a besoin de tokens.
 
-Sources : [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+Sources : [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 12 — Sécurité & isolation
 
@@ -325,7 +325,7 @@ PARADE
 
 Lire les commandes proposées avant de les valider (Anthropic). Vérification croisée et contrôle humain (OWASP LLM09). Recommandation : plus la justification est pressante, plus il faut y regarder de près.
 
-Sources : [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security.md) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/discover-plugins) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Sources : [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
 
 Fig. 12.3 · Défense en couches – chaque couche intercepte ce que la précédente laisse passer
 
@@ -369,7 +369,7 @@ Journaliser les appels d'outils (spécification MCP, OWASP LLM06) ; dans Claude 
 
 Recommandation : un agent lit le contenu tiers sans droits d'écriture ni réseau et livre des résultats structurés ; un second, doté de droits d'écriture, ne voit que ces résultats, jamais le contenu brut.
 
-Sources : [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/discover-plugins)
+Sources : [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Liste de contrôle avant l'installation
 
@@ -606,7 +606,7 @@ Claude-App (claude.ai)
 
 - Chat neuf : règle empirique (transposée de la documentation Claude Code) : changement de sujet ou deux corrections sans succès ? Nouveau chat avec un meilleur prompt qui contient ce qui a été appris.
 
-Sources : [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) · [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices.md) · [Web search, extended thinking, research](https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research.md) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for prompt engineering](https://claude.com/blog/best-practices-for-prompt-engineering) · [My prompt isn't giving a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-a-helpful-answer) · [What are artifacts?](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them.md)
+Sources : [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) · [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) · [Web search, extended thinking, research](https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for prompt engineering](https://claude.com/blog/best-practices-for-prompt-engineering) · [My prompt isn't giving a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer) · [What are artifacts?](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)
 
 Claude Code
 

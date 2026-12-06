@@ -12,7 +12,7 @@ Wie Claude mit Software spricht, wann Code das bessere Werkzeug ist, welches Mod
 
 ## Claude mit Software arbeiten lassen
 
-Claude handelt über Werkzeuge. Je strukturierter die Schnittstelle, desto schneller, günstiger und verlässlicher die Arbeit. Wähle immer die höchste Stufe der Leiter, die die Software anbietet.
+Claude handelt über Werkzeuge. Je strukturierter die Schnittstelle, desto schneller, günstiger und verlässlicher die Arbeit. Empfehlung des Handbuchs: Wähle die oberste Stufe der Leiter (① ist die oberste), die die Software anbietet.
 
 Abb. 7.1 · Die Schnittstellen-Leiter – von verlässlich zu notfalls
 
@@ -38,17 +38,17 @@ HOST
 
 Claude App / Code
 
-⇄
+⇅
 
 stdio · HTTP
 
-⇄
+⇅
 
 MCP-SERVER
 
 Tools · Ressourcen · Prompts
 
-→
+↓
 
 Datenbank, Dateien, Dienst
 
@@ -63,10 +63,10 @@ Datenbank, Dateien, Dienst
 server.py · minimaler MCP-ServerPython-SDK
 
 ```
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 import sqlite3
 
-mcp = FastMCP("sqlite-tools")
+mcp = MCPServer("sqlite-tools")
 
 @mcp.tool()
 def list_tables(db_path: str) -> list[str]:
@@ -93,7 +93,7 @@ TOOL-01
 
 ### Beschreibung = Prompt
 
-Docstring und Parameternamen sind alles, was Claude sieht. Erkläre wann, wozu und mit welchen Grenzen – wie für eine neue Kollegin.
+Name, Beschreibung (Docstring) und Parameterschema mit Typen sind alles, was Claude vom Tool sieht. Erkläre wann, wozu und mit welchen Grenzen – wie für eine neue Kollegin.
 
 TOOL-02
 
@@ -125,7 +125,7 @@ TOOL-06
 
 „Nutze für Abfragen das Tool query_db, nicht Python.“ Oder in CLAUDE.md: Befehle, Pfade, Konventionen.
 
-Quellen: [Doku MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+Quellen: [Doku MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) · [MCP Python SDK: Migration Guide](https://py.sdk.modelcontextprotocol.io/migration/)
 
 08 — Code, Agent oder eigenes Modell
 
@@ -169,7 +169,7 @@ Agent
 
 Plant, nutzt Tools, prüft sich – mit klaren Grenzen.
 
-zusätzlich ↓
+nein → Aufgabe neu zuschneiden oder von Hand erledigen · Querfrage für jeden Zweig ↓
 
 FRAGE 4
 
@@ -221,11 +221,11 @@ die optimierte Version gegen die Referenz prüfen.
 
 ### Welches Claude-Modell für welche Aufgabe?
 
-Anthropic empfiehlt, für die meisten Coding- und Wissensaufgaben mit Opus 5.5 zu starten und je nach Umfang zu Fable auf- oder zu Sonnet bzw. Haiku abzusteigen. Bei großen Stückzahlen lohnt das kleinste Modell, das die Abnahmekriterien zuverlässig erfüllt – an echten Beispielen getestet.
+Anthropic empfiehlt, für die meisten Coding- und Wissensaufgaben mit Opus 5.5 zu starten und je nach Umfang zu Fable auf- oder zu Sonnet bzw. Haiku abzusteigen. Bei großen Stückzahlen lohnt das kleinste Modell, das die Abnahmekriterien zuverlässig erfüllt – an echten Beispielen getestet (Empfehlung des Handbuchs). Modellversionen: Stand Dezember 2026.
 
 KLEIN · SCHNELL
 
-### Haiku
+### Haiku 5.5
 
 - Klassifizieren, Extrahieren, Routing
 
@@ -235,7 +235,7 @@ KLEIN · SCHNELL
 
 AUSGEWOGEN
 
-### Sonnet
+### Sonnet 5.5
 
 - Standardaufgaben mit Blick auf Kosten
 
@@ -255,19 +255,19 @@ STARTPUNKT LAUT ANTHROPIC
 
 SPITZENKLASSE
 
-### Fable
+### Fable 5.2
 
 - Die schwersten Probleme
 
 - Auch als Berater oder Orchestrator kleinerer Modelle
 
-- Schutzmechanismen blockieren die meisten Cybersecurity- und viele Biologie-Aufgaben
+- Schutzmechanismen blockieren die meisten Cybersecurity-Aufgaben und die meisten Aufgaben der Forschungsbiologie
 
 Kombination Haiku sortiert vor→Opus plant→Sonnet arbeitet→Opus prüft
 
 ### Eine eigene KI bauen lassen – offline, in einer VM
 
-Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, lässt du Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS oder Google Cloud. Claude baut die Lösung, das lokale Modell betreibt sie ohne Verbindung nach außen.
+Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, lässt du Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS, Google Cloud oder Microsoft Azure. Claude baut die Lösung, das lokale Modell betreibt sie ohne Verbindung nach außen.
 
 Abb. 8.2 · Pipeline vom Problem zum eingebundenen lokalen Modell
 
@@ -285,7 +285,7 @@ Regeln oder klassisches ML – reicht das schon?
 
 4 · MODELL
 
-Offenes Modell wählen; Prompting, dann ggf. Fine-Tuning (LoRA)
+Offenes Modell wählen; Prompting, dann ggf. Fine-Tuning (LoRA: trainiert nur kleine Zusatzgewichte)
 
 5 · EVALUIEREN
 
@@ -321,7 +321,7 @@ Einbindung: als MCP-Server mit Tool [name(params)].
 2. Nur wenn sie nicht reicht: kleinstes offenes
 Modell wählen, Lizenz prüfen, begründen.
 3. Prompting vor Fine-Tuning.
-4. Paketieren, Netzwerk im Image sperren, testen.
+4. Paketieren, zur Laufzeit ohne Netzwerk starten (z. B. docker run --network none), testen.
 Frag nach, bevor du Trainingsdaten veränderst.
 </vorgehen>
 ```
@@ -350,7 +350,7 @@ Ziel, Eval-Labels, Freigabe für den Einsatz.
 
 Warnsignal: Wenn du das Eval-Set nicht definieren kannst, ist das Problem noch nicht reif für ein eigenes Modell – zurück zu Kapitel 04.
 
-Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
+Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
 [← Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)[Weiter: Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)
 

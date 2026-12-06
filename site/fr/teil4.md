@@ -192,7 +192,7 @@ Résultat, journal, indicateurs
 
 Où vit un workflow SkillCommande slashSous-agentHooktâche planifiéeclaude -p dans un script / CI
 
-Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) · [Doc sous-agents](https://code.claude.com/docs/en/subagents) · [Doc hooks](https://code.claude.com/docs/en/hooks)
+Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Doc hooks](https://code.claude.com/docs/en/hooks)
 
 10 — Qualité : unslop, revue, auto-amélioration
 
@@ -362,7 +362,7 @@ GARDE-FOUS
 
 L'auto-amélioration exige un jeu d'évaluation fixe, une limite de tours et une validation humaine. Sans ces trois éléments, le système optimise vers le mauvais objectif, s'allonge sans cesse ou laisse s'infiltrer des erreurs.
 
-Sources : [Harness design for long-running apps (évaluateur séparé)](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Sources : [Harness design for long-running apps (évaluateur séparé)](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 [← Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)[Suite : Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)
 

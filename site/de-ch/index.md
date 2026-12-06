@@ -44,7 +44,7 @@ Jede neue Sitzung startet leer. Wiederkehrendes Wissen gehört in Memory, CLAUDE
 
 FOLGE 4
 
-Aktuelles Wissen endet am Trainingsstand. Für Gegenwart: Websuche, Connectors oder deine Dateien.
+Das eingebaute Wissen endet am Stichtag der Trainingsdaten. Für Gegenwart: Websuche, Connectors oder deine Dateien.
 
 Stärken
 - Lange Dokumente und Codebasen lesen und verdichten
@@ -55,7 +55,7 @@ Stärken
 
 - Mehrstufige Aufgaben mit Werkzeugen selbstständig abarbeiten
 
-Schwächen kennen
+Schwächen kennen (Einschätzung des Handbuchs)
 - Kann überzeugt klingen und trotzdem irren
 
 - Exaktes Rechnen im Kopf – besser Code ausführen lassen
@@ -73,7 +73,7 @@ Daraus folgt
 
 - Pro Aufgabe frischer, sauberer Kontext
 
-Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 02 — Die Werkzeugkiste
 
@@ -111,7 +111,7 @@ Agentisches Arbeiten direkt in deinem Repository.
 
 - Hooks – automatische Aktionen vor/nach Werkzeugaufrufen
 
-- Sandbox & Checkpoints – sicher autonom arbeiten, Änderungen zurückdrehen
+- Sandbox & Checkpoints – Risiko beim autonomen Arbeiten begrenzen, Änderungen zurückdrehen
 
 - Plugins – Skills, Agenten, Hooks, MCP gebündelt teilen
 
@@ -132,6 +132,8 @@ Claude in eigene Software und Pipelines einbauen.
 - Agent SDK – die Claude-Code-Schleife als Baukasten
 
 Faustregel einmalige Frage → App· wiederkehrendes Thema → Projekt· Code & Dateien → Claude Code· Produkt / Pipeline → API
+
+Quellen: [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 
 03 — Kommunikation
 
@@ -194,7 +196,7 @@ NACHHERpräzise · überprüfbar
 ```
 <kontext>
 Der angehängte Bericht geht an die Abteilungsleitung,
-die morgen über Budget für Phase 2 entscheidet.
+die morgen über das Budget für Phase 2 entscheidet.
 </kontext>
 
 <aufgabe>
@@ -226,7 +228,7 @@ T-03 · STRUKTUR
 
 ### XML-Tags
 
-Trenne Anweisung, Daten und Beispiele mit Tags wie <dokument>, <beispiel>. Verhindert, dass Daten als Befehl gelesen werden.
+Trenne Anweisung, Daten und Beispiele mit Tags wie <dokument>, <beispiel>. Verringert, dass Claude Anweisungen und Daten verwechselt – allein aber kein Schutz gegen Manipulation (Kapitel 12).
 
 T-04 · BEISPIELE
 
@@ -238,25 +240,25 @@ T-05 · DENKEN
 
 ### Raum zum Nachdenken
 
-Bei komplexen Aufgaben Extended Thinking nutzen oder „überlege zuerst, dann antworte“ verlangen.
+Bei komplexen Aufgaben adaptives Denken bzw. einen höheren Effort nutzen oder „überlege zuerst, dann antworte“ verlangen.
 
 T-06 · REIHENFOLGE
 
 ### Daten oben, Frage unten
 
-Lange Dokumente zuerst, die eigentliche Aufgabe ans Ende. Laut Anthropic-Doku in Tests bis zu 30 % bessere Antworten, vor allem bei mehreren Dokumenten.
+Lange Dokumente zuerst, die eigentliche Aufgabe ans Ende. Laut Anthropic-Doku in Tests bis zu 30 % bessere Antworten (Stand Dezember 2026), vor allem bei mehreren Dokumenten.
 
 T-07 · ZITATE
 
 ### Erst belegen, dann folgern
 
-„Extrahiere zuerst die relevanten Stellen wörtlich in <zitate>, dann analysiere.“ Senkt Halluzinationen.
+„Extrahiere zuerst die relevanten Stellen wörtlich in <zitate>, dann analysiere.“ Senkt bei langen Dokumenten Halluzinationen.
 
 T-08 · ERLAUBNIS
 
 ### „Weiss ich nicht“ erlauben
 
-Ausdrücklich sagen: Unsicherheit benennen ist besser als raten. Claude nutzt das dann auch.
+Ausdrücklich sagen: Unsicherheit benennen ist besser als raten. Laut Anthropic-Doku senkt das Halluzinationen.
 
 T-09 · STIL
 
@@ -266,7 +268,7 @@ Ein Prompt in Fliesstext erzeugt eher Fliesstext, Markdown-Prompts eher Markdown
 
 T-10 · ITERATION
 
-### Korrigieren statt neu
+### Gezielt korrigieren statt neu
 
 Sag konkret, was nicht passt („Abschnitt 2 zu technisch, Zielgruppe Laien“). Bei Sackgassen: neue Sitzung mit besserem Briefing.
 
@@ -286,7 +288,7 @@ Claude ist darauf ausgelegt, direkt und ehrlich zu antworten, Unsicherheit zu be
 
 - Dauerhaft festlegen: Stil-Wünsche in Präferenzen / Projekt-Anweisungen.
 
-Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
+Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 
 [Weiter: Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de-ch/teil2)
 

@@ -254,7 +254,7 @@ jede Entscheidung schwer ist – dann gleich das grosse Modell
 
 Rollenbasierte „Firmen“ aus Agenten mit CEO, CTO, Programmierer und Tester wurden in der Forschung untersucht (ChatDev, MetaGPT). MetaGPT verbesserte die Kohärenz vor allem durch festgelegte Arbeitsabläufe (SOPs) zwischen den Rollen – die Titel allein sind nicht der Hebel, sondern klare Übergaben und Prüfungen.
 
-Quellen: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Quellen: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 05 — Kontext & Gedächtnis
 
@@ -330,7 +330,7 @@ Neue Aufgabe → neuer Chat bzw. /clear. Lange Läufe mit /compact verdichten.
 
 Bei langen Projekten Fortschritt in einer Notizdatei festhalten lassen – die nächste Sitzung liest dort weiter.
 
-Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · [Doku Claude Code](https://code.claude.com/docs/en/claude_code_docs_map)
+Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Doku Claude Code](https://code.claude.com/docs/en/claude_code_docs_map)
 
 ### Projektstart: Was du Claude zu Beginn sagst, was du anlegst und wie du strukturierst
 
@@ -445,7 +445,7 @@ Stand in Dateien, nicht im Verlauf. Anthropics Harness für lange Agentenläufe 
 
 „Ohne Freigabe nie“ ist nur ein Wunsch. Ein Satz im Gespräch kann bei der Verdichtung verloren gehen. Was wirklich nie passieren darf, gehört in deny-Regeln oder Hooks (siehe unten).
 
-Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
 ### Was du anlegst
 

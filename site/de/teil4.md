@@ -192,7 +192,7 @@ Ergebnis, Protokoll, Kennzahlen
 
 Wo ein Workflow lebt SkillSlash-CommandSubagentHookgeplante Aufgabeclaude -p im Skript / CI
 
-Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/subagents) · [Doku Hooks](https://code.claude.com/docs/en/hooks)
+Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Doku Hooks](https://code.claude.com/docs/en/hooks)
 
 10 — Qualität: Unslop, Review, Selbstverbesserung
 
@@ -362,7 +362,7 @@ LEITPLANKEN
 
 Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger oder schleicht Fehler ein.
 
-Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 [← Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)
 

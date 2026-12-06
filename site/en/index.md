@@ -44,7 +44,7 @@ Every new session starts empty. Recurring knowledge belongs in memory, CLAUDE.md
 
 CONSEQUENCE 4
 
-Built-in knowledge ends at the training cutoff. For the present: web search, connectors or your files.
+Built-in knowledge ends at the training-data cutoff. For the present: web search, connectors or your files.
 
 Strengths
 - Reading and condensing long documents and codebases
@@ -55,7 +55,7 @@ Strengths
 
 - Working through multi-step tasks with tools independently
 
-Know the weaknesses
+Know the weaknesses (the handbook's assessment)
 - Can sound confident and still be wrong
 
 - Exact mental arithmetic – better to have code run it
@@ -73,7 +73,7 @@ What follows
 
 - A fresh, clean context per task
 
-Sources: [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+Sources: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 02 — The toolbox
 
@@ -111,7 +111,7 @@ Agentic work directly in your repository.
 
 - Hooks – automatic actions before/after tool calls
 
-- Sandbox & Checkpoints – work autonomously and safely, roll back changes
+- Sandbox & Checkpoints – limit the risk of autonomous work, roll back changes
 
 - Plugins – share skills, agents, hooks, MCP as a bundle
 
@@ -132,6 +132,8 @@ Build Claude into your own software and pipelines.
 - Agent SDK – the Claude Code loop as a toolkit
 
 Rule of thumb one-off question → app· recurring topic → project· code & files → Claude Code· product / pipeline → API
+
+Sources: [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 
 03 — Communication
 
@@ -226,7 +228,7 @@ T-03 · STRUCTURE
 
 ### XML tags
 
-Separate instructions, data and examples with tags like <document>, <example>. Prevents data from being read as commands.
+Separate instructions, data and examples with tags like <document>, <example>. Reduces the chance that Claude confuses instructions and data – but on its own it is no protection against manipulation (chapter 12).
 
 T-04 · EXAMPLES
 
@@ -238,25 +240,25 @@ T-05 · THINKING
 
 ### Room to think
 
-For complex tasks, use extended thinking or ask Claude to “think first, then answer”.
+For complex tasks, use adaptive thinking or a higher effort or ask Claude to “think first, then answer”.
 
 T-06 · ORDER
 
 ### Data on top, question at the bottom
 
-Long documents first, the actual task at the end. According to Anthropic's docs, up to 30% better responses in tests, especially with multiple documents.
+Long documents first, the actual task at the end. According to Anthropic's docs, up to 30% better responses in tests (as of December 2026), especially with multiple documents.
 
 T-07 · QUOTES
 
 ### Evidence first, then conclusions
 
-“First extract the relevant passages verbatim into <quotes>, then analyse.” Reduces hallucinations.
+“First extract the relevant passages verbatim into <quotes>, then analyse.” Reduces hallucinations with long documents.
 
 T-08 · PERMISSION
 
 ### Allow “I don't know”
 
-Say it explicitly: naming uncertainty is better than guessing. Claude will then actually do it.
+Say it explicitly: naming uncertainty is better than guessing. According to Anthropic's docs this reduces hallucinations.
 
 T-09 · STYLE
 
@@ -266,7 +268,7 @@ A prompt in prose tends to produce prose, Markdown prompts tend to produce Markd
 
 T-10 · ITERATION
 
-### Correct instead of restarting
+### Correct precisely instead of restarting
 
 Say concretely what doesn't fit (“Section 2 too technical, audience is lay people”). If stuck: a new session with a better briefing.
 
@@ -286,7 +288,7 @@ Claude is designed to answer directly and honestly, to name uncertainty and to a
 
 - Set it permanently: Style wishes in preferences / project instructions.
 
-Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
+Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 
 [Next: Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)
 

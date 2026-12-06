@@ -192,7 +192,7 @@ Result, log, metrics
 
 Where a workflow lives SkillSlash commandSubagentHookscheduled taskclaude -p in a script / CI
 
-Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/subagents) · [Docs: hooks](https://code.claude.com/docs/en/hooks)
+Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Docs: hooks](https://code.claude.com/docs/en/hooks)
 
 10 — Quality: unslop, review, self-improvement
 
@@ -362,7 +362,7 @@ GUARDRAILS
 
 Self-improvement needs a fixed eval set, a round limit and human approval. Without these three, the system optimises for the wrong goal, keeps getting longer or lets errors creep in.
 
-Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps)
 
 [← Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)
 

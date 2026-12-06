@@ -55,7 +55,7 @@ Forces
 
 - Traiter de façon autonome des tâches en plusieurs étapes avec des outils
 
-Connaître les faiblesses
+Connaître les faiblesses (appréciation du manuel)
 - Peut sembler sûr de lui et pourtant se tromper
 
 - Calcul mental exact – mieux vaut faire exécuter du code
@@ -73,7 +73,7 @@ Ce qui en découle
 
 - Un contexte neuf et propre par tâche
 
-Sources : [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+Sources : [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 
 02 — La boîte à outils
 
@@ -111,7 +111,7 @@ Travail agentique directement dans ton dépôt.
 
 - Hooks – actions automatiques avant/après les appels d'outils
 
-- Sandbox & checkpoints – travailler en autonomie en sécurité, annuler des modifications
+- Sandbox & checkpoints – limiter le risque du travail autonome, annuler des modifications
 
 - Plugins – partager skills, agents, hooks, MCP en un paquet
 
@@ -132,6 +132,8 @@ Intégrer Claude dans tes logiciels et pipelines.
 - Agent SDK – la boucle de Claude Code comme boîte à outils
 
 Règle empirique question ponctuelle → app· thème récurrent → projet· code & fichiers → Claude Code· produit / pipeline → API
+
+Sources : [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 
 03 — Communication
 
@@ -226,7 +228,7 @@ T-03 · STRUCTURE
 
 ### Balises XML
 
-Sépare instructions, données et exemples avec des balises comme <document>, <exemple>. Évite que des données soient lues comme des ordres.
+Sépare instructions, données et exemples avec des balises comme <document>, <exemple>. Réduit le risque que Claude confonde instructions et données – mais ne protège pas seul contre la manipulation (chapitre 12).
 
 T-04 · EXEMPLES
 
@@ -238,25 +240,25 @@ T-05 · RÉFLEXION
 
 ### De la place pour réfléchir
 
-Pour les tâches complexes, utilise l'extended thinking ou demande « réfléchis d'abord, puis réponds ».
+Pour les tâches complexes, utilise la réflexion adaptative ou un effort plus élevé ou demande « réfléchis d'abord, puis réponds ».
 
 T-06 · ORDRE
 
 ### Données en haut, question en bas
 
-Les longs documents d'abord, la tâche proprement dite à la fin. Selon la doc d'Anthropic, jusqu'à 30 % de réponses meilleures dans les tests, surtout avec plusieurs documents.
+Les longs documents d'abord, la tâche proprement dite à la fin. Selon la doc d'Anthropic, jusqu'à 30 % de réponses meilleures dans les tests (état décembre 2026), surtout avec plusieurs documents.
 
 T-07 · CITATIONS
 
 ### D'abord prouver, ensuite conclure
 
-« Extrais d'abord mot pour mot les passages pertinents dans <citations>, puis analyse. » Réduit les hallucinations.
+« Extrais d'abord mot pour mot les passages pertinents dans <citations>, puis analyse. » Réduit les hallucinations sur les longs documents.
 
 T-08 · PERMISSION
 
 ### Autoriser « je ne sais pas »
 
-Le dire explicitement : nommer l'incertitude vaut mieux que deviner. Claude le fera alors vraiment.
+Le dire explicitement : nommer l'incertitude vaut mieux que deviner. Selon la doc d'Anthropic, cela réduit les hallucinations.
 
 T-09 · STYLE
 
@@ -266,7 +268,7 @@ Un prompt en texte suivi produit plutôt du texte suivi, un prompt en Markdown p
 
 T-10 · ITÉRATION
 
-### Corriger plutôt que recommencer
+### Corriger de façon ciblée plutôt que recommencer
 
 Dis concrètement ce qui ne va pas (« Section 2 trop technique, public de non-spécialistes »). En cas d'impasse : nouvelle session avec un meilleur briefing.
 
@@ -286,7 +288,7 @@ Claude est conçu pour répondre de façon directe et honnête, nommer l'incerti
 
 - Fixer durablement : Souhaits de style dans les préférences / instructions du projet.
 
-Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
+Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 
 [Suite : Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)
 

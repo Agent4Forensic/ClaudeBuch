@@ -12,7 +12,7 @@ Comment Claude dialogue avec les logiciels, quand le code est le meilleur outil,
 
 ## Faire travailler Claude avec des logiciels
 
-Claude agit à travers des outils. Plus l'interface est structurée, plus le travail est rapide, économique et fiable. Choisis toujours le plus haut échelon de l'échelle que propose le logiciel.
+Claude agit à travers des outils. Plus l'interface est structurée, plus le travail est rapide, économique et fiable. Recommandation du manuel : choisis l'échelon le plus haut de l'échelle (① est le plus haut) que propose le logiciel.
 
 Fig. 7.1 · L'échelle des interfaces – du fiable au dernier recours
 
@@ -38,17 +38,17 @@ HÔTE
 
 Claude App / Code
 
-⇄
+⇅
 
 stdio · HTTP
 
-⇄
+⇅
 
 SERVEUR MCP
 
 Outils · ressources · prompts
 
-→
+↓
 
 Base de données, fichiers, service
 
@@ -63,10 +63,10 @@ Base de données, fichiers, service
 server.py · serveur MCP minimalSDK Python
 
 ```
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 import sqlite3
 
-mcp = FastMCP("sqlite-tools")
+mcp = MCPServer("sqlite-tools")
 
 @mcp.tool()
 def list_tables(db_path: str) -> list[str]:
@@ -93,7 +93,7 @@ OUTIL-01
 
 ### Description = prompt
 
-La docstring et les noms de paramètres sont tout ce que Claude voit. Explique quand, pour quoi et dans quelles limites – comme pour une nouvelle collègue.
+Le nom, la description (docstring) et le schéma typé des paramètres sont tout ce que Claude voit de l'outil. Explique quand, pour quoi et dans quelles limites – comme pour une nouvelle collègue.
 
 OUTIL-02
 
@@ -125,7 +125,7 @@ OUTIL-06
 
 « Utilise l'outil query_db pour les requêtes, pas Python. » Ou dans CLAUDE.md : commandes, chemins, conventions.
 
-Sources : [Doc MCP dans Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+Sources : [Doc MCP dans Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) · [MCP Python SDK: Migration Guide](https://py.sdk.modelcontextprotocol.io/migration/)
 
 08 — Code, agent ou modèle propre
 
@@ -169,7 +169,7 @@ Agent
 
 Planifie, utilise des outils, se vérifie – dans des limites claires.
 
-en plus ↓
+non → redécouper la tâche ou la faire à la main · question transversale pour chaque branche ↓
 
 QUESTION 4
 
@@ -177,7 +177,7 @@ Les données ne doivent-elles pas quitter l'environnement, ou la tâche est-elle
 
 oui →
 
-Modèle local propre
+Modèle local maison
 
 Claude le construit, le teste et l'empaquette – exploitation hors ligne.
 
@@ -221,11 +221,11 @@ comparent la version optimisée à la référence.
 
 ### Quel modèle Claude pour quelle tâche ?
 
-Anthropic recommande de commencer avec Opus 5.5 pour la plupart des tâches de code et de connaissance, puis de monter vers Fable ou de descendre vers Sonnet ou Haiku selon l'ampleur. Pour de gros volumes, le plus petit modèle qui remplit de façon fiable les critères d'acceptation est rentable – testé sur de vrais exemples.
+Anthropic recommande de commencer avec Opus 5.5 pour la plupart des tâches de code et de connaissance, puis de monter vers Fable ou de descendre vers Sonnet ou Haiku selon l'ampleur. Pour de gros volumes, le plus petit modèle qui remplit de façon fiable les critères d'acceptation est rentable – testé sur de vrais exemples (recommandation du manuel). Versions des modèles : décembre 2026.
 
 PETIT · RAPIDE
 
-### Haiku
+### Haiku 5.5
 
 - Classer, extraire, router
 
@@ -235,7 +235,7 @@ PETIT · RAPIDE
 
 ÉQUILIBRÉ
 
-### Sonnet
+### Sonnet 5.5
 
 - Tâches standard en surveillant les coûts
 
@@ -255,19 +255,19 @@ POINT DE DÉPART SELON ANTHROPIC
 
 HAUT DE GAMME
 
-### Fable
+### Fable 5.2
 
 - Les problèmes les plus difficiles
 
 - Aussi comme conseiller ou orchestrateur de modèles plus petits
 
-- Les protections bloquent la plupart des tâches de cybersécurité et beaucoup de tâches de biologie
+- Les protections bloquent la plupart des tâches de cybersécurité et la plupart des tâches de recherche en biologie
 
 Combinaison Haiku pré-trie→Opus planifie→Sonnet travaille→Opus vérifie
 
 ### Faire construire sa propre IA – hors ligne, dans une VM
 
-Si les données ne doivent pas quitter l'environnement ou si une tâche très spécifique revient des millions de fois, fais développer par Claude ton propre modèle tournant en local. Important : Claude lui-même ne tourne pas en local, il a besoin d'une connexion au cloud – vers Anthropic ou un fournisseur cloud comme AWS ou Google Cloud. Claude construit la solution, le modèle local l'exploite sans aucune connexion vers l'extérieur.
+Si les données ne doivent pas quitter l'environnement ou si une tâche très spécifique revient des millions de fois, fais développer par Claude ton propre modèle tournant en local. Important : Claude lui-même ne tourne pas en local, il a besoin d'une connexion au cloud – vers Anthropic ou un fournisseur cloud comme AWS, Google Cloud ou Microsoft Azure. Claude construit la solution, le modèle local l'exploite sans aucune connexion vers l'extérieur.
 
 Fig. 8.2 · Pipeline du problème au modèle local intégré
 
@@ -285,7 +285,7 @@ Règles ou ML classique – est-ce déjà suffisant ?
 
 4 · MODÈLE
 
-Choisir un modèle ouvert ; prompting, puis fine-tuning (LoRA) si besoin
+Choisir un modèle ouvert ; prompting, puis fine-tuning (LoRA : n'entraîne que de petits poids additionnels) si besoin
 
 5 · ÉVALUER
 
@@ -321,7 +321,7 @@ Intégration : comme serveur MCP avec l'outil [nom(params)].
 2. Seulement si elle ne suffit pas : choisir le plus petit
 modèle ouvert, vérifier la licence, justifier.
 3. Prompting avant fine-tuning.
-4. Empaqueter, bloquer le réseau dans l'image, tester.
+4. Empaqueter, démarrer sans réseau à l'exécution (p. ex. docker run --network none), tester.
 Demande avant de modifier les données d'entraînement.
 </demarche>
 ```
@@ -350,7 +350,7 @@ Objectif, étiquettes d'évaluation, validation pour la mise en service.
 
 Signal d'alarme : Si tu ne peux pas définir le jeu d'évaluation, le problème n'est pas encore mûr pour un modèle propre – retour au chapitre 04.
 
-Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
+Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
 [← Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)
 
