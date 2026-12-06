@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ClaudBuch – Partie 6 : Cutting edge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ClaudBuch – un manuel indépendant pour travailler avec Claude : prompting, contexte, skills, MCP, orchestration, qualité et sécurité, avec sources.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
+a{color:#A8481F}a:hover{color:#7A3313}
+.gbg{background-image:linear-gradient(#E4E0D5 1px,transparent 1px),linear-gradient(90deg,#E4E0D5 1px,transparent 1px);background-size:24px 24px}
+.mono{font-family:'JetBrains Mono',Consolas,'Courier New',monospace}
+.card{background:#FFFDF8;border:1.5px solid #1B1B19;box-shadow:5px 5px 0 #1B1B19;border-radius:4px;box-sizing:border-box}
+pre{margin:0;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+h2{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:clamp(32px,4.4vw,52px);line-height:1.04;margin:0;letter-spacing:-0.02em;font-weight:700}
+h3{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:20px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0}
+.sec{max-width:1200px;margin:0 auto;padding:112px 32px 0;box-sizing:border-box}
+.lbl{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#55524A}
+.auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.auto2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px}
+.dim{flex:1;height:0;border-top:1.5px dashed #9C978A;min-width:40px}
+.box{border:1.5px solid #1B1B19;background:#FFFDF8;padding:6px 10px;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;border-radius:3px;white-space:nowrap}
+.ar{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;color:#B4532F;font-weight:600}
+.slab{animation:drop .75s cubic-bezier(.2,.9,.25,1) both}
+.lead{animation:fadein .6s ease .85s both}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.tab{transition:transform .15s ease,box-shadow .15s ease}.tab:hover,.tab:focus-visible{transform:translate(-2px,-2px);box-shadow:3px 3px 0 #1B1B19}
+a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.slab,.lead{animation:none}.tab{transition:none}}
+ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
+
+<header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; margin-right: auto">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><g stroke="#1B1B19" stroke-width="1.4" stroke-linejoin="round"><polygon points="14,15 25,20 14,25 3,20" fill="#FFFDF8"></polygon><polygon points="14,9 25,14 14,19 3,14" fill="#FFFDF8"></polygon><polygon points="14,3 25,8 14,13 3,8" fill="#D97757"></polygon></g></svg>
+<span class="mono" style="font-weight: 600; font-size: 15px; letter-spacing: .02em">ClaudBuch</span>
+<svg width="18" height="18" viewBox="0 0 32 32" role="img" aria-label="Made in Switzerland"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg>
+</div>
+<nav aria-label="Langue" style="display: flex; gap: 6px; flex-wrap: wrap"><a href="../de/teil6.html" hreflang="de" lang="de" title="Deutsch" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE</a><a href="../de-ch/teil6.html" hreflang="de-CH" lang="de-CH" title="Deutsch (Schweiz)" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE-CH</a><a href="../en/teil6.html" hreflang="en" lang="en" title="English" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">EN</a><a href="../fr/teil6.html" hreflang="fr" lang="fr" title="Français" class="mono tab" aria-current="true" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #1B1B19; color: #F3F1EA; font-weight: 600">FR</a></nav>
+</div>
+<nav aria-label="Parties" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px 10px; display: flex; flex-wrap: wrap; gap: 8px 10px; box-sizing: border-box">
+<a href="index.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Partie 1 · Fondamentaux</a>
+<a href="teil2.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Partie 2 · Planifier &amp; savoir</a>
+<a href="teil3.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Partie 3 · Outils &amp; code</a>
+<a href="teil4.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Partie 4 · Automatiser &amp; qualité</a>
+<a href="teil5.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Partie 5 · Exploitation &amp; pratique</a>
+<a href="teil6.html" class="mono tab" aria-current="page" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #D97757; font-weight: 600">Partie 6 · Cutting edge</a>
+</nav>
+<nav aria-label="Chapitres" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; box-sizing: border-box">
+<span class="lbl" style="font-size: 11px">Dans cette partie :</span>
+<a href="#s15" class="mono" style="font-size: 13px; color: #1B1B19">15 Cutting edge</a>
+<a href="#s16" class="mono" style="font-size: 13px; color: #1B1B19">16 Skills disséqués</a>
+<a href="#s17" class="mono" style="font-size: 13px; color: #1B1B19">17 Sources</a>
+</nav>
+</header>
+
+<!-- INTRO -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 14px"><span class="lbl">Feuille 6 sur 6</span><span class="dim"></span></div>
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
+<div style="flex: 1 1 560px; min-width: 0">
+<p class="mono" style="font-size: 16px; font-weight: 600; color: #B4532F">PARTIE 6</p>
+<h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6vw, 80px); line-height: .98; letter-spacing: -0.03em; font-weight: 700">Cutting edge</h1>
+<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">L'état de l'art actuel, les skills les plus utilisés en détail – et les sources primaires pour aller plus loin.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="#s15" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">15 Cutting edge</a><a href="#s16" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">16 Skills disséqués</a><a href="#s17" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">17 Sources</a></div>
+</div>
+</section>
+<!-- 15 CUTTING EDGE -->
+<section id="s15" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">15 — Cutting edge</span><span class="dim"></span></div>
+<h2>Ce que les meilleurs projets<br>font différemment aujourd'hui</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Vérifié par rapport à la documentation et au blog technique d'Anthropic (état décembre 2026). Six évolutions qui font la différence entre « ça marche » et « ça marche de façon fiable et économique pendant des heures ».</p>
+
+<div class="card" style="margin-top: 40px; padding: 28px">
+<span class="lbl">Radar 1 · Context engineering plutôt que simple prompting</span>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 1 1 380px; min-width: 0"><p style="font-size: 15px; line-height: 1.6">Anthropic décrit le contexte comme un budget d'attention limité (terme original : « attention budget ») : plus le nombre de tokens augmente, plus la capacité à retrouver précisément une information diminue (<i>Context Rot</i>). L'objectif est le plus petit ensemble de tokens très pertinents – pas la plus grande fenêtre.</p>
+<ul class="l" style="margin-top: 14px; font-size: 14px"><li><b>Juste à temps :</b> garder chemins et requêtes dans le contexte, ne charger les contenus via des outils qu'au besoin.</li><li><b>Notes structurées :</b> l'avancement dans des fichiers (to-do list, NOTES.md) hors de la fenêtre.</li><li><b>Sous-agents :</b> recherche et travail détaillé isolés, seul le condensé revient.</li></ul><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Source : <a rel="noopener" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic Engineering – Effective context engineering for AI agents</a></p></div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">BRIQUES D'API</p>
+<div style="border: 1.5px solid #1B1B19; padding: 12px 14px; background: #FFFDF8"><p style="font-weight: 600; font-size: 14px">Compaction côté serveur</p><p style="font-size: 13px; line-height: 1.5; margin-top: 4px">Résume les longs historiques – selon la doc, la stratégie principale pour les longues conversations.</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 12px 14px; background: #FFFDF8"><p style="font-weight: 600; font-size: 14px">Context Editing</p><p style="font-size: 13px; line-height: 1.5; margin-top: 4px">Supprime automatiquement les anciens résultats d'outils et blocs de réflexion et les remplace par des marqueurs.</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 12px 14px; background: #FBE9E0"><p style="font-weight: 600; font-size: 14px">Memory Tool</p><p style="font-size: 13px; line-height: 1.5; margin-top: 4px">Mémoire à base de fichiers sur ta propre infrastructure. Combinée au context editing, +39 % par rapport à la baseline dans le test d'Anthropic.</p></div><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Source : <a rel="noopener" href="https://www.anthropic.com/news/context-management">Anthropic – Managing context ; doc Context editing</a></p>
+</div>
+</div>
+</div>
+
+<div class="auto2" style="margin-top: 28px">
+<div class="card" style="padding: 28px">
+<span class="lbl">Radar 2 · Advanced Tool Use</span>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 14px">Beaucoup d'outils sans inonder le contexte – trois briques de l'API Claude :</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start; background: #D97757">Tool Search</span><p style="font-size: 14px; line-height: 1.5">Marquer les outils avec <span class="mono" style="font-size: 12px">defer_loading</span>  ; Claude ne les recherche qu'au besoin. Rentable avec beaucoup d'outils ou de grandes définitions.</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start">Programmatic Tool Calling</span><p style="font-size: 14px; line-height: 1.5">Claude écrit du code qui appelle des outils dans un conteneur et y traite les résultats intermédiaires – moins d'allers-retours et de tokens.</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start">Tool Use Examples</span><p style="font-size: 14px; line-height: 1.5">Des exemples d'appels directement dans la définition d'outil montrent les bons paramètres.</p></div>
+</div><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Source : <a rel="noopener" href="https://www.anthropic.com/engineering/advanced-tool-use">Anthropic Engineering – Introducing advanced tool use</a></p>
+</div>
+<div class="card" style="padding: 28px">
+<span class="lbl">Radar 3 · Exécution de code avec MCP</span>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 14px">Les serveurs MCP sont présentés à l'agent comme une API de code plutôt que comme des appels d'outils directs. Il ne charge que les définitions nécessaires et filtre les données dans l'environnement d'exécution.</p>
+<div style="margin-top: 20px; display: flex; align-items: flex-end; gap: 18px">
+<div style="flex: 1"><div style="height: 150px; background: #1B1B19; border: 1.5px solid #1B1B19"></div><p class="mono" style="font-size: 12px; margin-top: 6px">direct : 150 000 tokens</p></div>
+<div style="flex: 1"><div style="height: 4px; background: #D97757; border: 1.5px solid #1B1B19"></div><p class="mono" style="font-size: 12px; margin-top: 6px">en code : 2 000 tokens</p></div>
+</div>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 14px; color: #55524A">Exemple tiré de l'article d'Anthropic (−98,7 %). Le prix : le code d'agent exige une sandbox sécurisée avec limites et surveillance (chapitre 12).</p><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Source : <a rel="noopener" href="https://www.anthropic.com/engineering/code-execution-with-mcp">Anthropic Engineering – Code execution with MCP</a></p>
+</div>
+</div>
+
+<div class="card" style="margin-top: 28px; padding: 28px">
+<span class="lbl">Radar 4 · Harnais pour les longues exécutions</span>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 14px; max-width: 860px">Chaque nouvelle session démarre sans mémoire, et la compaction seule ne suffit pas – dans l'original : « compaction isn’t sufficient ». La réponse d'Anthropic est une structure de rôles et d'artefacts :</p>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">INITIALISATEUR</p><p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Uniquement à la première session : crée init.sh, le fichier d'avancement claude-progress.txt, une liste de fonctionnalités en JSON (tout d'abord « failing ») et un premier commit Git.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">TRAVAILLEUR</p><p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Lit le journal Git et l'avancement, prend la fonctionnalité ouverte la plus importante – toujours une seule –, teste de bout en bout et termine par un commit et une note d'avancement.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 14px; background: #FBE9E0"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">ÉVALUATEUR</p><p style="font-size: 13px; line-height: 1.5; margin-top: 6px">D'après l'article suivant : un évaluateur séparé, réglé pour être sceptique, avec des critères concrets, est plus facile à calibrer qu'un générateur autocritique.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px; background: #1B1B19; color: #F3F1EA"><p class="mono" style="font-size: 11px; color: #E8A285; font-weight: 600">PASSATION</p><p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Des artefacts structurés (statut JSON, journal Git, notes) transportent le contexte vers la session suivante.</p></div>
+</div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 18px; color: #3A3832">Évolution : planificateur → générateur → évaluateur a produit chez Anthropic des applications full-stack complètes lors d'exécutions autonomes de plusieurs heures. Règle empirique : une structure encode des hypothèses sur ce que le modèle ne sait pas faire seul – re-tester ces hypothèses à chaque génération de modèle.</p><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a> · <a rel="noopener" href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness design for long-running application development</a> · <a rel="noopener" href="https://claude.com/resources/articles/harnessing-claudes-intelligence">Harnessing Claude’s intelligence</a></p>
+</div>
+
+<div class="auto2" style="margin-top: 28px">
+<div class="card" style="padding: 28px">
+<span class="lbl">Radar 5 · Autonomie avec sandbox</span>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 14px">Claude Code intègre une sandbox Bash avec isolation des fichiers et du réseau au niveau du système d'exploitation : Seatbelt sous macOS, bubblewrap (+ socat) sous Linux et WSL2. Commande : <span class="mono" style="font-size: 13px">/sandbox</span>.</p>
+<ul class="l" style="margin-top: 14px; font-size: 14px"><li>Par défaut, écriture uniquement dans le répertoire de travail, nouveaux domaines seulement après validation.</li><li>Selon Anthropic, environ 84 % de demandes d'autorisation en moins en usage interne.</li><li>Seules les deux ensemble protègent : sans isolation réseau, fuite de données ; sans isolation des fichiers, évasion.</li><li>C'est Claude Code qui applique les droits, pas le modèle – des instructions dans CLAUDE.md n'accordent aucun droit.</li></ul><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://code.claude.com/docs/en/sandboxing">Doc sandboxing</a> · <a rel="noopener" href="https://www.anthropic.com/news/claude-code-sandboxing">Anthropic – Claude Code sandboxing</a> · <a rel="noopener" href="https://code.claude.com/docs/en/permissions">Doc permissions</a></p>
+</div>
+<div class="card" style="padding: 28px">
+<span class="lbl">Radar 6 · Partager et standardiser</span>
+<ul class="l" style="margin-top: 14px; font-size: 14px"><li><b>Agent Skills, un standard ouvert</b> (agentskills.io) : le même format fonctionne d'un outil à l'autre.</li><li><b>Plugins</b> regroupent skills, sous-agents, hooks, serveurs MCP et LSP ; installation via des marketplaces avec <span class="mono" style="font-size: 12px">/plugin</span>. Lire le code source avant – les plugins apportent du code exécutable.</li><li><b>Hooks</b> ne sont plus seulement des commandes shell : aussi des endpoints HTTP, des appels d'outils MCP, des prompts LLM ou des sous-agents.</li><li><b>Les sous-agents</b> peuvent être dotés de leurs propres prompts, restrictions d'outils, modes de droits, hooks et skills.</li><li><b>Guides de prompting par modèle</b> : chaque génération de modèle a ses propres consignes (p. ex. calibrage de l'effort) – à lire avant de nouveaux projets.</li></ul><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://agentskills.io/specification">Agent Skills Specification</a> · <a rel="noopener" href="https://code.claude.com/docs/en/plugins-reference">Doc plugins</a> · <a rel="noopener" href="https://code.claude.com/docs/en/hooks">Doc hooks</a> · <a rel="noopener" href="https://code.claude.com/docs/en/subagents">Doc sous-agents</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a></p>
+</div>
+</div>
+</section>
+
+<!-- 16 SKILLS SEZIERT -->
+<section id="s16" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">16 — Les skills les plus utilisés, disséqués</span><span class="dim"></span></div>
+<h2>Ce que les best-sellers<br>font différemment</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 800px; margin-top: 18px; color: #3A3832">Nous avons examiné des skills fréquemment installés du registre ouvert skills.sh et un plugin de skills très utilisé pour Claude Code. Les chiffres proviennent de différents annuaires et dates (indiqués à chaque fois). Ils donnent des ordres de grandeur, pas un classement. Dans l'instantané de Skillselion (juillet 2026), find-skills, frontend-design et grill-me étaient en tête.</p>
+
+<div class="card" style="margin-top: 40px; padding: 0; overflow-x: auto">
+<div style="min-width: 780px">
+<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; background: #1B1B19; color: #F3F1EA">
+<p class="mono" style="padding: 14px 16px; font-size: 12px"></p><p class="mono" style="padding: 14px 16px; font-size: 12px; letter-spacing: .08em">SKILL</p><p class="mono" style="padding: 14px 16px; font-size: 12px; letter-spacing: .08em">AUTEUR</p><p class="mono" style="padding: 14px 16px; font-size: 12px; letter-spacing: .08em">BUT</p><p class="mono" style="padding: 14px 16px; font-size: 12px; letter-spacing: .08em">INSTALLATIONS</p>
+</div>
+<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45; background: #FBE9E0"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">find-skills</p><p style="padding: 12px 16px">Vercel Labs</p><p style="padding: 12px 16px">Trouve, vérifie et installe d'autres skills</p><p style="padding: 12px 16px">2 438 642 (Skillselion, juillet 2026)</p></div>
+<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">grill-me</p><p style="padding: 12px 16px">Matt Pocock</p><p style="padding: 12px 16px">T'interroge sur un plan ou un design jusqu'à ce que tout soit clair</p><p style="padding: 12px 16px">1,5 M (skills.sh, déc. 2026)</p></div>
+<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45; background: #FFFDF8"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">frontend-design</p><p style="padding: 12px 16px">Anthropic</p><p style="padding: 12px 16px">Un design d'interface original plutôt que le look IA uniforme</p><p style="padding: 12px 16px">649 620 (Skillselion, juillet 2026)</p></div>
+<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">vercel-react-best-practices</p><p style="padding: 12px 16px">Vercel</p><p style="padding: 12px 16px">Jeu de règles priorisé pour React et Next.js</p><p style="padding: 12px 16px">env. 625 000 (article Medium, 2026)</p></div>
+<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45; background: #FFFDF8"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">skill-creator</p><p style="padding: 12px 16px">Anthropic</p><p style="padding: 12px 16px">Concevoir, tester et améliorer des skills</p><p style="padding: 12px 16px">309 452 (Skillselion, juillet 2026)</p></div>
+<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">Superpowers</p><p style="padding: 12px 16px">Jesse Vincent (obra)</p><p style="padding: 12px 16px">Plugin de skills méthodologiques : TDD, débogage, brainstorming, plans</p><p style="padding: 12px 16px">1 009 371 installations du plugin (claude.com, déc. 2026)</p></div>
+<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45; background: #FFFDF8"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">stop-slop</p><p style="padding: 12px 16px">Hardik Pandya</p><p style="padding: 12px 16px">Supprime les formules creuses typiques de l'IA dans les textes</p><p style="padding: 12px 16px">N° 1 de la catégorie documentation (claudemarketplaces.com, nov. 2026)</p></div>
+</div>
+</div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 16px; color: #55524A; max-width: 860px">À noter : selon une analyse de Skillselion (juillet 2026), les dix skills les plus installés provenaient de seulement trois auteurs – Matt Pocock (5), Vercel Labs (4) et Anthropic (1). La confiance dans l'éditeur fait les installations. La popularité ne remplace pas pour autant la vérification : lire le SKILL.md et les scripts avant d'installer.</p>
+
+<h3 style="margin-top: 56px; font-size: 26px">Disséqué : quelle technique se cache derrière ?</h3>
+<div class="auto2" style="margin-top: 24px">
+<div class="card" style="padding: 24px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><h3 class="mono" style="font-size: 17px">find-skills</h3><span class="box">Méta-skill</span></div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px">Au lieu d'improviser, le skill fait passer chaque question « comment faire X ? » par une procédure fixe : clarifier le besoin → consulter le classement → chercher via la CLI → vérifier la qualité → présenter des options → installer seulement après accord.</p>
+<ul class="l" style="margin-top: 12px; font-size: 14px"><li><b>Seuils explicites :</b> nombre d'installations, éditeurs officiels, étoiles GitHub.</li><li><b>Un humain décide</b> avant chaque installation.</li></ul>
+<p style="font-size: 14px; line-height: 1.5; margin-top: 14px; border-top: 1.5px dashed #9C978A; padding-top: 12px"><b>À reprendre :</b> Donne à l'agent une procédure de décision avec des critères mesurables plutôt qu'un vague « choisis le meilleur ».</p>
+</div>
+<div class="card" style="padding: 24px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><h3 class="mono" style="font-size: 17px">grill-me</h3><span class="box">Posture</span></div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px">Minuscule et justement pour cela puissant : le skill inverse le sens – ce n'est pas toi qui interroges l'IA, c'est elle qui t'interroge jusqu'à une compréhension commune. Il parcourt l'arbre de décision branche par branche.</p>
+<ul class="l" style="margin-top: 12px; font-size: 14px"><li><b>Une question à la fois.</b></li><li><b>D'abord vérifier soi-même :</b> si une question trouve sa réponse dans le code, l'agent lit le code au lieu de demander.</li><li><b>Déclencheur mémorable :</b> « grill me ».</li></ul><p style="font-size: 13px; line-height: 1.5; margin-top: 10px; color: #55524A">Remarque : la version actuelle de grill-me appelle désormais le skill « grilling » du même auteur ; les règles décrites proviennent de la version largement diffusée que de nombreux projets ont reprise.</p>
+<p style="font-size: 14px; line-height: 1.5; margin-top: 14px; border-top: 1.5px dashed #9C978A; padding-top: 12px"><b>À reprendre :</b> Un skill peut changer un comportement plutôt que fournir du savoir – quelques lignes avec une posture claire suffisent.</p>
+</div>
+<div class="card" style="padding: 24px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><h3 class="mono" style="font-size: 17px">frontend-design</h3><span class="box">Anti-Defaults</span></div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px">Nomme concrètement les clichés qui trahissent les interfaces générées et exige des décisions conscientes et audacieuses. La version livrée avec Claude fonctionne en deux passes : établir un plan → le vérifier par rapport à la demande et à la liste de clichés → seulement ensuite construire.</p>
+<ul class="l" style="margin-top: 12px; font-size: 14px"><li><b>Catalogue négatif</b> des looks standard typiques.</li><li><b>Autocritique</b> avant et après la construction.</li></ul>
+<p style="font-size: 14px; line-height: 1.5; margin-top: 14px; border-top: 1.5px dashed #9C978A; padding-top: 12px"><b>À reprendre :</b> Note quelle solution standard tu ne veux <i>pas</i> – cela oriente plus fortement que n'importe quelle liste de souhaits.</p>
+</div>
+<div class="card" style="padding: 24px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><h3 class="mono" style="font-size: 17px">vercel-react-best-practices</h3><span class="box">Catalogue de règles</span></div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px">Plus de 40 règles en huit catégories, triées par impact de CRITICAL à LOW, avec des préfixes comme <span class="mono" style="font-size: 12px">async-</span> ou <span class="mono" style="font-size: 12px">bundle-</span>. Chaque règle se trouve dans son propre fichier avec un exemple de code incorrect et un correct.</p>
+<ul class="l" style="margin-top: 12px; font-size: 14px"><li><b>SKILL.md comme index</b>, les détails seulement au besoin.</li><li><b>Priorité explicite :</b> l'important d'abord.</li></ul>
+<p style="font-size: 14px; line-height: 1.5; margin-top: 14px; border-top: 1.5px dashed #9C978A; padding-top: 12px"><b>À reprendre :</b> Le savoir spécialisé sous forme de règles individuelles priorisées avec exemple avant/après – idéal pour les conventions de ton équipe.</p>
+</div>
+<div class="card" style="padding: 24px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><h3 class="mono" style="font-size: 17px">skill-creator</h3><span class="box">Les skills comme logiciel</span></div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px">Guide à travers entretien, brouillon, requêtes de test et évaluation. Mesure si le skill améliore vraiment les résultats et optimise la description pour qu'il se déclenche au bon moment.</p>
+<ul class="l" style="margin-top: 12px; font-size: 14px"><li><b>Des evals plutôt que l'intuition.</b></li><li><b>Optimisation du déclenchement</b> comme étape à part entière.</li></ul>
+<p style="font-size: 14px; line-height: 1.5; margin-top: 14px; border-top: 1.5px dashed #9C978A; padding-top: 12px"><b>À reprendre :</b> Traite les skills comme du code – avec cas de test, mesure et versions.</p>
+</div>
+<div class="card" style="padding: 24px; box-shadow: 5px 5px 0 #D97757">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><h3 class="mono" style="font-size: 17px">Superpowers</h3><span class="box" style="background: #D97757">Portes strictes</span></div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px">Toute une méthode de travail sous forme de skills enchaînés : brainstorming → écrire le plan → exécuter le plan, plus TDD et débogage systématique. Les skills imposent des règles qu'on ne peut pas contourner par des arguments.</p>
+<ul class="l" style="margin-top: 12px; font-size: 14px"><li><b>Portes :</b> voir d'abord le test échouer ; d'abord la cause, ensuite la correction ; après trois échecs, remettre en question l'architecture ; validation humaine avant la mise en œuvre.</li><li><b>Règle anti-excuses</b>, citation du skill TDD : « Violating the letter of the rules is violating the spirit of the rules. » (en substance : violer la lettre de la règle, c'est violer son esprit.)</li><li><b>Skills obligatoires :</b> un skill d'entrée exige de vérifier les skills adaptés avant chaque réponse.</li></ul>
+<p style="font-size: 14px; line-height: 1.5; margin-top: 14px; border-top: 1.5px dashed #9C978A; padding-top: 12px"><b>À reprendre :</b> Là où la discipline compte, formule les portes comme un ordre non négociable – avec justification.</p>
+</div>
+<div class="card" style="padding: 24px">
+<div style="display: flex; justify-content: space-between; gap: 10px; align-items: baseline"><h3 class="mono" style="font-size: 17px">stop-slop</h3><span class="box">Liste noire</span></div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px">Une liste noire de formules typiques de l'IA – selon le README notamment introductions creuses, béquilles d'insistance, jargon d'entreprise, affirmations vagues et méta-commentaires –, placée dans references/phrases.md.</p>
+<ul class="l" style="margin-top: 12px; font-size: 14px"><li><b>Concret plutôt qu'abstrait :</b> de vraies formules, pas une description de style.</li><li><b>Fichier de référence</b> garde le SKILL.md léger.</li></ul>
+<p style="font-size: 14px; line-height: 1.5; margin-top: 14px; border-top: 1.5px dashed #9C978A; padding-top: 12px"><b>À reprendre :</b> Pour les questions de style, des exemples concrets fonctionnent mieux que des adjectifs comme « naturel » ou « concis ».</p>
+</div>
+<div class="card" style="padding: 24px; background: #EDE9DF">
+<h3 style="font-size: 17px">Ce qu'aucun best-seller ne fait</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px"><li>Répéter un savoir général que le modèle possède déjà.</li><li>Mettre plusieurs tâches sans rapport dans un seul skill.</li><li>Des descriptions vagues sans déclencheurs.</li><li>Tout écrire dans un énorme SKILL.md.</li></ul>
+</div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 18px; color: #55524A">Sources de l'analyse : <a rel="noopener" href="https://github.com/vercel-labs/skills">vercel-labs/skills</a> · <a rel="noopener" href="https://github.com/mattpocock/skills">mattpocock/skills</a> · <a rel="noopener" href="https://github.com/anthropics/skills">anthropics/skills</a> · <a rel="noopener" href="https://github.com/vercel-labs/agent-skills">vercel-labs/agent-skills</a> · <a rel="noopener" href="https://github.com/obra/superpowers">obra/superpowers</a> · <a rel="noopener" href="https://claude.com/plugins/superpowers">claude.com/plugins/superpowers</a> · <a rel="noopener" href="https://github.com/hardikpandya/stop-slop">hardikpandya/stop-slop</a> · <a rel="noopener" href="https://skillselion.com/leaderboard">Classement Skillselion</a></p>
+
+<div class="card" style="margin-top: 40px; padding: 28px">
+<span class="lbl">Fig. 16.1 · Huit motifs récurrents chez les best-sellers</span>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">M1 · FOCUS</p><p style="font-size: 14px; line-height: 1.5; margin-top: 6px">Une tâche, un nom sans équivoque.</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">M2 · DÉCLENCHEUR</p><p style="font-size: 14px; line-height: 1.5; margin-top: 6px">« À utiliser quand … » avec les formulations que les utilisateurs emploient vraiment.</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">M3 · POSTURE</p><p style="font-size: 14px; line-height: 1.5; margin-top: 6px">Changer un comportement plutôt que fournir un lexique.</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FBE9E0"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">M4 · PORTES</p><p style="font-size: 14px; line-height: 1.5; margin-top: 6px">Ordre fixe, conditions d'arrêt, validations.</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">M5 · CATALOGUE NÉGATIF</p><p style="font-size: 14px; line-height: 1.5; margin-top: 6px">Nommer concrètement ce qu'il faut éviter.</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">M6 · INDEX + DÉTAILS</p><p style="font-size: 14px; line-height: 1.5; margin-top: 6px">SKILL.md léger, savoir dans des fichiers de règles et de référence.</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">M7 · COMPOSITION</p><p style="font-size: 14px; line-height: 1.5; margin-top: 6px">Les skills s'enchaînent ou trouvent d'autres skills.</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #1B1B19; color: #F3F1EA"><p class="mono" style="font-size: 12px; font-weight: 600; color: #E8A285">M8 · TESTÉ</p><p style="font-size: 14px; line-height: 1.5; margin-top: 6px">Tests de déclenchement, evals, tests sous pression avec des sous-agents.</p></div>
+</div>
+</div>
+
+<div class="card" style="margin-top: 28px; padding: 0; overflow: hidden; box-shadow: 5px 5px 0 #D97757">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #D97757; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">MODÈLE · Plan best-seller pour tes propres skills</span><span class="mono" style="font-size: 12px">les huit motifs</span></div>
+<pre style="padding: 22px">---
+name: [activite-en-deux-mots]
+description: [Ce que fait le skill, une phrase]. À utiliser quand
+  [vraies formulations, types de fichiers, situations]. Pas pour
+  [délimitation].
+---
+
+# [Nom]
+
+## Posture
+[2–3 phrases : comment Claude se comporte ici et pourquoi.]
+
+## Déroulement (l'ordre est obligatoire)
+1. [Étape] – porte : [condition sans laquelle on ne continue pas]
+2. [Étape] – en cas de doute : une question, puis attendre
+3. [Étape de contrôle, p. ex. exécuter scripts/validate.py]
+Arrêt après 3 échecs : signaler la cause, ne pas continuer à deviner.
+
+## À éviter
+Voir references/anti-patterns.md (exemples concrets).
+
+## Règles par priorité
+CRITICAL: references/rules/critical-*.md
+HIGH:     references/rules/high-*.md
+
+## Skills liés
+En général ensuite : [autre-skill]
+
+## Tests
+evals/ : 5 requêtes qui doivent déclencher, 5 qui ne doivent pas.</pre>
+</div>
+</section>
+
+<!-- 17 QUELLEN -->
+<section id="s17" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">17 — Sources &amp; pour aller plus loin</span><span class="dim"></span></div>
+<h2>Sources primaires pour approfondir</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Les produits évoluent vite. Vérifie les détails dans la documentation actuelle avant de les utiliser.</p>
+<div class="auto" style="margin-top: 32px">
+<div class="card" style="padding: 22px"><h3 style="font-size: 17px">Prompting &amp; contexte</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li><a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a></li><li><a rel="noopener" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a></li><li><a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Context editing</a></li></ul></div>
+<div class="card" style="padding: 22px"><h3 style="font-size: 17px">Skills &amp; outils</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li><a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Skill authoring best practices</a></li><li><a rel="noopener" href="https://agentskills.io/specification">Agent Skills Specification</a></li><li><a rel="noopener" href="https://www.anthropic.com/engineering/advanced-tool-use">Advanced tool use</a></li><li><a rel="noopener" href="https://www.anthropic.com/engineering/code-execution-with-mcp">Code execution with MCP</a></li></ul></div>
+<div class="card" style="padding: 22px"><h3 style="font-size: 17px">Agents &amp; Claude Code</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li><a rel="noopener" href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Harnesses for long-running agents</a></li><li><a rel="noopener" href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness design for long-running apps</a></li><li><a rel="noopener" href="https://code.claude.com/docs/en/subagents">Sous-agents</a> · <a rel="noopener" href="https://code.claude.com/docs/en/hooks">Hooks</a></li><li><a rel="noopener" href="https://code.claude.com/docs/en/sandboxing">Sandboxing</a></li></ul></div>
+<div class="card" style="padding: 22px"><h3 style="font-size: 17px">Modèles, motifs &amp; outils</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li><a rel="noopener" href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> (modèles d'orchestration)</li><li><a rel="noopener" href="https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips">Long-context tips</a></li><li><a rel="noopener" href="https://www.anthropic.com/news/claude-fable-and-mythos-5-2">Claude Fable 5.2 &amp; Mythos 5.2</a></li><li><a rel="noopener" href="https://code.claude.com/docs/en/mcp">Doc MCP dans Claude Code</a></li><li><a rel="noopener" href="https://code.claude.com/docs/en/permissions">Doc permissions</a></li><li><a rel="noopener" href="https://claude.com/blog/claude-code-plugins">Claude Code plugins</a></li></ul></div>
+<div class="card" style="padding: 22px"><h3 style="font-size: 17px">Écosystème des skills</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li><a rel="noopener" href="https://skills.sh">skills.sh – registre &amp; classement</a></li><li><a rel="noopener" href="https://github.com/anthropics/skills">anthropics/skills</a></li><li><a rel="noopener" href="https://github.com/obra/superpowers">obra/superpowers</a></li><li><a rel="noopener" href="https://github.com/mattpocock/skills">mattpocock/skills</a></li><li><a rel="noopener" href="https://github.com/vercel-labs/agent-skills">vercel-labs/agent-skills</a></li></ul></div>
+</div>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><a href="teil5.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; text-decoration: none; color: #1B1B19">← Partie 5 · Exploitation &amp; pratique</a><a href="index.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Retour au début</a></div>
+<div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<span style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px 6px 6px; box-shadow: 3px 3px 0 #1B1B19"><svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Drapeau suisse"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg><span class="mono" style="font-size: 12px; font-weight: 600; letter-spacing: .1em">MADE IN SWITZERLAND</span></span>
+<span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Feuille 6 sur 6</span>
+<a href="#s15" class="mono" style="font-size: 12px">↑ Retour au début de cette partie</a>
+</div>
+<p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Informations à jour en décembre 2026.</p>
+</footer>
+</div>
+</body>
+</html>

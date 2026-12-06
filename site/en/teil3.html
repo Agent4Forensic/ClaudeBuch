@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClaudBuch – Part 3: Tools & Code</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ClaudBuch – an independent handbook on working with Claude: prompting, context, skills, MCP, orchestration, quality and security, with sources.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
+a{color:#A8481F}a:hover{color:#7A3313}
+.gbg{background-image:linear-gradient(#E4E0D5 1px,transparent 1px),linear-gradient(90deg,#E4E0D5 1px,transparent 1px);background-size:24px 24px}
+.mono{font-family:'JetBrains Mono',Consolas,'Courier New',monospace}
+.card{background:#FFFDF8;border:1.5px solid #1B1B19;box-shadow:5px 5px 0 #1B1B19;border-radius:4px;box-sizing:border-box}
+pre{margin:0;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+h2{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:clamp(32px,4.4vw,52px);line-height:1.04;margin:0;letter-spacing:-0.02em;font-weight:700}
+h3{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:20px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0}
+.sec{max-width:1200px;margin:0 auto;padding:112px 32px 0;box-sizing:border-box}
+.lbl{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#55524A}
+.auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.auto2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px}
+.dim{flex:1;height:0;border-top:1.5px dashed #9C978A;min-width:40px}
+.box{border:1.5px solid #1B1B19;background:#FFFDF8;padding:6px 10px;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;border-radius:3px;white-space:nowrap}
+.ar{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;color:#B4532F;font-weight:600}
+.slab{animation:drop .75s cubic-bezier(.2,.9,.25,1) both}
+.lead{animation:fadein .6s ease .85s both}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.tab{transition:transform .15s ease,box-shadow .15s ease}.tab:hover,.tab:focus-visible{transform:translate(-2px,-2px);box-shadow:3px 3px 0 #1B1B19}
+a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.slab,.lead{animation:none}.tab{transition:none}}
+ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
+
+<header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; margin-right: auto">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><g stroke="#1B1B19" stroke-width="1.4" stroke-linejoin="round"><polygon points="14,15 25,20 14,25 3,20" fill="#FFFDF8"></polygon><polygon points="14,9 25,14 14,19 3,14" fill="#FFFDF8"></polygon><polygon points="14,3 25,8 14,13 3,8" fill="#D97757"></polygon></g></svg>
+<span class="mono" style="font-weight: 600; font-size: 15px; letter-spacing: .02em">ClaudBuch</span>
+<svg width="18" height="18" viewBox="0 0 32 32" role="img" aria-label="Made in Switzerland"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg>
+</div>
+<nav aria-label="Language" style="display: flex; gap: 6px; flex-wrap: wrap"><a href="../de/teil3.html" hreflang="de" lang="de" title="Deutsch" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE</a><a href="../de-ch/teil3.html" hreflang="de-CH" lang="de-CH" title="Deutsch (Schweiz)" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE-CH</a><a href="../en/teil3.html" hreflang="en" lang="en" title="English" class="mono tab" aria-current="true" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #1B1B19; color: #F3F1EA; font-weight: 600">EN</a><a href="../fr/teil3.html" hreflang="fr" lang="fr" title="Français" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">FR</a></nav>
+</div>
+<nav aria-label="Parts" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px 10px; display: flex; flex-wrap: wrap; gap: 8px 10px; box-sizing: border-box">
+<a href="index.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 1 · Foundations</a>
+<a href="teil2.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 2 · Planning &amp; Knowledge</a>
+<a href="teil3.html" class="mono tab" aria-current="page" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #D97757; font-weight: 600">Part 3 · Tools &amp; Code</a>
+<a href="teil4.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 4 · Automation &amp; Quality</a>
+<a href="teil5.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 5 · Operations &amp; Practice</a>
+<a href="teil6.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 6 · Cutting Edge</a>
+</nav>
+<nav aria-label="Chapters" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; box-sizing: border-box">
+<span class="lbl" style="font-size: 11px">In this part:</span>
+<a href="#s7" class="mono" style="font-size: 13px; color: #1B1B19">07 Integration</a>
+<a href="#s8" class="mono" style="font-size: 13px; color: #1B1B19">08 Code · agent · model</a>
+</nav>
+</header>
+
+<!-- INTRO -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 14px"><span class="lbl">Sheet 3 of 6</span><span class="dim"></span></div>
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
+<div style="flex: 1 1 560px; min-width: 0">
+<p class="mono" style="font-size: 16px; font-weight: 600; color: #B4532F">PART 3</p>
+<h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6vw, 80px); line-height: .98; letter-spacing: -0.03em; font-weight: 700">Tools &amp; Code</h1>
+<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">How Claude talks to software, when code is the better tool, which model fits – and how your own offline AI comes about.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="#s7" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">07 Integration</a><a href="#s8" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">08 Code · agent · model</a></div>
+</div>
+</section>
+<!-- 07 ANBINDUNG -->
+<section id="s7" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">07 — Integration: MCP &amp; software</span><span class="dim"></span></div>
+<h2>Let Claude work<br>with software</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Claude acts through tools. The more structured the interface, the faster, cheaper and more reliable the work. Always choose the highest rung of the ladder that the software offers.</p>
+
+<div class="card" style="margin-top: 40px; padding: 28px">
+<span class="lbl">Fig. 7.1 · The interface ladder – from reliable to last resort</span>
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap"><div style="width: 100%; max-width: 560px; background: #D97757; border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; box-sizing: border-box; display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 600">① MCP server / API</span><span class="mono" style="font-size: 12px">typed · fast</span></div><p style="flex: 1 1 260px; font-size: 14px; line-height: 1.5">Your own functions with clear parameters. First choice for databases, specialist applications, internal services.</p></div>
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap"><div style="width: 100%; max-width: 560px; background: #FBE9E0; border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; box-sizing: border-box; display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 600">② Command line / scripts</span><span class="mono" style="font-size: 12px">flexible</span></div><p style="flex: 1 1 260px; font-size: 14px; line-height: 1.5">Claude Code runs shell commands. Any tool with a CLI is usable immediately – document commands in CLAUDE.md.</p></div>
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap"><div style="width: 100%; max-width: 560px; background: #FFFDF8; border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; box-sizing: border-box; display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 600">③ Browser automation</span><span class="mono" style="font-size: 12px">for web interfaces</span></div><p style="flex: 1 1 260px; font-size: 14px; line-height: 1.5">Read and operate pages, e.g. via Playwright or a browser tool. For web apps without an API.</p></div>
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap"><div style="width: 100%; max-width: 560px; background: repeating-linear-gradient(45deg, #FFFDF8 0 8px, #EDE9DF 8px 16px); border: 1.5px dashed #1B1B19; padding: 12px 16px; box-sizing: border-box; display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 600">④ Computer Use</span><span class="mono" style="font-size: 12px">slow · last option</span></div><p style="flex: 1 1 260px; font-size: 14px; line-height: 1.5">Screenshots, clicks, keyboard. For desktop programs without any interface.</p></div>
+</div>
+</div>
+
+<div class="auto2" style="margin-top: 32px">
+<div class="card" style="padding: 28px">
+<span class="lbl">Fig. 7.2 · How MCP works</span>
+<div style="margin-top: 22px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 14px; background: #1B1B19; color: #F3F1EA"><p class="mono" style="font-size: 11px; color: #E8A285">HOST</p><p style="font-size: 14px; margin-top: 4px">Claude App / Code</p></div>
+<span class="ar">⇄</span>
+<div style="border: 1.5px solid #1B1B19; padding: 10px 12px; background: #FBE9E0"><p class="mono" style="font-size: 11px">stdio · HTTP</p></div>
+<span class="ar">⇄</span>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F">MCP SERVER</p><p style="font-size: 14px; margin-top: 4px">Tools · resources · prompts</p></div>
+<span class="ar">→</span>
+<div style="border: 1.5px dashed #1B1B19; padding: 14px; background: #F3F1EA"><p style="font-size: 14px">Database, files, service</p></div>
+</div>
+<ul class="l" style="margin-top: 22px; font-size: 14px"><li><b>Tools:</b> functions that Claude calls (e.g. <span class="mono" style="font-size: 13px">query_db</span>).</li><li><b>Resources:</b> readable data provided by the server.</li><li><b>Prompts:</b> predefined prompt templates, also from the server.</li><li><b>Locally</b> via stdio (process on your machine) or <b>remotely</b> via HTTP.</li></ul>
+</div>
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">server.py · minimal MCP server</span><span class="mono" style="font-size: 12px; color: #E8A285">Python SDK</span></div>
+<pre style="padding: 22px">from mcp.server.fastmcp import FastMCP
+import sqlite3
+
+mcp = FastMCP("sqlite-tools")
+
+@mcp.tool()
+def list_tables(db_path: str) -&gt; list[str]:
+    """Lists all tables of a SQLite file.
+    Opens the file read-only."""
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    rows = con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'")
+    return [r[0] for r in rows]
+
+if __name__ == "__main__":
+    mcp.run()   # stdio</pre>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><pre style="font-size: 13px"># register in Claude Code
+claude mcp add sqlite-tools -- python server.py
+# for the team: --scope project (writes .mcp.json into the repo)</pre></div>
+</div>
+</div>
+
+<h3 style="margin-top: 56px; font-size: 26px">Build tools so that Claude uses them correctly</h3>
+<div class="auto" style="margin-top: 24px">
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TOOL-01</p><h3 style="margin-top: 8px; font-size: 17px">Description = prompt</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">The docstring and parameter names are all Claude sees. Explain when, what for and within which limits – as for a new colleague.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TOOL-02</p><h3 style="margin-top: 8px; font-size: 17px">Few, strong tools</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Prefer <span class="mono" style="font-size: 13px">find_messages(chat, period)</span> over ten low-level calls. Every tool definition costs context.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TOOL-03</p><h3 style="margin-top: 8px; font-size: 17px">Concise, meaningful returns</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Only relevant fields, paginated, readable IDs. Don't dump a 5 MB JSON into the context.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TOOL-04</p><h3 style="margin-top: 8px; font-size: 17px">Helpful error messages</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“Date must be ISO 8601, e.g. 2026-12-06” instead of “Error 400”. Claude then corrects itself.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TOOL-05</p><h3 style="margin-top: 8px; font-size: 17px">Separate reading and writing</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Allow read-only tools freely, have writing tools approved individually.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TOOL-06</p><h3 style="margin-top: 8px; font-size: 17px">Name the software in the prompt</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“Use the query_db tool for queries, not Python.” Or in CLAUDE.md: commands, paths, conventions.</p></div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://code.claude.com/docs/en/mcp">Docs: MCP in Claude Code</a> · <a rel="noopener" href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents</a></p>
+</section>
+<!-- 08 CODE AGENT MODELL -->
+<section id="s8" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">08 — Code, agent or your own model</span><span class="dim"></span></div>
+<h2>The right tool<br>for every step</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">A language model is the most expensive and least deterministic tool in your box. The ground rule: <b>Code where possible. A single model call where language understanding is needed. An agent only where steps are not predictable.</b></p>
+
+<div class="card" style="margin-top: 40px; padding: 28px">
+<span class="lbl">Fig. 8.1 · Decision tree per step</span>
+<div style="margin-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><div style="border: 1.5px solid #1B1B19; padding: 12px 16px; background: #FFFDF8; flex: 1 1 380px"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">QUESTION 1</p><p style="font-size: 15px; margin-top: 4px">Can the rule be stated exactly (parsing, filtering, calculating, converting)?</p></div><span class="ar">yes →</span><div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; background: #1B1B19; color: #F3F1EA; flex: 0 1 300px"><p style="font-weight: 600">Code / algorithm</p><p style="font-size: 13px; margin-top: 4px; color: #D8D4C8">Claude writes it once, it runs as often as you like.</p></div></div>
+<p class="ar" style="padding-left: 20px">no ↓</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><div style="border: 1.5px solid #1B1B19; padding: 12px 16px; background: #FFFDF8; flex: 1 1 380px"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">QUESTION 2</p><p style="font-size: 15px; margin-top: 4px">Does it need language understanding, but every case runs the same way (classify, extract, summarise)?</p></div><span class="ar">yes →</span><div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; background: #FBE9E0; flex: 0 1 300px"><p style="font-weight: 600">One model call per case</p><p style="font-size: 13px; margin-top: 4px">Small model, fixed schema, batch – embedded in code.</p></div></div>
+<p class="ar" style="padding-left: 20px">no ↓</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><div style="border: 1.5px solid #1B1B19; padding: 12px 16px; background: #FFFDF8; flex: 1 1 380px"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">QUESTION 3</p><p style="font-size: 15px; margin-top: 4px">Do the next steps depend on intermediate results, with tools and judgement?</p></div><span class="ar">yes →</span><div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 12px 16px; background: #D97757; flex: 0 1 300px"><p style="font-weight: 600">Agent</p><p style="font-size: 13px; margin-top: 4px">Plans, uses tools, checks itself – within clear limits.</p></div></div>
+<p class="ar" style="padding-left: 20px">additionally ↓</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><div style="border: 1.5px dashed #1B1B19; padding: 12px 16px; background: #F3F1EA; flex: 1 1 380px"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">QUESTION 4</p><p style="font-size: 15px; margin-top: 4px">Must the data not leave the environment, or is the task very narrow, very frequent and measurable?</p></div><span class="ar">yes →</span><div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; background: #FFFDF8; flex: 0 1 300px"><p style="font-weight: 600">Your own local model</p><p style="font-size: 13px; margin-top: 4px">Claude builds, tests and packages it – operation offline.</p></div></div>
+</div>
+</div>
+
+<div class="auto2" style="margin-top: 32px">
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">CLAUDE.md · working rule “code first”</span><span class="mono" style="font-size: 12px; color: #E8A285">permanent</span></div>
+<pre style="padding: 22px">## Working with data
+- Process data with code (Python, DuckDB, jq),
+  not by reading it into the context. Read only
+  samples to understand the structure.
+- Repeatable steps become scripts in
+  scripts/ – with tests and short docs.
+- An LLM call only for steps that need
+  language understanding. Then: fixed
+  JSON schema, smallest suitable model.
+- An agent/subagent only if the steps
+  can't be fixed in advance. Briefly justify it.
+- Numbers, periods, sums: always calculate,
+  never estimate.</pre>
+</div>
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">PROMPT · Have an algorithm developed</span><span class="mono" style="font-size: 12px; color: #55524A">with safeguards</span></div>
+<pre style="padding: 22px">Develop an algorithm for [problem].
+
+Input: [format, size, edge cases]
+Output: [format, guarantees]
+Requirements: [runtime e.g. O(n log n),
+  memory, deterministic, no network access]
+
+Approach:
+1. Sketch two approaches, compare complexity,
+   choose one with reasons.
+2. Write a simple reference implementation.
+3. Tests: edge cases + randomised tests that
+   check the optimised version against the reference.
+4. Optimise, benchmark on [data size].
+5. Document assumptions and limits.</pre>
+</div>
+</div>
+
+<h3 style="margin-top: 56px; font-size: 26px">Which Claude model for which task?</h3>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 780px; color: #3A3832">Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria pays off – tested on real examples.</p>
+<div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">SMALL · FAST</p><h3 style="margin-top: 6px">Haiku</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Classifying, extracting, routing</li><li>High volume, batch</li><li>Simple subagent tasks</li></ul></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">BALANCED</p><h3 style="margin-top: 6px">Sonnet</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Standard tasks with an eye on cost</li><li>Workers in multi-agent setups</li><li>Good quality-to-cost ratio</li></ul></div>
+<div class="card" style="padding: 22px; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #55524A">STARTING POINT PER ANTHROPIC</p><h3 style="margin-top: 6px">Opus</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Most coding and knowledge tasks</li><li>Long, autonomous agent runs</li><li>Orchestrator, planning, review</li></ul></div>
+<div class="card" style="padding: 22px; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #E8A285">TOP TIER</p><h3 style="margin-top: 6px">Fable</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>The hardest problems</li><li>Also as advisor or orchestrator for smaller models</li><li>Safeguards block most cybersecurity and many biology tasks</li></ul></div>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span class="lbl" style="margin-right: 8px">Combination</span>
+<span class="box" style="background: #D97757">Opus plans</span><span class="ar">→</span><span class="box">Sonnet works</span><span class="ar">→</span><span class="box">Haiku pre-sorts</span><span class="ar">→</span><span class="box" style="background: #FBE9E0">Opus reviews</span>
+</div>
+
+<h3 style="margin-top: 64px; font-size: 26px">Have your own AI built – offline, in a VM</h3>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">If data must not leave the environment or a very specific task occurs millions of times, have Claude develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS or Google Cloud. Claude <b>builds</b> the solution, the local model <b>runs</b> it without any outside connection.</p>
+<div class="card" style="margin-top: 24px; padding: 28px">
+<span class="lbl">Fig. 8.2 · Pipeline from problem to integrated local model</span>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">1 · SPECIFICATION</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Task, input/output, target metric</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">2 · EVAL SET</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Labelled examples, incl. edge cases</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">3 · BASELINE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Rules or classic ML – is that already enough?</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FBE9E0"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">4 · MODEL</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Choose an open model; prompting, then fine-tuning (LoRA) if needed</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">5 · EVALUATE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Measure against baseline and metric</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">6 · PACKAGE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">VM/container image with weights, server, dependencies</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 12px; background: #1B1B19; color: #F3F1EA"><p class="mono" style="font-size: 11px; color: #E8A285; font-weight: 600">7 · INTEGRATE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Local HTTP API or MCP server in the workflow</p></div>
+</div>
+</div>
+<div class="auto2" style="margin-top: 28px">
+<div class="card" style="padding: 0; overflow: hidden; box-shadow: 5px 5px 0 #D97757">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #D97757; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">PROMPT · Build a local AI for a special task</span><span class="mono" style="font-size: 12px">for Claude Code / Opus</span></div>
+<pre style="padding: 22px">&lt;goal&gt;
+Build a locally running AI for: [task].
+Operation: VM without internet, only [CPU / GPU, x GB VRAM].
+Integration: as an MCP server with tool [name(params)].
+&lt;/goal&gt;
+
+&lt;acceptance&gt;
+- Metric [e.g. F1 ≥ 0.9] on data/eval/ (not in training)
+- Better than the rule-based baseline
+- Starts offline: all weights and packages in the image
+- No outgoing connections (test included)
+- README: start, update, limits of the model
+&lt;/acceptance&gt;
+
+&lt;approach&gt;
+1. First build and measure a baseline without an LLM.
+2. Only if it isn't enough: choose the smallest open
+   model, check the licence, justify the choice.
+3. Prompting before fine-tuning.
+4. Package, block network in the image, test.
+Ask before you change training data.
+&lt;/approach&gt;</pre>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Who does what?</span>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px"><span class="box" style="background: #D97757; align-self: flex-start">Opus / Fable</span><p style="font-size: 14px; line-height: 1.5">Architecture, model choice, evaluation of results, error analysis.</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start">Sonnet</span><p style="font-size: 14px; line-height: 1.5">Writing training, eval and packaging code, tests, docs.</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start">Haiku</span><p style="font-size: 14px; line-height: 1.5">Pre-sorting data, suggesting labels (checked by humans).</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="background: #FBE9E0; align-self: flex-start">Local model</span><p style="font-size: 14px; line-height: 1.5">The actual task in operation – offline, reproducible, versioned.</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="background: #1B1B19; color: #F3F1EA; align-self: flex-start">Human</span><p style="font-size: 14px; line-height: 1.5">Goal, eval labels, approval for deployment.</p></div>
+</div>
+<div style="margin-top: 20px; border-top: 1.5px dashed #9C978A; padding-top: 16px"><p style="font-size: 14px; line-height: 1.55"><b>Warning sign:</b> If you can't define the eval set, the problem isn't ready for your own model yet – back to chapter 04.</p></div>
+</div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://www.anthropic.com/news/claude-fable-and-mythos-5-2">Claude Fable 5.2 &amp; Mythos 5.2 (model recommendation, safeguards)</a></p>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><a href="teil2.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; text-decoration: none; color: #1B1B19">← Part 2 · Planning &amp; Knowledge</a><a href="teil4.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Next: Part 4 · Automation &amp; Quality</a></div>
+<div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<span style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px 6px 6px; box-shadow: 3px 3px 0 #1B1B19"><svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Swiss flag"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg><span class="mono" style="font-size: 12px; font-weight: 600; letter-spacing: .1em">MADE IN SWITZERLAND</span></span>
+<span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Sheet 3 of 6</span>
+<a href="#s7" class="mono" style="font-size: 12px">↑ Back to the start of this part</a>
+</div>
+<p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Information as of December 2026.</p>
+</footer>
+</div>
+</body>
+</html>

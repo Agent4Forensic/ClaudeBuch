@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClaudBuch – Part 1: Foundations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ClaudBuch – an independent handbook on working with Claude: prompting, context, skills, MCP, orchestration, quality and security, with sources.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
+a{color:#A8481F}a:hover{color:#7A3313}
+.gbg{background-image:linear-gradient(#E4E0D5 1px,transparent 1px),linear-gradient(90deg,#E4E0D5 1px,transparent 1px);background-size:24px 24px}
+.mono{font-family:'JetBrains Mono',Consolas,'Courier New',monospace}
+.card{background:#FFFDF8;border:1.5px solid #1B1B19;box-shadow:5px 5px 0 #1B1B19;border-radius:4px;box-sizing:border-box}
+pre{margin:0;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+h2{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:clamp(32px,4.4vw,52px);line-height:1.04;margin:0;letter-spacing:-0.02em;font-weight:700}
+h3{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:20px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0}
+.sec{max-width:1200px;margin:0 auto;padding:112px 32px 0;box-sizing:border-box}
+.lbl{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#55524A}
+.auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.auto2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px}
+.dim{flex:1;height:0;border-top:1.5px dashed #9C978A;min-width:40px}
+.box{border:1.5px solid #1B1B19;background:#FFFDF8;padding:6px 10px;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;border-radius:3px;white-space:nowrap}
+.ar{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;color:#B4532F;font-weight:600}
+.slab{animation:drop .75s cubic-bezier(.2,.9,.25,1) both}
+.lead{animation:fadein .6s ease .85s both}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.tab{transition:transform .15s ease,box-shadow .15s ease}.tab:hover,.tab:focus-visible{transform:translate(-2px,-2px);box-shadow:3px 3px 0 #1B1B19}
+a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.slab,.lead{animation:none}.tab{transition:none}}
+ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
+
+<header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; margin-right: auto">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><g stroke="#1B1B19" stroke-width="1.4" stroke-linejoin="round"><polygon points="14,15 25,20 14,25 3,20" fill="#FFFDF8"></polygon><polygon points="14,9 25,14 14,19 3,14" fill="#FFFDF8"></polygon><polygon points="14,3 25,8 14,13 3,8" fill="#D97757"></polygon></g></svg>
+<span class="mono" style="font-weight: 600; font-size: 15px; letter-spacing: .02em">ClaudBuch</span>
+<svg width="18" height="18" viewBox="0 0 32 32" role="img" aria-label="Made in Switzerland"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg>
+</div>
+<nav aria-label="Language" style="display: flex; gap: 6px; flex-wrap: wrap"><a href="../de/index.html" hreflang="de" lang="de" title="Deutsch" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE</a><a href="../de-ch/index.html" hreflang="de-CH" lang="de-CH" title="Deutsch (Schweiz)" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE-CH</a><a href="../en/index.html" hreflang="en" lang="en" title="English" class="mono tab" aria-current="true" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #1B1B19; color: #F3F1EA; font-weight: 600">EN</a><a href="../fr/index.html" hreflang="fr" lang="fr" title="Français" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">FR</a></nav>
+</div>
+<nav aria-label="Parts" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px 10px; display: flex; flex-wrap: wrap; gap: 8px 10px; box-sizing: border-box">
+<a href="index.html" class="mono tab" aria-current="page" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #D97757; font-weight: 600">Part 1 · Foundations</a>
+<a href="teil2.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 2 · Planning &amp; Knowledge</a>
+<a href="teil3.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 3 · Tools &amp; Code</a>
+<a href="teil4.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 4 · Automation &amp; Quality</a>
+<a href="teil5.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 5 · Operations &amp; Practice</a>
+<a href="teil6.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 6 · Cutting Edge</a>
+</nav>
+<nav aria-label="Chapters" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; box-sizing: border-box">
+<span class="lbl" style="font-size: 11px">In this part:</span>
+<a href="#s1" class="mono" style="font-size: 13px; color: #1B1B19">01 Model</a>
+<a href="#s2" class="mono" style="font-size: 13px; color: #1B1B19">02 Tools</a>
+<a href="#s3" class="mono" style="font-size: 13px; color: #1B1B19">03 Communication</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 14px"><span class="lbl">Sheet 00 · Overview · Rev. 12/2026</span><span class="dim"></span></div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 7vw, 96px); line-height: .95; letter-spacing: -0.035em; font-weight: 700">Master Claude.<br><span style="color: #B4532F">A blueprint</span> for real work.</h1>
+<p style="font-size: 19px; line-height: 1.6; max-width: 600px; color: #3A3832">Six parts, seventeen chapters: how Claude thinks, how to communicate precisely, how to write skills that trigger reliably, and how to distribute tasks across multiple agents – with principles, diagrams and copy-ready templates.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#s1" class="card mono" style="padding: 14px 22px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Get started</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
+<svg viewBox="0 0 700 470" style="width: 100%; max-width: 640px; height: auto" role="img" aria-label="Isometric stack: six parts of the handbook, from foundations to cutting edge">
+<g stroke="#1B1B19" stroke-width="1.5" stroke-linejoin="round"><g class="slab" style="animation-delay: 0.00s"><polygon points="190,280 330,350 190,420 50,350" fill="#FFFDF8"></polygon><polygon points="50,350 190,420 190,442 50,372" fill="#D9D5C9"></polygon><polygon points="190,420 330,350 330,372 190,442" fill="#BDB8AA"></polygon></g><g class="slab" style="animation-delay: 0.12s"><polygon points="190,230 330,300 190,370 50,300" fill="#FFFDF8"></polygon><polygon points="50,300 190,370 190,392 50,322" fill="#D9D5C9"></polygon><polygon points="190,370 330,300 330,322 190,392" fill="#BDB8AA"></polygon></g><g class="slab" style="animation-delay: 0.24s"><polygon points="190,180 330,250 190,320 50,250" fill="#FFFDF8"></polygon><polygon points="50,250 190,320 190,342 50,272" fill="#D9D5C9"></polygon><polygon points="190,320 330,250 330,272 190,342" fill="#BDB8AA"></polygon></g><g class="slab" style="animation-delay: 0.36s"><polygon points="190,130 330,200 190,270 50,200" fill="#FFFDF8"></polygon><polygon points="50,200 190,270 190,292 50,222" fill="#D9D5C9"></polygon><polygon points="190,270 330,200 330,222 190,292" fill="#BDB8AA"></polygon></g><g class="slab" style="animation-delay: 0.48s"><polygon points="190,80 330,150 190,220 50,150" fill="#FFFDF8"></polygon><polygon points="50,150 190,220 190,242 50,172" fill="#D9D5C9"></polygon><polygon points="190,220 330,150 330,172 190,242" fill="#BDB8AA"></polygon></g><g class="slab" style="animation-delay: 0.60s"><polygon points="190,30 330,100 190,170 50,100" fill="#D97757"></polygon><polygon points="50,100 190,170 190,192 50,122" fill="#B8603F"></polygon><polygon points="190,170 330,100 330,122 190,192" fill="#94482C"></polygon></g></g>
+<g class="lead" stroke="#1B1B19" stroke-width="1" stroke-dasharray="3 3" fill="none"><line x1="330" y1="361" x2="390" y2="408"></line><line x1="330" y1="311" x2="390" y2="336"></line><line x1="330" y1="261" x2="390" y2="264"></line><line x1="330" y1="211" x2="390" y2="192"></line><line x1="330" y1="161" x2="390" y2="120"></line><line x1="330" y1="111" x2="390" y2="48"></line></g>
+<g class="lead" font-family="JetBrains Mono, monospace" font-size="13" fill="#1B1B19"><text x="396" y="412">PART 1 · FOUNDATIONS</text><text x="396" y="340">PART 2 · PLANNING &amp; KNOWLEDGE</text><text x="396" y="268">PART 3 · TOOLS &amp; CODE</text><text x="396" y="196">PART 4 · AUTOMATION &amp; QUALITY</text><text x="396" y="124">PART 5 · OPERATIONS &amp; PRACTICE</text><text x="396" y="52" font-weight="600">PART 6 · CUTTING EDGE</text></g>
+<g class="lead" stroke="#9C978A" stroke-width="1"><line x1="20" y1="100" x2="20" y2="372"></line><line x1="14" y1="100" x2="26" y2="100"></line><line x1="14" y1="372" x2="26" y2="372"></line></g>
+<text class="lead" x="12" y="236" font-family="JetBrains Mono, monospace" font-size="10" fill="#55524A" transform="rotate(-90 12 236)" text-anchor="middle">BUILD FROM THE BOTTOM UP</text>
+</svg>
+</div>
+</section>
+
+<!-- Grundgesetz -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 0; box-sizing: border-box">
+<div class="card" style="padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757">
+<span class="mono" style="font-size: 12px; letter-spacing: .14em; color: #E8A285">GROUND RULE</span>
+<p style="flex: 1 1 520px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.3">Claude only knows what is in its context. Every good technique on this page is a variation of this: <span style="color: #E8A285">the right context, at the right time, in the right amount</span> – provide it.</p>
+</div>
+</section>
+
+<!-- 01 MODELL -->
+<section id="s1" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">01 — Understanding the model</span><span class="dim"></span></div>
+<h2>What happens inside Claude</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Claude is a language model with limited working memory – the context window. Everything that influences an answer has to go in there: system instructions, your prompt, files, tool results, conversation history.</p>
+
+<div class="card" style="margin-top: 40px; padding: 28px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 14px"><span class="lbl">Fig. 1.1 · Anatomy of the context window</span><span class="mono" style="font-size: 12px; color: #55524A">← limited · everything competes for space →</span></div>
+<div style="display: flex; height: 68px; border: 1.5px solid #1B1B19; border-radius: 3px; overflow: hidden">
+<div style="flex: 10; background: #1B1B19; color: #F3F1EA; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-align: center; padding: 4px">System</div>
+<div style="flex: 7; background: #55524A; color: #F3F1EA; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; border-left: 1.5px solid #1B1B19; padding: 4px; text-align: center">Memory · CLAUDE.md</div>
+<div style="flex: 6; background: #E8A285; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; border-left: 1.5px solid #1B1B19; padding: 4px; text-align: center">Skill metadata</div>
+<div style="flex: 22; background: #FFFDF8; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; border-left: 1.5px solid #1B1B19; padding: 4px; text-align: center">History · your prompts</div>
+<div style="flex: 30; background: repeating-linear-gradient(45deg, #FFFDF8 0 8px, #EDE9DF 8px 16px); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; border-left: 1.5px solid #1B1B19; padding: 4px; text-align: center">Files · tool results</div>
+<div style="flex: 25; background: #F3F1EA; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; border-left: 1.5px dashed #1B1B19; color: #55524A; padding: 4px; text-align: center">free for thinking + answer</div>
+</div>
+<div class="auto" style="margin-top: 26px; gap: 20px">
+<div><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">CONSEQUENCE 1</p><p style="font-size: 15px; line-height: 1.55; margin-top: 6px">What is not in the context does not exist. Claude only knows your project, your conventions and your goal if you provide them.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">CONSEQUENCE 2</p><p style="font-size: 15px; line-height: 1.55; margin-top: 6px">More is not better. Irrelevant content dilutes attention – long sessions become less accurate.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">CONSEQUENCE 3</p><p style="font-size: 15px; line-height: 1.55; margin-top: 6px">Every new session starts empty. Recurring knowledge belongs in memory, CLAUDE.md, projects or skills.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">CONSEQUENCE 4</p><p style="font-size: 15px; line-height: 1.55; margin-top: 6px">Built-in knowledge ends at the training cutoff. For the present: web search, connectors or your files.</p></div>
+</div>
+</div>
+
+<div class="auto" style="margin-top: 32px">
+<div class="card" style="padding: 24px"><span class="lbl">Strengths</span><ul class="l" style="margin-top: 12px"><li>Reading and condensing long documents and codebases</li><li>Writing, restructuring and translating in a structured way</li><li>Planning, writing, debugging and refactoring code</li><li>Working through multi-step tasks with tools independently</li></ul></div>
+<div class="card" style="padding: 24px"><span class="lbl">Know the weaknesses</span><ul class="l" style="margin-top: 12px"><li>Can sound confident and still be wrong</li><li>Exact mental arithmetic – better to have code run it</li><li>Unclear requests get filled in plausibly but wrongly</li><li>Very long sessions: early details fade</li></ul></div>
+<div class="card" style="padding: 24px"><span class="lbl">What follows</span><ul class="l" style="margin-top: 12px"><li>Always state the goal and success criterion explicitly</li><li>Demand evidence and sources</li><li>Delegate calculations and checks to tools</li><li>A fresh, clean context per task</li></ul></div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></p>
+</section>
+
+<!-- 02 WERKZEUGE -->
+<section id="s2" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">02 — The toolbox</span><span class="dim"></span></div>
+<h2>Where you work with Claude – and what for</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Same model, three workplaces. Choose by task, not by habit.</p>
+<div class="auto" style="margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))">
+<div class="card" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#1B1B19" stroke-width="1.6"><rect x="5" y="8" width="34" height="24" rx="2"></rect><path d="M15 38h14M22 32v6"></path><path d="M11 16h16M11 21h22M11 26h10" stroke="#D97757"></path></svg>
+<h3>Claude App</h3><p class="mono" style="font-size: 12px; color: #55524A">WEB · DESKTOP · MOBILE</p>
+<p style="font-size: 15px; line-height: 1.55">For thinking, writing, research and finished results.</p>
+<ul class="l"><li><b>Projects</b> – fixed files + instructions per topic</li><li><b>Memory</b> – preferences across sessions</li><li><b>Artifacts</b> – documents, pages, designs to share</li><li><b>Connectors</b> – mail, calendar, Drive, Notion …</li><li><b>Skills</b> – reusable specialist knowledge</li></ul>
+</div>
+<div class="card" style="padding: 26px; display: flex; flex-direction: column; gap: 14px; box-shadow: 5px 5px 0 #D97757">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#1B1B19" stroke-width="1.6"><rect x="4" y="7" width="36" height="30" rx="2"></rect><path d="M11 17l6 5-6 5" stroke="#D97757"></path><path d="M21 28h11"></path></svg>
+<h3>Claude Code</h3><p class="mono" style="font-size: 12px; color: #55524A">TERMINAL · IDE · WEB</p>
+<p style="font-size: 15px; line-height: 1.55">Agentic work directly in your repository.</p>
+<ul class="l"><li><b>CLAUDE.md</b> – project memory, loaded automatically</li><li><b>Subagents</b> – specialised helpers with their own context</li><li><b>Plan mode</b> – plan first, then changes</li><li><b>Hooks</b> – scripts before/after tool calls</li><li><b>Sandbox &amp; Checkpoints</b> – work autonomously and safely, roll back changes</li><li><b>Plugins</b> – share skills, agents, hooks, MCP as a bundle</li></ul>
+</div>
+<div class="card" style="padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#1B1B19" stroke-width="1.6"><path d="M15 12l-9 10 9 10M29 12l9 10-9 10"></path><path d="M25 8l-6 28" stroke="#D97757"></path></svg>
+<h3>API &amp; Agent SDK</h3><p class="mono" style="font-size: 12px; color: #55524A">YOUR OWN APPLICATIONS</p>
+<p style="font-size: 15px; line-height: 1.55">Build Claude into your own software and pipelines.</p>
+<ul class="l"><li><b>Tool Use</b> – Claude calls your functions</li><li><b>Prompt Caching</b> – long fixed prefixes at low cost</li><li><b>Batch</b> – many requests asynchronously</li><li><b>Structured Output</b> – reliable JSON</li><li><b>Agent SDK</b> – the Claude Code loop as a toolkit</li></ul>
+</div>
+</div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span class="lbl" style="margin-right: 8px">Rule of thumb</span>
+<span class="box">one-off question → app</span><span class="ar">·</span>
+<span class="box">recurring topic → project</span><span class="ar">·</span>
+<span class="box">code &amp; files → Claude Code</span><span class="ar">·</span>
+<span class="box">product / pipeline → API</span>
+</div>
+</section>
+
+<!-- 03 KOMMUNIKATION -->
+<section id="s3" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">03 — Communication</span><span class="dim"></span></div>
+<h2>How to talk to Claude<br>so it answers precisely</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Treat Claude like a brilliant new colleague on their first day: highly competent, but with no prior knowledge of you, your project or your standards. The clearer the briefing, the better the result.</p>
+
+<div class="card" style="margin-top: 40px; padding: 28px">
+<span class="lbl">Fig. 3.1 · Anatomy of a strong prompt</span>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border: 1.5px solid #1B1B19">
+<div style="padding: 18px; border-right: 1.5px solid #1B1B19; border-bottom: 1.5px solid #1B1B19; background: #FFFDF8"><p class="mono" style="font-size: 26px; font-weight: 600; color: #B4532F">01</p><h3 style="margin-top: 8px; font-size: 17px">Role &amp; audience</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 6px; color: #3A3832">Who writes for whom? “For investigators without an IT background”.</p></div>
+<div style="padding: 18px; border-right: 1.5px solid #1B1B19; border-bottom: 1.5px solid #1B1B19; background: #FFFDF8"><p class="mono" style="font-size: 26px; font-weight: 600; color: #B4532F">02</p><h3 style="margin-top: 8px; font-size: 17px">Context &amp; why</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 6px; color: #3A3832">Background and purpose. The why lets Claude make good decisions on its own.</p></div>
+<div style="padding: 18px; border-right: 1.5px solid #1B1B19; border-bottom: 1.5px solid #1B1B19; background: #FBE9E0"><p class="mono" style="font-size: 26px; font-weight: 600; color: #B4532F">03</p><h3 style="margin-top: 8px; font-size: 17px">Task</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 6px; color: #3A3832">One clear verb, one clear result. For several steps: number them.</p></div>
+<div style="padding: 18px; border-right: 1.5px solid #1B1B19; border-bottom: 1.5px solid #1B1B19; background: #FFFDF8"><p class="mono" style="font-size: 26px; font-weight: 600; color: #B4532F">04</p><h3 style="margin-top: 8px; font-size: 17px">Boundaries</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 6px; color: #3A3832">What applies, what doesn't? Phrase positively: “Write in flowing prose” instead of “no lists”.</p></div>
+<div style="padding: 18px; border-right: 1.5px solid #1B1B19; border-bottom: 1.5px solid #1B1B19; background: #FFFDF8"><p class="mono" style="font-size: 26px; font-weight: 600; color: #B4532F">05</p><h3 style="margin-top: 8px; font-size: 17px">Format</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 6px; color: #3A3832">Length, structure, output form – ideally with a sample.</p></div>
+<div style="padding: 18px; border-bottom: 1.5px solid #1B1B19; background: #FFFDF8"><p class="mono" style="font-size: 26px; font-weight: 600; color: #B4532F">06</p><h3 style="margin-top: 8px; font-size: 17px">Examples &amp; criteria</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 6px; color: #3A3832">3–5 varied examples and how “good” is measured.</p></div>
+</div>
+</div>
+
+<div class="auto2" style="margin-top: 32px">
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 20px; border-bottom: 1.5px solid #1B1B19; display: flex; justify-content: space-between; background: #EDE9DF"><span class="mono" style="font-size: 13px; font-weight: 600">BEFORE</span><span class="mono" style="font-size: 12px; color: #55524A">vague · Claude has to guess</span></div>
+<pre style="padding: 22px; color: #3A3832">Summarise the report.</pre>
+<div style="padding: 0 22px 22px"><ul class="l" style="font-size: 14px; color: #55524A"><li>For whom? How long? What focus?</li><li>What counts as success?</li><li>Result: generic and medium length</li></ul></div>
+</div>
+<div class="card" style="padding: 0; overflow: hidden; box-shadow: 5px 5px 0 #D97757">
+<div style="padding: 14px 20px; border-bottom: 1.5px solid #1B1B19; display: flex; justify-content: space-between; background: #D97757"><span class="mono" style="font-size: 13px; font-weight: 600">AFTER</span><span class="mono" style="font-size: 12px">precise · verifiable</span></div>
+<pre style="padding: 22px">&lt;context&gt;
+The attached report goes to the head of department,
+who decides on the budget for phase 2 tomorrow.
+&lt;/context&gt;
+
+&lt;task&gt;
+Summarise the report in max. 200 words.
+1. One sentence with the key message
+2. Three findings with page references
+3. Open risks, clearly separated from findings
+&lt;/task&gt;
+
+If a piece of information is missing, write [MISSING]
+instead of estimating.</pre>
+</div>
+</div>
+
+<h3 style="margin-top: 64px; font-size: 26px">Ten techniques that really work</h3>
+<div class="auto" style="margin-top: 24px">
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-01 · CLARITY</p><h3 style="margin-top: 8px; font-size: 17px">Be explicit</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">If you want more, ask for more. “Build a complete dashboard with all sensible features” instead of “a dashboard”.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-02 · MOTIVATION</p><h3 style="margin-top: 8px; font-size: 17px">Explain the why</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“No abbreviations, because the text will be read aloud” generalises better than “no abbreviations”.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-03 · STRUCTURE</p><h3 style="margin-top: 8px; font-size: 17px">XML tags</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Separate instructions, data and examples with tags like &lt;document&gt;, &lt;example&gt;. Prevents data from being read as commands.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-04 · EXAMPLES</p><h3 style="margin-top: 8px; font-size: 17px">Show, don't describe</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">The docs recommend 3–5 examples, varied enough that Claude doesn't pick up unintended patterns. Ideally in &lt;example&gt; tags.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-05 · THINKING</p><h3 style="margin-top: 8px; font-size: 17px">Room to think</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">For complex tasks, use extended thinking or ask Claude to “think first, then answer”.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-06 · ORDER</p><h3 style="margin-top: 8px; font-size: 17px">Data on top, question at the bottom</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Long documents first, the actual task at the end. According to Anthropic's docs, up to 30% better responses in tests, especially with multiple documents.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-07 · QUOTES</p><h3 style="margin-top: 8px; font-size: 17px">Evidence first, then conclusions</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“First extract the relevant passages verbatim into &lt;quotes&gt;, then analyse.” Reduces hallucinations.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-08 · PERMISSION</p><h3 style="margin-top: 8px; font-size: 17px">Allow “I don't know”</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Say it explicitly: naming uncertainty is better than guessing. Claude will then actually do it.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-09 · STYLE</p><h3 style="margin-top: 8px; font-size: 17px">Style rubs off</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">A prompt in prose tends to produce prose, Markdown prompts tend to produce Markdown. Write the way you want the answer.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">T-10 · ITERATION</p><h3 style="margin-top: 8px; font-size: 17px">Correct instead of restarting</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Say concretely what doesn't fit (“Section 2 too technical, audience is lay people”). If stuck: a new session with a better briefing.</p></div>
+</div>
+
+<div class="card" style="margin-top: 40px; padding: 28px; display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 340px; min-width: 0"><span class="lbl">How Claude communicates</span><h3 style="margin-top: 10px; font-size: 22px">What you can expect – and demand</h3><p style="font-size: 15px; line-height: 1.6; margin-top: 12px; color: #3A3832">Claude is designed to answer directly and honestly, to name uncertainty and to ask when something is genuinely ambiguous. You control tone, depth and form – permanently via preferences or memory, situationally in the prompt.</p></div>
+<div style="flex: 1 1 340px; min-width: 0"><ul class="l"><li><b>Allow follow-up questions:</b> “Ask me up to 3 questions first if anything is unclear.”</li><li><b>Allow disagreement:</b> “Tell me if my approach has weaknesses.”</li><li><b>Finding vs. assumption:</b> “Mark confirmed statements and assumptions separately.”</li><li><b>Control length:</b> “Answer in 3 sentences” is clearer than “be brief”.</li><li><b>Set it permanently:</b> Style wishes in preferences / project instructions.</li></ul></div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> · <a rel="noopener" href="https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips">Long-context tips</a></p>
+</section>
+
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><span></span><a href="teil2.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Next: Part 2 · Planning &amp; Knowledge</a></div>
+<div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<span style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px 6px 6px; box-shadow: 3px 3px 0 #1B1B19"><svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Swiss flag"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg><span class="mono" style="font-size: 12px; font-weight: 600; letter-spacing: .1em">MADE IN SWITZERLAND</span></span>
+<span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Sheet 1 of 6</span>
+<a href="#s1" class="mono" style="font-size: 12px">↑ Back to the start of this part</a>
+</div>
+<p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Information as of December 2026.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClaudBuch – Part 2: Planning & Knowledge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ClaudBuch – an independent handbook on working with Claude: prompting, context, skills, MCP, orchestration, quality and security, with sources.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
+a{color:#A8481F}a:hover{color:#7A3313}
+.gbg{background-image:linear-gradient(#E4E0D5 1px,transparent 1px),linear-gradient(90deg,#E4E0D5 1px,transparent 1px);background-size:24px 24px}
+.mono{font-family:'JetBrains Mono',Consolas,'Courier New',monospace}
+.card{background:#FFFDF8;border:1.5px solid #1B1B19;box-shadow:5px 5px 0 #1B1B19;border-radius:4px;box-sizing:border-box}
+pre{margin:0;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+h2{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:clamp(32px,4.4vw,52px);line-height:1.04;margin:0;letter-spacing:-0.02em;font-weight:700}
+h3{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:20px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0}
+.sec{max-width:1200px;margin:0 auto;padding:112px 32px 0;box-sizing:border-box}
+.lbl{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#55524A}
+.auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.auto2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px}
+.dim{flex:1;height:0;border-top:1.5px dashed #9C978A;min-width:40px}
+.box{border:1.5px solid #1B1B19;background:#FFFDF8;padding:6px 10px;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;border-radius:3px;white-space:nowrap}
+.ar{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;color:#B4532F;font-weight:600}
+.slab{animation:drop .75s cubic-bezier(.2,.9,.25,1) both}
+.lead{animation:fadein .6s ease .85s both}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.tab{transition:transform .15s ease,box-shadow .15s ease}.tab:hover,.tab:focus-visible{transform:translate(-2px,-2px);box-shadow:3px 3px 0 #1B1B19}
+a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.slab,.lead{animation:none}.tab{transition:none}}
+ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
+
+<header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; margin-right: auto">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><g stroke="#1B1B19" stroke-width="1.4" stroke-linejoin="round"><polygon points="14,15 25,20 14,25 3,20" fill="#FFFDF8"></polygon><polygon points="14,9 25,14 14,19 3,14" fill="#FFFDF8"></polygon><polygon points="14,3 25,8 14,13 3,8" fill="#D97757"></polygon></g></svg>
+<span class="mono" style="font-weight: 600; font-size: 15px; letter-spacing: .02em">ClaudBuch</span>
+<svg width="18" height="18" viewBox="0 0 32 32" role="img" aria-label="Made in Switzerland"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg>
+</div>
+<nav aria-label="Language" style="display: flex; gap: 6px; flex-wrap: wrap"><a href="../de/teil2.html" hreflang="de" lang="de" title="Deutsch" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE</a><a href="../de-ch/teil2.html" hreflang="de-CH" lang="de-CH" title="Deutsch (Schweiz)" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE-CH</a><a href="../en/teil2.html" hreflang="en" lang="en" title="English" class="mono tab" aria-current="true" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #1B1B19; color: #F3F1EA; font-weight: 600">EN</a><a href="../fr/teil2.html" hreflang="fr" lang="fr" title="Français" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">FR</a></nav>
+</div>
+<nav aria-label="Parts" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px 10px; display: flex; flex-wrap: wrap; gap: 8px 10px; box-sizing: border-box">
+<a href="index.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 1 · Foundations</a>
+<a href="teil2.html" class="mono tab" aria-current="page" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #D97757; font-weight: 600">Part 2 · Planning &amp; Knowledge</a>
+<a href="teil3.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 3 · Tools &amp; Code</a>
+<a href="teil4.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 4 · Automation &amp; Quality</a>
+<a href="teil5.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 5 · Operations &amp; Practice</a>
+<a href="teil6.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 6 · Cutting Edge</a>
+</nav>
+<nav aria-label="Chapters" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; box-sizing: border-box">
+<span class="lbl" style="font-size: 11px">In this part:</span>
+<a href="#s4" class="mono" style="font-size: 13px; color: #1B1B19">04 Goals</a>
+<a href="#s5" class="mono" style="font-size: 13px; color: #1B1B19">05 Context</a>
+<a href="#s6" class="mono" style="font-size: 13px; color: #1B1B19">06 Skills</a>
+</nav>
+</header>
+
+<!-- INTRO -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 14px"><span class="lbl">Sheet 2 of 6</span><span class="dim"></span></div>
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
+<div style="flex: 1 1 560px; min-width: 0">
+<p class="mono" style="font-size: 16px; font-weight: 600; color: #B4532F">PART 2</p>
+<h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6vw, 80px); line-height: .98; letter-spacing: -0.03em; font-weight: 700">Planning &amp; Knowledge</h1>
+<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">Before Claude gets going: a clear goal, the right context and skills that bundle recurring knowledge.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="#s4" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">04 Goals</a><a href="#s5" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">05 Context</a><a href="#s6" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">06 Skills</a></div>
+</div>
+</section>
+<!-- 04 ZIELE -->
+<section id="s4" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">04 — Goals &amp; approaches</span><span class="dim"></span></div>
+<h2>Specify the what and the how<br>separately</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Most weak results don't come from poor wording but from a fuzzy goal. First describe <b>how to recognise a finished result</b> – then decide deliberately how much of the approach you prescribe.</p>
+
+<div class="auto2" style="margin-top: 40px">
+<div class="card" style="padding: 28px">
+<span class="lbl">Fig. 4.1 · Goal × path – four working modes</span>
+<div style="margin-top: 22px; display: grid; grid-template-columns: 34px repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(2, minmax(0, 1fr)); gap: 10px">
+<div></div>
+<p class="mono" style="font-size: 11px; text-align: center; color: #55524A">PATH PRESCRIBED</p>
+<p class="mono" style="font-size: 11px; text-align: center; color: #55524A">PATH OPEN</p>
+<p class="mono" style="font-size: 11px; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; color: #55524A">GOAL CLEAR</p>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px; background: #FFFDF8"><h3 style="font-size: 16px">Execute</h3><p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Checklist, script, skill. Claude follows exactly.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 14px; background: #FBE9E0"><h3 style="font-size: 16px">Delegate</h3><p style="font-size: 13px; line-height: 1.5; margin-top: 6px">The agent chooses the path, acceptance criteria secure the result.</p></div>
+<p class="mono" style="font-size: 11px; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; color: #55524A">GOAL UNCLEAR</p>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px; background: #FFFDF8"><h3 style="font-size: 16px">Explore methodically</h3><p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Fixed exploration steps, e.g. interview, data review.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px; background: #EDE9DF"><h3 style="font-size: 16px">Clarify first</h3><p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Questions, prototype, options – don't build yet.</p></div>
+</div>
+</div>
+<div class="card" style="padding: 28px">
+<span class="lbl">A good goal is …</span>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">S</span><p style="font-size: 15px; line-height: 1.5"><b>Specific:</b> a concrete artefact – file, report, function, table.</p></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">T</span><p style="font-size: 15px; line-height: 1.5"><b>Testable:</b> criteria that can be answered with yes/no or a test.</p></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">B</span><p style="font-size: 15px; line-height: 1.5"><b>Bounded:</b> name non-goals – what explicitly does not belong.</p></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">J</span><p style="font-size: 15px; line-height: 1.5"><b>Justified:</b> what the result is needed for – this steers every detailed decision.</p></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">S</span><p style="font-size: 15px; line-height: 1.5"><b>Stoppable:</b> when to stop, when to ask, what never happens without approval.</p></div>
+</div>
+</div>
+</div>
+
+<div class="auto2" style="margin-top: 32px">
+<div class="card" style="padding: 0; overflow: hidden; box-shadow: 5px 5px 0 #D97757">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #D97757; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">TEMPLATE · Goal &amp; acceptance</span><span class="mono" style="font-size: 12px">the what</span></div>
+<pre style="padding: 22px">&lt;goal&gt;
+Result: [concrete artefact, location, format]
+Purpose: [who uses it for what]
+&lt;/goal&gt;
+
+&lt;acceptance_criteria&gt;
+- [ ] [testable criterion, e.g. “all tests green”]
+- [ ] [“every statement with source file:line”]
+- [ ] [“max. 2 pages, audience lay people”]
+&lt;/acceptance_criteria&gt;
+
+&lt;non_goals&gt;
+- [what will explicitly not be done]
+&lt;/non_goals&gt;
+
+&lt;stop&gt;
+Ask if [condition]. Never without approval:
+[delete / push / send / change original].
+&lt;/stop&gt;</pre>
+</div>
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">TEMPLATE · Approach</span><span class="mono" style="font-size: 12px; color: #E8A285">the how</span></div>
+<pre style="padding: 22px">&lt;approach mode="prescribed"&gt;
+1. [Step with tool, e.g. “compute hash”]
+2. [Method, e.g. “DuckDB instead of pandas”]
+3. [Check step, e.g. “validation script”]
+Deviations only after asking.
+&lt;/approach&gt;
+
+&lt;!-- or --&gt;
+
+&lt;approach mode="open"&gt;
+Choose the path yourself. Principles:
+- simplest solution that meets all criteria
+- code for data processing, not manual work
+- prefer existing libraries in the repo
+Justify your approach in 3 sentences before you start.
+&lt;/approach&gt;</pre>
+</div>
+</div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<span class="lbl" style="margin-right: 8px">Rule of thumb</span>
+<span class="box">fragile · regulated · court-proof → prescribe the path</span><span class="ar">·</span>
+<span class="box">creative · exploratory → prescribe principles</span><span class="ar">·</span>
+<span class="box">always prescribe criteria</span>
+</div>
+</section>
+<!-- 05 KONTEXT -->
+<section id="s5" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">05 — Context &amp; memory</span><span class="dim"></span></div>
+<h2>Store knowledge in the right place</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Context engineering is the continuation of prompting: which information lives where, when is it loaded – and what stays out?</p>
+<div class="card" style="margin-top: 40px; padding: 0; overflow-x: auto">
+<div style="min-width: 760px">
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; background: #1B1B19; color: #F3F1EA">
+<p class="mono" style="padding: 14px 18px; font-size: 12px; letter-spacing: .1em">LOCATION</p><p class="mono" style="padding: 14px 18px; font-size: 12px; letter-spacing: .1em">CONTENT</p><p class="mono" style="padding: 14px 18px; font-size: 12px; letter-spacing: .1em">LOADED</p><p class="mono" style="padding: 14px 18px; font-size: 12px; letter-spacing: .1em">EXAMPLE</p>
+</div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">Preferences / memory</p><p style="padding: 14px 18px">Who you are, how you want answers</p><p style="padding: 14px 18px">every session</p><p style="padding: 14px 18px">“Answer in English, technically, with code examples”</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Project</p><p style="padding: 14px 18px">Files + instructions on one topic</p><p style="padding: 14px 18px">in the project's chats</p><p style="padding: 14px 18px">Study materials, style guide</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">CLAUDE.md</p><p style="padding: 14px 18px">Commands, architecture, conventions of a repo</p><p style="padding: 14px 18px">on start in Claude Code</p><p style="padding: 14px 18px">“Tests with cargo test, no unwrap()”</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FBE9E0"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #B4532F">→ chapter 06</span></p><p style="padding: 14px 18px">Reusable workflow</p><p style="padding: 14px 18px">only for a matching task</p><p style="padding: 14px 18px">Report template, analysis workflow</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">MCP / Connector <span class="mono" style="font-size: 12px; color: #B4532F">→ chapter 07</span></p><p style="padding: 14px 18px">Access to external systems</p><p style="padding: 14px 18px">on tool call</p><p style="padding: 14px 18px">Notion, Drive, database, ticket system</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Prompt</p><p style="padding: 14px 18px">Everything one-off for the current task</p><p style="padding: 14px 18px">now</p><p style="padding: 14px 18px">Goal, data, format of this request</p></div>
+</div>
+</div>
+<div class="auto" style="margin-top: 28px">
+<div class="card" style="padding: 22px"><h3 style="font-size: 17px">Keep CLAUDE.md lean</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Only what is needed in almost every session. Move details into separate files and link them.</p></div>
+<div class="card" style="padding: 22px"><h3 style="font-size: 17px">Cut sessions cleanly</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">New task → new chat or <span class="mono" style="font-size: 13px">/clear</span>. Condense long runs with <span class="mono" style="font-size: 13px">/compact</span> .</p></div>
+<div class="card" style="padding: 22px"><h3 style="font-size: 17px">State in files</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">For long projects, have progress recorded in a notes file – the next session picks up from there.</p></div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> · <a rel="noopener" href="https://code.claude.com/docs/en/claude_code_docs_map">Claude Code docs</a></p>
+</section>
+
+<!-- 06 SKILLS -->
+<section id="s6" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">06 — Skills</span><span class="dim"></span></div>
+<h2>Skills: specialist knowledge Claude<br>loads on demand by itself</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">A skill is a folder with a <span class="mono" style="font-size: 16px">SKILL.md</span> – instructions, optionally supplemented by scripts, references and templates. Instead of explaining the same thing every time, you write it once. Claude recognises by itself when the skill fits.</p>
+
+<div class="auto2" style="margin-top: 40px; align-items: stretch">
+<div class="card" style="padding: 28px">
+<span class="lbl">Fig. 6.1 · Progressive disclosure – three loading levels</span>
+<div style="margin-top: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 14px; align-items: stretch">
+<div style="width: 34%; min-width: 120px; background: #D97757; border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; box-sizing: border-box"><p class="mono" style="font-size: 11px; font-weight: 600">LEVEL 1</p><p style="font-size: 13px; margin-top: 4px; font-weight: 600">name + description</p></div>
+<div style="flex: 1; font-size: 14px; line-height: 1.5; align-self: center"><b>Always loaded.</b> About 50–100 tokens per skill. From this, Claude decides whether the skill fits.</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: stretch">
+<div style="width: 60%; min-width: 160px; background: #FBE9E0; border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; box-sizing: border-box"><p class="mono" style="font-size: 11px; font-weight: 600">LEVEL 2</p><p style="font-size: 13px; margin-top: 4px; font-weight: 600">Body of the SKILL.md</p></div>
+<div style="flex: 1; font-size: 14px; line-height: 1.5; align-self: center"><b>When triggered.</b> The workflow. Guideline: under 500 lines or 5,000 tokens.</div>
+</div>
+<div style="display: flex; gap: 14px; align-items: stretch">
+<div style="width: 86%; min-width: 200px; background: repeating-linear-gradient(45deg, #FFFDF8 0 8px, #EDE9DF 8px 16px); border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; box-sizing: border-box"><p class="mono" style="font-size: 11px; font-weight: 600">LEVEL 3</p><p style="font-size: 13px; margin-top: 4px; font-weight: 600">references/ · scripts/ · assets/</p></div>
+</div>
+<p style="font-size: 14px; line-height: 1.5"><b>Only when needed.</b> Detailed knowledge is read when the SKILL.md points to it; scripts are executed without their code filling the context.</p>
+</div>
+</div>
+<div class="card" style="padding: 28px">
+<span class="lbl">Fig. 6.2 · Structure of a skill folder</span>
+<pre style="margin-top: 20px; font-size: 14px">sqlite-artifact-analysis/
+├── <b style="color: #B4532F">SKILL.md</b>          ← required: frontmatter + workflow
+├── references/
+│   ├── schema-patterns.md ← detailed knowledge
+│   └── timestamps.md
+├── scripts/
+│   └── extract_tables.py  ← deterministic steps
+└── assets/
+    └── report-template.md ← templates for the output</pre>
+<div style="margin-top: 22px; border-top: 1.5px dashed #9C978A; padding-top: 18px"><ul class="l" style="font-size: 14px"><li>Reference only <b>one level deep</b> – no chains of references between reference files.</li><li>Choose descriptive file names: Claude navigates by them.</li><li>Long references with a table of contents at the top.</li></ul></div>
+</div>
+</div>
+
+<div class="card" style="margin-top: 32px; padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">SKILL.md · example</span><span class="mono" style="font-size: 12px; color: #E8A285">copy-ready template</span></div>
+<div style="display: flex; flex-wrap: wrap">
+<pre style="flex: 1 1 520px; min-width: 0; padding: 24px; font-size: 13px; border-right: 1.5px solid #1B1B19">---
+name: sqlite-artifact-analysis
+description: Forensically analyses SQLite databases from app
+  extractions: inventory tables, normalise timestamps,
+  report relevant artefacts. Use when the user mentions a
+  .db/.sqlite file, WAL files or an “app database”.
+---
+
+# SQLite artefact analysis
+
+## Workflow
+Copy this checklist and tick it off:
+- [ ] 1. Compute hash of the original file (work on a copy only)
+- [ ] 2. Run `python scripts/extract_tables.py &lt;file&gt;`
+- [ ] 3. Convert timestamps per references/timestamps.md
+- [ ] 4. Create report per assets/report-template.md
+
+## Rules
+- Never modify the original – evidential value.
+- Report findings and interpretations separately.
+- Unknown time format: report it, don't guess.
+
+## Example
+Input: msgstore.db → output: see assets/example.md</pre>
+<div style="flex: 1 1 300px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 18px; background: #FFFDF8">
+<div><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">① NAME</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Max. 64 characters: lowercase letters, digits, hyphens; no “claude”/“anthropic”. Must match the folder name.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">② DESCRIPTION = TRIGGER</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">The most important field. <b>What</b> the skill does <b>and when</b> it should apply – using the words users actually use. In the third person. Max. 1,024 characters per the standard – skills uploaded to claude.ai only 200.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">③ CHECKLIST</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Multi-step workflows as a tickable list – then Claude won't skip steps.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">④ SCRIPTS</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Anything that must always run the same way belongs in code – not in prose.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">⑤ RULES WITH REASONS</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Give a short reason – then Claude applies the rule sensibly in edge cases too.</p></div>
+</div>
+</div>
+</div>
+
+<h3 style="margin-top: 64px; font-size: 26px">Tips &amp; tricks for writing skills</h3>
+<div class="auto" style="margin-top: 24px">
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 01</p><h3 style="margin-top: 8px; font-size: 17px">Write the description a little “pushy”</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Skills tend to trigger too rarely rather than too often. Name concrete triggers: file types, terms, situations.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 02</p><h3 style="margin-top: 8px; font-size: 17px">Only write what Claude doesn't know</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">No textbook on SQLite. Only your conventions, pitfalls, internal formats and quality standards.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 03</p><h3 style="margin-top: 8px; font-size: 17px">Choose the degree of freedom deliberately</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Fragile workflows: exact commands. Creative tasks: principles. Narrow bridge – railings; open field – direction.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 04</p><h3 style="margin-top: 8px; font-size: 17px">Distil from real work</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">First solve a task with Claude, then: “Turn this into a skill.” Whatever you had to explain repeatedly belongs in it.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 05</p><h3 style="margin-top: 8px; font-size: 17px">Build in feedback loops</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“Run validation script → fix errors → check again.” Self-checking makes results stable.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 06</p><h3 style="margin-top: 8px; font-size: 17px">One skill, one purpose</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Several focused skills rather than one all-rounder – Claude can combine several.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 07</p><h3 style="margin-top: 8px; font-size: 17px">Test cases for triggering</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">5 requests each that <i>should</i>trigger, and 5 that should <i>not</i> trigger. Sharpen the description until both are right.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 08</p><h3 style="margin-top: 8px; font-size: 17px">Test with a fresh instance</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">One session writes the skill, a new one uses it. Only then do you see what's missing without your prior knowledge.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 09</p><h3 style="margin-top: 8px; font-size: 17px">Consistent terms</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">One word per concept. If you switch between “extraction”, “image” and “acquisition”, Claude has to guess along.</p></div>
+</div>
+
+<div class="card" style="margin-top: 32px; padding: 26px; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757">
+<span class="mono" style="font-size: 12px; letter-spacing: .14em; color: #E8A285">ANTI-PATTERNS</span>
+<div class="auto" style="margin-top: 16px; gap: 18px">
+<p style="font-size: 15px; line-height: 1.5">✕ Vague description like “Helps with documents”</p>
+<p style="font-size: 15px; line-height: 1.5">✕ EVERYTHING IN CAPITALS and MUST – comes across as over-steering</p>
+<p style="font-size: 15px; line-height: 1.5">✕ Time-dependent content (“from next month …”) in the skill</p>
+<p style="font-size: 15px; line-height: 1.5">✕ Ten options instead of one clear recommendation</p>
+</div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Skill authoring best practices</a> · <a rel="noopener" href="https://agentskills.io/specification">Agent Skills Specification</a> · <a rel="noopener" href="https://claude.com/docs/skills/how-to.md">Claude.ai: creating skills</a></p>
+</section>
+
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><a href="index.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; text-decoration: none; color: #1B1B19">← Part 1 · Foundations</a><a href="teil3.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Next: Part 3 · Tools &amp; Code</a></div>
+<div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<span style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px 6px 6px; box-shadow: 3px 3px 0 #1B1B19"><svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Swiss flag"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg><span class="mono" style="font-size: 12px; font-weight: 600; letter-spacing: .1em">MADE IN SWITZERLAND</span></span>
+<span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Sheet 2 of 6</span>
+<a href="#s4" class="mono" style="font-size: 12px">↑ Back to the start of this part</a>
+</div>
+<p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Information as of December 2026.</p>
+</footer>
+</div>
+</body>
+</html>
