@@ -119,7 +119,6 @@ SOURCES.md                alle Quellen (erzeugt aus site/de)
 CHANGELOG.md              Änderungshistorie
 CLAUDE.md                 Arbeitsanweisungen für Claude Code
 MAINTENANCE.md            Pflegeanleitung und Aktualitätsprüfung
-DEPLOY.md                 Checkliste für die Veröffentlichung
 CITATION.cff, LICENSE     Zitierangaben, Lizenztext
 ```
 
@@ -131,7 +130,6 @@ Das ClaudeBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam 
 - [MAINTENANCE.md](MAINTENANCE.md) – Pflegeanleitung mit monatlichem Prompt zur Aktualitätsprüfung, Checkliste zeitkritischer Angaben und Ablauf für Korrekturmeldungen.
 - Nach Inhaltsänderungen: `python3 scripts/check_site.py --sync-de-ch`, `python3 scripts/site_meta.py`, dann `python3 scripts/check_site.py` (Struktur, Links, Quellen, Footer, Sicherheitsregeln).
 - Ein [wöchentlicher Workflow](.github/workflows/maintenance.yml) prüft die Seite und alle externen Links und meldet Probleme im Issue „Wöchentlicher Wartungsbericht“.
-- Veröffentlichung: [DEPLOY.md](DEPLOY.md).
 
 ## Autor
 

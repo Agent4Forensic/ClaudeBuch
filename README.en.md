@@ -119,7 +119,6 @@ SOURCES.md                all sources (generated from site/de)
 CHANGELOG.md              change history
 CLAUDE.md                 working instructions for Claude Code
 MAINTENANCE.md            maintenance guide and freshness review
-DEPLOY.md                 publishing checklist
 CITATION.cff, LICENSE     citation metadata, licence text
 ```
 
@@ -131,7 +130,6 @@ ClaudeBuch is designed to be kept up to date by people and Claude Code together:
 - [MAINTENANCE.md](MAINTENANCE.md) – maintenance guide with a monthly freshness-review prompt, a checklist of time-sensitive statements and the correction workflow.
 - After content changes: `python3 scripts/check_site.py --sync-de-ch`, `python3 scripts/site_meta.py`, then `python3 scripts/check_site.py` (structure, links, sources, footer, security rules).
 - A [weekly workflow](.github/workflows/maintenance.yml) checks the site and all external links and reports problems in the issue "Wöchentlicher Wartungsbericht".
-- Publishing: [DEPLOY.md](DEPLOY.md).
 
 ## Author
 

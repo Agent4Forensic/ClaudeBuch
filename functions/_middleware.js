@@ -1,5 +1,5 @@
-// ClaudeBuch – Zugriff nur aus freigegebenen Ländern (Cloudflare Pages Functions, Root-Middleware).
-// Läuft vor jeder Anfrage, auch für statische Dateien. Land laut Cloudflare: request.cf.country (zwei Buchstaben).
+// ClaudeBuch – Zugriff nur aus freigegebenen Ländern (Root-Middleware).
+// Läuft vor jeder Anfrage, auch für statische Dateien. Land: request.cf.country (zwei Buchstaben).
 // Hinweis: Geo-Sperren lassen sich per VPN umgehen; sie sind eine Zugangshürde, kein Schutz vertraulicher Daten.
 
 // Freigegeben: EU-27, Schweiz, USA, Kanada. Änderungen nur hier vornehmen.

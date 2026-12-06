@@ -37,6 +37,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - README ohne Hosting-Details (Cloudflare) und ohne Online-Link; Projektstruktur aktualisiert (7 Seiten je Sprache, neue Dateien).
 - Repository-Name überall auf `Agent4Forensic/ClaudeBuch` aktualisiert (Links, `CITATION.cff`, `site_meta.py`, `npx skills add`, 404-Seite); die Ausnahme in `CLAUDE.md` gilt nur noch für den Skill-Namen.
 - `.gitignore` ergänzt: `__pycache__`, `.env`, Schlüsseldateien, lokale Einstellungen.
+- Hosting-Anbieter wird nur noch auf der Seite „Rechtliches & Datenschutz“ genannt (Datenschutzhinweis). `DEPLOY.md` entfernt; README, `CLAUDE.md`, `MAINTENANCE.md`, `SECURITY.md`, Workflows, Code-Kommentare, `_headers` und `robots.txt` ohne Hosting-Angaben. Neue Regel in `CLAUDE.md`.
 
 ### Behoben
 - Eingecheckte Python-Cache-Datei (`scripts/__pycache__/…pyc`) entfernt; sie enthielt einen lokalen Dateipfad.

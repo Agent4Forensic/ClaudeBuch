@@ -1,4 +1,4 @@
-# ClaudeBuch – HTTP-Header für Cloudflare Pages. Erzeugt von scripts/site_meta.py, nicht von Hand ändern.
+# ClaudeBuch – HTTP-Header. Erzeugt von scripts/site_meta.py, nicht von Hand ändern.
 # Die Datei selbst wird nicht ausgeliefert. Seiten tragen zusätzlich eine CSP als Meta-Tag;
 # frame-ancestors und HSTS wirken nur als HTTP-Header.
 /*
