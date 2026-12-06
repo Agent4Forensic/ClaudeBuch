@@ -1,5 +1,5 @@
 @echo off
-REM Startet das ClaudBuch lokal: http://127.0.0.1:8080
+REM Startet das ClaudeBuch lokal: http://127.0.0.1:8080
 REM Nutzt Python, falls vorhanden, sonst den PowerShell-Server (serve.ps1, ohne Installation).
 setlocal
 set PORT=%1
@@ -8,7 +8,7 @@ set DIR=%~dp0..\site
 
 where python >nul 2>nul
 if %ERRORLEVEL%==0 (
-  echo ClaudBuch laeuft auf http://127.0.0.1:%PORT%  ^(Beenden: Strg+C^)
+  echo ClaudeBuch laeuft auf http://127.0.0.1:%PORT%  ^(Beenden: Strg+C^)
   start "" "http://127.0.0.1:%PORT%"
   python -m http.server %PORT% --bind 127.0.0.1 --directory "%DIR%"
   goto :eof

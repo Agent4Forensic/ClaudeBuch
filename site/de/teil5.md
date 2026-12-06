@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/de/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/de/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Blatt 5 von 6
 
@@ -8,7 +8,7 @@ TEIL 5
 
 Sparsam und sicher im Alltag – plus Spickzettel und eine einfache Schritt-für-Schritt-Anleitung zum Mitnehmen.
 
-[11 Effizienz](https://claudbuch.pages.dev/de/teil5#s11)[12 Sicherheit](https://claudbuch.pages.dev/de/teil5#s12)[13 Spickzettel](https://claudbuch.pages.dev/de/teil5#s13)[14 Anleitung](https://claudbuch.pages.dev/de/teil5#s14)
+[11 Effizienz](https://claudebuch.pages.dev/de/teil5#s11)[12 Sicherheit](https://claudebuch.pages.dev/de/teil5#s12)[13 Spickzettel](https://claudebuch.pages.dev/de/teil5#s13)[14 Anleitung](https://claudebuch.pages.dev/de/teil5#s14)
 
 11 — Effizienz & Tokens
 
@@ -851,8 +851,8 @@ Fang erst an, wenn ich zustimme.
 
 Dasselbe Prinzip gibt es als fertigen Skill: grill-me (Kapitel 16).
 
-[← Teil 4 · Automatisieren & Qualität](https://claudbuch.pages.dev/de/teil4)[Weiter: Teil 6 · Cutting Edge](https://claudbuch.pages.dev/de/teil6)
+[← Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)[Weiter: Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de/teil6)
 
-MADE IN SWITZERLAND ClaudBuch · Blatt 5 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 5 von 6 [Rechtliches & Datenschutz](https://claudebuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil5#s11)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/en/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/en/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Sheet 4 of 6
 
@@ -8,7 +8,7 @@ PART 4
 
 Distribute tasks across multiple agents, build repeatable workflows and secure quality with rubrics and self-improvement.
 
-[09 Orchestration](https://claudbuch.pages.dev/en/teil4#s9)[10 Quality](https://claudbuch.pages.dev/en/teil4#s10)
+[09 Orchestration](https://claudebuch.pages.dev/en/teil4#s9)[10 Quality](https://claudebuch.pages.dev/en/teil4#s10)
 
 09 — Orchestration & workflows
 
@@ -366,8 +366,8 @@ Self-improvement needs a fixed eval set, a round limit and human approval. Witho
 
 Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/engineering/harness-design-long-running-apps)
 
-[← Part 3 · Tools & Code](https://claudbuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudbuch.pages.dev/en/teil5)
+[← Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)
 
-MADE IN SWITZERLAND ClaudBuch · Sheet 4 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 4 of 6 [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil4#s9)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

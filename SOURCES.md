@@ -1,6 +1,6 @@
 # Quellen
 
-Alle externen Quellen des ClaudBuch, automatisch aus der deutschen Fassung zusammengestellt. Abrufdatum aller Quellen: Dezember 2026.
+Alle externen Quellen des ClaudeBuch, automatisch aus der deutschen Fassung zusammengestellt. Abrufdatum aller Quellen: Dezember 2026.
 
 Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzeichnisse und ändern sich laufend.
 

@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/de-ch/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/de-ch/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Blatt 3 von 6
 
@@ -8,7 +8,7 @@ TEIL 3
 
 Wie Claude mit Software spricht, wann Code das bessere Werkzeug ist, welches Modell passt – und wie eine eigene, offline laufende KI entsteht.
 
-[07 Anbindung](https://claudbuch.pages.dev/de-ch/teil3#s7)[08 Code · Agent · Modell](https://claudbuch.pages.dev/de-ch/teil3#s8)
+[07 Anbindung](https://claudebuch.pages.dev/de-ch/teil3#s7)[08 Code · Agent · Modell](https://claudebuch.pages.dev/de-ch/teil3#s8)
 
 07 — Anbindung: MCP & Software
 
@@ -354,8 +354,8 @@ Warnsignal: Wenn du das Eval-Set nicht definieren kannst, ist das Problem noch n
 
 Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
 
-[← Teil 2 · Planen & Wissen](https://claudbuch.pages.dev/de-ch/teil2)[Weiter: Teil 4 · Automatisieren & Qualität](https://claudbuch.pages.dev/de-ch/teil4)
+[← Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de-ch/teil2)[Weiter: Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de-ch/teil4)
 
-MADE IN SWITZERLAND ClaudBuch · Blatt 3 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de-ch/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de-ch/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 3 von 6 [Rechtliches & Datenschutz](https://claudebuch.pages.dev/de-ch/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de-ch/teil3#s7)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/en/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/en/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Sheet 6 of 6
 
@@ -8,7 +8,7 @@ PART 6
 
 The current state of the art, the most-used skills in detail, your own skill builder – and the primary sources for further reading.
 
-[15 Cutting Edge](https://claudbuch.pages.dev/en/teil6#s15)[16 Skills dissected](https://claudbuch.pages.dev/en/teil6#s16)[17 Skill Builder](https://claudbuch.pages.dev/en/teil6#s17)[18 Sources](https://claudbuch.pages.dev/en/teil6#s18)
+[15 Cutting Edge](https://claudebuch.pages.dev/en/teil6#s15)[16 Skills dissected](https://claudebuch.pages.dev/en/teil6#s16)[17 Skill Builder](https://claudebuch.pages.dev/en/teil6#s17)[18 Sources](https://claudebuch.pages.dev/en/teil6#s18)
 
 15 — Cutting Edge
 
@@ -560,7 +560,7 @@ Usually next: [other-skill]
 evals/: 5 requests that should trigger, 5 that should not.
 ```
 
-Chapter 17 — The ClaudBuch Skill Builder
+Chapter 17 — The ClaudeBuch Skill Builder
 
 ## Your skill, built in an interview: the Skill Builder
 
@@ -608,7 +608,7 @@ The skill detects your language and uses it for the interview and the generated 
 
 Download
 
-[Download claudbuch-skill-builder.zip](https://claudbuch.pages.dev/downloads/claudbuch-skill-builder.zip) [View source folder on GitHub →](https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder)
+[Download claudbuch-skill-builder.zip](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [View source folder on GitHub →](https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder)
 
 ZIP with the folder claudbuch-skill-builder/ as the top level – the way claude.ai expects it for upload. Read SKILL.md and the two Python scripts before installing; both use only the standard library and don't modify the folder they check.
 
@@ -792,8 +792,8 @@ Products change quickly. Check details in the current documentation before using
 
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 
-[← Part 5 · Operations & Practice](https://claudbuch.pages.dev/en/teil5)[Back to the start](https://claudbuch.pages.dev/en/)
+[← Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)[Back to the start](https://claudebuch.pages.dev/en/)
 
-MADE IN SWITZERLAND ClaudBuch · Sheet 6 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil6#s15)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 6 of 6 [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil6#s15)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

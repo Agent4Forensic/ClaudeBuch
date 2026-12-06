@@ -1,6 +1,6 @@
 # Skill template ("Bestseller-Bauplan")
 
-Template for the generated skill, following the eight patterns M1–M8 from ClaudBuch chapter 16. Translate headings and text into the user's language. Delete sections that are not needed; do not leave placeholders in the delivered skill.
+Template for the generated skill, following the eight patterns M1–M8 from ClaudeBuch chapter 16. Translate headings and text into the user's language. Delete sections that are not needed; do not leave placeholders in the delivered skill.
 
 ## Folder layout
 

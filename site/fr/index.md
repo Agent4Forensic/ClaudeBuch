@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/fr/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/fr/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Feuille 00 · Vue d'ensemble · Rév. 12/2026
 
@@ -6,7 +6,7 @@ Feuille 00 · Vue d'ensemble · Rév. 12/2026
 
 Six parties, dix-huit chapitres : comment Claude pense, comment communiquer avec précision, comment écrire des skills qui se déclenchent de façon fiable et comment répartir des tâches entre plusieurs agents – avec des principes, des diagrammes et des modèles à copier.
 
-[Commencer](https://claudbuch.pages.dev/fr/#s1)
+[Commencer](https://claudebuch.pages.dev/fr/#s1)
 
 RÈGLE DE BASE
 
@@ -290,8 +290,8 @@ Claude est conçu pour répondre de façon directe et honnête, nommer l'incerti
 
 Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
 
-[Suite : Partie 2 · Planifier & savoir](https://claudbuch.pages.dev/fr/teil2)
+[Suite : Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)
 
-MADE IN SWITZERLAND ClaudBuch · Feuille 1 sur 6 [Juridique & confidentialité](https://claudbuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudbuch.pages.dev/fr/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 1 sur 6 [Juridique & confidentialité](https://claudebuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/#s1)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

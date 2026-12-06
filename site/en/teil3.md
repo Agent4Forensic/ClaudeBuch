@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/en/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/en/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Sheet 3 of 6
 
@@ -8,7 +8,7 @@ PART 3
 
 How Claude talks to software, when code is the better tool, which model fits – and how your own offline AI comes about.
 
-[07 Integration](https://claudbuch.pages.dev/en/teil3#s7)[08 Code · agent · model](https://claudbuch.pages.dev/en/teil3#s8)
+[07 Integration](https://claudebuch.pages.dev/en/teil3#s7)[08 Code · agent · model](https://claudebuch.pages.dev/en/teil3#s8)
 
 07 — Integration: MCP & software
 
@@ -354,8 +354,8 @@ Warning sign: If you can't define the eval set, the problem isn't ready for your
 
 Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
 
-[← Part 2 · Planning & Knowledge](https://claudbuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudbuch.pages.dev/en/teil4)
+[← Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)
 
-MADE IN SWITZERLAND ClaudBuch · Sheet 3 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 3 of 6 [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil3#s7)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

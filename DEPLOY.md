@@ -1,4 +1,4 @@
-# Deploy-Checkliste: ClaudBuch auf Cloudflare Pages
+# Deploy-Checkliste: ClaudeBuch auf Cloudflare Pages
 
 Stack: statische Website aus `site/`, Cloudflare Pages mit Git-Integration (Auto-Deploy bei Push auf `main`), Pages Function `functions/_middleware.js` (Ländersperre: EU-27, CH, US, CA), Sicherheitsheader über `site/_headers`. Keine Datenbank, keine Feature-Flags, keine Secrets.
 
@@ -7,9 +7,9 @@ Stack: statische Website aus `site/`, Cloudflare Pages mit Git-Integration (Auto
 - [ ] **Impressum geklärt** (blockierend, solange der Autor in Deutschland wohnt; siehe Abschnitt „Rechtliches“ unten)
 - [ ] Cloudflare-Konto angelegt (Free-Plan), Zwei-Faktor-Anmeldung aktiv
 - [ ] Workers & Pages → Create → Pages → **Import an existing Git repository**
-- [ ] GitHub-App von Cloudflare nur für das Repository `ClaudBuch` freigeben („Only select repositories“)
-- [ ] Projektname `claudbuch`; Produktionszweig `main`; Framework preset **None**; Build command **leer**; Build output directory **`site`**; Root directory **leer**
-- [ ] Zugewiesene Adresse notieren. Weicht sie von `https://claudbuch.pages.dev` ab: `BASE` in `scripts/site_meta.py` ändern, `python3 scripts/site_meta.py`, committen
+- [ ] GitHub-App von Cloudflare nur für das Repository `ClaudeBuch` freigeben („Only select repositories“)
+- [ ] Projektname `claudebuch`; Produktionszweig `main`; Framework preset **None**; Build command **leer**; Build output directory **`site`**; Root directory **leer**
+- [ ] Zugewiesene Adresse notieren. Weicht sie von `https://claudebuch.pages.dev` ab: `BASE` in `scripts/site_meta.py` ändern, `python3 scripts/site_meta.py`, committen
 - [ ] Settings → Build → Branch control: Vorschau-Deployments nach Wunsch einschränken
 - [ ] Settings → Functions: Verhalten bei erreichtem Tageskontingent auf **Fail closed** stellen, falls die Ländersperre nie umgangen werden darf (sonst liefert Cloudflare bei Überschreitung ohne Sperre aus)
 

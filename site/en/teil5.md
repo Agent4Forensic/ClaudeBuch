@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/en/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/en/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Sheet 5 of 6
 
@@ -8,7 +8,7 @@ PART 5
 
 Economical and secure in everyday use – plus a cheat sheet and a simple step-by-step guide to take away.
 
-[11 Efficiency](https://claudbuch.pages.dev/en/teil5#s11)[12 Security](https://claudbuch.pages.dev/en/teil5#s12)[13 Cheat sheet](https://claudbuch.pages.dev/en/teil5#s13)[14 Guide](https://claudbuch.pages.dev/en/teil5#s14)
+[11 Efficiency](https://claudebuch.pages.dev/en/teil5#s11)[12 Security](https://claudebuch.pages.dev/en/teil5#s12)[13 Cheat sheet](https://claudebuch.pages.dev/en/teil5#s13)[14 Guide](https://claudebuch.pages.dev/en/teil5#s14)
 
 11 — Efficiency & tokens
 
@@ -851,8 +851,8 @@ Only start once I agree.
 
 The same principle is available as a ready-made skill: grill-me (Chapter 16).
 
-[← Part 4 · Automation & Quality](https://claudbuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudbuch.pages.dev/en/teil6)
+[← Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)
 
-MADE IN SWITZERLAND ClaudBuch · Sheet 5 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 5 of 6 [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil5#s11)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

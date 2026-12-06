@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/fr/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/fr/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Feuille 3 sur 6
 
@@ -8,7 +8,7 @@ PARTIE 3
 
 Comment Claude dialogue avec les logiciels, quand le code est le meilleur outil, quel modèle convient – et comment naît ta propre IA hors ligne.
 
-[07 Intégration](https://claudbuch.pages.dev/fr/teil3#s7)[08 Code · agent · modèle](https://claudbuch.pages.dev/fr/teil3#s8)
+[07 Intégration](https://claudebuch.pages.dev/fr/teil3#s7)[08 Code · agent · modèle](https://claudebuch.pages.dev/fr/teil3#s8)
 
 07 — Intégration : MCP & logiciels
 
@@ -354,8 +354,8 @@ Signal d'alarme : Si tu ne peux pas définir le jeu d'évaluation, le problème 
 
 Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
 
-[← Partie 2 · Planifier & savoir](https://claudbuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudbuch.pages.dev/fr/teil4)
+[← Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)
 
-MADE IN SWITZERLAND ClaudBuch · Feuille 3 sur 6 [Juridique & confidentialité](https://claudbuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudbuch.pages.dev/fr/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 3 sur 6 [Juridique & confidentialité](https://claudebuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil3#s7)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

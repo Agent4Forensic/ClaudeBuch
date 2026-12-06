@@ -1,8 +1,8 @@
-# CLAUDE.md – Arbeitsanweisungen für das ClaudBuch
+# CLAUDE.md – Arbeitsanweisungen für das ClaudeBuch
 
 ## Zweck
 
-Das **ClaudBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität, Sicherheit). Statisches HTML ohne Build-Schritt, veröffentlicht über GitHub Pages aus `site/`. Oberstes Ziel: **korrekt, belegt, datiert**. Lieber eine Aussage streichen als eine unbelegte stehen lassen.
+Das **ClaudeBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität, Sicherheit). Statisches HTML ohne Build-Schritt, veröffentlicht über GitHub Pages aus `site/`. Oberstes Ziel: **korrekt, belegt, datiert**. Lieber eine Aussage streichen als eine unbelegte stehen lassen.
 
 ## Struktur
 
@@ -30,7 +30,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 ## Inhaltsregeln (verbindlich)
 
 - Kein Paragraphenzeichen (U+00A7) irgendwo – weder in `site/` noch in Markdown-Dateien. Stattdessen „Abschnitt“ bzw. „Kapitel“ schreiben.
-- Markenname immer **ClaudBuch** (nicht „Claude-Buch“, „Claudbuch“).
+- Markenname immer **ClaudeBuch** (nicht „ClaudBuch“, „Claude-Buch“, „Claudebuch“). Ausnahmen: Repository-URL `Agent4Forensic/ClaudBuch` (bis zur Umbenennung auf GitHub) und der Skill-Name `claudbuch-skill-builder` (Skill-Namen dürfen „claude“ nicht enthalten). `check_site.py` prüft das (Prüfung j).
 - Jede überprüfbare Aussage hat einen Primärquellen-Link in einer Zeile `Quellen:` (en: `Sources:`, fr: `Sources :`) am Ende des Kapitels.
 - Wörtliche Zitate in „…“ mit Quelle; nie Zitate erfinden oder umformulieren und als Zitat ausgeben.
 - Zahlen (Installationen, Limits, Versionen) immer mit Datum bzw. Stand und Quelle.

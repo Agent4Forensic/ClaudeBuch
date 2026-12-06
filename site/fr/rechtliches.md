@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/fr/rechtliches · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/fr/rechtliches · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Annexe
 
@@ -12,7 +12,7 @@ Ce qu'il faut savoir sur la responsabilité, la protection des données, l'usage
 
 ### Un projet d'apprentissage gratuit
 
-Le ClaudBuch est un projet d'apprentissage gratuit, privé et non commercial. Son contenu est soigneusement recherché et appuyé sur des sources primaires, mais il peut contenir des erreurs ou devenir obsolète ; la date des informations figure en pied de chaque page. Il ne remplace pas un conseil professionnel, de sécurité ou juridique.
+Le ClaudeBuch est un projet d'apprentissage gratuit, privé et non commercial. Son contenu est soigneusement recherché et appuyé sur des sources primaires, mais il peut contenir des erreurs ou devenir obsolète ; la date des informations figure en pied de chaque page. Il ne remplace pas un conseil professionnel, de sécurité ou juridique.
 
 ### Commandes, scripts et configurations
 
@@ -46,14 +46,14 @@ Les textes de ce manuel ont été rédigés avec l'aide de Claude (Anthropic). I
 
 ### Licence
 
-Les textes, graphiques et la mise en page sont sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) : partage de copies non modifiées avec attribution à des fins non commerciales autorisé ; adaptations et usage commercial uniquement avec accord. Les polices Space Grotesk, Inter et JetBrains Mono sont sous SIL Open Font License 1.1 (textes de licence dans le dossier [fonts](https://claudbuch.pages.dev/fonts/OFL-inter.txt)).
+Les textes, graphiques et la mise en page sont sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) : partage de copies non modifiées avec attribution à des fins non commerciales autorisé ; adaptations et usage commercial uniquement avec accord. Les polices Space Grotesk, Inter et JetBrains Mono sont sous SIL Open Font License 1.1 (textes de licence dans le dossier [fonts](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
 
 ### Marques
 
-Claude est une marque d'Anthropic. Le ClaudBuch n'est ni créé, ni vérifié, ni approuvé par Anthropic et n'utilise aucun logo d'Anthropic ([directives de marque d'Anthropic](https://www.anthropic.com/legal/trademark-guidelines)).
+Claude est une marque d'Anthropic. Le ClaudeBuch n'est ni créé, ni vérifié, ni approuvé par Anthropic et n'utilise aucun logo d'Anthropic ([directives de marque d'Anthropic](https://www.anthropic.com/legal/trademark-guidelines)).
 
-[← Partie 6 · Cutting edge](https://claudbuch.pages.dev/fr/teil6)[Retour au début](https://claudbuch.pages.dev/fr/)
+[← Partie 6 · Cutting edge](https://claudebuch.pages.dev/fr/teil6)[Retour au début](https://claudebuch.pages.dev/fr/)
 
-MADE IN SWITZERLAND ClaudBuch · Annexe [Juridique & confidentialité](https://claudbuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Haut de cette page](https://claudbuch.pages.dev/fr/rechtliches#rechtliches)
+MADE IN SWITZERLAND ClaudeBuch · Annexe [Juridique & confidentialité](https://claudebuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Haut de cette page](https://claudebuch.pages.dev/fr/rechtliches#rechtliches)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

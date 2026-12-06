@@ -1,6 +1,6 @@
 # Änderungen
 
-Alle nennenswerten Änderungen am ClaudBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
+Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ## [1.1.0] – 2026-12-06
 
@@ -8,7 +8,7 @@ Alle nennenswerten Änderungen am ClaudBuch. Format angelehnt an [Keep a Changel
 - Projektstart: was du Claude zu Beginn sagst, was du anlegst und wie du strukturierst (Kapitel 05).
 - Manipulationstechniken und Verteidigung in Schichten (Kapitel 12).
 - Best-Result-Playbook für Claude, Claude Code und Skills (Kapitel 13).
-- Kapitel 17 „Der ClaudBuch Skill-Builder“ mit installierbarem Skill unter `skills/claudbuch-skill-builder/` und ZIP-Download; Quellen jetzt Kapitel 18.
+- Kapitel 17 „Der ClaudeBuch Skill-Builder“ mit installierbarem Skill unter `skills/claudbuch-skill-builder/` und ZIP-Download; Quellen jetzt Kapitel 18.
 - Pflege: `CLAUDE.md`, `MAINTENANCE.md`, `scripts/check_site.py` und wöchentlicher Wartungs-Workflow.
 - Kapitel 15: „Neu seit Herbst 2026“ mit Handoff (Sitzungsübergabe, Übergabedokument, Cross-Session-Messaging, Refusal Fallback), Workflows, Parallelarbeit, Skills über MCP, Agenten-Gedächtnis und API-Neuerungen.
 - Release-Workflow (Tag `v*` oder manuell über Actions) und `CITATION.cff`.
@@ -21,6 +21,8 @@ Alle nennenswerten Änderungen am ClaudBuch. Format angelehnt an [Keep a Changel
 - Lizenz: Creative Commons BY-NC-ND 4.0 (`LICENSE`, offizieller Volltext; auch im Skill-ZIP, in `CITATION.cff` und im Skill-Frontmatter).
 
 ### Geändert
+- Name korrigiert: **ClaudeBuch** (statt ClaudBuch) auf allen Seiten, in Metadaten, Vorschaubild, Dokumentation und Skill-Texten; neue Prüfung (j) in `check_site.py`. Repository-URL und Skill-Name `claudbuch-skill-builder` bleiben unverändert.
+- README: Schritt-für-Schritt-Anleitung zum lokalen Ansehen (Herunterladen, Starten, Beenden, anderer Port, ohne Server).
 - Schweizer Flagge im Kopf und Badge „Made in Switzerland“ im Footer auf allen Seiten, einschließlich der Seite „Rechtliches“ (Entscheidung des Autors).
 - Ergebnisse einer unabhängigen Faktenprüfung (207 Aussagen) und einer Dubletten-Prüfung umgesetzt: Widersprüche aufgelöst, Wiederholungen durch Verweise ersetzt, veraltete Angaben (u. a. Skill-Synchronisierung, Auto-Modus) korrigiert.
 - Tabellenzeilen nicht mehr farbig hervorgehoben, Kapitelverweise in Grau.

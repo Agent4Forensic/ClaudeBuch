@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "Wenn du das ClaudBuch zitierst, verwende bitte diese Angaben."
-title: "ClaudBuch – Lernhandbuch für die Arbeit mit Claude"
+message: "Wenn du das ClaudeBuch zitierst, verwende bitte diese Angaben."
+title: "ClaudeBuch – Lernhandbuch für die Arbeit mit Claude"
 type: software
 authors:
   - name: "Jan (Agent4Forensic)"

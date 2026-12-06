@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erzeugt Metadaten und maschinenlesbare Fassungen des ClaudBuch (nur Standardbibliothek).
+"""Erzeugt Metadaten und maschinenlesbare Fassungen des ClaudeBuch (nur Standardbibliothek).
 
 Idempotent; kann beliebig oft laufen. Schritte:
   1. Jede Sprachseite (site/{de,de-ch,en,fr}/*.html):
@@ -32,7 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 
 # Öffentliche Adresse (Cloudflare Pages). Bei anderem Projektnamen oder eigener Domain nur BASE ändern.
-BASE = "https://claudbuch.pages.dev"
+BASE = "https://claudebuch.pages.dev"
 # Cloudflare Pages leitet /seite.html auf /seite und /ordner/index.html auf /ordner/ um;
 # kanonische URLs deshalb ohne Endung (bei GitHub Pages: False).
 PRETTY_URLS = True
@@ -55,8 +55,8 @@ TXT = {
         "repo": "Quellcode auf GitHub",
         "legal": "Rechtliches & Datenschutz",
         "site_desc": "Unabhängiges Lernhandbuch für die Arbeit mit Claude, Claude Code und Skills – mit Primärquellen.",
-        "book": "ClaudBuch – Lernhandbuch für die Arbeit mit Claude",
-        "og_alt": "ClaudBuch – isometrischer Stapel aus drei Ebenen im Stil Industrial Sketch",
+        "book": "ClaudeBuch – Lernhandbuch für die Arbeit mit Claude",
+        "og_alt": "ClaudeBuch – isometrischer Stapel aus drei Ebenen im Stil Industrial Sketch",
         "desc": {
             "index": "Teil 1: Was in Claude passiert, wo du mit Claude arbeitest und wie du so mit Claude sprichst, dass es präzise antwortet – Grundlagen mit Primärquellen.",
             "teil2": "Teil 2: Ziel und Lösungsweg getrennt vorgeben, Rollenmodelle und Projektstart, Wissen an der richtigen Stelle ablegen und Skills schreiben, die Claude bei Bedarf lädt.",
@@ -64,7 +64,7 @@ TXT = {
             "teil4": "Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.",
             "teil5": "Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln und eine Schritt-für-Schritt-Anleitung.",
             "teil6": "Teil 6: Was die besten Projekte und meistgenutzten Skills anders machen, aktuelle Neuerungen, der installierbare Skill-Builder und alle Primärquellen zum Vertiefen.",
-            "rechtliches": "Rechtliche Hinweise zum ClaudBuch: Haftung, Datenschutz ohne Cookies und Tracking, Hosting bei Cloudflare, Einsatz von KI, Lizenz CC BY-NC-ND 4.0 und Marken.",
+            "rechtliches": "Rechtliche Hinweise zum ClaudeBuch: Haftung, Datenschutz ohne Cookies und Tracking, Hosting bei Cloudflare, Einsatz von KI, Lizenz CC BY-NC-ND 4.0 und Marken.",
         },
     },
     "en": {
@@ -72,8 +72,8 @@ TXT = {
         "repo": "Source code on GitHub",
         "legal": "Legal & privacy",
         "site_desc": "Independent handbook for working with Claude, Claude Code and Agent Skills – backed by primary sources.",
-        "book": "ClaudBuch – a handbook for working with Claude",
-        "og_alt": "ClaudBuch – isometric stack of three layers in Industrial Sketch style",
+        "book": "ClaudeBuch – a handbook for working with Claude",
+        "og_alt": "ClaudeBuch – isometric stack of three layers in Industrial Sketch style",
         "desc": {
             "index": "Part 1: What happens inside Claude, where you work with Claude and how to talk to Claude so it answers precisely – foundations backed by primary sources.",
             "teil2": "Part 2: Specify goal and approach separately, role models and project kickoff, store knowledge in the right place and write skills that Claude loads on demand.",
@@ -81,7 +81,7 @@ TXT = {
             "teil4": "Part 4: Distribute tasks with multi-agent and orchestration patterns, secure results through reviews and keep improving answers and workflows.",
             "teil5": "Part 5: Efficient design per token, working securely locally, in containers, VMs or air-gapped, defending against manipulation, sixteen rules and a step-by-step guide.",
             "teil6": "Part 6: What the best projects and most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.",
-            "rechtliches": "Legal notes on ClaudBuch: liability, privacy without cookies or tracking, hosting on Cloudflare, use of AI, CC BY-NC-ND 4.0 licence and trademarks.",
+            "rechtliches": "Legal notes on ClaudeBuch: liability, privacy without cookies or tracking, hosting on Cloudflare, use of AI, CC BY-NC-ND 4.0 licence and trademarks.",
         },
     },
     "fr": {
@@ -89,8 +89,8 @@ TXT = {
         "repo": "Code source sur GitHub",
         "legal": "Juridique & confidentialité",
         "site_desc": "Manuel indépendant pour travailler avec Claude, Claude Code et les Agent Skills – appuyé sur des sources primaires.",
-        "book": "ClaudBuch – manuel pour travailler avec Claude",
-        "og_alt": "ClaudBuch – pile isométrique de trois couches dans le style Industrial Sketch",
+        "book": "ClaudeBuch – manuel pour travailler avec Claude",
+        "og_alt": "ClaudeBuch – pile isométrique de trois couches dans le style Industrial Sketch",
         "desc": {
             "index": "Partie 1 : ce qui se passe dans Claude, où travailler avec Claude et comment lui parler pour obtenir des réponses précises – les bases, avec sources primaires.",
             "teil2": "Partie 2 : fixer séparément l'objectif et la méthode, modèles de rôles et démarrage de projet, ranger le savoir au bon endroit et écrire des skills chargés au besoin.",
@@ -98,7 +98,7 @@ TXT = {
             "teil4": "Partie 4 : répartir les tâches avec des modèles multi-agents et d'orchestration, garantir les résultats par des revues et améliorer réponses et workflows.",
             "teil5": "Partie 5 : design efficace par token, travailler en sécurité en local, en conteneur, en VM ou air-gapped, contrer la manipulation, seize règles et un guide pas à pas.",
             "teil6": "Partie 6 : ce que font différemment les meilleurs projets et les skills les plus utilisés, nouveautés, le Skill-Builder installable et toutes les sources primaires.",
-            "rechtliches": "Informations juridiques sur le ClaudBuch : responsabilité, protection des données sans cookies ni suivi, hébergement chez Cloudflare, usage de l'IA, licence CC BY-NC-ND 4.0 et marques.",
+            "rechtliches": "Informations juridiques sur le ClaudeBuch : responsabilité, protection des données sans cookies ni suivi, hébergement chez Cloudflare, usage de l'IA, licence CC BY-NC-ND 4.0 et marques.",
         },
     },
 }
@@ -161,7 +161,7 @@ def meta_block(lang: str, page: str, doc: str) -> str:
         "@graph": [
             {"@type": "Person", "@id": AUTHOR_URL + "#person", "name": "Jan", "alternateName": "Agent4Forensic",
              "url": AUTHOR_URL},
-            {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "ClaudBuch",
+            {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "ClaudeBuch",
              "description": t["site_desc"], "inLanguage": ["de", "de-CH", "en", "fr"],
              "publisher": {"@id": AUTHOR_URL + "#person"}},
             ({"@type": "WebPage", "@id": url(lang, page) + "#seite", "name": title, "description": desc,
@@ -203,7 +203,7 @@ def meta_block(lang: str, page: str, doc: str) -> str:
         f'<link rel="alternate" type="text/markdown" href="{page}.md" title="Markdown">',
         '<link rel="describedby" href="../llms.txt" type="text/markdown">',
         f'<meta property="og:type" content="{"article" if page in PAGES else "website"}">',
-        '<meta property="og:site_name" content="ClaudBuch">',
+        '<meta property="og:site_name" content="ClaudeBuch">',
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(desc)}">',
         f'<meta property="og:url" content="{url(lang, page)}">',
@@ -246,11 +246,11 @@ def transform_page(lang: str, page: str, doc: str) -> str:
 
     # Repo-Link und Link auf „Rechtliches“ im Footer
     if 'href="rechtliches.html" class="mono"' not in doc:
-        doc = re.sub(r'(<span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch[^<]*</span>)',
+        doc = re.sub(r'(<span class="mono" style="font-size: 12px; color: #55524A">ClaudeBuch[^<]*</span>)',
                      r'\1' + f'\n<a href="rechtliches.html" class="mono" style="font-size: 12px">{esc(t["legal"])}</a>',
                      doc, count=1)
     if f'href="{REPO}"' not in doc:
-        doc = re.sub(r'(<span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch[^<]*</span>)',
+        doc = re.sub(r'(<span class="mono" style="font-size: 12px; color: #55524A">ClaudeBuch[^<]*</span>)',
                      r'\1' + f'\n<a rel="noopener" href="{REPO}" class="mono" style="font-size: 12px">{esc(t["repo"])}</a>',
                      doc, count=1)
     return doc
@@ -395,7 +395,7 @@ def to_markdown(lang: str, page: str, doc: str) -> str:
 
 
 def llms_txt(md: dict) -> str:
-    lines = ["# ClaudBuch", "",
+    lines = ["# ClaudeBuch", "",
              "> Unabhängiges, mit Primärquellen belegtes Lernhandbuch für die Arbeit mit Claude, Claude Code "
              "und Agent Skills (Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität, Sicherheit). "
              "Vier Sprachfassungen: Deutsch, Deutsch (Schweiz), Englisch, Französisch. "
@@ -421,7 +421,7 @@ def llms_txt(md: dict) -> str:
 
 
 def llms_full(md: dict) -> str:
-    out = [f"# ClaudBuch – Volltext (Deutsch und Englisch)\n\nAutor: {AUTHOR} · Lizenz: CC BY-NC-ND 4.0 "
+    out = [f"# ClaudeBuch – Volltext (Deutsch und Englisch)\n\nAutor: {AUTHOR} · Lizenz: CC BY-NC-ND 4.0 "
            f"({LICENSE_URL}) · Stand: {DATE_MODIFIED} · {BASE}/\n"]
     for lang in ["de", "en"]:
         for page in PAGES:
@@ -451,7 +451,7 @@ def headers(root_doc: str, nf_doc: str) -> str:
            "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; "
            "form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
     return (
-        "# ClaudBuch – HTTP-Header für Cloudflare Pages. Erzeugt von scripts/site_meta.py, nicht von Hand ändern.\n"
+        "# ClaudeBuch – HTTP-Header für Cloudflare Pages. Erzeugt von scripts/site_meta.py, nicht von Hand ändern.\n"
         "# Die Datei selbst wird nicht ausgeliefert. Seiten tragen zusätzlich eine CSP als Meta-Tag;\n"
         "# frame-ancestors und HSTS wirken nur als HTTP-Header.\n"
         "/*\n"
@@ -470,7 +470,7 @@ def headers(root_doc: str, nf_doc: str) -> str:
 
 def robots() -> str:
     return (
-        "# ClaudBuch – Suchmaschinen und KI-Assistenten (Suche, Nutzeranfragen, Training) sind willkommen.\n"
+        "# ClaudeBuch – Suchmaschinen und KI-Assistenten (Suche, Nutzeranfragen, Training) sind willkommen.\n"
         "# robots.txt wirkt nur im Wurzelverzeichnis des Hosts (RFC 9309), hier also unter Cloudflare Pages.\n"
         "User-agent: *\nAllow: /\n\n"
         f"Sitemap: {BASE}/sitemap.xml\n"

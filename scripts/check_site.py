@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Konsistenzprüfung für das ClaudBuch (nur Python-Standardbibliothek).
+"""Konsistenzprüfung für das ClaudeBuch (nur Python-Standardbibliothek).
 
 Prüft:
   (a) kein Paragraphenzeichen in site/
@@ -10,6 +10,7 @@ Prüft:
       (Warnung, wenn die Zahl der Quellenzeilen zwischen den Sprachen abweicht)
   (f) de-ch enthält kein "ß" (Warnung, wenn de-ch nicht der aus de erzeugten Fassung entspricht)
   (g) SOURCES.md enthält jeden externen https-Link aus site/de
+  (j) Markenname: kein „ClaudBuch“ außerhalb von URL-Pfaden (Repository, /ClaudBuch/)
   (i) Metadaten, Markdown-Fassungen, llms.txt, Sitemap aktuell (scripts/site_meta.py --check)
   (h) keine extern geladenen Ressourcen (src=, url(), @import, <link rel=stylesheet|icon|…> mit http/https) –
       Datenschutz: z. B. keine Google Fonts; nur <a>-Links dürfen nach außen zeigen
@@ -49,7 +50,7 @@ SOURCE_LINE_RE = re.compile(
 
 SOURCES_HEADER = (
     "# Quellen\n\n"
-    "Alle externen Quellen des ClaudBuch, automatisch aus der deutschen Fassung "
+    "Alle externen Quellen des ClaudeBuch, automatisch aus der deutschen Fassung "
     "zusammengestellt. Abrufdatum aller Quellen: Dezember 2026.\n\n"
     "Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten "
     "Verzeichnisse und ändern sich laufend.\n"
@@ -186,7 +187,7 @@ def collect_sources() -> list[tuple[str, list[tuple[str, str]]]]:
     for name in order:
         p = parse(os.path.join(folder, name))
         heading = p.title.strip()
-        heading = re.sub(r"^ClaudBuch\s*[–-]\s*", "", heading).replace(": ", " · ", 1)
+        heading = re.sub(r"^ClaudeBuch\s*[–-]\s*", "", heading).replace(": ", " · ", 1)
         items = []
         for url, text in p.links:
             if is_self_link(url) or url in seen:
@@ -211,7 +212,7 @@ def write_sources(groups) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Konsistenzprüfung für das ClaudBuch")
+    ap = argparse.ArgumentParser(description="Konsistenzprüfung für das ClaudeBuch")
     ap.add_argument("--fix-sources", action="store_true", help="SOURCES.md aus site/de neu erzeugen")
     ap.add_argument("--sync-de-ch", action="store_true",
                     help="site/de-ch/*.html aus site/de neu erzeugen (ß -> ss, lang, Sprachumschalter)")
@@ -384,8 +385,19 @@ def main() -> int:
                        capture_output=True, text=True)
     check("i: Metadaten aktuell", [] if r.returncode == 0 else [l for l in r.stdout.splitlines() if l.startswith("nicht aktuell")] or [r.stdout.strip() or r.stderr.strip()])
 
+    # (j) Markenname
+    errs = []
+    old_brand = re.compile(r"(?<![/\w])Claud" + r"Buch(?![\w])")
+    for dirpath, _, files in os.walk(SITE):
+        for f in files:
+            if os.path.splitext(f)[1].lower() in (".html", ".md", ".txt", ".xml"):
+                path = os.path.join(dirpath, f)
+                for m in old_brand.finditer(read(path)):
+                    errs.append(f"{rel(path)}: alter Markenname bei Zeichen {m.start()}")
+    check("j: Markenname ClaudeBuch", errs)
+
     # Bericht
-    print("ClaudBuch – Seitenprüfung")
+    print("ClaudeBuch – Seitenprüfung")
     print("=" * 40)
     for label in passed:
         print(f"OK      {label}")
