@@ -796,6 +796,6 @@ Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/ag
 
 [← Part 1 · Foundations](https://claudbuch.pages.dev/en/)[Next: Part 3 · Tools & Code](https://claudbuch.pages.dev/en/teil3)
 
-Independent · non-commercial · primary sources ClaudBuch · Sheet 2 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil2#s4)
+MADE IN SWITZERLAND ClaudBuch · Sheet 2 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil2#s4)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

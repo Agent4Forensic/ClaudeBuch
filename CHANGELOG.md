@@ -21,7 +21,7 @@ Alle nennenswerten Änderungen am ClaudBuch. Format angelehnt an [Keep a Changel
 - Lizenz: Creative Commons BY-NC-ND 4.0 (`LICENSE`, offizieller Volltext; auch im Skill-ZIP, in `CITATION.cff` und im Skill-Frontmatter).
 
 ### Geändert
-- „Made in Switzerland“-Badge und Schweizer Flagge entfernt (Herkunftsangabe derzeit nicht zutreffend), ersetzt durch „Unabhängig · nichtkommerziell · mit Primärquellen“.
+- Schweizer Flagge im Kopf und Badge „Made in Switzerland“ im Footer auf allen Seiten, einschließlich der Seite „Rechtliches“ (Entscheidung des Autors).
 - Ergebnisse einer unabhängigen Faktenprüfung (207 Aussagen) und einer Dubletten-Prüfung umgesetzt: Widersprüche aufgelöst, Wiederholungen durch Verweise ersetzt, veraltete Angaben (u. a. Skill-Synchronisierung, Auto-Modus) korrigiert.
 - Tabellenzeilen nicht mehr farbig hervorgehoben, Kapitelverweise in Grau.
 - Pages-Workflow überspringt das Deployment mit Hinweis, solange GitHub Pages nicht aktiviert ist.

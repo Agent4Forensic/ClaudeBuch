@@ -292,6 +292,6 @@ Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-wi
 
 [Next: Part 2 · Planning & Knowledge](https://claudbuch.pages.dev/en/teil2)
 
-Independent · non-commercial · primary sources ClaudBuch · Sheet 1 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/#s1)
+MADE IN SWITZERLAND ClaudBuch · Sheet 1 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/#s1)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
