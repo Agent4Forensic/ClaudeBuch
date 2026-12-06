@@ -10,7 +10,7 @@ Ce qu'il faut savoir sur la responsabilité, la protection des données, l'usage
 
 ### Un projet d'apprentissage gratuit
 
-Le ClaudeBuch est un projet d'apprentissage gratuit, privé et non commercial. Son contenu est soigneusement recherché et appuyé sur des sources primaires, mais il peut contenir des erreurs ou devenir obsolète ; la date des informations figure en pied de chaque page. Il ne remplace pas un conseil professionnel, de sécurité ou juridique.
+Le ClaudeBuch est un projet d'apprentissage gratuit, privé et non commercial. Son contenu est soigneusement recherché et appuyé sur des sources primaires, mais il peut contenir des erreurs ou devenir obsolète ; la date des informations figure en pied de chaque page. Il ne remplace pas un conseil professionnel, de sécurité ou juridique. Toutes les informations sont fournies sans garantie.
 
 ### Commandes, scripts et configurations
 
@@ -28,11 +28,11 @@ Ce site est statique. Il n'utilise ni cookies, ni suivi, ni outils d'analyse, ni
 
 ### Hébergement chez Cloudflare
 
-Le site est diffusé via Cloudflare Pages. Cloudflare traite les données de connexion techniquement nécessaires, comme l'adresse IP, l'heure et l'adresse demandée ; selon Cloudflare, il agit en tant que sous-traitant et fonde les transferts vers les États-Unis sur le Data Privacy Framework UE-États-Unis et Suisse-États-Unis ainsi que sur des clauses contractuelles types ([politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/)). L'accès est limité à certains pays ; pour cela, Cloudflare évalue le pays déduit de l'adresse IP. L'exploitant de ce site ne conserve aucune donnée de visiteurs.
+Le site est diffusé via Cloudflare Pages. Cloudflare traite les données de connexion techniquement nécessaires, comme l'adresse IP, l'heure et l'adresse demandée ; selon Cloudflare, il agit en tant que sous-traitant et fonde les transferts vers les États-Unis sur le Data Privacy Framework UE-États-Unis et Suisse-États-Unis ainsi que sur des clauses contractuelles types ([politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/)). L'accès est limité aux États membres de l'UE, à la Suisse, aux États-Unis et au Canada ; pour cela, Cloudflare évalue le pays déduit de l'adresse IP. Si aucun pays ne peut être déterminé, l'accès est également refusé (erreur 403). L'exploitant de ce site n'analyse aucune donnée de visiteurs et n'en conserve aucune copie ; la durée de conservation des données de connexion par Cloudflare est régie par sa politique de confidentialité.
 
 ### Base légale et droits
 
-La base légale est l'intérêt légitime à une mise à disposition sûre et gratuite (art. 6, par. 1, point f, RGPD) ainsi que la loi suisse sur la protection des données. Tu disposes des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition, ainsi que du droit d'introduire une réclamation auprès d'une autorité de contrôle. Pour la visite du dépôt sur GitHub, la [déclaration de confidentialité de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) s'applique.
+Pour les visiteurs de l'UE, la base légale est l'intérêt légitime à une mise à disposition sûre et gratuite (art. 6, par. 1, point f, RGPD) ; pour les visiteurs de Suisse, c'est la loi fédérale sur la protection des données (LPD) qui s'applique, laquelle n'exige pas de base légale pour ce traitement. Tu disposes des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition (art. 21 RGPD), ainsi que du droit d'introduire une réclamation auprès d'une autorité de contrôle – en Suisse, le Préposé fédéral à la protection des données et à la transparence (PFPDT). Pour la visite du dépôt sur GitHub, la [déclaration de confidentialité de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) s'applique.
 
 ## Usage de l'IA
 
@@ -44,7 +44,7 @@ Les textes de ce manuel ont été rédigés avec l'aide de Claude (Anthropic). I
 
 ### Licence
 
-Les textes, graphiques et la mise en page sont sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) : partage de copies non modifiées avec attribution à des fins non commerciales autorisé ; adaptations et usage commercial uniquement avec accord. Les polices Space Grotesk, Inter et JetBrains Mono sont sous SIL Open Font License 1.1 (textes de licence dans le dossier [fonts](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
+Les textes, graphiques et la mise en page sont sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) : © 2026 Jan (Agent4Forensic). Partage de copies non modifiées avec attribution (« ClaudeBuch, Jan (Agent4Forensic) » et lien) à des fins non commerciales autorisé ; diffusion de versions modifiées et usage commercial uniquement avec accord. Cela vaut aussi pour le Skill Builder. Les skills que tu crées avec lui pour toi sont ton propre contenu. Les polices Space Grotesk, Inter et JetBrains Mono sont sous SIL Open Font License 1.1 (textes de licence dans le dossier fonts, p. ex. [OFL-inter.txt](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
 
 ### Marques
 

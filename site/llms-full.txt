@@ -419,7 +419,7 @@ Faustregel fragil · reguliert · gerichtsfest → Weg vorgeben· kreativ · exp
 
 Zwei Fragen bestimmen, wie gut Delegation an Claude funktioniert: Welche Rolle gibst du Claude – und welche Rolle nimmst du selbst ein? Je mehr Verantwortung Claude übernimmt, desto weniger Schrittvorgaben brauchst du, aber desto wichtiger werden Ziel, Abnahmekriterien und Kontrollpunkte.
 
-Abb. 4.2 · Die Delegationstreppe – vom Werkzeug bis zum CEO-Modus
+Abb. 4.2 · Die Delegationstreppe – vom Werkzeug bis zum CEO-Modus (Modell dieses Handbuchs)
 
 STUFE 1
 
@@ -504,7 +504,7 @@ ADVISOR · KLEIN FÜHRT
 
 kleines Modell⇅ bei schweren Entscheidungengroßes Modell berät
 
-Das kleine Modell erledigt die Aufgabe selbst und holt nur bei schwierigen Entscheidungen Rat. Laut Anthropic nahe an der Intelligenz des großen Modells bei Kosten nahe dem kleinen. Am besten: lange Agentenläufe mit wenigen harten Stellen.
+Das kleine Modell erledigt die Aufgabe selbst und holt nur bei schwierigen Entscheidungen Rat. Laut Anthropic nahe an der Intelligenz des großen Modells bei Kosten nahe dem kleinen (Stand April 2026). Am besten: lange Agentenläufe mit wenigen harten Stellen.
 
 KASKADE · KLEIN ZUERST
 
@@ -512,7 +512,7 @@ kleines Modell↓ nur schwere Fällegroßes Modell
 
 Das kleine Modell beantwortet leichte Fälle, eine Regel leitet schwere an das große weiter – erforscht u. a. von Google Research. Am besten: hohe Stückzahl, meist einfache Fälle.
 
-Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/blog/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
+Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/resources/articles/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
 
 WELCHER ANSATZ WANN – FAUSTREGELN DIESES HANDBUCHS
 
@@ -636,7 +636,7 @@ Neue Aufgabe → neuer Chat bzw. /clear. Lange Läufe mit /compact verdichten.
 
 Bei langen Projekten Fortschritt in einer Notizdatei festhalten lassen – die nächste Sitzung liest dort weiter.
 
-Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Doku Claude Code](https://code.claude.com/docs/en/claude_code_docs_map)
+Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 ### Projektstart: Was du Claude zu Beginn sagst, was du anlegst und wie du strukturierst
 
@@ -819,7 +819,7 @@ Quellen: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 }
 ```
 
-Rechte & Sicherheit am Start
+Berechtigungen & Sicherheit am Start
 
 - CLAUDE.md ist Kontext, keine Durchsetzung. Was immer oder nie passieren muss, gehört in deny-Regeln, Hooks oder Managed Settings.
 
@@ -877,7 +877,7 @@ Regeln für den Inhalt
 
 - Imports: @pfad/zur/datei lädt eine Datei mit. Relative Pfade gelten ab der importierenden Datei, maximal vier Ebenen tief. Imports ordnen, sparen aber keinen Kontext. Pfad in Backticks wird nicht importiert.
 
-- Prüfen: /context all zeigt, ob die Datei geladen ist. /doctor prompt-audit findet veraltete oder widersprüchliche Anweisungen.
+- Prüfen: /context all zeigt, ob die Datei geladen ist. /doctor prompt-audit (ab Version 2.1.283) findet veraltete oder widersprüchliche Anweisungen.
 
 Quellen: [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
@@ -947,7 +947,7 @@ EBENE 1
 
 name + description
 
-Immer geladen. Etwa 50–100 Tokens pro Skill. Daraus entscheidet Claude, ob der Skill passt.
+Immer geladen. Laut Doku etwa 100 Tokens pro Skill. Daraus entscheidet Claude, ob der Skill passt.
 
 EBENE 2
 
@@ -972,7 +972,8 @@ sqlite-artefakt-analyse/
 ├── scripts/
 │   └── extract_tables.py  ← deterministische Schritte
 └── assets/
-└── bericht-vorlage.md ← Vorlagen für die Ausgabe
+├── bericht-vorlage.md ← Vorlagen für die Ausgabe
+└── beispiel.md        ← Beispielausgabe
 ```
 
 - Verweise nur eine Ebene tief – keine Kettenverweise zwischen Referenzdateien.
@@ -986,10 +987,10 @@ SKILL.md · Beispielkopierbare Vorlage
 ```
 ---
 name: sqlite-artefakt-analyse
-description: Analysiert SQLite-Datenbanken aus App-Extraktionen
-forensisch: Tabellen inventarisieren, Zeitstempel normalisieren,
-relevante Artefakte berichten. Verwenden, wenn der Nutzer eine
-.db/.sqlite-Datei, WAL-Dateien oder „App-Datenbank“ erwähnt.
+description: >-
+Analysiert SQLite-Datenbanken aus App-Extraktionen forensisch
+(Tabellen, Zeitstempel, Artefakte). Verwenden, wenn der Nutzer
+eine .db/.sqlite-Datei, WAL-Dateien oder „App-Datenbank“ erwähnt.
 ---
 
 # SQLite-Artefaktanalyse
@@ -1016,7 +1017,7 @@ Max. 64 Zeichen: Kleinbuchstaben, Ziffern, Bindestriche; ohne „claude“/„an
 
 ② DESCRIPTION = AUSLÖSER
 
-Das wichtigste Feld. Was der Skill tut und wann er greifen soll – mit den Wörtern, die Nutzer tatsächlich verwenden. In der dritten Person. Max. 1024 Zeichen laut Standard – in claude.ai hochgeladene Skills nur 200.
+Das wichtigste Feld. Was der Skill tut und wann er greifen soll – mit den Wörtern, die Nutzer tatsächlich verwenden. In der dritten Person. Max. 1024 Zeichen laut Standard; der Hilfeartikel zu claude.ai nennt für hochgeladene Skills 200. Mit höchstens 200 Zeichen bist du überall auf der sicheren Seite.
 
 ③ CHECKLISTE
 
@@ -1096,7 +1097,7 @@ ANTI-PATTERNS
 
 ✕ Zehn Optionen statt einer klaren Empfehlung
 
-Quellen: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: Skills erstellen](https://claude.com/docs/skills/how-to.md)
+Quellen: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: Skills erstellen](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
 [← Teil 1 · Grundlagen](https://claudebuch.pages.dev/de/)[Weiter: Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3)
 
@@ -1536,7 +1537,7 @@ Einer erstellt, ein anderer bewertet gegen klare Kriterien, bis es passt. Wann: 
 
 KOSTEN / NUTZEN
 
-- Jeder Agent kostet eigene Tokens: Laut Anthropic verbrauchen Agenten etwa 4-mal, Multi-Agenten-Systeme etwa 15-mal so viele Tokens wie ein Chat.
+- Jeder Agent kostet eigene Tokens: Laut Anthropic verbrauchen Agenten etwa 4-mal, Multi-Agenten-Systeme etwa 15-mal so viele Tokens wie ein Chat (Messung in Anthropics eigenem Research-System, Juni 2025).
 
 - Lohnt sich bei breiten, parallelisierbaren Aufgaben, kaum bei eng verzahnten.
 
@@ -1576,13 +1577,13 @@ HEBEL 02
 
 ### Aufgabenliste sichtbar
 
-Eine Todo-Liste hält lange Läufe auf Kurs und zeigt dir den Fortschritt.
+Eine Todo-Liste hält lange Läufe auf Kurs und zeigt dir den Fortschritt. Je nach Version und Modell zeigt Claude Code sie erst, wenn du darum bittest.
 
 HEBEL 03
 
 ### Hooks als Leitplanken
 
-Formatter nach jeder Änderung, Blockade gefährlicher Befehle – deterministisch statt per Prompt (Hook-Typen: Kapitel 15).
+Formatter nach jeder Änderung, Blockade gefährlicher Befehle – bei Befehls-Hooks deterministisch statt per Prompt (Hook-Typen: Kapitel 15).
 
 HEBEL 04
 
@@ -1712,7 +1713,7 @@ Informationsverlust entfallen kann.
 
 ### Prüfen und Reviews nach Raster
 
-Abb. 10.1 · Der Prüfkreislauf
+Abb. 10.1 · Der Prüfablauf
 
 1 · ERZEUGEN
 
@@ -1751,7 +1752,7 @@ K5 Stil          – Stilvorgabe eingehalten?
 </kriterien>
 
 Ausgabe als JSON pro Kriterium:
-"note": 1–5, "beleg": "Datei:Zeile / Zitat",
+"note": 1–5 (5 = voll erfüllt), "beleg": "Datei:Zeile / Zitat",
 "mangel": "...", "fix": "konkreter Vorschlag"
 Erfinde keine Mängel. Note 5 nur mit Beleg.
 ```
@@ -1766,7 +1767,7 @@ Getrennte Abschnitte für Gesichertes, Annahmen und offene Fragen.
 
 ### Prüfer ohne Vorwissen
 
-Neue Instanz, nur Ergebnis + Raster. Sonst bewertet sich die Arbeit selbst.
+Neue Instanz mit Auftrag, Kriterien, Stilvorgabe und Ergebnis – ohne den bisherigen Verlauf. Sonst bewertet sich die Arbeit selbst.
 
 ### Rechnen statt schätzen
 
@@ -1830,9 +1831,9 @@ ohne meine Freigabe. Lass danach evals/ laufen.
 
 LEITPLANKEN
 
-Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger oder schleicht Fehler ein.
+Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger, oder es schleichen sich Fehler ein.
 
-Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps)
+Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 [← Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)
 
@@ -1922,7 +1923,7 @@ Ergebnis · geprüft
 
 Schematisch, nicht maßstäblich. Je mehr die erste Stufe aussortiert, desto weniger Tokens braucht das große Modell.
 
-Quellen: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
+Quellen: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Manage costs effectively](https://code.claude.com/docs/en/costs) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp)
 
 12 — Sicherheit & Isolation
 
@@ -1986,13 +1987,13 @@ FÜR: hochsensible Daten
 }
 ```
 
-Alle Rechtsprüfungen abschalten (--dangerously-skip-permissions) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen. Reihenfolge der Auswertung: deny vor ask vor allow.
+Rückfragen und Sicherheitsprüfungen abschalten (--dangerously-skip-permissions; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read sperren nur Claudes Lesewerkzeuge – ein Shell-Befehl wie cat .env wird erst durch die Sandbox verhindert. Reihenfolge der Auswertung: deny vor ask vor allow.
 
 Bedrohungen & Gegenmittel
 
 Geheimnisse im Kontext
 
-Schlüssel landen im Verlauf. → .env sperren, Secrets über Umgebungsvariablen, nie in Prompts.
+Schlüssel landen im Verlauf. → Nie in Prompts; .env sperren. Umgebungsvariablen kann der Agent per Shell auslesen – Geheimnisse daher nur dort bereitstellen, wo er sie braucht, mit wenig Rechten und kurzer Laufzeit.
 
 Prompt Injection, Datenabfluss, zerstörerische Aktionen und untergeschobene Werkzeuge: siehe Abb. 12.2, Katalog A und B und Abb. 12.3 unten.
 
@@ -2239,7 +2240,7 @@ Chats, Notizen, Dokumente oder Dateinamen aus einem sichergestellten Gerät sind
 
 - Empfehlung: Jede Aussage des Modells auf eine Fundstelle (Datei, Offset, Datensatz) zurückführen; ohne Fundstelle kein Befund.
 
-Quelle: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (Rest: eigene Empfehlungen)
+Quellen: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (Rest: eigene Empfehlungen)
 
 CLAUDE.md · Sicherheitsregeln gegen Manipulationkopierfertig, anpassen
 
@@ -2432,7 +2433,7 @@ Früh stoppen, präzise Rückmeldung. Nach zwei Fehlversuchen: neu starten mit b
 
 Was du zweimal korrigieren musstest: in Projektanweisung, CLAUDE.md oder einen Skill.
 
-↺ 06 nicht bestanden → zurück zu 01/02 05 bestanden → 07 07 macht den nächsten Durchlauf kürzer
+↺ 05 nicht bestanden → 06 · nach zwei Fehlversuchen zurück zu 01/02 05 bestanden → 07 07 macht den nächsten Durchlauf kürzer
 
 Schleife als Synthese der Quellen (eigene Darstellung). Quellen: [Best practices for Claude Code (code.claude.com)](https://code.claude.com/docs/en/best-practices) · [Prompting best practices (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
@@ -2528,7 +2529,7 @@ Ein Reviewer findet immer etwas – Ergebnis: unnötige Abstraktionen. → Gegen
 
 Skill löst nicht oder falsch aus; Claude muss zwischen Varianten raten. → Konkrete Schlüsselwörter, eine Standardvariante.
 
-Punkte 1–7 aus der Claude-Code-Doku („Keep CLAUDE.md short“, „Course-correct early“, „Give Claude a check to run“, „Know what subagents cost“, „What you can stop doing“, „Review against your spec“), 8 aus Skills-Doku und Authoring-Guide. Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Punkte 1–7 aus der Claude-Code-Doku („Keep CLAUDE.md short“, „Steer the session“, „Give Claude a check to run“, „Know what subagents cost“, „What you can stop doing“, „Review against your spec“), 8 aus Skills-Doku und Authoring-Guide. Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Best-Result-Prompt · VorlageChat & Claude Code
 
@@ -2566,7 +2567,7 @@ falsch scheint: sag es, statt es zu umgehen.
 Benenne Unsicherheit, statt zu raten.
 ```
 
-Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 kann der Selbstprüf-Absatz entfallen – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.
+Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 (nicht automatisch 5.5) kann der Selbstprüf-Absatz entfallen – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.
 
 Vorlage ist eigene Zusammenstellung. Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -2725,7 +2726,7 @@ Workflow, Skill, lokales Modell) und warum,
 Fang erst an, wenn ich zustimme.
 ```
 
-Dasselbe Prinzip gibt es als fertigen Skill: grill-me (Kapitel 16).
+Ein ähnliches Prinzip gibt es als fertigen Skill: grill-me (Kapitel 16).
 
 [← Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)[Weiter: Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de/teil6)
 
@@ -2777,7 +2778,7 @@ Memory Tool
 
 Dateibasiertes Gedächtnis auf deiner Infrastruktur. Zusammen mit Context Editing in Anthropics Test +39 % gegenüber Baseline.
 
-Quelle: [Anthropic – Managing context; Doku Context editing](https://claude.com/blog/context-management)
+Quellen: [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
 Radar 2 · Advanced Tool Use
 
@@ -2860,7 +2861,7 @@ Radar 6 · Teilen und Standardisieren
 
 Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
-### Neu seit Herbst 2026
+### Neu im zweiten Halbjahr 2026
 
 Abgeglichen mit Claude-Code-Doku und -Changelog, Platform-Release-Notes und Engineering-Blog (Stand 6. Dezember 2026). Viele dieser Funktionen sind Research Preview, Beta oder experimentell – vor dem Einsatz die verlinkte Doku prüfen.
 
@@ -2964,7 +2965,7 @@ Nebenaufgabe im eigenen Kontext, zurück kommt die Zusammenfassung.
 
 Agent View
 
-claude agents, claude --bg "Aufgabe". Hintergrundsitzungen laufen weiter, auch wenn du das Terminal schließt. Vor dem ersten Edit zieht die Sitzung in eine eigene Worktree unter .claude/worktrees/. Research Preview.
+claude agents, claude --bg "Aufgabe". Hintergrundsitzungen laufen weiter, auch wenn du das Terminal schließt. Vor dem ersten Edit zieht die Sitzung in einen eigenen Worktree unter .claude/worktrees/. Research Preview.
 
 Agent Teams
 
@@ -3046,7 +3047,7 @@ Quellen: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## Was die Bestseller anders machen
 
-Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Momentaufnahme von Skillselion (Juli 2026) lagen find-skills, frontend-design und grill-me vorn.
+Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Momentaufnahme von Skillselion (Juli 2026) lagen find-skills, frontend-design und grill-me vorn. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Zahlen, die sich nicht in einer Primärquelle nachprüfen ließen, sind als „nicht verifiziert“ markiert.
 
 SKILL
 
@@ -3074,7 +3075,7 @@ Matt Pocock
 
 Befragt dich zu Plan oder Design, bis alles geklärt ist
 
-1,5 Mio. (skills.sh, Dez. 2026)
+1,5 Mio. (skills.sh, Dez. 2026; nicht verifiziert)
 
 •
 
@@ -3094,7 +3095,7 @@ Vercel
 
 Priorisiertes Regelwerk für React und Next.js
 
-ca. 625 000 (Medium-Artikel, 2026)
+ca. 625 000 (Medium-Artikel, 2026; nicht verifiziert)
 
 •
 
@@ -3174,7 +3175,7 @@ Benennt konkret die Klischees, die generierte Oberflächen verraten, und verlang
 
 Regelkatalog
 
-Über 40 Regeln in acht Kategorien, nach Wirkung von CRITICAL bis LOW sortiert, mit Präfixen wie async- oder bundle-. Jede Regel liegt in einer eigenen Datei mit falschem und richtigem Codebeispiel.
+70 Regeln in acht Kategorien (laut SKILL.md, Stand Dezember 2026), nach Wirkung von CRITICAL bis LOW sortiert, mit Präfixen wie async- oder bundle-. Jede Regel liegt in einer eigenen Datei mit falschem und richtigem Codebeispiel.
 
 - SKILL.md als Index, Details nur bei Bedarf.
 
@@ -3222,7 +3223,7 @@ Eine Verbotsliste typischer KI-Phrasen – laut README u. a. Floskel-Einstiege, 
 
 ### Was keiner der Bestseller tut
 
-Keiner verstößt gegen die Anti-Patterns aus Kapitel 06: kein Allgemeinwissen, kein Alleskönner, keine vage Description, keine riesige SKILL.md.
+Einschätzung des Handbuchs: Alle haben einen eng umrissenen Zweck und eine Description mit konkreten Auslösern. Allgemeinwissen, das Claude ohnehin hat, wiederholen sie kaum. Umfangreiches Detailwissen lagern die größeren in eigene Dateien aus, statt es in SKILL.md zu packen.
 
 Quellen der Analyse: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion-Rangliste](https://skillselion.com/leaderboard)
 
@@ -3440,7 +3441,7 @@ Ergebnis des Interviews
 
 - Fertiger Skill-Ordner: SKILL.md mit regelkonformem Frontmatter, references/, scripts/ für deterministische Schritte.
 
-- evals/evals.json: 5 Anfragen, die auslösen sollen, 5 Beinahe-Treffer, die es nicht sollen, und mindestens 3 Testaufgaben.
+- evals/evals.json: 5 Anfragen, die auslösen sollen, 5 Beinahe-Treffer, die es nicht sollen, und 2–3 Testaufgaben mit Abnahmeprüfung.
 
 - Prüfbericht aus Validierungsskript und Qualitäts-Checkliste (M1–M8, Sicherheit, Unslop).
 
@@ -3450,6 +3451,7 @@ Im Skill-Ordner enthalten
 
 ```
 claudbuch-skill-builder/
+├── LICENSE.txt              ← Lizenz (CC BY-NC-ND 4.0)
 ├── SKILL.md                 ← Haltung, Ablauf, Gates
 ├── references/
 │   ├── questions.md         ← Fragenbank A–H, DE/EN/FR
@@ -3618,7 +3620,7 @@ Sources: [Effective context engineering for AI agents](https://www.anthropic.com
 
 Same model, three workplaces. Choose by task, not by habit.
 
-### Claude App
+### Claude app
 
 WEB · DESKTOP · MOBILE
 
@@ -3765,7 +3767,7 @@ T-03 · STRUCTURE
 
 ### XML tags
 
-Separate instructions, data and examples with tags like <document>, <example>. Reduces the chance that Claude confuses instructions and data – but on its own it is no protection against manipulation (chapter 12).
+Separate instructions, data and examples with tags like <document>, <example>. Reduces the chance that Claude confuses instructions and data – but on its own it is no protection against manipulation (Chapter 12).
 
 T-04 · EXAMPLES
 
@@ -3950,7 +3952,7 @@ Rule of thumb fragile · regulated · court-proof → prescribe the path· creat
 
 Two questions determine how well delegation to Claude works: which role do you give Claude – and which role do you take yourself? The more responsibility Claude takes on, the fewer step-by-step instructions you need, but the more important the goal, acceptance criteria and checkpoints become.
 
-Fig. 4.2 · The delegation staircase – from tool to CEO mode
+Fig. 4.2 · The delegation staircase – from tool to CEO mode (this handbook's model)
 
 LEVEL 1
 
@@ -4035,7 +4037,7 @@ ADVISOR · SMALL LEADS
 
 small model⇅ on hard decisionslarge model advises
 
-The small model does the task itself and only seeks advice on difficult decisions. According to Anthropic, close to the large model's intelligence at close to the small model's cost. Best for: long agent runs with few hard spots.
+The small model does the task itself and only seeks advice on difficult decisions. According to Anthropic, close to the large model's intelligence at close to the small model's cost (as of April 2026). Best for: long agent runs with few hard spots.
 
 CASCADE · SMALL FIRST
 
@@ -4043,7 +4045,7 @@ small model↓ only hard caseslarge model
 
 The small model answers easy cases, a rule passes hard ones to the large model – researched by Google Research, among others. Best for: high volume, mostly easy cases.
 
-Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/blog/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
+Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/resources/articles/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
 
 WHICH APPROACH WHEN – RULES OF THUMB FROM THIS HANDBOOK
 
@@ -4131,7 +4133,7 @@ on start in Claude Code
 
 “Tests with cargo test, no unwrap()”
 
-Skill → chapter 06
+Skill → Chapter 06
 
 Reusable workflow
 
@@ -4139,7 +4141,7 @@ only for a matching task
 
 Report template, analysis workflow
 
-MCP / Connector → chapter 07
+MCP / Connector → Chapter 07
 
 Access to external systems
 
@@ -4167,7 +4169,7 @@ New task → new chat or /clear. Condense long runs with /compact .
 
 For long projects, have progress recorded in a notes file – the next session picks up from there.
 
-Sources: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Claude Code docs](https://code.claude.com/docs/en/claude_code_docs_map)
+Sources: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 ### Project kickoff: what you tell Claude at the start, what you set up and how you structure it
 
@@ -4197,7 +4199,7 @@ Project instructions + knowledge, or /init → trim CLAUDE.md.
 
 ### Permissions & security
 
-denyrules for secrets, ask for risky commands.
+deny rules for secrets, ask for risky commands.
 
 05
 
@@ -4280,7 +4282,7 @@ Status in files, not in the conversation history. Anthropic's harness for long a
 
 5
 
-“Never without approval” is only a wish. A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in denyrules or hooks (see below).
+“Never without approval” is only a wish. A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in deny rules or hooks (see below).
 
 Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -4292,7 +4294,7 @@ CLAUDE APP · PROJECTS
 
 According to Anthropic, projects are self-contained workspaces with their own chat histories and knowledge bases.
 
-- Create: “Projects” → “+ New Project”. Claude does notsee the name and description; they are only for you.
+- Create: “Projects” → “+ New Project”. Claude does not see the name and description; they are only for you.
 
 - “Set project instructions”: lasting rules for every chat in the project, e.g. role, tone, output format, evidence requirement.
 
@@ -4352,13 +4354,13 @@ Sources: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 
 Permissions & security from the start
 
-- CLAUDE.md is context, not enforcement. Whatever must always or never happen belongs in denyrules, hooks or managed settings.
+- CLAUDE.md is context, not enforcement. Whatever must always or never happen belongs in deny rules, hooks or managed settings.
 
 - deny applies in every mode, including auto mode and bypassPermissions. According to the docs, new interactive terminal and VS Code sessions start in auto mode (from Claude Code v2.1.283; if auto mode is not available, for example because it is switched off in the settings or not supported by the model, the session starts in manual mode).
 
-- Know the limits: A Readrule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (/sandbox).
+- Know the limits: A Read rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (/sandbox).
 
-- Team vs. you: deny and ask from the committed file take effect immediately, allowrules only once the person trusts the folder.
+- Team vs. you: deny and ask from the committed file take effect immediately, allow rules only once the person trusts the folder.
 
 - Keep it small: Anthropic advises keeping the enforced rules few. Forty rules are mostly preferences that Claude could weigh up on its own.
 
@@ -4408,7 +4410,7 @@ Rules for the content
 
 - Imports: @path/to/file pulls in a file as well. Relative paths resolve from the importing file, at most four levels deep. Imports organise, but save no context. A path in backticks is not imported.
 
-- Check: /context all shows whether the file is loaded. /doctor prompt-audit finds outdated or contradictory instructions.
+- Check: /context all shows whether the file is loaded. /doctor prompt-audit (from version 2.1.283) finds outdated or contradictory instructions.
 
 Sources: [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
@@ -4478,7 +4480,7 @@ LEVEL 1
 
 name + description
 
-Always loaded. About 50–100 tokens per skill. From this, Claude decides whether the skill fits.
+Always loaded. According to the docs, about 100 tokens per skill. From this, Claude decides whether the skill fits.
 
 LEVEL 2
 
@@ -4503,7 +4505,8 @@ sqlite-artifact-analysis/
 ├── scripts/
 │   └── extract_tables.py  ← deterministic steps
 └── assets/
-└── report-template.md ← templates for the output
+├── report-template.md ← templates for the output
+└── example.md         ← sample output
 ```
 
 - Reference only one level deep – no chains of references between reference files.
@@ -4517,9 +4520,9 @@ SKILL.md · examplecopy-ready template
 ```
 ---
 name: sqlite-artifact-analysis
-description: Forensically analyses SQLite databases from app
-extractions: inventory tables, normalise timestamps,
-report relevant artefacts. Use when the user mentions a
+description: >-
+Forensically analyses SQLite databases from app extractions
+(tables, timestamps, artefacts). Use when the user mentions a
 .db/.sqlite file, WAL files or an “app database”.
 ---
 
@@ -4547,7 +4550,7 @@ Max. 64 characters: lowercase letters, digits, hyphens; no “claude”/“anthr
 
 ② DESCRIPTION = TRIGGER
 
-The most important field. What the skill does and when it should apply – using the words users actually use. In the third person. Max. 1,024 characters per the standard – skills uploaded to claude.ai only 200.
+The most important field. What the skill does and when it should apply – using the words users actually use. In the third person. Max. 1,024 characters per the standard; the claude.ai help article states 200 for uploaded skills. With at most 200 characters you are safe everywhere.
 
 ③ CHECKLIST
 
@@ -4603,7 +4606,7 @@ TRICK 07
 
 ### Test cases for triggering
 
-5 requests each that shouldtrigger, and 5 that should not trigger. Sharpen the description until both are right.
+5 requests each that should trigger, and 5 that should not trigger. Sharpen the description until both are right.
 
 TRICK 08
 
@@ -4627,7 +4630,7 @@ ANTI-PATTERNS
 
 ✕ Ten options instead of one clear recommendation
 
-Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: creating skills](https://claude.com/docs/skills/how-to.md)
+Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: creating skills](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
 [← Part 1 · Foundations](https://claudebuch.pages.dev/en/)[Next: Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)
 
@@ -4987,7 +4990,7 @@ Human
 
 Goal, eval labels, approval for deployment.
 
-Warning sign: If you can't define the eval set, the problem isn't ready for your own model yet – back to chapter 04.
+Warning sign: If you can't define the eval set, the problem isn't ready for your own model yet – back to Chapter 04.
 
 Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
@@ -5067,7 +5070,7 @@ One creates, another evaluates against clear criteria until it fits. When: measu
 
 COST / BENEFIT
 
-- Every agent costs its own tokens: according to Anthropic, agents use about 4 times and multi-agent systems about 15 times as many tokens as a chat.
+- Every agent costs its own tokens: according to Anthropic, agents use about 4 times and multi-agent systems about 15 times as many tokens as a chat (measured in Anthropic's own research system, June 2025).
 
 - Worth it for broad, parallelisable tasks, hardly for tightly interlinked ones.
 
@@ -5107,13 +5110,13 @@ LEVER 02
 
 ### Visible task list
 
-A to-do list keeps long runs on track and shows you the progress.
+A to-do list keeps long runs on track and shows you the progress. Depending on version and model, Claude Code only shows it when you ask for it.
 
 LEVER 03
 
 ### Hooks as guardrails
 
-Formatter after every change, blocking of dangerous commands – deterministic instead of by prompt (hook types: Chapter 15).
+Formatter after every change, blocking of dangerous commands – with command hooks deterministic instead of by prompt (hook types: Chapter 15).
 
 LEVER 04
 
@@ -5243,7 +5246,7 @@ without loss of information.
 
 ### Checks and reviews against a rubric
 
-Fig. 10.1 · The review cycle
+Fig. 10.1 · The review process
 
 1 · GENERATE
 
@@ -5282,7 +5285,7 @@ C5 Style        – style guide followed?
 </criteria>
 
 Output as JSON per criterion:
-"score": 1–5, "evidence": "file:line / quote",
+"score": 1–5 (5 = fully met), "evidence": "file:line / quote",
 "defect": "...", "fix": "concrete suggestion"
 Don't invent defects. Score 5 only with evidence.
 ```
@@ -5297,7 +5300,7 @@ Separate sections for confirmed facts, assumptions and open questions.
 
 ### Reviewer without prior knowledge
 
-A new instance, only result + rubric. Otherwise the work grades itself.
+A new instance with brief, criteria, style guide and result – without the previous history. Otherwise the work grades itself.
 
 ### Calculate instead of estimating
 
@@ -5363,7 +5366,7 @@ GUARDRAILS
 
 Self-improvement needs a fixed eval set, a round limit and human approval. Without these three, the system optimises for the wrong goal, keeps getting longer or lets errors creep in.
 
-Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps)
+Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 [← Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)
 
@@ -5453,7 +5456,7 @@ Result · checked
 
 Schematic, not to scale. The more the first stage filters out, the fewer tokens the large model needs.
 
-Sources: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
+Sources: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Manage costs effectively](https://code.claude.com/docs/en/costs) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp)
 
 12 — Security & isolation
 
@@ -5491,7 +5494,7 @@ LEVEL 4
 
 ### Air-gapped
 
-No network connection. Claude itself doesn't run there – only scripts and local models built by Claude (chapter 08).
+No network connection. Claude itself doesn't run there – only scripts and local models built by Claude (Chapter 08).
 
 FOR: highly sensitive data
 
@@ -5517,13 +5520,13 @@ FOR: highly sensitive data
 }
 ```
 
-Turn off all permission checks (--dangerously-skip-permissions) only in an isolated container or VM without access to secrets. Evaluation order: deny before ask before allow.
+Turn off prompts and safety checks (--dangerously-skip-permissions; deny rules still apply) only in an isolated container or VM without access to secrets, as a non-root user. Read deny rules only block Claude's read tools – a shell command such as cat .env is only stopped by the sandbox. Evaluation order: deny before ask before allow.
 
 Threats & countermeasures
 
 Secrets in the context
 
-Keys end up in the history. → Block .env, secrets via environment variables, never in prompts.
+Keys end up in the history. → Never in prompts; block .env. The agent can read environment variables via the shell – so only provide secrets where they are needed, with minimal rights and a short lifetime.
 
 Prompt injection, data exfiltration, destructive actions and planted tools: see Fig. 12.2, Catalogue A and B, and Fig. 12.3 below.
 
@@ -5770,7 +5773,7 @@ Chats, notes, documents or file names from a seized device are, from the agent's
 
 - Recommendation: Trace every statement of the model back to a source location (file, offset, record); no source location, no finding.
 
-Source: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (Rest: own recommendations)
+Sources: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (everything else: our own recommendations)
 
 CLAUDE.md · Security rules against manipulationready to copy, adapt
 
@@ -5963,7 +5966,7 @@ Stop early, give precise feedback. After two failed attempts: start over with a 
 
 What you had to correct twice: into project instructions, CLAUDE.md or a skill.
 
-↺ 06 failed → back to 01/02 05 passed → 07 07 makes the next run shorter
+↺ 05 failed → 06 · after two failed attempts back to 01/02 05 passed → 07 07 makes the next run shorter
 
 Loop as a synthesis of the sources (own illustration). Sources: [Best practices for Claude Code (code.claude.com)](https://code.claude.com/docs/en/best-practices) · [Prompting best practices (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
@@ -6059,7 +6062,7 @@ A reviewer always finds something – result: unnecessary abstractions. → Have
 
 Skill doesn't trigger or triggers wrongly; Claude has to guess between variants. → Concrete keywords, one default variant.
 
-Points 1–7 from the Claude Code docs (“Keep CLAUDE.md short”, “Course-correct early”, “Give Claude a check to run”, “Know what subagents cost”, “What you can stop doing”, “Review against your spec”), 8 from the Skills docs and authoring guide. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Points 1–7 from the Claude Code docs (“Keep CLAUDE.md short”, “Steer the session”, “Give Claude a check to run”, “Know what subagents cost”, “What you can stop doing”, “Review against your spec”), 8 from the Skills docs and authoring guide. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Best-result prompt · templateChat & Claude Code
 
@@ -6097,7 +6100,7 @@ seems wrong: say so instead of working around it.
 Name uncertainty instead of guessing.
 ```
 
-Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5, the self-check paragraph can be dropped – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.
+Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5 (not automatically 5.5), the self-check paragraph can be dropped – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.
 
 Template is our own compilation. Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -6139,7 +6142,7 @@ Not the solution, but the problem. “I lose time because I search chat database
 
 ### Describe how you recognise a good result
 
-What is there at the end, and what must it fulfil? Two to five testable points are enough (chapter 04).
+What is there at the end, and what must it fulfil? Two to five testable points are enough (Chapter 04).
 
 “It's done when …”
 
@@ -6147,7 +6150,7 @@ What is there at the end, and what must it fulfil? Two to five testable points a
 
 ### Provide the material and background
 
-Files, examples, technical terms, who uses the result. Claude only knows what you provide (chapter 01).
+Files, examples, technical terms, who uses the result. Claude only knows what you provide (Chapter 01).
 
 “Here is …, it's for …”
 
@@ -6171,7 +6174,7 @@ Does it have to run exactly this way (regulation, evidential value)? Then name t
 
 ### Set boundaries
 
-What must not happen? Which data is off-limits, what needs your approval, in which environment will the work happen (chapter 12)?
+What must not happen? Which data is off-limits, what needs your approval, in which environment will the work happen (Chapter 12)?
 
 “Never without asking …”
 
@@ -6179,7 +6182,7 @@ What must not happen? Which data is off-limits, what needs your approval, in whi
 
 ### Have it checked before you adopt it
 
-Demand evidence, run tests, and for important work have a fresh instance check it against a rubric (chapter 10).
+Demand evidence, run tests, and for important work have a fresh instance check it against a rubric (Chapter 10).
 
 “Check against the criteria”
 
@@ -6187,7 +6190,7 @@ Demand evidence, run tests, and for important work have a fresh instance check i
 
 ### Record what worked
 
-Will the task come up again? Then: “Turn this into a skill.” Next time one sentence is enough (chapter 06).
+Will the task come up again? Then: “Turn this into a skill.” Next time one sentence is enough (Chapter 06).
 
 “Turn this into a skill”
 
@@ -6203,43 +6206,43 @@ Analyse or convert data
 
 “Write a script for it and run it. Don't estimate.”
 
-Code / algorithm (chapter 08)
+Code / algorithm (Chapter 08)
 
 Many identical cases involving language
 
 “Classify every entry according to schema X, smallest suitable model, as a batch.”
 
-Model call in code (chapter 08, chapter 11)
+Model call in code (Chapter 08, Chapter 11)
 
 Multi-step, path unclear
 
 “Make a plan, wait for approval, then work independently.”
 
-Agent (chapter 09)
+Agent (Chapter 09)
 
 Big and broad
 
 “Split it up, start parallel subagents, merge, have it checked.”
 
-Orchestration (chapter 09)
+Orchestration (Chapter 09)
 
 Operate third-party software
 
 “Use [tool / MCP server]. If none exists: build one.”
 
-Integration (chapter 07)
+Integration (Chapter 07)
 
 Sensitive data, offline
 
 “Build a solution that runs in a VM without internet.”
 
-local model / scripts (chapter 08, chapter 12)
+local model / scripts (Chapter 08, Chapter 12)
 
 Comes up again and again
 
 “Turn this into a skill / workflow.”
 
-Skill (chapter 06), Workflow (chapter 09)
+Skill (Chapter 06), Workflow (Chapter 09)
 
 UNSURE? · Let Claude interview youalways works
 
@@ -6256,7 +6259,7 @@ workflow, skill, local model) and why,
 Only start once I agree.
 ```
 
-The same principle is available as a ready-made skill: grill-me (Chapter 16).
+A similar principle is available as a ready-made skill: grill-me (Chapter 16).
 
 [← Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)
 
@@ -6308,7 +6311,7 @@ Memory Tool
 
 File-based memory on your own infrastructure. Combined with context editing, +39% over baseline in Anthropic's test.
 
-Source: [Anthropic – Managing context; docs: context editing](https://claude.com/blog/context-management)
+Sources: [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
 Radar 2 · Advanced Tool Use
 
@@ -6336,7 +6339,7 @@ direct: 150,000 tokens
 
 as code: 2,000 tokens
 
-Example from Anthropic's article (−98.7%). The price: agent code needs a secure sandbox with limits and monitoring (chapter 12).
+Example from Anthropic's article (−98.7%). The price: agent code needs a secure sandbox with limits and monitoring (Chapter 12).
 
 Source: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
@@ -6391,7 +6394,7 @@ Radar 6 · Sharing and standardising
 
 Sources: [Agent Skills Specification](https://agentskills.io/specification) · [Docs: plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
-### New since autumn 2026
+### New in the second half of 2026
 
 Checked against the Claude Code docs and changelog, the Platform release notes and the engineering blog (as of 6 December 2026). Many of these features are research preview, beta or experimental – check the linked docs before use.
 
@@ -6577,7 +6580,7 @@ Sources: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## What the bestsellers do differently
 
-We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me were in the lead.
+We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me were in the lead. Skillselion is a third-party ranking and therefore a secondary source. Figures that could not be checked against a primary source are marked “not verified”.
 
 SKILL
 
@@ -6605,7 +6608,7 @@ Matt Pocock
 
 Questions you about a plan or design until everything is clear
 
-1.5 M (skills.sh, Dec. 2026)
+1.5 M (skills.sh, Dec. 2026; not verified)
 
 •
 
@@ -6625,7 +6628,7 @@ Vercel
 
 Prioritised rule set for React and Next.js
 
-approx. 625,000 (Medium article, 2026)
+approx. 625,000 (Medium article, 2026; not verified)
 
 •
 
@@ -6705,7 +6708,7 @@ Adopt: Write down which default solution you do not want – this steers more st
 
 Rule catalogue
 
-Over 40 rules in eight categories, sorted by impact from CRITICAL to LOW, with prefixes such as async- or bundle-. Each rule lives in its own file with an incorrect and a correct code example.
+70 rules in eight categories (according to SKILL.md, as of December 2026), sorted by impact from CRITICAL to LOW, with prefixes such as async- or bundle-. Each rule lives in its own file with an incorrect and a correct code example.
 
 - SKILL.md as an index, details only when needed.
 
@@ -6753,7 +6756,7 @@ Adopt: For style questions, concrete examples work better than adjectives like �
 
 ### What none of the bestsellers do
 
-None of them violates the anti-patterns from Chapter 06: no general knowledge, no jack-of-all-trades, no vague description, no huge SKILL.md.
+The handbook's assessment: all of them have a narrowly defined purpose and a description with concrete triggers. They rarely repeat general knowledge Claude already has. The larger ones move extensive detail into separate files instead of packing it into SKILL.md.
 
 Sources of the analysis: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion leaderboard](https://skillselion.com/leaderboard)
 
@@ -6971,7 +6974,7 @@ Result of the interview
 
 - Finished skill folder: SKILL.md with compliant frontmatter, references/, scripts/ for deterministic steps.
 
-- evals/evals.json: 5 requests that should trigger, 5 near misses that shouldn't, and at least 3 test tasks.
+- evals/evals.json: 5 requests that should trigger, 5 near misses that shouldn't, and 2–3 test tasks with acceptance checks.
 
 - Check report from the validation script and quality checklist (M1–M8, security, Unslop).
 
@@ -6981,6 +6984,7 @@ Included in the skill folder
 
 ```
 claudbuch-skill-builder/
+├── LICENSE.txt              ← licence (CC BY-NC-ND 4.0)
 ├── SKILL.md                 ← stance, workflow, gates
 ├── references/
 │   ├── questions.md         ← question bank A–H, DE/EN/FR

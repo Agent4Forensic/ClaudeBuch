@@ -152,7 +152,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 </div>
 <p style="font-size: 13px; line-height: 1.5; margin-top: 16px; color: #55524A">Schematisch, nicht massstäblich. Je mehr die erste Stufe aussortiert, desto weniger Tokens braucht das grosse Modell.</p>
 </div>
-<p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Quellen: <a rel="noopener" href="https://www.anthropic.com/research/advanced-tool-use">Advanced tool use</a> · <a rel="noopener" href="https://www.anthropic.com/research/code-execution-with-mcp">Code execution with MCP</a></p>
+<p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Quellen: <a rel="noopener" href="https://www.anthropic.com/research/advanced-tool-use">Advanced tool use</a> · <a rel="noopener" href="https://www.anthropic.com/research/code-execution-with-mcp">Code execution with MCP</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">Batch processing</a> · <a rel="noopener" href="https://code.claude.com/docs/en/costs">Manage costs effectively</a> · <a rel="noopener" href="https://code.claude.com/docs/en/mcp">Claude Code: MCP</a></p>
 </section>
 <!-- 12 SICHERHEIT -->
 <section id="s12" class="sec">
@@ -190,12 +190,12 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
     ]
   }
 }</pre>
-<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Alle Rechtsprüfungen abschalten (<span class="mono" style="font-size: 12px">--dangerously-skip-permissions</span>) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen. Reihenfolge der Auswertung: deny vor ask vor allow.</p></div>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Rückfragen und Sicherheitsprüfungen abschalten (<span class="mono" style="font-size: 12px">--dangerously-skip-permissions</span>; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read sperren nur Claudes Lesewerkzeuge – ein Shell-Befehl wie <span class="mono" style="font-size: 12px">cat .env</span> wird erst durch die Sandbox verhindert. Reihenfolge der Auswertung: deny vor ask vor allow.</p></div>
 </div>
 <div class="card" style="padding: 26px">
 <span class="lbl">Bedrohungen &amp; Gegenmittel</span>
 <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 14px">
-<div><p style="font-size: 15px; font-weight: 600">Geheimnisse im Kontext</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Schlüssel landen im Verlauf. → .env sperren, Secrets über Umgebungsvariablen, nie in Prompts.</p></div>
+<div><p style="font-size: 15px; font-weight: 600">Geheimnisse im Kontext</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Schlüssel landen im Verlauf. → Nie in Prompts; .env sperren. Umgebungsvariablen kann der Agent per Shell auslesen – Geheimnisse daher nur dort bereitstellen, wo er sie braucht, mit wenig Rechten und kurzer Laufzeit.</p></div>
 <div><p style="font-size: 14px; line-height: 1.5; color: #55524A">Prompt Injection, Datenabfluss, zerstörerische Aktionen und untergeschobene Werkzeuge: siehe Abb. 12.2, Katalog A und B und Abb. 12.3 unten.</p></div>
 </div>
 </div>
@@ -332,7 +332,7 @@ Zusätzlich für diesen Lauf:
 <h3 style="font-size: 17px">Forensik-Bezug: Asservate sind Fremdinhalt</h3>
 <p style="font-size: 14px; line-height: 1.55; margin-top: 10px">Chats, Notizen, Dokumente oder Dateinamen aus einem sichergestellten Gerät sind aus Sicht des Agenten genau das, was OWASP als externen Inhalt beschreibt. Eine Nachricht im Asservat kann Anweisungen an „die KI“ enthalten, absichtlich oder zufällig.</p>
 <ul class="l" style="margin-top: 12px; font-size: 14px"><li><b>Empfehlung:</b> Asservate nur lesend einbinden, Analyse-Agent ohne Netz und ohne Schreibrecht auf Originale.</li><li><b>Empfehlung:</b> Gefundene Anweisungen im Material als Befund dokumentieren, nicht befolgen.</li><li><b>Empfehlung:</b> Jede Aussage des Modells auf eine Fundstelle (Datei, Offset, Datensatz) zurückführen; ohne Fundstelle kein Befund.</li></ul>
-<p style="font-size: 12px; line-height: 2.1; margin-top: 14px; color: #55524A">Quelle: <a rel="noopener" href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01:2025</a> (Rest: eigene Empfehlungen)</p>
+<p style="font-size: 12px; line-height: 2.1; margin-top: 14px; color: #55524A">Quellen: <a rel="noopener" href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">OWASP LLM01:2025</a> (Rest: eigene Empfehlungen)</p>
 </div>
 </div>
 
@@ -453,7 +453,7 @@ Stell mir zuerst Rückfragen, falls etwas Entscheidendes fehlt.</pre>
 <div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; background: #1B1B19; color: #F3F1EA; padding: 14px"><p class="mono" style="font-size: 11px; color: #E8A285; font-weight: 600">07 · FESTHALTEN</p><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Was du zweimal korrigieren musstest: in Projektanweisung, CLAUDE.md oder einen Skill.</p></div>
 </div>
 <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<span class="ar">↺ 06 nicht bestanden → zurück zu 01/02</span>
+<span class="ar">↺ 05 nicht bestanden → 06 · nach zwei Fehlversuchen zurück zu 01/02</span>
 <span class="box">05 bestanden → 07</span>
 <span class="box">07 macht den nächsten Durchlauf kürzer</span>
 </div>
@@ -522,7 +522,7 @@ Stell mir zuerst Rückfragen, falls etwas Entscheidendes fehlt.</pre>
 <div><p style="font-size: 15px; font-weight: 600">7 · Jedes Review-Finding umsetzen</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Ein Reviewer findet immer etwas – Ergebnis: unnötige Abstraktionen. → Gegen die Spezifikation prüfen lassen, „skip style“.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">8 · Vage Skill-Beschreibung, zu viele Optionen</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Skill löst nicht oder falsch aus; Claude muss zwischen Varianten raten. → Konkrete Schlüsselwörter, eine Standardvariante.</p></div>
 </div>
-<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Punkte 1–7 aus der Claude-Code-Doku („Keep CLAUDE.md short“, „Course-correct early“, „Give Claude a check to run“, „Know what subagents cost“, „What you can stop doing“, „Review against your spec“), 8 aus Skills-Doku und Authoring-Guide. Quellen: <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/skills">Skills (Troubleshooting)</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Skill authoring best practices</a></p>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Punkte 1–7 aus der Claude-Code-Doku („Keep CLAUDE.md short“, „Steer the session“, „Give Claude a check to run“, „Know what subagents cost“, „What you can stop doing“, „Review against your spec“), 8 aus Skills-Doku und Authoring-Guide. Quellen: <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/skills">Skills (Troubleshooting)</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Skill authoring best practices</a></p>
 </div>
 
 <div class="card" style="padding: 0; overflow: hidden">
@@ -558,7 +558,7 @@ Umfang: [minimal | vollständig inkl. Randfälle]
 - Wenn ein Kriterium unerfüllbar ist oder ein Test
   falsch scheint: sag es, statt es zu umgehen.
   Benenne Unsicherheit, statt zu raten.</pre>
-<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 kann der Selbstprüf-Absatz entfallen – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.</p></div>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 (nicht automatisch 5.5) kann der Selbstprüf-Absatz entfallen – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.</p></div>
 <p style="font-size: 12px; line-height: 1.6; margin: 0; padding: 12px 22px; color: #55524A; border-top: 1.5px solid #1B1B19">Vorlage ist eigene Zusammenstellung. Quellen: <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> · <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/permission-modes">Permission modes</a></p>
 </div>
 
@@ -623,7 +623,7 @@ Schlag danach vor:
 - was du dafür von mir brauchst.
 Fang erst an, wenn ich zustimme.</pre>
 </div>
-<p style="font-size: 14px; line-height: 1.55; margin-top: 12px; color: #3A3832">Dasselbe Prinzip gibt es als fertigen Skill: <b>grill-me</b> (Kapitel 16).</p>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px; color: #3A3832">Ein ähnliches Prinzip gibt es als fertigen Skill: <b>grill-me</b> (Kapitel 16).</p>
 </section>
 
 </main>

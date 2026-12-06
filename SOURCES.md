@@ -24,12 +24,11 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 
 - [Zheng et al., Findings of EMNLP 2024](https://aclanthology.org/2024.findings-emnlp.888/)
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
-- [The advisor strategy](https://claude.com/blog/the-advisor-strategy)
+- [The advisor strategy](https://claude.com/resources/articles/the-advisor-strategy)
 - [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
 - [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924)
 - [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352)
 - [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
-- [Doku Claude Code](https://code.claude.com/docs/en/claude_code_docs_map)
 - [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory)
 - [Permission modes](https://code.claude.com/docs/en/permission-modes)
@@ -41,6 +40,9 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 - [Agent Skills Specification](https://agentskills.io/specification)
 - [Claude.ai: Skills erstellen](https://claude.com/docs/skills/how-to.md)
+- [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
+- [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
+- [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
 ## Teil 3 · Werkzeuge & Code
 
@@ -60,6 +62,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 
 - [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use)
 - [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
+- [Manage costs effectively](https://code.claude.com/docs/en/costs)
 - [Doku Permissions](https://code.claude.com/docs/en/permissions)
 - [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing)
 - [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
@@ -72,7 +75,6 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html)
 - [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security)
 - [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
-- [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
 - [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
 - [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing)
@@ -87,7 +89,8 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 
 ## Teil 6 · Cutting Edge
 
-- [Anthropic – Managing context; Doku Context editing](https://claude.com/blog/context-management)
+- [Anthropic – Managing context](https://claude.com/blog/context-management)
+- [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 - [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
 - [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference)
 - [Commands](https://code.claude.com/docs/en/commands)
@@ -117,12 +120,10 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)
 - [Skillselion-Rangliste](https://skillselion.com/leaderboard)
 - [Use skills in Claude (Help Center)](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-- [How to create custom skills (Help Center)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
 - [Create custom skills](https://claude.com/docs/skills/how-to)
 - [skills CLI: Commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 - [skills CLI: Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
 - [skills CLI: Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
-- [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 - [Claude Code plugins](https://claude.com/blog/claude-code-plugins)
 - [skills.sh – Registry & Rangliste](https://skills.sh)
 

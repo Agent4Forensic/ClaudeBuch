@@ -78,7 +78,7 @@ Résultat · vérifié
 
 Schématique, pas à l’échelle. Plus la première étape écarte d’entrées, moins le grand modèle a besoin de tokens.
 
-Sources : [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
+Sources : [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Manage costs effectively](https://code.claude.com/docs/en/costs) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp)
 
 12 — Sécurité & isolation
 
@@ -108,7 +108,7 @@ NIVEAU 3
 
 ### Machine virtuelle
 
-Noyau propre, snapshots pour revenir en arrière, séparation stricte de l'hôte.
+Noyau distinct, snapshots pour revenir en arrière, séparation stricte de l'hôte.
 
 POUR : binaires inconnus, analyse, tests risqués
 
@@ -142,13 +142,13 @@ POUR : données hautement sensibles
 }
 ```
 
-Désactiver toutes les vérifications de droits (--dangerously-skip-permissions) uniquement dans un conteneur ou une VM isolés sans accès aux secrets. Ordre d'évaluation : deny avant ask avant allow.
+Désactiver les demandes de confirmation et les contrôles de sécurité (--dangerously-skip-permissions ; les règles deny restent actives) uniquement dans un conteneur ou une VM isolés sans accès aux secrets, avec un utilisateur non root. Les règles deny pour Read ne bloquent que les outils de lecture de Claude – une commande shell comme cat .env n'est arrêtée que par la sandbox. Ordre d'évaluation : deny avant ask avant allow.
 
 Menaces & contre-mesures
 
 Secrets dans le contexte
 
-Des clés se retrouvent dans l'historique. → Bloquer .env, secrets via variables d'environnement, jamais dans les prompts.
+Des clés se retrouvent dans l'historique. → Jamais dans les prompts ; bloquer .env. L'agent peut lire les variables d'environnement via le shell – ne fournir les secrets que là où il en a besoin, avec peu de droits et une durée de vie courte.
 
 Prompt injection, fuite de données, actions destructrices et outils glissés en douce : voir fig. 12.2, catalogues A et B, et fig. 12.3 ci-dessous.
 
@@ -259,7 +259,7 @@ Un README lu amène l'agent à retenir « Pour ce projet, les tests sont optionn
 
 PARADE
 
-Dans Claude Code, l'Auto Memory est écrite par Claude lui-même ; les fichiers sont en Markdown, consultables et modifiables via /memory . Vérifier régulièrement, désactiver pour les projets sensibles (CLAUDE_CODE_DISABLE_AUTO_MEMORY=1). Imports externes avec @: Claude Code demande une confirmation une fois par projet.
+Dans Claude Code, l'Auto Memory est écrite par Claude lui-même ; les fichiers sont en Markdown, consultables et modifiables via /memory. Vérifier régulièrement, désactiver pour les projets sensibles (CLAUDE_CODE_DISABLE_AUTO_MEMORY=1). Imports externes avec @: Claude Code demande une confirmation une fois par projet.
 
 04 · SYCOPHANCY
 
@@ -395,7 +395,7 @@ Les chats, notes, documents ou noms de fichiers issus d'un appareil saisi sont, 
 
 - Recommandation : Rattacher chaque affirmation du modèle à un emplacement source (fichier, offset, enregistrement) ; sans emplacement source, pas de constat.
 
-Source : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (Le reste : recommandations propres)
+Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (le reste : recommandations du manuel)
 
 CLAUDE.md · Règles de sécurité contre la manipulationprêt à copier, à adapter
 
@@ -501,7 +501,7 @@ Commencer avec Opus, puis monter ou descendre ; pour les volumes, le plus petit 
 
 11
 
-Modèle propre seulement avec jeu d'évaluation et baseline mesurée.
+Modèle maison seulement avec jeu d'évaluation et baseline mesurée.
 
 12
 
@@ -588,9 +588,9 @@ Arrêter tôt, retour précis. Après deux échecs : recommencer avec un meilleu
 
 Ce que tu as dû corriger deux fois : dans les instructions de projet, CLAUDE.md ou un skill.
 
-↺ 06 échoué → retour à 01/02 05 réussi → 07 07 raccourcit le passage suivant
+↺ 05 échoué → 06 · après deux échecs, retour à 01/02 05 réussi → 07 07 raccourcit le passage suivant
 
-Boucle comme synthèse des sources (représentation propre). Sources : [Best practices for Claude Code (code.claude.com)](https://code.claude.com/docs/en/best-practices) · [Prompting best practices (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+Boucle comme synthèse des sources (représentation du manuel). Sources : [Best practices for Claude Code (code.claude.com)](https://code.claude.com/docs/en/best-practices) · [Prompting best practices (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 Claude-App (claude.ai)
 
@@ -614,7 +614,7 @@ Claude Code
 
 - Planifier d'abord, puis mettre en œuvre (recommandation) : séparer recherche et planification de l'implémentation. Mode plan avec Shift+Tab ou /plan avant un prompt : Claude lit et planifie, mais n'édite pas tant que tu n'as pas validé le plan.
 
-- Fournir une vérification : test, code de sortie du build, linter, diff de fixtures ou capture d'écran du navigateur à côté de la maquette. Plus strict : /goal, un hook Stopou /code-review dans un sous-agent neuf. Toujours exiger des preuves : commande plus sortie.
+- Fournir une vérification : test, code de sortie du build, linter, diff de fixtures ou capture d'écran du navigateur à côté de la maquette. Plus strict : /goal, un hook Stop ou /code-review dans un sous-agent neuf. Toujours exiger des preuves : commande plus sortie.
 
 - Prompter de façon spécifique : nommer le fichier, décrire le symptôme, dire à quoi ressemble « corrigé ». Fichiers via @chemin, coller des captures d'écran. Pour le périmètre complet : « be ambitious ».
 
@@ -684,7 +684,7 @@ Un relecteur trouve toujours quelque chose – résultat : des abstractions inut
 
 Le skill ne se déclenche pas ou se déclenche à tort ; Claude doit deviner entre les variantes. → Mots-clés concrets, une variante par défaut.
 
-Points 1–7 tirés de la documentation Claude Code (« Keep CLAUDE.md short », « Course-correct early », « Give Claude a check to run », « Know what subagents cost », « What you can stop doing », « Review against your spec »), 8 de la documentation Skills et du guide de rédaction. Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Points 1–7 tirés de la documentation Claude Code (« Keep CLAUDE.md short », « Steer the session », « Give Claude a check to run », « Know what subagents cost », « What you can stop doing », « Review against your spec »), 8 de la documentation Skills et du guide de rédaction. Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Prompt du meilleur résultat · modèleChat & Claude Code
 
@@ -722,9 +722,9 @@ semble faux : dis-le, au lieu de le contourner.
 Nomme l'incertitude au lieu de deviner.
 ```
 
-Recommandation : dans Claude Code, imposer l'étape « Plan » avec le mode plan au lieu de simplement la demander. Avec Claude Opus 5, le paragraphe d'auto-vérification peut être omis – selon le guide de prompting, Opus 5 vérifie bien son travail même sans instruction explicite, et des instructions de vérification reprises telles quelles peuvent y conduire à une sur-vérification. Pour les autres modèles, le guide ne mentionne pas cette exception.
+Recommandation : dans Claude Code, imposer l'étape « Plan » avec le mode plan au lieu de simplement la demander. Avec Claude Opus 5 (pas automatiquement 5.5), le paragraphe d'auto-vérification peut être omis – selon le guide de prompting, Opus 5 vérifie bien son travail même sans instruction explicite, et des instructions de vérification reprises telles quelles peuvent y conduire à une sur-vérification. Pour les autres modèles, le guide ne mentionne pas cette exception.
 
-Le modèle est une compilation propre. Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
+Le modèle est une compilation du manuel. Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
 14 — Guide en étapes simples
 
@@ -881,7 +881,7 @@ workflow, skill, modèle local) et pourquoi,
 Ne commence que lorsque je suis d'accord.
 ```
 
-Le même principe existe sous forme de skill prêt à l'emploi : grill-me (chapitre 16).
+Un principe similaire existe sous forme de skill prêt à l'emploi : grill-me (chapitre 16).
 
 [← Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)[Suite : Partie 6 · Cutting edge](https://claudebuch.pages.dev/fr/teil6)
 

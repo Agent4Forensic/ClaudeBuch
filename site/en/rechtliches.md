@@ -10,7 +10,7 @@ What you should know about liability, privacy, use of AI, licence and trademarks
 
 ### A free learning project
 
-ClaudeBuch is a free, private and non-commercial learning project. Its content is carefully researched and backed by primary sources, but it may contain errors or become outdated; the date of the information is shown in the footer of every page. It does not replace professional, security or legal advice.
+ClaudeBuch is a free, private and non-commercial learning project. Its content is carefully researched and backed by primary sources, but it may contain errors or become outdated; the date of the information is shown in the footer of every page. It does not replace professional, security or legal advice. All information without guarantee.
 
 ### Commands, scripts and configurations
 
@@ -28,11 +28,11 @@ This website is static. It uses no cookies, tracking, analytics or forms and loa
 
 ### Hosting on Cloudflare
 
-The website is delivered via Cloudflare Pages. Cloudflare processes technically necessary connection data such as IP address, time and requested address; according to Cloudflare, it acts as a processor and bases transfers to the US on the EU-US and Swiss-US Data Privacy Framework and standard contractual clauses ([Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/)). Access is limited to selected countries; for this, Cloudflare evaluates the country derived from the IP address. The operator of this website stores no visitor data.
+The website is delivered via Cloudflare Pages. Cloudflare processes technically necessary connection data such as IP address, time and requested address; according to Cloudflare, it acts as a processor and bases transfers to the US on the EU-US and Swiss-US Data Privacy Framework and standard contractual clauses ([Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/)). Access is limited to the EU member states, Switzerland, the US and Canada; for this, Cloudflare evaluates the country derived from the IP address. If no country can be determined, access is also refused (error 403). The operator of this website does not analyse visitor data and keeps no copies of it; how long Cloudflare retains connection data is governed by its privacy policy.
 
 ### Legal basis and your rights
 
-The legal basis is the legitimate interest in secure, free provision (Art. 6(1)(f) GDPR) and the Swiss Federal Act on Data Protection. You have the rights of access, rectification, erasure, restriction, data portability and objection, and the right to lodge a complaint with a supervisory authority. When you visit the repository on GitHub, the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies.
+For visitors from the EU, the legal basis is the legitimate interest in secure, free provision (Art. 6(1)(f) GDPR); for visitors from Switzerland, the Swiss Federal Act on Data Protection (FADP) applies, which requires no legal basis for this processing. You have the rights of access, rectification, erasure, restriction, data portability and objection (Art. 21 GDPR), and the right to lodge a complaint with a supervisory authority – in Switzerland the Federal Data Protection and Information Commissioner (FDPIC). When you visit the repository on GitHub, the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies.
 
 ## Use of AI
 
@@ -44,7 +44,7 @@ The texts of this handbook were written with the help of Claude (Anthropic). The
 
 ### Licence
 
-Texts, graphics and design are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): sharing unchanged copies with attribution for non-commercial purposes is allowed; adaptations and commercial use only with permission. The fonts Space Grotesk, Inter and JetBrains Mono are licensed under the SIL Open Font License 1.1 (licence texts in the [fonts](https://claudebuch.pages.dev/fonts/OFL-inter.txt) folder).
+Texts, graphics and design are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): © 2026 Jan (Agent4Forensic). Sharing unchanged copies with attribution (“ClaudeBuch, Jan (Agent4Forensic)” with a link) for non-commercial purposes is allowed; sharing adapted versions and commercial use only with permission. This also applies to the Skill Builder. Skills you create with it for yourself are your own content. The fonts Space Grotesk, Inter and JetBrains Mono are licensed under the SIL Open Font License 1.1 (licence texts in the fonts folder, e.g. [OFL-inter.txt](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
 
 ### Trademarks
 

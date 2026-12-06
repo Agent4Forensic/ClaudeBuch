@@ -40,7 +40,7 @@ Memory Tool
 
 File-based memory on your own infrastructure. Combined with context editing, +39% over baseline in Anthropic's test.
 
-Source: [Anthropic – Managing context; docs: context editing](https://claude.com/blog/context-management)
+Sources: [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
 Radar 2 · Advanced Tool Use
 
@@ -68,7 +68,7 @@ direct: 150,000 tokens
 
 as code: 2,000 tokens
 
-Example from Anthropic's article (−98.7%). The price: agent code needs a secure sandbox with limits and monitoring (chapter 12).
+Example from Anthropic's article (−98.7%). The price: agent code needs a secure sandbox with limits and monitoring (Chapter 12).
 
 Source: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
@@ -123,7 +123,7 @@ Radar 6 · Sharing and standardising
 
 Sources: [Agent Skills Specification](https://agentskills.io/specification) · [Docs: plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
-### New since autumn 2026
+### New in the second half of 2026
 
 Checked against the Claude Code docs and changelog, the Platform release notes and the engineering blog (as of 6 December 2026). Many of these features are research preview, beta or experimental – check the linked docs before use.
 
@@ -309,7 +309,7 @@ Sources: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## What the bestsellers do differently
 
-We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me were in the lead.
+We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me were in the lead. Skillselion is a third-party ranking and therefore a secondary source. Figures that could not be checked against a primary source are marked “not verified”.
 
 SKILL
 
@@ -337,7 +337,7 @@ Matt Pocock
 
 Questions you about a plan or design until everything is clear
 
-1.5 M (skills.sh, Dec. 2026)
+1.5 M (skills.sh, Dec. 2026; not verified)
 
 •
 
@@ -357,7 +357,7 @@ Vercel
 
 Prioritised rule set for React and Next.js
 
-approx. 625,000 (Medium article, 2026)
+approx. 625,000 (Medium article, 2026; not verified)
 
 •
 
@@ -437,7 +437,7 @@ Adopt: Write down which default solution you do not want – this steers more st
 
 Rule catalogue
 
-Over 40 rules in eight categories, sorted by impact from CRITICAL to LOW, with prefixes such as async- or bundle-. Each rule lives in its own file with an incorrect and a correct code example.
+70 rules in eight categories (according to SKILL.md, as of December 2026), sorted by impact from CRITICAL to LOW, with prefixes such as async- or bundle-. Each rule lives in its own file with an incorrect and a correct code example.
 
 - SKILL.md as an index, details only when needed.
 
@@ -485,7 +485,7 @@ Adopt: For style questions, concrete examples work better than adjectives like �
 
 ### What none of the bestsellers do
 
-None of them violates the anti-patterns from Chapter 06: no general knowledge, no jack-of-all-trades, no vague description, no huge SKILL.md.
+The handbook's assessment: all of them have a narrowly defined purpose and a description with concrete triggers. They rarely repeat general knowledge Claude already has. The larger ones move extensive detail into separate files instead of packing it into SKILL.md.
 
 Sources of the analysis: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion leaderboard](https://skillselion.com/leaderboard)
 
@@ -703,7 +703,7 @@ Result of the interview
 
 - Finished skill folder: SKILL.md with compliant frontmatter, references/, scripts/ for deterministic steps.
 
-- evals/evals.json: 5 requests that should trigger, 5 near misses that shouldn't, and at least 3 test tasks.
+- evals/evals.json: 5 requests that should trigger, 5 near misses that shouldn't, and 2–3 test tasks with acceptance checks.
 
 - Check report from the validation script and quality checklist (M1–M8, security, Unslop).
 
@@ -713,6 +713,7 @@ Included in the skill folder
 
 ```
 claudbuch-skill-builder/
+├── LICENSE.txt              ← licence (CC BY-NC-ND 4.0)
 ├── SKILL.md                 ← stance, workflow, gates
 ├── references/
 │   ├── questions.md         ← question bank A–H, DE/EN/FR

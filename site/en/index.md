@@ -81,7 +81,7 @@ Sources: [Effective context engineering for AI agents](https://www.anthropic.com
 
 Same model, three workplaces. Choose by task, not by habit.
 
-### Claude App
+### Claude app
 
 WEB · DESKTOP · MOBILE
 
@@ -228,7 +228,7 @@ T-03 · STRUCTURE
 
 ### XML tags
 
-Separate instructions, data and examples with tags like <document>, <example>. Reduces the chance that Claude confuses instructions and data – but on its own it is no protection against manipulation (chapter 12).
+Separate instructions, data and examples with tags like <document>, <example>. Reduces the chance that Claude confuses instructions and data – but on its own it is no protection against manipulation (Chapter 12).
 
 T-04 · EXAMPLES
 

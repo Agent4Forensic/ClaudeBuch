@@ -113,7 +113,7 @@ Règle empirique fragile · réglementé · recevable en justice → imposer le 
 
 Deux questions déterminent la qualité de la délégation à Claude : quel rôle donnes-tu à Claude – et quel rôle prends-tu toi-même ? Plus Claude assume de responsabilités, moins tu as besoin de consignes étape par étape, mais plus l'objectif, les critères d'acceptation et les points de contrôle deviennent importants.
 
-Fig. 4.2 · L'escalier de la délégation – de l'outil au mode PDG
+Fig. 4.2 · L'escalier de la délégation – de l'outil au mode PDG (modèle de ce manuel)
 
 NIVEAU 1
 
@@ -198,7 +198,7 @@ CONSEILLER · LE PETIT DIRIGE
 
 petit modèle⇅ pour les décisions difficilesle grand modèle conseille
 
-Le petit modèle accomplit lui-même la tâche et ne demande conseil que pour les décisions difficiles. Selon Anthropic, une intelligence proche du grand modèle pour un coût proche du petit. Idéal pour : de longues exécutions d'agents avec peu de points difficiles.
+Le petit modèle accomplit lui-même la tâche et ne demande conseil que pour les décisions difficiles. Selon Anthropic, une intelligence proche du grand modèle pour un coût proche du petit (état avril 2026). Idéal pour : de longues exécutions d'agents avec peu de points difficiles.
 
 CASCADE · LE PETIT D'ABORD
 
@@ -206,7 +206,7 @@ petit modèle↓ seulement les cas difficilesgrand modèle
 
 Le petit modèle répond aux cas faciles, une règle transmet les cas difficiles au grand modèle – étudié notamment par Google Research. Idéal pour : gros volumes, cas surtout simples.
 
-Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/blog/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
+Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/resources/articles/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
 
 QUELLE APPROCHE QUAND – RÈGLES EMPIRIQUES DE CE MANUEL
 
@@ -330,7 +330,7 @@ Nouvelle tâche → nouveau chat ou /clear. Condenser les longues sessions avec 
 
 Pour les longs projets, faire consigner l'avancement dans un fichier de notes – la session suivante reprend là.
 
-Sources : [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Doc Claude Code](https://code.claude.com/docs/en/claude_code_docs_map)
+Sources : [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 ### Démarrage de projet : ce que tu dis à Claude au début, ce que tu crées et comment tu structures
 
@@ -360,7 +360,7 @@ Instructions de projet + connaissances, ou /init → raccourcir CLAUDE.md.
 
 ### Droits & sécurité
 
-denypour les secrets, ask pour les commandes risquées.
+deny pour les secrets, ask pour les commandes risquées.
 
 05
 
@@ -427,7 +427,7 @@ Pourquoi ces éléments
 
 1
 
-D'abord se faire interviewer. Anthropic recommande, quand l'objectif n'est pas clair, de demander à Claude un entretien jusqu'à ce qu'une spécification soit établie, puis de l'écrire dans SPEC.md. Ensuite, construire dans une session neuve , pour que le contexte soit propre et qu'une définition écrite de « terminé » existe.
+D'abord se faire interviewer. Anthropic recommande, quand l'objectif n'est pas clair, de demander à Claude un entretien jusqu'à ce qu'une spécification soit établie, puis de l'écrire dans SPEC.md. Ensuite, construire dans une session neuve, pour que le contexte soit propre et qu'une définition écrite de « terminé » existe.
 
 2
 
@@ -443,7 +443,7 @@ L'état dans des fichiers, pas dans l'historique. Le harness d'Anthropic pour le
 
 5
 
-« Jamais sans validation » n'est qu'un souhait. Une phrase dans la conversation peut se perdre lors de la compaction. Ce qui ne doit vraiment jamais arriver va dans des règles denyou des hooks (voir ci-dessous).
+« Jamais sans validation » n'est qu'un souhait. Une phrase dans la conversation peut se perdre lors de la compaction. Ce qui ne doit vraiment jamais arriver va dans des règles deny ou des hooks (voir ci-dessous).
 
 Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -513,15 +513,15 @@ Sources : [Explore the .claude directory](https://code.claude.com/docs/en/claude
 }
 ```
 
-Droits & sécurité dès le départ
+Autorisations & sécurité dès le départ
 
 - CLAUDE.md est du contexte, pas un mécanisme d'application. Ce qui doit toujours ou ne jamais se produire relève de règles deny, de hooks ou de managed settings.
 
 - deny s'applique dans tous les modes, y compris en mode auto et en bypassPermissions. Selon la documentation, les nouvelles sessions interactives dans le terminal et dans VS Code démarrent en mode auto (à partir de Claude Code v2.1.283 ; si le mode auto n'est pas disponible, par exemple parce qu'il est désactivé par un paramètre ou non pris en charge par le modèle, la session démarre en mode manuel).
 
-- Connaître les limites : Une règle Readne s'applique pas lorsqu'un script ouvre le fichier. Pour une limite au niveau du système d'exploitation, active en plus la sandbox (/sandbox).
+- Connaître les limites : Une règle Read ne s'applique pas lorsqu'un script ouvre le fichier. Pour une limite au niveau du système d'exploitation, active en plus la sandbox (/sandbox).
 
-- L'équipe vs. toi : deny et ask du fichier commité s'appliquent immédiatement, les règles allowseulement lorsque la personne fait confiance au dossier.
+- L'équipe vs. toi : deny et ask du fichier commité s'appliquent immédiatement, les règles allow seulement lorsque la personne fait confiance au dossier.
 
 - Rester concis : Anthropic conseille de garder les règles appliquées peu nombreuses. Quarante règles sont le plus souvent des préférences que Claude pourrait peser lui-même.
 
@@ -571,7 +571,7 @@ Règles pour le contenu
 
 - Imports : @chemin/vers/fichier charge un fichier en plus. Les chemins relatifs partent du fichier qui importe, sur quatre niveaux au maximum. Les imports structurent, mais n'économisent aucun contexte. Un chemin entre backticks n'est pas importé.
 
-- Vérifier : /context all montre si le fichier est chargé. /doctor prompt-audit trouve les instructions obsolètes ou contradictoires.
+- Vérifier : /context all montre si le fichier est chargé. /doctor prompt-audit (à partir de la version 2.1.283) trouve les instructions obsolètes ou contradictoires.
 
 Sources : [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
@@ -641,7 +641,7 @@ NIVEAU 1
 
 name + description
 
-Toujours chargé. Environ 50 à 100 tokens par skill. Claude décide ainsi si le skill convient.
+Toujours chargé. Selon la doc, environ 100 tokens par skill. Claude décide ainsi si le skill convient.
 
 NIVEAU 2
 
@@ -666,7 +666,8 @@ analyse-artefacts-sqlite/
 ├── scripts/
 │   └── extract_tables.py  ← étapes déterministes
 └── assets/
-└── modele-rapport.md  ← modèles pour la sortie
+├── modele-rapport.md  ← modèles pour la sortie
+└── exemple.md         ← exemple de sortie
 ```
 
 - Renvoyer seulement à un niveau de profondeur – pas de chaînes de renvois entre fichiers de référence.
@@ -680,11 +681,10 @@ SKILL.md · exemplemodèle prêt à copier
 ```
 ---
 name: analyse-artefacts-sqlite
-description: Analyse de façon forensique les bases SQLite issues
-d'extractions d'apps : inventorier les tables, normaliser les
-horodatages, rapporter les artefacts pertinents. À utiliser
-quand l'utilisateur mentionne un fichier .db/.sqlite, des
-fichiers WAL ou une « base de données d'app ».
+description: >-
+Analyse forensique des bases SQLite issues d'apps (tables,
+horodatages, artefacts). À utiliser quand l'utilisateur mentionne
+un fichier .db/.sqlite, des fichiers WAL ou une « base d'app ».
 ---
 
 # Analyse d'artefacts SQLite
@@ -711,7 +711,7 @@ Entrée : msgstore.db → sortie : voir assets/exemple.md
 
 ② DESCRIPTION = DÉCLENCHEUR
 
-Le champ le plus important. Ce que fait le skill et quand il doit s'appliquer – avec les mots que les utilisateurs emploient vraiment. À la troisième personne. 1 024 caractères max. selon le standard – 200 seulement pour les skills téléversés sur claude.ai.
+Le champ le plus important. Ce que fait le skill et quand il doit s'appliquer – avec les mots que les utilisateurs emploient vraiment. À la troisième personne. 1 024 caractères max. selon le standard ; l'article d'aide de claude.ai indique 200 pour les skills téléversés. Avec 200 caractères au plus, tu es tranquille partout.
 
 ③ CHECKLIST
 
@@ -767,7 +767,7 @@ ASTUCE 07
 
 ### Cas de test pour le déclenchement
 
-5 demandes qui doiventdéclencher, et 5 qui ne doivent pas déclencher. Affiner la description jusqu'à ce que les deux soient justes.
+5 demandes qui doivent déclencher, et 5 qui ne doivent pas déclencher. Affiner la description jusqu'à ce que les deux soient justes.
 
 ASTUCE 08
 
@@ -791,7 +791,7 @@ ANTI-PATTERNS
 
 ✕ Dix options au lieu d'une recommandation claire
 
-Sources : [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai : créer des skills](https://claude.com/docs/skills/how-to.md)
+Sources : [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai : créer des skills](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
 [← Partie 1 · Fondamentaux](https://claudebuch.pages.dev/fr/)[Suite : Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)
 

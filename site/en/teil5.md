@@ -78,7 +78,7 @@ Result · checked
 
 Schematic, not to scale. The more the first stage filters out, the fewer tokens the large model needs.
 
-Sources: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
+Sources: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Manage costs effectively](https://code.claude.com/docs/en/costs) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp)
 
 12 — Security & isolation
 
@@ -116,7 +116,7 @@ LEVEL 4
 
 ### Air-gapped
 
-No network connection. Claude itself doesn't run there – only scripts and local models built by Claude (chapter 08).
+No network connection. Claude itself doesn't run there – only scripts and local models built by Claude (Chapter 08).
 
 FOR: highly sensitive data
 
@@ -142,13 +142,13 @@ FOR: highly sensitive data
 }
 ```
 
-Turn off all permission checks (--dangerously-skip-permissions) only in an isolated container or VM without access to secrets. Evaluation order: deny before ask before allow.
+Turn off prompts and safety checks (--dangerously-skip-permissions; deny rules still apply) only in an isolated container or VM without access to secrets, as a non-root user. Read deny rules only block Claude's read tools – a shell command such as cat .env is only stopped by the sandbox. Evaluation order: deny before ask before allow.
 
 Threats & countermeasures
 
 Secrets in the context
 
-Keys end up in the history. → Block .env, secrets via environment variables, never in prompts.
+Keys end up in the history. → Never in prompts; block .env. The agent can read environment variables via the shell – so only provide secrets where they are needed, with minimal rights and a short lifetime.
 
 Prompt injection, data exfiltration, destructive actions and planted tools: see Fig. 12.2, Catalogue A and B, and Fig. 12.3 below.
 
@@ -395,7 +395,7 @@ Chats, notes, documents or file names from a seized device are, from the agent's
 
 - Recommendation: Trace every statement of the model back to a source location (file, offset, record); no source location, no finding.
 
-Source: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (Rest: own recommendations)
+Sources: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (everything else: our own recommendations)
 
 CLAUDE.md · Security rules against manipulationready to copy, adapt
 
@@ -588,7 +588,7 @@ Stop early, give precise feedback. After two failed attempts: start over with a 
 
 What you had to correct twice: into project instructions, CLAUDE.md or a skill.
 
-↺ 06 failed → back to 01/02 05 passed → 07 07 makes the next run shorter
+↺ 05 failed → 06 · after two failed attempts back to 01/02 05 passed → 07 07 makes the next run shorter
 
 Loop as a synthesis of the sources (own illustration). Sources: [Best practices for Claude Code (code.claude.com)](https://code.claude.com/docs/en/best-practices) · [Prompting best practices (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
@@ -684,7 +684,7 @@ A reviewer always finds something – result: unnecessary abstractions. → Have
 
 Skill doesn't trigger or triggers wrongly; Claude has to guess between variants. → Concrete keywords, one default variant.
 
-Points 1–7 from the Claude Code docs (“Keep CLAUDE.md short”, “Course-correct early”, “Give Claude a check to run”, “Know what subagents cost”, “What you can stop doing”, “Review against your spec”), 8 from the Skills docs and authoring guide. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Points 1–7 from the Claude Code docs (“Keep CLAUDE.md short”, “Steer the session”, “Give Claude a check to run”, “Know what subagents cost”, “What you can stop doing”, “Review against your spec”), 8 from the Skills docs and authoring guide. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Best-result prompt · templateChat & Claude Code
 
@@ -722,7 +722,7 @@ seems wrong: say so instead of working around it.
 Name uncertainty instead of guessing.
 ```
 
-Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5, the self-check paragraph can be dropped – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.
+Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5 (not automatically 5.5), the self-check paragraph can be dropped – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.
 
 Template is our own compilation. Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -764,7 +764,7 @@ Not the solution, but the problem. “I lose time because I search chat database
 
 ### Describe how you recognise a good result
 
-What is there at the end, and what must it fulfil? Two to five testable points are enough (chapter 04).
+What is there at the end, and what must it fulfil? Two to five testable points are enough (Chapter 04).
 
 “It's done when …”
 
@@ -772,7 +772,7 @@ What is there at the end, and what must it fulfil? Two to five testable points a
 
 ### Provide the material and background
 
-Files, examples, technical terms, who uses the result. Claude only knows what you provide (chapter 01).
+Files, examples, technical terms, who uses the result. Claude only knows what you provide (Chapter 01).
 
 “Here is …, it's for …”
 
@@ -796,7 +796,7 @@ Does it have to run exactly this way (regulation, evidential value)? Then name t
 
 ### Set boundaries
 
-What must not happen? Which data is off-limits, what needs your approval, in which environment will the work happen (chapter 12)?
+What must not happen? Which data is off-limits, what needs your approval, in which environment will the work happen (Chapter 12)?
 
 “Never without asking …”
 
@@ -804,7 +804,7 @@ What must not happen? Which data is off-limits, what needs your approval, in whi
 
 ### Have it checked before you adopt it
 
-Demand evidence, run tests, and for important work have a fresh instance check it against a rubric (chapter 10).
+Demand evidence, run tests, and for important work have a fresh instance check it against a rubric (Chapter 10).
 
 “Check against the criteria”
 
@@ -812,7 +812,7 @@ Demand evidence, run tests, and for important work have a fresh instance check i
 
 ### Record what worked
 
-Will the task come up again? Then: “Turn this into a skill.” Next time one sentence is enough (chapter 06).
+Will the task come up again? Then: “Turn this into a skill.” Next time one sentence is enough (Chapter 06).
 
 “Turn this into a skill”
 
@@ -828,43 +828,43 @@ Analyse or convert data
 
 “Write a script for it and run it. Don't estimate.”
 
-Code / algorithm (chapter 08)
+Code / algorithm (Chapter 08)
 
 Many identical cases involving language
 
 “Classify every entry according to schema X, smallest suitable model, as a batch.”
 
-Model call in code (chapter 08, chapter 11)
+Model call in code (Chapter 08, Chapter 11)
 
 Multi-step, path unclear
 
 “Make a plan, wait for approval, then work independently.”
 
-Agent (chapter 09)
+Agent (Chapter 09)
 
 Big and broad
 
 “Split it up, start parallel subagents, merge, have it checked.”
 
-Orchestration (chapter 09)
+Orchestration (Chapter 09)
 
 Operate third-party software
 
 “Use [tool / MCP server]. If none exists: build one.”
 
-Integration (chapter 07)
+Integration (Chapter 07)
 
 Sensitive data, offline
 
 “Build a solution that runs in a VM without internet.”
 
-local model / scripts (chapter 08, chapter 12)
+local model / scripts (Chapter 08, Chapter 12)
 
 Comes up again and again
 
 “Turn this into a skill / workflow.”
 
-Skill (chapter 06), Workflow (chapter 09)
+Skill (Chapter 06), Workflow (Chapter 09)
 
 UNSURE? · Let Claude interview youalways works
 
@@ -881,7 +881,7 @@ workflow, skill, local model) and why,
 Only start once I agree.
 ```
 
-The same principle is available as a ready-made skill: grill-me (Chapter 16).
+A similar principle is available as a ready-made skill: grill-me (Chapter 16).
 
 [← Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)
 

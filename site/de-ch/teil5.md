@@ -78,7 +78,7 @@ Ergebnis · geprüft
 
 Schematisch, nicht massstäblich. Je mehr die erste Stufe aussortiert, desto weniger Tokens braucht das grosse Modell.
 
-Quellen: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
+Quellen: [Advanced tool use](https://www.anthropic.com/research/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Manage costs effectively](https://code.claude.com/docs/en/costs) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp)
 
 12 — Sicherheit & Isolation
 
@@ -142,13 +142,13 @@ FÜR: hochsensible Daten
 }
 ```
 
-Alle Rechtsprüfungen abschalten (--dangerously-skip-permissions) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen. Reihenfolge der Auswertung: deny vor ask vor allow.
+Rückfragen und Sicherheitsprüfungen abschalten (--dangerously-skip-permissions; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read sperren nur Claudes Lesewerkzeuge – ein Shell-Befehl wie cat .env wird erst durch die Sandbox verhindert. Reihenfolge der Auswertung: deny vor ask vor allow.
 
 Bedrohungen & Gegenmittel
 
 Geheimnisse im Kontext
 
-Schlüssel landen im Verlauf. → .env sperren, Secrets über Umgebungsvariablen, nie in Prompts.
+Schlüssel landen im Verlauf. → Nie in Prompts; .env sperren. Umgebungsvariablen kann der Agent per Shell auslesen – Geheimnisse daher nur dort bereitstellen, wo er sie braucht, mit wenig Rechten und kurzer Laufzeit.
 
 Prompt Injection, Datenabfluss, zerstörerische Aktionen und untergeschobene Werkzeuge: siehe Abb. 12.2, Katalog A und B und Abb. 12.3 unten.
 
@@ -395,7 +395,7 @@ Chats, Notizen, Dokumente oder Dateinamen aus einem sichergestellten Gerät sind
 
 - Empfehlung: Jede Aussage des Modells auf eine Fundstelle (Datei, Offset, Datensatz) zurückführen; ohne Fundstelle kein Befund.
 
-Quelle: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (Rest: eigene Empfehlungen)
+Quellen: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (Rest: eigene Empfehlungen)
 
 CLAUDE.md · Sicherheitsregeln gegen Manipulationkopierfertig, anpassen
 
@@ -588,7 +588,7 @@ Früh stoppen, präzise Rückmeldung. Nach zwei Fehlversuchen: neu starten mit b
 
 Was du zweimal korrigieren musstest: in Projektanweisung, CLAUDE.md oder einen Skill.
 
-↺ 06 nicht bestanden → zurück zu 01/02 05 bestanden → 07 07 macht den nächsten Durchlauf kürzer
+↺ 05 nicht bestanden → 06 · nach zwei Fehlversuchen zurück zu 01/02 05 bestanden → 07 07 macht den nächsten Durchlauf kürzer
 
 Schleife als Synthese der Quellen (eigene Darstellung). Quellen: [Best practices for Claude Code (code.claude.com)](https://code.claude.com/docs/en/best-practices) · [Prompting best practices (Claude Platform Docs)](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
@@ -684,7 +684,7 @@ Ein Reviewer findet immer etwas – Ergebnis: unnötige Abstraktionen. → Gegen
 
 Skill löst nicht oder falsch aus; Claude muss zwischen Varianten raten. → Konkrete Schlüsselwörter, eine Standardvariante.
 
-Punkte 1–7 aus der Claude-Code-Doku („Keep CLAUDE.md short“, „Course-correct early“, „Give Claude a check to run“, „Know what subagents cost“, „What you can stop doing“, „Review against your spec“), 8 aus Skills-Doku und Authoring-Guide. Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Punkte 1–7 aus der Claude-Code-Doku („Keep CLAUDE.md short“, „Steer the session“, „Give Claude a check to run“, „Know what subagents cost“, „What you can stop doing“, „Review against your spec“), 8 aus Skills-Doku und Authoring-Guide. Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Best-Result-Prompt · VorlageChat & Claude Code
 
@@ -722,7 +722,7 @@ falsch scheint: sag es, statt es zu umgehen.
 Benenne Unsicherheit, statt zu raten.
 ```
 
-Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 kann der Selbstprüf-Absatz entfallen – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.
+Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 (nicht automatisch 5.5) kann der Selbstprüf-Absatz entfallen – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.
 
 Vorlage ist eigene Zusammenstellung. Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -881,7 +881,7 @@ Workflow, Skill, lokales Modell) und warum,
 Fang erst an, wenn ich zustimme.
 ```
 
-Dasselbe Prinzip gibt es als fertigen Skill: grill-me (Kapitel 16).
+Ein ähnliches Prinzip gibt es als fertigen Skill: grill-me (Kapitel 16).
 
 [← Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de-ch/teil4)[Weiter: Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de-ch/teil6)
 

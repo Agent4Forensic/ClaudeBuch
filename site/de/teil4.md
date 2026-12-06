@@ -66,7 +66,7 @@ Einer erstellt, ein anderer bewertet gegen klare Kriterien, bis es passt. Wann: 
 
 KOSTEN / NUTZEN
 
-- Jeder Agent kostet eigene Tokens: Laut Anthropic verbrauchen Agenten etwa 4-mal, Multi-Agenten-Systeme etwa 15-mal so viele Tokens wie ein Chat.
+- Jeder Agent kostet eigene Tokens: Laut Anthropic verbrauchen Agenten etwa 4-mal, Multi-Agenten-Systeme etwa 15-mal so viele Tokens wie ein Chat (Messung in Anthropics eigenem Research-System, Juni 2025).
 
 - Lohnt sich bei breiten, parallelisierbaren Aufgaben, kaum bei eng verzahnten.
 
@@ -106,13 +106,13 @@ HEBEL 02
 
 ### Aufgabenliste sichtbar
 
-Eine Todo-Liste hält lange Läufe auf Kurs und zeigt dir den Fortschritt.
+Eine Todo-Liste hält lange Läufe auf Kurs und zeigt dir den Fortschritt. Je nach Version und Modell zeigt Claude Code sie erst, wenn du darum bittest.
 
 HEBEL 03
 
 ### Hooks als Leitplanken
 
-Formatter nach jeder Änderung, Blockade gefährlicher Befehle – deterministisch statt per Prompt (Hook-Typen: Kapitel 15).
+Formatter nach jeder Änderung, Blockade gefährlicher Befehle – bei Befehls-Hooks deterministisch statt per Prompt (Hook-Typen: Kapitel 15).
 
 HEBEL 04
 
@@ -242,7 +242,7 @@ Informationsverlust entfallen kann.
 
 ### Prüfen und Reviews nach Raster
 
-Abb. 10.1 · Der Prüfkreislauf
+Abb. 10.1 · Der Prüfablauf
 
 1 · ERZEUGEN
 
@@ -281,7 +281,7 @@ K5 Stil          – Stilvorgabe eingehalten?
 </kriterien>
 
 Ausgabe als JSON pro Kriterium:
-"note": 1–5, "beleg": "Datei:Zeile / Zitat",
+"note": 1–5 (5 = voll erfüllt), "beleg": "Datei:Zeile / Zitat",
 "mangel": "...", "fix": "konkreter Vorschlag"
 Erfinde keine Mängel. Note 5 nur mit Beleg.
 ```
@@ -296,7 +296,7 @@ Getrennte Abschnitte für Gesichertes, Annahmen und offene Fragen.
 
 ### Prüfer ohne Vorwissen
 
-Neue Instanz, nur Ergebnis + Raster. Sonst bewertet sich die Arbeit selbst.
+Neue Instanz mit Auftrag, Kriterien, Stilvorgabe und Ergebnis – ohne den bisherigen Verlauf. Sonst bewertet sich die Arbeit selbst.
 
 ### Rechnen statt schätzen
 
@@ -360,9 +360,9 @@ ohne meine Freigabe. Lass danach evals/ laufen.
 
 LEITPLANKEN
 
-Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger oder schleicht Fehler ein.
+Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger, oder es schleichen sich Fehler ein.
 
-Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps)
+Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 [← Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)
 

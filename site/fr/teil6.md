@@ -40,7 +40,7 @@ Memory Tool
 
 Mémoire à base de fichiers sur ta propre infrastructure. Combinée au context editing, +39 % par rapport à la baseline dans le test d'Anthropic.
 
-Source : [Anthropic – Managing context ; doc Context editing](https://claude.com/blog/context-management)
+Sources : [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
 Radar 2 · Advanced Tool Use
 
@@ -123,7 +123,7 @@ Radar 6 · Partager et standardiser
 
 Sources : [Agent Skills Specification](https://agentskills.io/specification) · [Doc plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doc hooks](https://code.claude.com/docs/en/hooks) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
-### Nouveau depuis l'automne 2026
+### Nouveau au second semestre 2026
 
 Vérifié par rapport à la documentation et au changelog de Claude Code, aux notes de version de la plateforme et au blog technique (état au 6 décembre 2026). Beaucoup de ces fonctions sont en Research Preview, en bêta ou expérimentales – vérifier la documentation liée avant de les utiliser.
 
@@ -187,7 +187,7 @@ CE QUI SE PERD LORS DU TRANSFERT
 
 RÈGLES EMPIRIQUES DE CE MANUEL
 
-- Contexte presque plein, tâche pas terminée : faire écrire un document de passation, le vérifier, puis /clear. Ainsi, tu décides toi-même de ce qui survit. Avec /compact , c'est le résumé qui décide.
+- Contexte presque plein, tâche pas terminée : faire écrire un document de passation, le vérifier, puis /clear. Ainsi, tu décides toi-même de ce qui survit. Avec /compact, c'est le résumé qui décide.
 
 - Longue exécution, le terminal doit se libérer : /background. La machine reste allumée, tu veux intervenir depuis le mobile : /remote-control.
 
@@ -251,7 +251,7 @@ Radar 10 · Skills : nouvelles voies et nouveaux outils
 
 - Faire le ménage avec /skill-doctor: affiche le coût en contexte et l'utilisation de chaque skill. Chaque skill listé coûte du contexte à chaque tour, même inutilisé.
 
-- Skills en arrière-plan : Avec context: fork , un skill tourne comme sous-agent, par défaut en arrière-plan. background: false attend le résultat. Depuis v2.1.337, un skill en cours peut être basculé après coup en arrière-plan dans les sessions de bureau, cloud et Remote Control.
+- Skills en arrière-plan : Avec context: fork, un skill tourne comme sous-agent, par défaut en arrière-plan. background: false attend le résultat. Depuis v2.1.337, un skill en cours peut être basculé après coup en arrière-plan dans les sessions de bureau, cloud et Remote Control.
 
 - Empiler : /skill-a /skill-b texte charge jusqu'à six skills à la fois (uniquement au prompt du terminal).
 
@@ -309,7 +309,7 @@ Sources : [Refusals and fallback](https://platform.claude.com/docs/en/build-with
 
 ## Ce que les best-sellers font différemment
 
-Nous avons examiné des skills fréquemment installés du registre ouvert skills.sh et un plugin de skills très utilisé pour Claude Code. Les chiffres proviennent de différents annuaires et dates (indiqués à chaque fois). Ils donnent des ordres de grandeur, pas un classement. Dans l'instantané de Skillselion (juillet 2026), find-skills, frontend-design et grill-me étaient en tête.
+Nous avons examiné des skills fréquemment installés du registre ouvert skills.sh et un plugin de skills très utilisé pour Claude Code. Les chiffres proviennent de différents annuaires et dates (indiqués à chaque fois). Ils donnent des ordres de grandeur, pas un classement. Dans l'instantané de Skillselion (juillet 2026), find-skills, frontend-design et grill-me étaient en tête. Skillselion est un classement tiers, donc une source secondaire. Les chiffres qui n'ont pas pu être vérifiés dans une source primaire sont marqués « non vérifié ».
 
 SKILL
 
@@ -337,7 +337,7 @@ Matt Pocock
 
 T'interroge sur un plan ou un design jusqu'à ce que tout soit clair
 
-1,5 M (skills.sh, déc. 2026)
+1,5 M (skills.sh, déc. 2026 ; non vérifié)
 
 •
 
@@ -357,7 +357,7 @@ Vercel
 
 Jeu de règles priorisé pour React et Next.js
 
-env. 625 000 (article Medium, 2026)
+env. 625 000 (article Medium, 2026 ; non vérifié)
 
 •
 
@@ -437,7 +437,7 @@ Nomme concrètement les clichés qui trahissent les interfaces générées et ex
 
 Catalogue de règles
 
-Plus de 40 règles en huit catégories, triées par impact de CRITICAL à LOW, avec des préfixes comme async- ou bundle-. Chaque règle se trouve dans son propre fichier avec un exemple de code incorrect et un correct.
+70 règles en huit catégories (selon SKILL.md, état décembre 2026), triées par impact de CRITICAL à LOW, avec des préfixes comme async- ou bundle-. Chaque règle se trouve dans son propre fichier avec un exemple de code incorrect et un correct.
 
 - SKILL.md comme index, les détails seulement au besoin.
 
@@ -485,7 +485,7 @@ Une liste noire de formules typiques de l'IA – selon le README notamment intro
 
 ### Ce qu'aucun best-seller ne fait
 
-Aucun n'enfreint les anti-patterns du chapitre 06 : pas de culture générale, pas de touche-à-tout, pas de description vague, pas de SKILL.md géant.
+Appréciation du manuel : tous ont un objectif étroitement délimité et une description avec des déclencheurs concrets. Ils répètent rarement des connaissances générales que Claude possède déjà. Les plus grands placent le savoir détaillé dans des fichiers séparés au lieu de tout mettre dans SKILL.md.
 
 Sources de l'analyse : [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Classement Skillselion](https://skillselion.com/leaderboard)
 
@@ -620,7 +620,7 @@ A · claude.ai / application de bureauTéléverser le ZIP
 
 - Étape 1 : télécharger le ZIP ci-dessus (ne pas le décompresser).
 
-- Étape 2 : Customize > Skills ouvrir, cliquer sur + , choisir Create skill puis Upload a skill , sélectionner le ZIP.
+- Étape 2 : Customize > Skills ouvrir, cliquer sur +, choisir Create skill puis Upload a skill, sélectionner le ZIP.
 
 - Étape 3 : activer le skill dans la liste et le tester avec une phrase de départ ci-dessous.
 
@@ -639,7 +639,7 @@ Expand-Archive claudbuch-skill-builder.zip `
   -DestinationPath "$HOME\.claude\skills"
 ```
 
-Claude Code détecte les nouveaux skills dans la session en cours ; s'il n'apparaît pas, /reload-skillsaide. Démarrer avec /claudbuch-skill-builder ou simplement avec une phrase comme « Je veux construire un skill ». Les skills personnels ne s'appliquent pas dans les sessions Cowork et cloud.
+Claude Code détecte les nouveaux skills dans la session en cours ; s'il n'apparaît pas, /reload-skills aide. Démarrer avec /claudbuch-skill-builder ou simplement avec une phrase comme « Je veux construire un skill ». Les skills personnels ne s'appliquent pas dans les sessions Cowork et cloud.
 
 C · Claude Code, dans le projetpour toute l'équipe
 
@@ -703,7 +703,7 @@ Résultat de l'entretien
 
 - Dossier de skill prêt : SKILL.md avec un frontmatter conforme aux règles, references/, scripts/ pour les étapes déterministes.
 
-- evals/evals.json: 5 requêtes qui doivent déclencher, 5 quasi-correspondances qui ne doivent pas, et au moins 3 tâches de test.
+- evals/evals.json: 5 requêtes qui doivent déclencher, 5 quasi-correspondances qui ne doivent pas, et 2–3 tâches de test avec contrôles d'acceptation.
 
 - Rapport de vérification issu du script de validation et de la liste de contrôle qualité (M1–M8, sécurité, Unslop).
 
@@ -713,6 +713,7 @@ Contenu du dossier du skill
 
 ```
 claudbuch-skill-builder/
+├── LICENSE.txt              ← licence (CC BY-NC-ND 4.0)
 ├── SKILL.md                 ← posture, déroulement, portes
 ├── references/
 │   ├── questions.md         ← banque de questions A–H, DE/EN/FR

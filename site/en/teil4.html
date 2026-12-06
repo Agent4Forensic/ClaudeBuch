@@ -150,7 +150,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 </div>
 <div class="card" style="padding: 24px; background: #EDE9DF">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>Decision aid</h3><span class="mono" style="font-size: 11px; color: #55524A">COST / BENEFIT</span></div>
-<ul class="l" style="margin-top: 16px; font-size: 14px"><li>Every agent costs its own tokens: according to Anthropic, agents use about 4 times and multi-agent systems about 15 times as many tokens as a chat.</li><li>Worth it for <b>broad</b>, parallelisable tasks, hardly for tightly interlinked ones.</li><li>A good single prompt beats a poorly briefed swarm of agents.</li></ul>
+<ul class="l" style="margin-top: 16px; font-size: 14px"><li>Every agent costs its own tokens: according to Anthropic, agents use about 4 times and multi-agent systems about 15 times as many tokens as a chat (measured in Anthropic's own research system, June 2025).</li><li>Worth it for <b>broad</b>, parallelisable tasks, hardly for tightly interlinked ones.</li><li>A good single prompt beats a poorly briefed swarm of agents.</li></ul>
 </div>
 </div>
 
@@ -168,8 +168,8 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 
 <div class="auto" style="margin-top: 32px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">LEVER 01</p><h3 style="margin-top: 8px; font-size: 17px">Plan first</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Plan mode or “plan first, then wait for approval”. Mistakes in the plan are cheap, mistakes in the code expensive.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">LEVER 02</p><h3 style="margin-top: 8px; font-size: 17px">Visible task list</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">A to-do list keeps long runs on track and shows you the progress.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">LEVER 03</p><h3 style="margin-top: 8px; font-size: 17px">Hooks as guardrails</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Formatter after every change, blocking of dangerous commands – deterministic instead of by prompt (hook types: Chapter 15).</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">LEVER 02</p><h3 style="margin-top: 8px; font-size: 17px">Visible task list</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">A to-do list keeps long runs on track and shows you the progress. Depending on version and model, Claude Code only shows it when you ask for it.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">LEVER 03</p><h3 style="margin-top: 8px; font-size: 17px">Hooks as guardrails</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Formatter after every change, blocking of dangerous commands – with command hooks deterministic instead of by prompt (hook types: Chapter 15).</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">LEVER 04</p><h3 style="margin-top: 8px; font-size: 17px">Headless &amp; scheduled</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px"><span class="mono" style="font-size: 13px">claude -p "…"</span> in scripts/CI or scheduled tasks for recurring runs.</p></div>
 </div>
 <div class="auto2" style="margin-top: 32px">
@@ -267,7 +267,7 @@ without loss of information.
 
 <h3 style="margin-top: 56px; font-size: 26px">Checks and reviews against a rubric</h3>
 <div class="card" style="margin-top: 24px; padding: 28px">
-<span class="lbl">Fig. 10.1 · The review cycle</span>
+<span class="lbl">Fig. 10.1 · The review process</span>
 <div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
 <div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px 18px; background: #FFFDF8; flex: 1 1 150px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">1 · GENERATE</p><p style="font-size: 14px; margin-top: 4px">Result with evidence</p></div>
 <span class="ar" aria-hidden="true">→</span>
@@ -293,14 +293,14 @@ C5 Style        – style guide followed?
 &lt;/criteria&gt;
 
 Output as JSON per criterion:
-"score": 1–5, "evidence": "file:line / quote",
+"score": 1–5 (5 = fully met), "evidence": "file:line / quote",
 "defect": "...", "fix": "concrete suggestion"
 Don't invent defects. Score 5 only with evidence.</pre>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
 <div class="card" style="padding: 20px"><h3 style="font-size: 16px">Demand sources</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">A file, page or URL for every statement. Whatever can't be backed up stands out.</p></div>
 <div class="card" style="padding: 20px"><h3 style="font-size: 16px">Finding ≠ interpretation</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">Separate sections for confirmed facts, assumptions and open questions.</p></div>
-<div class="card" style="padding: 20px"><h3 style="font-size: 16px">Reviewer without prior knowledge</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">A new instance, only result + rubric. Otherwise the work grades itself.</p></div>
+<div class="card" style="padding: 20px"><h3 style="font-size: 16px">Reviewer without prior knowledge</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">A new instance with brief, criteria, style guide and result – without the previous history. Otherwise the work grades itself.</p></div>
 <div class="card" style="padding: 20px"><h3 style="font-size: 16px">Calculate instead of estimating</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">Check numbers with code – reproducible and traceable.</p></div>
 </div>
 </div>
@@ -339,7 +339,7 @@ without my approval. Then run evals/.</pre>
 <span class="mono" style="font-size: 12px; letter-spacing: .14em; color: #E8A285">GUARDRAILS</span>
 <p style="flex: 1 1 600px; font-size: 15px; line-height: 1.55">Self-improvement needs a fixed eval set, a round limit and human approval. Without these three, the system optimises for the wrong goal, keeps getting longer or lets errors creep in.</p>
 </div>
-<p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running apps (separate evaluator)</a></p>
+<p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running apps (separate evaluator)</a> · <a rel="noopener" href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> · <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a></p>
 </section>
 
 </main>

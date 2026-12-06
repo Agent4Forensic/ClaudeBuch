@@ -127,7 +127,7 @@ OUTIL-06
 
 Sources : [Doc MCP dans Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/research/writing-tools-for-agents) · [MCP Python SDK: Migration Guide](https://py.sdk.modelcontextprotocol.io/migration/)
 
-08 — Code, agent ou modèle propre
+08 — Code, agent ou modèle maison
 
 ## Le bon outil pour chaque étape
 
@@ -348,7 +348,7 @@ Humain
 
 Objectif, étiquettes d'évaluation, validation pour la mise en service.
 
-Signal d'alarme : Si tu ne peux pas définir le jeu d'évaluation, le problème n'est pas encore mûr pour un modèle propre – retour au chapitre 04.
+Signal d'alarme : Si tu ne peux pas définir le jeu d'évaluation, le problème n'est pas encore mûr pour un modèle maison – retour au chapitre 04.
 
 Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 

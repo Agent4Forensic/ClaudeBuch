@@ -66,9 +66,9 @@ L'un produit, l'autre évalue selon des critères clairs, jusqu'à ce que ce soi
 
 COÛT / BÉNÉFICE
 
-- Chaque agent coûte ses propres tokens : selon Anthropic, les agents consomment environ 4 fois et les systèmes multi-agents environ 15 fois plus de tokens qu'un chat.
+- Chaque agent coûte ses propres tokens : selon Anthropic, les agents consomment environ 4 fois et les systèmes multi-agents environ 15 fois plus de tokens qu'un chat (mesure dans le propre système de recherche d'Anthropic, juin 2025).
 
-- Rentable pour les tâches largeset parallélisables, rarement pour les tâches très imbriquées.
+- Rentable pour les tâches larges et parallélisables, rarement pour les tâches très imbriquées.
 
 - Un bon prompt unique bat un essaim d'agents mal briefé.
 
@@ -106,13 +106,13 @@ LEVIER 02
 
 ### Liste de tâches visible
 
-Une to-do list garde les longues sessions sur la bonne voie et te montre l'avancement.
+Une to-do list garde les longues sessions sur la bonne voie et te montre l'avancement. Selon la version et le modèle, Claude Code ne l'affiche que si tu le demandes.
 
 LEVIER 03
 
 ### Les hooks comme garde-fous
 
-Formateur après chaque modification, blocage des commandes dangereuses – de façon déterministe plutôt que par prompt (types de hooks : chapitre 15).
+Formateur après chaque modification, blocage des commandes dangereuses – avec les hooks de commande, de façon déterministe plutôt que par prompt (types de hooks : chapitre 15).
 
 LEVIER 04
 
@@ -242,7 +242,7 @@ sans perte d'information.
 
 ### Contrôles et revues selon une grille
 
-Fig. 10.1 · Le cycle de contrôle
+Fig. 10.1 · Le processus de contrôle
 
 1 · GÉNÉRER
 
@@ -281,7 +281,7 @@ C5 Style        – règles de style respectées ?
 </criteres>
 
 Sortie en JSON par critère :
-"note": 1–5, "preuve": "fichier:ligne / citation",
+"note": 1–5 (5 = entièrement rempli), "preuve": "fichier:ligne / citation",
 "defaut": "...", "correctif": "proposition concrète"
 N'invente pas de défauts. Note 5 seulement avec preuve.
 ```
@@ -296,7 +296,7 @@ Des sections séparées pour les faits établis, les hypothèses et les question
 
 ### Évaluateur sans connaissances préalables
 
-Une nouvelle instance, uniquement résultat + grille. Sinon le travail s'évalue lui-même.
+Une nouvelle instance avec la mission, les critères, les règles de style et le résultat – sans l'historique. Sinon le travail s'évalue lui-même.
 
 ### Calculer plutôt qu'estimer
 
@@ -362,7 +362,7 @@ GARDE-FOUS
 
 L'auto-amélioration exige un jeu d'évaluation fixe, une limite de tours et une validation humaine. Sans ces trois éléments, le système optimise vers le mauvais objectif, s'allonge sans cesse ou laisse s'infiltrer des erreurs.
 
-Sources : [Harness design for long-running apps (évaluateur séparé)](https://www.anthropic.com/research/harness-design-long-running-apps)
+Sources : [Harness design for long-running apps (évaluateur séparé)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 [← Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)[Suite : Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)
 

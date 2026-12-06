@@ -113,7 +113,7 @@ Rule of thumb fragile · regulated · court-proof → prescribe the path· creat
 
 Two questions determine how well delegation to Claude works: which role do you give Claude – and which role do you take yourself? The more responsibility Claude takes on, the fewer step-by-step instructions you need, but the more important the goal, acceptance criteria and checkpoints become.
 
-Fig. 4.2 · The delegation staircase – from tool to CEO mode
+Fig. 4.2 · The delegation staircase – from tool to CEO mode (this handbook's model)
 
 LEVEL 1
 
@@ -198,7 +198,7 @@ ADVISOR · SMALL LEADS
 
 small model⇅ on hard decisionslarge model advises
 
-The small model does the task itself and only seeks advice on difficult decisions. According to Anthropic, close to the large model's intelligence at close to the small model's cost. Best for: long agent runs with few hard spots.
+The small model does the task itself and only seeks advice on difficult decisions. According to Anthropic, close to the large model's intelligence at close to the small model's cost (as of April 2026). Best for: long agent runs with few hard spots.
 
 CASCADE · SMALL FIRST
 
@@ -206,7 +206,7 @@ small model↓ only hard caseslarge model
 
 The small model answers easy cases, a rule passes hard ones to the large model – researched by Google Research, among others. Best for: high volume, mostly easy cases.
 
-Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/blog/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
+Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/resources/articles/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
 
 WHICH APPROACH WHEN – RULES OF THUMB FROM THIS HANDBOOK
 
@@ -294,7 +294,7 @@ on start in Claude Code
 
 “Tests with cargo test, no unwrap()”
 
-Skill → chapter 06
+Skill → Chapter 06
 
 Reusable workflow
 
@@ -302,7 +302,7 @@ only for a matching task
 
 Report template, analysis workflow
 
-MCP / Connector → chapter 07
+MCP / Connector → Chapter 07
 
 Access to external systems
 
@@ -330,7 +330,7 @@ New task → new chat or /clear. Condense long runs with /compact .
 
 For long projects, have progress recorded in a notes file – the next session picks up from there.
 
-Sources: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Claude Code docs](https://code.claude.com/docs/en/claude_code_docs_map)
+Sources: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 ### Project kickoff: what you tell Claude at the start, what you set up and how you structure it
 
@@ -360,7 +360,7 @@ Project instructions + knowledge, or /init → trim CLAUDE.md.
 
 ### Permissions & security
 
-denyrules for secrets, ask for risky commands.
+deny rules for secrets, ask for risky commands.
 
 05
 
@@ -443,7 +443,7 @@ Status in files, not in the conversation history. Anthropic's harness for long a
 
 5
 
-“Never without approval” is only a wish. A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in denyrules or hooks (see below).
+“Never without approval” is only a wish. A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in deny rules or hooks (see below).
 
 Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -455,7 +455,7 @@ CLAUDE APP · PROJECTS
 
 According to Anthropic, projects are self-contained workspaces with their own chat histories and knowledge bases.
 
-- Create: “Projects” → “+ New Project”. Claude does notsee the name and description; they are only for you.
+- Create: “Projects” → “+ New Project”. Claude does not see the name and description; they are only for you.
 
 - “Set project instructions”: lasting rules for every chat in the project, e.g. role, tone, output format, evidence requirement.
 
@@ -515,13 +515,13 @@ Sources: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 
 Permissions & security from the start
 
-- CLAUDE.md is context, not enforcement. Whatever must always or never happen belongs in denyrules, hooks or managed settings.
+- CLAUDE.md is context, not enforcement. Whatever must always or never happen belongs in deny rules, hooks or managed settings.
 
 - deny applies in every mode, including auto mode and bypassPermissions. According to the docs, new interactive terminal and VS Code sessions start in auto mode (from Claude Code v2.1.283; if auto mode is not available, for example because it is switched off in the settings or not supported by the model, the session starts in manual mode).
 
-- Know the limits: A Readrule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (/sandbox).
+- Know the limits: A Read rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (/sandbox).
 
-- Team vs. you: deny and ask from the committed file take effect immediately, allowrules only once the person trusts the folder.
+- Team vs. you: deny and ask from the committed file take effect immediately, allow rules only once the person trusts the folder.
 
 - Keep it small: Anthropic advises keeping the enforced rules few. Forty rules are mostly preferences that Claude could weigh up on its own.
 
@@ -571,7 +571,7 @@ Rules for the content
 
 - Imports: @path/to/file pulls in a file as well. Relative paths resolve from the importing file, at most four levels deep. Imports organise, but save no context. A path in backticks is not imported.
 
-- Check: /context all shows whether the file is loaded. /doctor prompt-audit finds outdated or contradictory instructions.
+- Check: /context all shows whether the file is loaded. /doctor prompt-audit (from version 2.1.283) finds outdated or contradictory instructions.
 
 Sources: [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
@@ -641,7 +641,7 @@ LEVEL 1
 
 name + description
 
-Always loaded. About 50–100 tokens per skill. From this, Claude decides whether the skill fits.
+Always loaded. According to the docs, about 100 tokens per skill. From this, Claude decides whether the skill fits.
 
 LEVEL 2
 
@@ -666,7 +666,8 @@ sqlite-artifact-analysis/
 ├── scripts/
 │   └── extract_tables.py  ← deterministic steps
 └── assets/
-└── report-template.md ← templates for the output
+├── report-template.md ← templates for the output
+└── example.md         ← sample output
 ```
 
 - Reference only one level deep – no chains of references between reference files.
@@ -680,9 +681,9 @@ SKILL.md · examplecopy-ready template
 ```
 ---
 name: sqlite-artifact-analysis
-description: Forensically analyses SQLite databases from app
-extractions: inventory tables, normalise timestamps,
-report relevant artefacts. Use when the user mentions a
+description: >-
+Forensically analyses SQLite databases from app extractions
+(tables, timestamps, artefacts). Use when the user mentions a
 .db/.sqlite file, WAL files or an “app database”.
 ---
 
@@ -710,7 +711,7 @@ Max. 64 characters: lowercase letters, digits, hyphens; no “claude”/“anthr
 
 ② DESCRIPTION = TRIGGER
 
-The most important field. What the skill does and when it should apply – using the words users actually use. In the third person. Max. 1,024 characters per the standard – skills uploaded to claude.ai only 200.
+The most important field. What the skill does and when it should apply – using the words users actually use. In the third person. Max. 1,024 characters per the standard; the claude.ai help article states 200 for uploaded skills. With at most 200 characters you are safe everywhere.
 
 ③ CHECKLIST
 
@@ -766,7 +767,7 @@ TRICK 07
 
 ### Test cases for triggering
 
-5 requests each that shouldtrigger, and 5 that should not trigger. Sharpen the description until both are right.
+5 requests each that should trigger, and 5 that should not trigger. Sharpen the description until both are right.
 
 TRICK 08
 
@@ -790,7 +791,7 @@ ANTI-PATTERNS
 
 ✕ Ten options instead of one clear recommendation
 
-Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: creating skills](https://claude.com/docs/skills/how-to.md)
+Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: creating skills](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
 [← Part 1 · Foundations](https://claudebuch.pages.dev/en/)[Next: Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)
 

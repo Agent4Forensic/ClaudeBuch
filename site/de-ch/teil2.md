@@ -113,7 +113,7 @@ Faustregel fragil · reguliert · gerichtsfest → Weg vorgeben· kreativ · exp
 
 Zwei Fragen bestimmen, wie gut Delegation an Claude funktioniert: Welche Rolle gibst du Claude – und welche Rolle nimmst du selbst ein? Je mehr Verantwortung Claude übernimmt, desto weniger Schrittvorgaben brauchst du, aber desto wichtiger werden Ziel, Abnahmekriterien und Kontrollpunkte.
 
-Abb. 4.2 · Die Delegationstreppe – vom Werkzeug bis zum CEO-Modus
+Abb. 4.2 · Die Delegationstreppe – vom Werkzeug bis zum CEO-Modus (Modell dieses Handbuchs)
 
 STUFE 1
 
@@ -198,7 +198,7 @@ ADVISOR · KLEIN FÜHRT
 
 kleines Modell⇅ bei schweren Entscheidungengrosses Modell berät
 
-Das kleine Modell erledigt die Aufgabe selbst und holt nur bei schwierigen Entscheidungen Rat. Laut Anthropic nahe an der Intelligenz des grossen Modells bei Kosten nahe dem kleinen. Am besten: lange Agentenläufe mit wenigen harten Stellen.
+Das kleine Modell erledigt die Aufgabe selbst und holt nur bei schwierigen Entscheidungen Rat. Laut Anthropic nahe an der Intelligenz des grossen Modells bei Kosten nahe dem kleinen (Stand April 2026). Am besten: lange Agentenläufe mit wenigen harten Stellen.
 
 KASKADE · KLEIN ZUERST
 
@@ -206,7 +206,7 @@ kleines Modell↓ nur schwere Fällegrosses Modell
 
 Das kleine Modell beantwortet leichte Fälle, eine Regel leitet schwere an das grosse weiter – erforscht u. a. von Google Research. Am besten: hohe Stückzahl, meist einfache Fälle.
 
-Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/blog/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
+Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/resources/articles/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
 
 WELCHER ANSATZ WANN – FAUSTREGELN DIESES HANDBUCHS
 
@@ -330,7 +330,7 @@ Neue Aufgabe → neuer Chat bzw. /clear. Lange Läufe mit /compact verdichten.
 
 Bei langen Projekten Fortschritt in einer Notizdatei festhalten lassen – die nächste Sitzung liest dort weiter.
 
-Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Doku Claude Code](https://code.claude.com/docs/en/claude_code_docs_map)
+Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 ### Projektstart: Was du Claude zu Beginn sagst, was du anlegst und wie du strukturierst
 
@@ -513,7 +513,7 @@ Quellen: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 }
 ```
 
-Rechte & Sicherheit am Start
+Berechtigungen & Sicherheit am Start
 
 - CLAUDE.md ist Kontext, keine Durchsetzung. Was immer oder nie passieren muss, gehört in deny-Regeln, Hooks oder Managed Settings.
 
@@ -571,7 +571,7 @@ Regeln für den Inhalt
 
 - Imports: @pfad/zur/datei lädt eine Datei mit. Relative Pfade gelten ab der importierenden Datei, maximal vier Ebenen tief. Imports ordnen, sparen aber keinen Kontext. Pfad in Backticks wird nicht importiert.
 
-- Prüfen: /context all zeigt, ob die Datei geladen ist. /doctor prompt-audit findet veraltete oder widersprüchliche Anweisungen.
+- Prüfen: /context all zeigt, ob die Datei geladen ist. /doctor prompt-audit (ab Version 2.1.283) findet veraltete oder widersprüchliche Anweisungen.
 
 Quellen: [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
@@ -641,7 +641,7 @@ EBENE 1
 
 name + description
 
-Immer geladen. Etwa 50–100 Tokens pro Skill. Daraus entscheidet Claude, ob der Skill passt.
+Immer geladen. Laut Doku etwa 100 Tokens pro Skill. Daraus entscheidet Claude, ob der Skill passt.
 
 EBENE 2
 
@@ -666,7 +666,8 @@ sqlite-artefakt-analyse/
 ├── scripts/
 │   └── extract_tables.py  ← deterministische Schritte
 └── assets/
-└── bericht-vorlage.md ← Vorlagen für die Ausgabe
+├── bericht-vorlage.md ← Vorlagen für die Ausgabe
+└── beispiel.md        ← Beispielausgabe
 ```
 
 - Verweise nur eine Ebene tief – keine Kettenverweise zwischen Referenzdateien.
@@ -680,10 +681,10 @@ SKILL.md · Beispielkopierbare Vorlage
 ```
 ---
 name: sqlite-artefakt-analyse
-description: Analysiert SQLite-Datenbanken aus App-Extraktionen
-forensisch: Tabellen inventarisieren, Zeitstempel normalisieren,
-relevante Artefakte berichten. Verwenden, wenn der Nutzer eine
-.db/.sqlite-Datei, WAL-Dateien oder „App-Datenbank“ erwähnt.
+description: >-
+Analysiert SQLite-Datenbanken aus App-Extraktionen forensisch
+(Tabellen, Zeitstempel, Artefakte). Verwenden, wenn der Nutzer
+eine .db/.sqlite-Datei, WAL-Dateien oder „App-Datenbank“ erwähnt.
 ---
 
 # SQLite-Artefaktanalyse
@@ -710,7 +711,7 @@ Max. 64 Zeichen: Kleinbuchstaben, Ziffern, Bindestriche; ohne „claude“/„an
 
 ② DESCRIPTION = AUSLÖSER
 
-Das wichtigste Feld. Was der Skill tut und wann er greifen soll – mit den Wörtern, die Nutzer tatsächlich verwenden. In der dritten Person. Max. 1024 Zeichen laut Standard – in claude.ai hochgeladene Skills nur 200.
+Das wichtigste Feld. Was der Skill tut und wann er greifen soll – mit den Wörtern, die Nutzer tatsächlich verwenden. In der dritten Person. Max. 1024 Zeichen laut Standard; der Hilfeartikel zu claude.ai nennt für hochgeladene Skills 200. Mit höchstens 200 Zeichen bist du überall auf der sicheren Seite.
 
 ③ CHECKLISTE
 
@@ -790,7 +791,7 @@ ANTI-PATTERNS
 
 ✕ Zehn Optionen statt einer klaren Empfehlung
 
-Quellen: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: Skills erstellen](https://claude.com/docs/skills/how-to.md)
+Quellen: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: Skills erstellen](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
 [← Teil 1 · Grundlagen](https://claudebuch.pages.dev/de-ch/)[Weiter: Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de-ch/teil3)
 

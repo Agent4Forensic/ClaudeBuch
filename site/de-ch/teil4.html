@@ -150,7 +150,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 </div>
 <div class="card" style="padding: 24px; background: #EDE9DF">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>Entscheidungshilfe</h3><span class="mono" style="font-size: 11px; color: #55524A">KOSTEN / NUTZEN</span></div>
-<ul class="l" style="margin-top: 16px; font-size: 14px"><li>Jeder Agent kostet eigene Tokens: Laut Anthropic verbrauchen Agenten etwa 4-mal, Multi-Agenten-Systeme etwa 15-mal so viele Tokens wie ein Chat.</li><li>Lohnt sich bei <b>breiten</b>, parallelisierbaren Aufgaben, kaum bei eng verzahnten.</li><li>Ein guter Einzelprompt schlägt einen schlecht gebrieften Agentenschwarm.</li></ul>
+<ul class="l" style="margin-top: 16px; font-size: 14px"><li>Jeder Agent kostet eigene Tokens: Laut Anthropic verbrauchen Agenten etwa 4-mal, Multi-Agenten-Systeme etwa 15-mal so viele Tokens wie ein Chat (Messung in Anthropics eigenem Research-System, Juni 2025).</li><li>Lohnt sich bei <b>breiten</b>, parallelisierbaren Aufgaben, kaum bei eng verzahnten.</li><li>Ein guter Einzelprompt schlägt einen schlecht gebrieften Agentenschwarm.</li></ul>
 </div>
 </div>
 
@@ -168,8 +168,8 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 
 <div class="auto" style="margin-top: 32px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">HEBEL 01</p><h3 style="margin-top: 8px; font-size: 17px">Plan zuerst</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Plan-Modus oder „erst planen, dann auf Freigabe warten“. Fehler im Plan sind billig, Fehler im Code teuer.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">HEBEL 02</p><h3 style="margin-top: 8px; font-size: 17px">Aufgabenliste sichtbar</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Eine Todo-Liste hält lange Läufe auf Kurs und zeigt dir den Fortschritt.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">HEBEL 03</p><h3 style="margin-top: 8px; font-size: 17px">Hooks als Leitplanken</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Formatter nach jeder Änderung, Blockade gefährlicher Befehle – deterministisch statt per Prompt (Hook-Typen: Kapitel 15).</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">HEBEL 02</p><h3 style="margin-top: 8px; font-size: 17px">Aufgabenliste sichtbar</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Eine Todo-Liste hält lange Läufe auf Kurs und zeigt dir den Fortschritt. Je nach Version und Modell zeigt Claude Code sie erst, wenn du darum bittest.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">HEBEL 03</p><h3 style="margin-top: 8px; font-size: 17px">Hooks als Leitplanken</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Formatter nach jeder Änderung, Blockade gefährlicher Befehle – bei Befehls-Hooks deterministisch statt per Prompt (Hook-Typen: Kapitel 15).</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">HEBEL 04</p><h3 style="margin-top: 8px; font-size: 17px">Headless &amp; geplant</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px"><span class="mono" style="font-size: 13px">claude -p "…"</span> in Skripten/CI oder geplante Aufgaben für wiederkehrende Läufe.</p></div>
 </div>
 <div class="auto2" style="margin-top: 32px">
@@ -267,7 +267,7 @@ Informationsverlust entfallen kann.
 
 <h3 style="margin-top: 56px; font-size: 26px">Prüfen und Reviews nach Raster</h3>
 <div class="card" style="margin-top: 24px; padding: 28px">
-<span class="lbl">Abb. 10.1 · Der Prüfkreislauf</span>
+<span class="lbl">Abb. 10.1 · Der Prüfablauf</span>
 <div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
 <div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px 18px; background: #FFFDF8; flex: 1 1 150px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">1 · ERZEUGEN</p><p style="font-size: 14px; margin-top: 4px">Ergebnis mit Belegen</p></div>
 <span class="ar" aria-hidden="true">→</span>
@@ -293,14 +293,14 @@ K5 Stil          – Stilvorgabe eingehalten?
 &lt;/kriterien&gt;
 
 Ausgabe als JSON pro Kriterium:
-"note": 1–5, "beleg": "Datei:Zeile / Zitat",
+"note": 1–5 (5 = voll erfüllt), "beleg": "Datei:Zeile / Zitat",
 "mangel": "...", "fix": "konkreter Vorschlag"
 Erfinde keine Mängel. Note 5 nur mit Beleg.</pre>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
 <div class="card" style="padding: 20px"><h3 style="font-size: 16px">Quellen einfordern</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">Zu jeder Aussage Datei, Seite oder URL. Was sich nicht belegen lässt, fällt auf.</p></div>
 <div class="card" style="padding: 20px"><h3 style="font-size: 16px">Befund ≠ Interpretation</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">Getrennte Abschnitte für Gesichertes, Annahmen und offene Fragen.</p></div>
-<div class="card" style="padding: 20px"><h3 style="font-size: 16px">Prüfer ohne Vorwissen</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">Neue Instanz, nur Ergebnis + Raster. Sonst bewertet sich die Arbeit selbst.</p></div>
+<div class="card" style="padding: 20px"><h3 style="font-size: 16px">Prüfer ohne Vorwissen</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">Neue Instanz mit Auftrag, Kriterien, Stilvorgabe und Ergebnis – ohne den bisherigen Verlauf. Sonst bewertet sich die Arbeit selbst.</p></div>
 <div class="card" style="padding: 20px"><h3 style="font-size: 16px">Rechnen statt schätzen</h3><p style="font-size: 14px; line-height: 1.5; margin-top: 8px">Zahlen per Code prüfen – reproduzierbar und nachvollziehbar.</p></div>
 </div>
 </div>
@@ -337,9 +337,9 @@ ohne meine Freigabe. Lass danach evals/ laufen.</pre>
 </div>
 <div class="card" style="margin-top: 28px; padding: 22px 26px; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
 <span class="mono" style="font-size: 12px; letter-spacing: .14em; color: #E8A285">LEITPLANKEN</span>
-<p style="flex: 1 1 600px; font-size: 15px; line-height: 1.55">Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger oder schleicht Fehler ein.</p>
+<p style="flex: 1 1 600px; font-size: 15px; line-height: 1.55">Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger, oder es schleichen sich Fehler ein.</p>
 </div>
-<p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Quellen: <a rel="noopener" href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running apps (getrennter Evaluator)</a></p>
+<p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Quellen: <a rel="noopener" href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running apps (getrennter Evaluator)</a> · <a rel="noopener" href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> · <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a></p>
 </section>
 
 </main>

@@ -66,7 +66,7 @@ One creates, another evaluates against clear criteria until it fits. When: measu
 
 COST / BENEFIT
 
-- Every agent costs its own tokens: according to Anthropic, agents use about 4 times and multi-agent systems about 15 times as many tokens as a chat.
+- Every agent costs its own tokens: according to Anthropic, agents use about 4 times and multi-agent systems about 15 times as many tokens as a chat (measured in Anthropic's own research system, June 2025).
 
 - Worth it for broad, parallelisable tasks, hardly for tightly interlinked ones.
 
@@ -106,13 +106,13 @@ LEVER 02
 
 ### Visible task list
 
-A to-do list keeps long runs on track and shows you the progress.
+A to-do list keeps long runs on track and shows you the progress. Depending on version and model, Claude Code only shows it when you ask for it.
 
 LEVER 03
 
 ### Hooks as guardrails
 
-Formatter after every change, blocking of dangerous commands – deterministic instead of by prompt (hook types: Chapter 15).
+Formatter after every change, blocking of dangerous commands – with command hooks deterministic instead of by prompt (hook types: Chapter 15).
 
 LEVER 04
 
@@ -242,7 +242,7 @@ without loss of information.
 
 ### Checks and reviews against a rubric
 
-Fig. 10.1 · The review cycle
+Fig. 10.1 · The review process
 
 1 · GENERATE
 
@@ -281,7 +281,7 @@ C5 Style        – style guide followed?
 </criteria>
 
 Output as JSON per criterion:
-"score": 1–5, "evidence": "file:line / quote",
+"score": 1–5 (5 = fully met), "evidence": "file:line / quote",
 "defect": "...", "fix": "concrete suggestion"
 Don't invent defects. Score 5 only with evidence.
 ```
@@ -296,7 +296,7 @@ Separate sections for confirmed facts, assumptions and open questions.
 
 ### Reviewer without prior knowledge
 
-A new instance, only result + rubric. Otherwise the work grades itself.
+A new instance with brief, criteria, style guide and result – without the previous history. Otherwise the work grades itself.
 
 ### Calculate instead of estimating
 
@@ -362,7 +362,7 @@ GUARDRAILS
 
 Self-improvement needs a fixed eval set, a round limit and human approval. Without these three, the system optimises for the wrong goal, keeps getting longer or lets errors creep in.
 
-Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps)
+Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
 [← Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)
 

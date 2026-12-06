@@ -40,7 +40,7 @@ Memory Tool
 
 Dateibasiertes Gedächtnis auf deiner Infrastruktur. Zusammen mit Context Editing in Anthropics Test +39 % gegenüber Baseline.
 
-Quelle: [Anthropic – Managing context; Doku Context editing](https://claude.com/blog/context-management)
+Quellen: [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
 Radar 2 · Advanced Tool Use
 
@@ -123,7 +123,7 @@ Radar 6 · Teilen und Standardisieren
 
 Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
-### Neu seit Herbst 2026
+### Neu im zweiten Halbjahr 2026
 
 Abgeglichen mit Claude-Code-Doku und -Changelog, Platform-Release-Notes und Engineering-Blog (Stand 6. Dezember 2026). Viele dieser Funktionen sind Research Preview, Beta oder experimentell – vor dem Einsatz die verlinkte Doku prüfen.
 
@@ -227,7 +227,7 @@ Nebenaufgabe im eigenen Kontext, zurück kommt die Zusammenfassung.
 
 Agent View
 
-claude agents, claude --bg "Aufgabe". Hintergrundsitzungen laufen weiter, auch wenn du das Terminal schliesst. Vor dem ersten Edit zieht die Sitzung in eine eigene Worktree unter .claude/worktrees/. Research Preview.
+claude agents, claude --bg "Aufgabe". Hintergrundsitzungen laufen weiter, auch wenn du das Terminal schliesst. Vor dem ersten Edit zieht die Sitzung in einen eigenen Worktree unter .claude/worktrees/. Research Preview.
 
 Agent Teams
 
@@ -309,7 +309,7 @@ Quellen: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## Was die Bestseller anders machen
 
-Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Grössenordnungen, keine Rangfolge. In der Momentaufnahme von Skillselion (Juli 2026) lagen find-skills, frontend-design und grill-me vorn.
+Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Grössenordnungen, keine Rangfolge. In der Momentaufnahme von Skillselion (Juli 2026) lagen find-skills, frontend-design und grill-me vorn. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Zahlen, die sich nicht in einer Primärquelle nachprüfen liessen, sind als „nicht verifiziert“ markiert.
 
 SKILL
 
@@ -337,7 +337,7 @@ Matt Pocock
 
 Befragt dich zu Plan oder Design, bis alles geklärt ist
 
-1,5 Mio. (skills.sh, Dez. 2026)
+1,5 Mio. (skills.sh, Dez. 2026; nicht verifiziert)
 
 •
 
@@ -357,7 +357,7 @@ Vercel
 
 Priorisiertes Regelwerk für React und Next.js
 
-ca. 625 000 (Medium-Artikel, 2026)
+ca. 625 000 (Medium-Artikel, 2026; nicht verifiziert)
 
 •
 
@@ -437,7 +437,7 @@ Benennt konkret die Klischees, die generierte Oberflächen verraten, und verlang
 
 Regelkatalog
 
-Über 40 Regeln in acht Kategorien, nach Wirkung von CRITICAL bis LOW sortiert, mit Präfixen wie async- oder bundle-. Jede Regel liegt in einer eigenen Datei mit falschem und richtigem Codebeispiel.
+70 Regeln in acht Kategorien (laut SKILL.md, Stand Dezember 2026), nach Wirkung von CRITICAL bis LOW sortiert, mit Präfixen wie async- oder bundle-. Jede Regel liegt in einer eigenen Datei mit falschem und richtigem Codebeispiel.
 
 - SKILL.md als Index, Details nur bei Bedarf.
 
@@ -485,7 +485,7 @@ Eine Verbotsliste typischer KI-Phrasen – laut README u. a. Floskel-Einstiege, 
 
 ### Was keiner der Bestseller tut
 
-Keiner verstösst gegen die Anti-Patterns aus Kapitel 06: kein Allgemeinwissen, kein Alleskönner, keine vage Description, keine riesige SKILL.md.
+Einschätzung des Handbuchs: Alle haben einen eng umrissenen Zweck und eine Description mit konkreten Auslösern. Allgemeinwissen, das Claude ohnehin hat, wiederholen sie kaum. Umfangreiches Detailwissen lagern die grösseren in eigene Dateien aus, statt es in SKILL.md zu packen.
 
 Quellen der Analyse: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion-Rangliste](https://skillselion.com/leaderboard)
 
@@ -703,7 +703,7 @@ Ergebnis des Interviews
 
 - Fertiger Skill-Ordner: SKILL.md mit regelkonformem Frontmatter, references/, scripts/ für deterministische Schritte.
 
-- evals/evals.json: 5 Anfragen, die auslösen sollen, 5 Beinahe-Treffer, die es nicht sollen, und mindestens 3 Testaufgaben.
+- evals/evals.json: 5 Anfragen, die auslösen sollen, 5 Beinahe-Treffer, die es nicht sollen, und 2–3 Testaufgaben mit Abnahmeprüfung.
 
 - Prüfbericht aus Validierungsskript und Qualitäts-Checkliste (M1–M8, Sicherheit, Unslop).
 
@@ -713,6 +713,7 @@ Im Skill-Ordner enthalten
 
 ```
 claudbuch-skill-builder/
+├── LICENSE.txt              ← Lizenz (CC BY-NC-ND 4.0)
 ├── SKILL.md                 ← Haltung, Ablauf, Gates
 ├── references/
 │   ├── questions.md         ← Fragenbank A–H, DE/EN/FR

@@ -348,7 +348,7 @@ Human
 
 Goal, eval labels, approval for deployment.
 
-Warning sign: If you can't define the eval set, the problem isn't ready for your own model yet – back to chapter 04.
+Warning sign: If you can't define the eval set, the problem isn't ready for your own model yet – back to Chapter 04.
 
 Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
