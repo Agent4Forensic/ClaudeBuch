@@ -5,8 +5,8 @@ type: software
 authors:
   - name: "Jan (Agent4Forensic)"
     alias: Agent4Forensic
-repository-code: "https://github.com/Agent4Forensic/ClaudBuch"
-url: "https://agent4forensic.github.io/ClaudBuch/"
+repository-code: "https://github.com/Agent4Forensic/ClaudeBuch"
+url: "https://claudebuch.pages.dev/"
 license: CC-BY-NC-ND-4.0
 version: 1.1.0
 date-released: 2026-12-06

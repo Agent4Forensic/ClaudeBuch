@@ -9,7 +9,7 @@ Das **ClaudeBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Pro
 ```
 site/index.html           Sprachwahl (Browsersprache)
 site/{de,de-ch,en,fr}/    je index.html (Teil 1), teil2.html … teil6.html und rechtliches.html (Anhang)
-site/404.html             erkennt den Basispfad (/ oder /ClaudBuch/) per Inline-Skript
+site/404.html             erkennt den Basispfad (/ oder /ClaudeBuch/) per Inline-Skript
 site/{lang}/*.md, site/llms.txt, site/llms-full.txt, site/sitemap.xml, site/robots.txt, site/_headers
                           ERZEUGT von scripts/site_meta.py – nicht von Hand bearbeiten
 functions/_middleware.js  Ländersperre auf Cloudflare Pages (EU, CH, US, CA), Test: scripts/test_middleware.mjs
@@ -19,6 +19,9 @@ scripts/check_site.py     Konsistenzprüfung (vor jedem Commit)
 scripts/site_meta.py      Metadaten im <head> (zwischen <!-- claudbuch:meta -->-Markern), Sprunglink, <main>,
                           Link „Rechtliches“ im Burger-Menü, Sprachumschalter im Footer, Markdown-Fassungen, llms.txt, Sitemap, robots.txt, _headers
 SOURCES.md                alle externen Quellen, aus site/de erzeugt
+README.md                 Deutsch (Hauptfassung); README.de-CH.md wird mit --sync-de-ch daraus erzeugt,
+                          README.en.md und README.fr.md werden von Hand gleich übersetzt (ohne Hosting-Details, ohne Online-Link)
+SECURITY.md               Sicherheitsrichtlinie (Meldeweg, Geltungsbereich, Schutzmaßnahmen)
 CHANGELOG.md              Änderungshistorie (Keep a Changelog)
 MAINTENANCE.md            Pflegeanleitung, Aktualitätsprüfung, Checkliste
 .github/workflows/        ci.yml (Prüfungen), maintenance.yml (wöchentlich), release.yml, pages.yml (nur manuell)
@@ -30,13 +33,13 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 ## Inhaltsregeln (verbindlich)
 
 - Kein Paragraphenzeichen (U+00A7) irgendwo – weder in `site/` noch in Markdown-Dateien. Stattdessen „Abschnitt“ bzw. „Kapitel“ schreiben.
-- Markenname immer **ClaudeBuch** (nicht „ClaudBuch“, „Claude-Buch“, „Claudebuch“). Ausnahmen: Repository-URL `Agent4Forensic/ClaudBuch` (bis zur Umbenennung auf GitHub) und der Skill-Name `claudbuch-skill-builder` (Skill-Namen dürfen „claude“ nicht enthalten). `check_site.py` prüft das (Prüfung j).
+- Markenname immer **ClaudeBuch** (nicht „ClaudBuch“, „Claude-Buch“, „Claudebuch“). Ausnahme: der Skill-Name `claudbuch-skill-builder` (Skill-Namen dürfen „claude“ nicht enthalten). `check_site.py` prüft das (Prüfung j).
 - Jede überprüfbare Aussage hat einen Primärquellen-Link in einer Zeile `Quellen:` (en: `Sources:`, fr: `Sources :`) am Ende des Kapitels.
 - Wörtliche Zitate in „…“ mit Quelle; nie Zitate erfinden oder umformulieren und als Zitat ausgeben.
 - Zahlen (Installationen, Limits, Versionen) immer mit Datum bzw. Stand und Quelle.
 - Empfehlungen des Handbuchs als solche formulieren, nicht als Herstellerangabe.
 - Jede Seite hat den Footer-Hinweis „nicht von Anthropic erstellt oder geprüft“ samt „Stand der Angaben: <Monat Jahr>“.
-- `de-ch` = `de` mit „ß“ → „ss“, sonst identisch (außer `lang` und aktivem Sprachumschalter).
+- `de-ch` = `de` mit „ß“ → „ss“, sonst identisch (außer `lang` und aktivem Sprachumschalter). Gilt auch für `README.de-CH.md`.
 - Keine Preise nennen (ändern sich zu oft); auf die offizielle Preisseite verweisen.
 
 ## Inhalte ändern
@@ -85,8 +88,8 @@ Exit-Code muss 0 sein. Fehler nicht durch Anpassen des Skripts verstecken, sonde
 
 ## Sicherheit
 
-- Niemals Secrets, Tokens, `.env`, persönliche Zugangsdaten oder `.claude/settings.local.json` committen.
-- Keine Tracking- oder externen Skripte und keine extern geladenen Ressourcen (auch keine Google Fonts: Datenschutz). Schriften liegen selbst gehostet in `site/fonts/` (OFL-Lizenztexte daneben); die Seite muss offline funktionieren. `build/export_site.py` bzw. `check_site.py` dürfen keine Links auf fonts.googleapis.com/fonts.gstatic.com zulassen.
+- Niemals Secrets, Tokens, `.env`, persönliche Zugangsdaten, private E-Mail-Adressen, lokale Pfade, Cache-Dateien (`__pycache__`) oder `.claude/settings.local.json` committen. Neue Sicherheitsmaßnahmen auch in `SECURITY.md` nachtragen.
+- Keine Tracking- oder externen Skripte und keine extern geladenen Ressourcen (auch keine Google Fonts: Datenschutz). Schriften liegen selbst gehostet in `site/fonts/` (OFL-Lizenztexte daneben); die Seite muss offline funktionieren. `check_site.py` (Prüfung h) lässt keine Links auf fonts.googleapis.com/fonts.gstatic.com zu.
 - Externe Links mit `rel="noopener"`.
 - Nur Inline-Skripte (Sprachwahl in `site/index.html`, `site/404.html`); keine Skripte von Drittanbietern einbinden. Ihre SHA-256-Hashes stehen in der CSP (Meta-Tag und `_headers`) und werden von `site_meta.py` neu berechnet.
 - Inhaltsseiten haben keine Skripte; die CSP verbietet sie (`default-src 'none'`). Keine Inline-Event-Handler, keine iframes, keine Formulare.

@@ -36,7 +36,7 @@ BASE = "https://claudebuch.pages.dev"
 # Cloudflare Pages leitet /seite.html auf /seite und /ordner/index.html auf /ordner/ um;
 # kanonische URLs deshalb ohne Endung (bei GitHub Pages: False).
 PRETTY_URLS = True
-REPO = "https://github.com/Agent4Forensic/ClaudBuch"
+REPO = "https://github.com/Agent4Forensic/ClaudeBuch"
 AUTHOR = "Jan (Agent4Forensic)"
 AUTHOR_URL = "https://github.com/Agent4Forensic"
 LICENSE_URL = "https://creativecommons.org/licenses/by-nc-nd/4.0/"

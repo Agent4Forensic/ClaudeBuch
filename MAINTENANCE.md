@@ -83,7 +83,7 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 **Allgemein**
 - [ ] Keine Preise im Text (bewusst preisfrei; nur auf offizielle Preisseiten verweisen)
 - [ ] Umgezogene oder gelöschte Quellen (Wartungsbericht des Workflows beachten)
-- [ ] „Stand der Angaben“ in allen 24 Footern, README.md und SOURCES.md konsistent
+- [ ] „Stand der Angaben“ in allen 28 Footern, README.md und SOURCES.md konsistent
 
 ## Wöchentlicher Wartungsbericht
 

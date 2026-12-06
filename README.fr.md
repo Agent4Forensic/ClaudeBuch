@@ -1,0 +1,155 @@
+<p align="center">
+  <img src="site/favicon.svg" width="72" height="72" alt="">
+</p>
+
+<h1 align="center">ClaudeBuch</h1>
+
+<p align="center">
+  Un manuel indépendant pour travailler avec Claude – du prompting et du contexte aux skills et au MCP, jusqu’à l’orchestration, l’assurance qualité et la sécurité.
+</p>
+
+<p align="center">
+  <a href="README.md">Deutsch</a> · <a href="README.de-CH.md">Deutsch (Schweiz)</a> · <a href="README.en.md">English</a> · <strong>Français</strong>
+</p>
+
+<p align="center">
+  <a href="SOURCES.md">Sources</a> ·
+  <a href="CHANGELOG.md">Modifications</a> ·
+  <a href="SECURITY.md">Sécurité</a> ·
+  <a href="https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md">Signaler une erreur</a>
+</p>
+
+---
+
+## Contenu
+
+Le ClaudeBuch comprend six parties et 18 chapitres, chacun en allemand, allemand (Suisse), anglais et français. Chaque chapitre associe explications, diagrammes et modèles à copier.
+
+| Partie | Chapitres |
+|---|---|
+| 1 · Fondamentaux | 01 Comprendre le modèle · 02 La boîte à outils · 03 Communication |
+| 2 · Planifier & savoir | 04 Objectifs & démarches (y c. modèles de rôles et de conduite) · 05 Contexte & mémoire (y c. démarrage de projet) · 06 Skills |
+| 3 · Outils & code | 07 Intégration : MCP & logiciels · 08 Code, agent ou modèle propre |
+| 4 · Automatiser & qualité | 09 Orchestration & workflows · 10 Qualité : unslop, revue, auto-amélioration |
+| 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide en étapes simples |
+| 6 · Cutting edge | 15 Cutting edge · 16 Les skills les plus utilisés, disséqués · 17 Le Skill Builder du ClaudeBuch · 18 Sources & lectures complémentaires |
+
+## Exigences de qualité
+
+- **Sourcé :** les affirmations vérifiables renvoient à des sources primaires, surtout la documentation et le blog d’ingénierie d’Anthropic. La liste complète figure dans [SOURCES.md](SOURCES.md).
+- **Signalé :** les citations littérales sont entre guillemets, avec l’original et la source.
+- **Daté :** toutes les informations sont à jour en décembre 2026. Les nombres d’installations de skills sont des instantanés avec source et date.
+- **Distingué :** les recommandations et règles empiriques du manuel sont formulées comme telles et ne sont pas présentées comme des indications du fabricant.
+
+Les produits autour de Claude évoluent vite. Si tu remarques une information obsolète ou erronée, [signale-la](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md), idéalement avec une source.
+
+## Skill Builder : ton propre skill par entretien
+
+Le dossier [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) contient un Agent Skill installable. Il applique tout le contenu du ClaudeBuch et construit, par un entretien, exactement le skill dont tu as besoin – en allemand, allemand (Suisse), anglais ou français.
+
+| Environnement | Installation |
+|---|---|
+| claude.ai | [Télécharger le ZIP](site/downloads/claudbuch-skill-builder.zip) → Customize › Skills → « + » → Upload a skill (l’exécution de code doit être activée) |
+| Claude Code (personnel) | copier le dossier dans `~/.claude/skills/claudbuch-skill-builder/` |
+| Claude Code (projet) | copier le dossier dans `.claude/skills/claudbuch-skill-builder/` du projet |
+| skills CLI | `npx skills add Agent4Forensic/ClaudeBuch --skill claudbuch-skill-builder -a claude-code` |
+
+Le skill contient deux scripts Python d’aide (validateur, empaqueteur) sous forme de code source lisible, sans fichiers binaires. Lis-les avant de les exécuter ; chaque release contient en plus une somme de contrôle SHA-256 du ZIP.
+
+Détails et sources : [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) et chapitre 17. Pour commencer : « Aide-moi à créer un skill ».
+
+## Consulter en local
+
+Le site est du HTML statique : pas de build, aucun paquet à installer, aucune connexion Internet nécessaire. Les polices (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) se trouvent dans `site/fonts/` ; le site ne charge rien de l’extérieur.
+
+**1. Récupérer les fichiers** – au choix :
+
+- Sans Git : sur GitHub **Code → Download ZIP**, puis décompresser.
+- Avec Git :
+  ```sh
+  git clone https://github.com/Agent4Forensic/ClaudeBuch.git
+  cd ClaudeBuch
+  ```
+
+**2. Démarrer** – dans le dossier décompressé ou cloné :
+
+| Système | Comment | Prérequis |
+|---|---|---|
+| Windows | double-clic sur `scripts\start.bat` (ou dans l’invite de commandes : `scripts\start.bat`) | aucun – utilise Python s’il est installé, sinon PowerShell (`scripts\serve.ps1`) |
+| macOS / Linux | dans le terminal : `sh scripts/start.sh` | Python 3 (présent sur macOS et la plupart des systèmes Linux) |
+
+Le navigateur ouvre automatiquement **http://127.0.0.1:8080**. Sinon, saisir l’adresse à la main (avec `http://`, pas `https://`). La page d’accueil redirige vers la langue du navigateur (choix sans redirection : `/?wahl`) ; en haut à droite et dans le pied de chaque page, on peut choisir DE, DE-CH, EN ou FR.
+
+**3. Arrêter** – appuyer sur **Ctrl+C** dans la fenêtre du serveur ou fermer la fenêtre.
+
+**Autre port**, si 8080 est occupé : `scripts\start.bat 9000` ou `sh scripts/start.sh 9000`, puis ouvrir http://127.0.0.1:9000.
+
+**Sans serveur :** double-cliquer sur `site/index.html` (ou `site/fr/index.html`). Contenus, graphiques et polices fonctionnent aussi ainsi.
+
+Le serveur local n’est accessible que depuis ton propre ordinateur (lié à `127.0.0.1`), pas depuis le réseau.
+
+## Structure du projet
+
+```
+site/                     site web (HTML statique, répertoire de sortie)
+├── index.html            choix de la langue selon le navigateur
+├── de/ de-ch/ en/ fr/    7 pages chacun (index.html, teil2.html … teil6.html, rechtliches.html), aussi en .md
+├── fonts/                polices hébergées sur le site avec textes de licence OFL
+├── downloads/            Skill Builder en ZIP
+├── llms.txt              aperçu pour assistants IA (llmstxt.org), llms-full.txt (texte intégral DE/EN)
+├── sitemap.xml, robots.txt
+├── _headers              en-têtes HTTP de sécurité (générés)
+├── og.png                image d’aperçu des liens (1200 × 630)
+└── 404.html, favicon.svg
+functions/_middleware.js  restriction géographique (test : scripts/test_middleware.mjs)
+skills/                   Skill Builder (Agent Skill) avec validateur et empaqueteur
+scripts/                  start.sh, start.bat, serve.ps1   serveur web local
+                          check_site.py                    contrôle de cohérence (avant chaque commit)
+                          site_meta.py                     métadonnées, Markdown, sitemap, en-têtes
+                          test_middleware.mjs              test de la restriction géographique
+.github/                  workflows/ci.yml           contrôles à chaque push et pull request
+                          workflows/maintenance.yml  contrôle hebdomadaire (site et liens externes)
+                          workflows/release.yml      release avec notes, ZIP du skill et somme de contrôle
+                          workflows/pages.yml        déploiement GitHub Pages optionnel, manuel uniquement
+                          dependabot.yml             mises à jour des GitHub Actions
+                          ISSUE_TEMPLATE/            modèle pour les corrections
+README.md                 allemand ; README.de-CH.md, README.en.md, README.fr.md (ce fichier)
+SECURITY.md               politique de sécurité, signalement de vulnérabilités
+SOURCES.md                toutes les sources (générées depuis site/de)
+CHANGELOG.md              historique des modifications
+CLAUDE.md                 instructions de travail pour Claude Code
+MAINTENANCE.md            guide de maintenance et vérification de l’actualité
+DEPLOY.md                 liste de contrôle pour la publication
+CITATION.cff, LICENSE     métadonnées de citation, texte de licence
+```
+
+## Maintenance
+
+Le ClaudeBuch est conçu pour être tenu à jour conjointement par des personnes et par Claude Code :
+
+- [CLAUDE.md](CLAUDE.md) – règles contraignantes pour Claude Code (règles de contenu, versions linguistiques, sources, vérification des faits).
+- [MAINTENANCE.md](MAINTENANCE.md) – guide de maintenance avec prompt mensuel de vérification, liste des informations sensibles au temps et procédure de correction.
+- Après une modification du contenu : `python3 scripts/check_site.py --sync-de-ch`, `python3 scripts/site_meta.py`, puis `python3 scripts/check_site.py` (structure, liens, sources, pied de page, règles de sécurité).
+- Un [workflow hebdomadaire](.github/workflows/maintenance.yml) contrôle le site et tous les liens externes et signale les problèmes dans l’issue « Wöchentlicher Wartungsbericht ».
+- Publication : [DEPLOY.md](DEPLOY.md).
+
+## Auteur
+
+Idée, concept et orientation du contenu : **Jan ([@Agent4Forensic](https://github.com/Agent4Forensic))**. Réalisé avec l’aide de Claude (Anthropic). Pour citer : [CITATION.cff](CITATION.cff).
+
+## Licence
+
+© 2026 Jan (Agent4Forensic). Le ClaudeBuch est placé sous licence **[Creative Commons Attribution – Pas d’Utilisation Commerciale – Pas de Modification 4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr)**, texte intégral dans [LICENSE](LICENSE).
+
+- **Autorisé :** consulter, lire, citer et partager des copies non modifiées à des fins non commerciales, avec attribution (« ClaudeBuch, Jan (Agent4Forensic) » et lien) et mention de la licence. Télécharger et utiliser le Skill Builder pour soi.
+- **Interdit sans accord :** diffuser des versions modifiées ou traduites, utilisation commerciale.
+- Les skills que tu crées pour toi avec le Skill Builder sont ton propre contenu.
+- Les contenus tiers cités et les sources liées restent soumis aux droits de leurs titulaires.
+
+## Mentions légales
+
+Responsabilité, protection des données, usage de l’IA, licence et marques : page **Juridique & confidentialité** ([`site/fr/rechtliches.html`](site/fr/rechtliches.html)). Signale les vulnérabilités de manière confidentielle, voir [SECURITY.md](SECURITY.md).
+
+## Avertissement
+
+Le ClaudeBuch est un projet d’apprentissage indépendant. Il n’a pas été créé, vérifié ni approuvé par Anthropic. Claude est une marque d’Anthropic. Toutes les informations sont fournies sans garantie ; seule la documentation actuelle du fabricant fait foi.

@@ -1,0 +1,155 @@
+<p align="center">
+  <img src="site/favicon.svg" width="72" height="72" alt="">
+</p>
+
+<h1 align="center">ClaudeBuch</h1>
+
+<p align="center">
+  An independent handbook on working with Claude – from prompting and context to skills and MCP, orchestration, quality assurance and security.
+</p>
+
+<p align="center">
+  <a href="README.md">Deutsch</a> · <a href="README.de-CH.md">Deutsch (Schweiz)</a> · <strong>English</strong> · <a href="README.fr.md">Français</a>
+</p>
+
+<p align="center">
+  <a href="SOURCES.md">Sources</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="SECURITY.md">Security</a> ·
+  <a href="https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md">Report an error</a>
+</p>
+
+---
+
+## Contents
+
+ClaudeBuch has six parts with 18 chapters, each available in German, Swiss German, English and French. Every chapter combines explanations, diagrams and copy-ready templates.
+
+| Part | Chapters |
+|---|---|
+| 1 · Foundations | 01 Understanding the model · 02 The toolbox · 03 Communication |
+| 2 · Planning & Knowledge | 04 Goals & approaches (incl. role and leadership models) · 05 Context & memory (incl. project start) · 06 Skills |
+| 3 · Tools & Code | 07 Integration: MCP & software · 08 Code, agent or your own model |
+| 4 · Automation & Quality | 09 Orchestration & workflows · 10 Quality: unslop, review, self-improvement |
+| 5 · Operations & Practice | 11 Efficiency & tokens · 12 Security & isolation (incl. manipulation techniques) · 13 Cheat sheet (incl. best-result playbook) · 14 Guide in simple steps |
+| 6 · Cutting Edge | 15 Cutting edge · 16 The most-used skills, dissected · 17 The ClaudeBuch Skill Builder · 18 Sources & further reading |
+
+## Quality standards
+
+- **Sourced:** verifiable statements link to primary sources, above all Anthropic's documentation and engineering blog. The full list is in [SOURCES.md](SOURCES.md).
+- **Marked:** verbatim quotes are in quotation marks, with the original and its source.
+- **Dated:** all information reflects the state of December 2026. Skill install counts are snapshots with source and date.
+- **Separated:** the handbook's own recommendations and rules of thumb are phrased as such, not presented as vendor statements.
+
+Products around Claude change quickly. If you spot outdated or incorrect information, please [report it](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md), ideally with a source.
+
+## Skill Builder: your own skill through an interview
+
+The folder [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) contains an installable Agent Skill. It applies everything in ClaudeBuch and builds, through an interview, exactly the one skill you need – in German, Swiss German, English or French.
+
+| Environment | Installation |
+|---|---|
+| claude.ai | [Download the ZIP](site/downloads/claudbuch-skill-builder.zip) → Customize › Skills → "+" → Upload a skill (code execution must be enabled) |
+| Claude Code (personal) | copy the folder to `~/.claude/skills/claudbuch-skill-builder/` |
+| Claude Code (project) | copy the folder to `.claude/skills/claudbuch-skill-builder/` in the project |
+| skills CLI | `npx skills add Agent4Forensic/ClaudeBuch --skill claudbuch-skill-builder -a claude-code` |
+
+The skill contains two Python helper scripts (validator, packer) as readable source code, no binaries. Read them before running them; every release also includes a SHA-256 checksum of the ZIP.
+
+Details and sources: [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) and chapter 17. To start: "Help me build a skill".
+
+## View locally
+
+The site is plain static HTML: no build, no packages to install, no internet connection needed. Fonts (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) are in `site/fonts/`; the site loads nothing from outside.
+
+**1. Get the files** – either way:
+
+- Without Git: on GitHub **Code → Download ZIP**, then unzip.
+- With Git:
+  ```sh
+  git clone https://github.com/Agent4Forensic/ClaudeBuch.git
+  cd ClaudeBuch
+  ```
+
+**2. Start** – in the unzipped or cloned folder:
+
+| System | How | Requirement |
+|---|---|---|
+| Windows | double-click `scripts\start.bat` (or in the command prompt: `scripts\start.bat`) | none – uses Python if installed, otherwise PowerShell (`scripts\serve.ps1`) |
+| macOS / Linux | in the terminal: `sh scripts/start.sh` | Python 3 (preinstalled on macOS and most Linux systems) |
+
+The browser opens **http://127.0.0.1:8080** automatically. If not, enter the address by hand (with `http://`, not `https://`). The start page redirects to the browser's language (choose without redirect: `/?wahl`); at the top right and in the footer of every page you can pick DE, DE-CH, EN or FR.
+
+**3. Stop** – press **Ctrl+C** in the server window or close the window.
+
+**Other port**, if 8080 is taken: `scripts\start.bat 9000` or `sh scripts/start.sh 9000`, then open http://127.0.0.1:9000.
+
+**Without a server:** double-click `site/index.html` (or `site/en/index.html`) to open it in the browser. Content, graphics and fonts work this way too.
+
+The local server is only reachable from your own computer (bound to `127.0.0.1`), not from the network.
+
+## Project structure
+
+```
+site/                     website (static HTML, output directory)
+├── index.html            language selection based on the browser language
+├── de/ de-ch/ en/ fr/    7 pages each (index.html, teil2.html … teil6.html, rechtliches.html), also as .md
+├── fonts/                self-hosted fonts with OFL licence texts
+├── downloads/            Skill Builder as ZIP
+├── llms.txt              overview for AI assistants (llmstxt.org), llms-full.txt (full text DE/EN)
+├── sitemap.xml, robots.txt
+├── _headers              HTTP security headers (generated)
+├── og.png                link preview image (1200 × 630)
+└── 404.html, favicon.svg
+functions/_middleware.js  geo-restriction (test: scripts/test_middleware.mjs)
+skills/                   Skill Builder (Agent Skill) incl. validator and packer
+scripts/                  start.sh, start.bat, serve.ps1   local web server
+                          check_site.py                    consistency check (before every commit)
+                          site_meta.py                     metadata, Markdown, sitemap, headers
+                          test_middleware.mjs              test of the geo-restriction
+.github/                  workflows/ci.yml           checks on every push and pull request
+                          workflows/maintenance.yml  weekly check (site and external links)
+                          workflows/release.yml      release with notes, skill ZIP and checksum
+                          workflows/pages.yml        optional GitHub Pages deployment, manual only
+                          dependabot.yml             updates for GitHub Actions
+                          ISSUE_TEMPLATE/            template for corrections
+README.md                 German; README.de-CH.md, README.en.md (this file), README.fr.md
+SECURITY.md               security policy, reporting vulnerabilities
+SOURCES.md                all sources (generated from site/de)
+CHANGELOG.md              change history
+CLAUDE.md                 working instructions for Claude Code
+MAINTENANCE.md            maintenance guide and freshness review
+DEPLOY.md                 publishing checklist
+CITATION.cff, LICENSE     citation metadata, licence text
+```
+
+## Maintenance
+
+ClaudeBuch is designed to be kept up to date by people and Claude Code together:
+
+- [CLAUDE.md](CLAUDE.md) – binding rules for Claude Code (content rules, language versions, sources, fact checking).
+- [MAINTENANCE.md](MAINTENANCE.md) – maintenance guide with a monthly freshness-review prompt, a checklist of time-sensitive statements and the correction workflow.
+- After content changes: `python3 scripts/check_site.py --sync-de-ch`, `python3 scripts/site_meta.py`, then `python3 scripts/check_site.py` (structure, links, sources, footer, security rules).
+- A [weekly workflow](.github/workflows/maintenance.yml) checks the site and all external links and reports problems in the issue "Wöchentlicher Wartungsbericht".
+- Publishing: [DEPLOY.md](DEPLOY.md).
+
+## Author
+
+Idea, concept and content direction: **Jan ([@Agent4Forensic](https://github.com/Agent4Forensic))**. Built with the help of Claude (Anthropic). How to cite: [CITATION.cff](CITATION.cff).
+
+## Licence
+
+© 2026 Jan (Agent4Forensic). ClaudeBuch is licensed under **[Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/)**, full text in [LICENSE](LICENSE).
+
+- **Allowed:** view, read, quote and share unchanged copies non-commercially, each with attribution ("ClaudeBuch, Jan (Agent4Forensic)" with a link) and a reference to the licence. Download and use the Skill Builder for yourself.
+- **Not allowed without permission:** sharing modified or translated versions, commercial use.
+- Skills you create for yourself with the Skill Builder are your own content.
+- Quoted third-party content and linked sources remain subject to the rights of their owners.
+
+## Legal
+
+Liability notice, privacy, use of AI, licence and trademarks: page **Legal & privacy** ([`site/en/rechtliches.html`](site/en/rechtliches.html)). Please report security vulnerabilities confidentially, see [SECURITY.md](SECURITY.md).
+
+## Notice
+
+ClaudeBuch is an independent learning project. It was not created, reviewed or endorsed by Anthropic. Claude is a trademark of Anthropic. All information without guarantee; the current vendor documentation is authoritative.

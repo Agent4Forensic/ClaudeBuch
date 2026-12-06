@@ -18,7 +18,7 @@ Lies Befehle, Skripte und Konfigurationen vor der Ausführung und probiere sie z
 
 ### Verlinkte Seiten
 
-Für die Inhalte verlinkter Seiten sind deren Betreiber verantwortlich. Hinweise auf fehlerhafte oder rechtswidrige Inhalte bitte über [eine Korrekturmeldung auf GitHub](https://github.com/Agent4Forensic/ClaudBuch/issues/new?template=korrektur.md); sie werden umgehend geprüft und korrigiert oder entfernt. Die gesetzliche Haftung für Vorsatz und grobe Fahrlässigkeit bleibt unberührt.
+Für die Inhalte verlinkter Seiten sind deren Betreiber verantwortlich. Hinweise auf fehlerhafte oder rechtswidrige Inhalte bitte über [eine Korrekturmeldung auf GitHub](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md); sie werden umgehend geprüft und korrigiert oder entfernt. Die gesetzliche Haftung für Vorsatz und grobe Fahrlässigkeit bleibt unberührt.
 
 ## Datenschutz
 

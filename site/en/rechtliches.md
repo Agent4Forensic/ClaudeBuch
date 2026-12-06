@@ -18,7 +18,7 @@ Read commands, scripts and configurations before running them and try them in a 
 
 ### Linked pages
 
-The operators of linked pages are responsible for their content. Please report incorrect or unlawful content via [a correction request on GitHub](https://github.com/Agent4Forensic/ClaudBuch/issues/new?template=korrektur.md); reports are checked promptly and the content corrected or removed. Statutory liability for intent and gross negligence remains unaffected.
+The operators of linked pages are responsible for their content. Please report incorrect or unlawful content via [a correction request on GitHub](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md); reports are checked promptly and the content corrected or removed. Statutory liability for intent and gross negligence remains unaffected.
 
 ## Privacy
 
