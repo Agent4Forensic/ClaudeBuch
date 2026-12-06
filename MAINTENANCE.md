@@ -112,3 +112,10 @@ Mit Claude Code genügt: „Bearbeite Issue #<Nummer> nach MAINTENANCE.md, Absch
 2. CHANGELOG.md: Version und Datum (`## [x.y.z] – JJJJ-MM-TT`).
 3. Push auf `main` → `pages.yml` veröffentlicht automatisch.
 4. Online-Seite stichprobenartig in allen vier Sprachen öffnen.
+
+## Release erstellen
+
+1. Alles auf `main`, `python3 scripts/check_site.py` grün, Abschnitt `## [x.y.z]` in `CHANGELOG.md` vorhanden.
+2. Entweder Tag pushen (`git tag -a vX.Y.Z -m "ClaudBuch X.Y.Z" && git push origin vX.Y.Z`)
+   oder auf GitHub unter **Actions → Release → Run workflow** die Version (ohne `v`) eintragen.
+3. Der Workflow prüft Seite und Skill, legt Tag und Release an und hängt `claudbuch-skill-builder.zip` an.
