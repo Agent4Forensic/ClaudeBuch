@@ -41,6 +41,12 @@ jobs:
           open("release-notes.md", "w", encoding="utf-8").write(notes + "\n")
           PY
 
+      - name: Prüfsumme erzeugen
+        run: |
+          cd site/downloads
+          sha256sum claudbuch-skill-builder.zip > claudbuch-skill-builder.zip.sha256
+          cat claudbuch-skill-builder.zip.sha256
+
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
@@ -48,4 +54,6 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: ClaudBuch ${{ env.TAG }}
           body_path: release-notes.md
-          files: site/downloads/claudbuch-skill-builder.zip
+          files: |
+            site/downloads/claudbuch-skill-builder.zip
+            site/downloads/claudbuch-skill-builder.zip.sha256

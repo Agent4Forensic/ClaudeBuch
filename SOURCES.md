@@ -116,3 +116,10 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 - [Claude Code plugins](https://claude.com/blog/claude-code-plugins)
 - [skills.sh – Registry & Rangliste](https://skills.sh)
+
+## Rechtliches & Datenschutz
+
+- [Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/privacypolicy/)
+- [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+- [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+- [Markenrichtlinien von Anthropic](https://www.anthropic.com/legal/trademark-guidelines)

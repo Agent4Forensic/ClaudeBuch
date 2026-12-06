@@ -16,10 +16,12 @@ Alle nennenswerten Änderungen am ClaudBuch. Format angelehnt an [Keep a Changel
 - Für Suchmaschinen und KI-Assistenten: Seitenbeschreibungen, canonical, hreflang, Open Graph mit Vorschaubild, JSON-LD (schema.org), Markdown-Fassung jeder Seite, `llms.txt`, `llms-full.txt`, `sitemap.xml`, `robots.txt` – erzeugt von `scripts/site_meta.py`.
 - Sicherheit: Content-Security-Policy (Meta-Tag und HTTP-Header), weitere Sicherheitsheader über `site/_headers`, selbst gehostete Schriften statt Google Fonts (keine externen Ressourcen mehr), Prüfungen (h) und (i) in `check_site.py`, CI-Workflow.
 - Barrierefreiheit: Sprunglink „Zum Inhalt“, `<main>`-Landmarke, Wortabstände in Überschriften mit Zeilenumbruch.
-- Footer: Link auf das Repository.
+- Footer: Links auf das Repository und auf die neue Seite „Rechtliches & Datenschutz“ (Haftungshinweis, Datenschutz, KI-Einsatz, Lizenz, Marken) in allen vier Sprachen; KI-Hinweis im Footer.
+- Releases enthalten eine SHA-256-Prüfsumme des Skill-ZIP.
 - Lizenz: Creative Commons BY-NC-ND 4.0 (`LICENSE`, offizieller Volltext; auch im Skill-ZIP, in `CITATION.cff` und im Skill-Frontmatter).
 
 ### Geändert
+- „Made in Switzerland“-Badge und Schweizer Flagge entfernt (Herkunftsangabe derzeit nicht zutreffend), ersetzt durch „Unabhängig · nichtkommerziell · mit Primärquellen“.
 - Ergebnisse einer unabhängigen Faktenprüfung (207 Aussagen) und einer Dubletten-Prüfung umgesetzt: Widersprüche aufgelöst, Wiederholungen durch Verweise ersetzt, veraltete Angaben (u. a. Skill-Synchronisierung, Auto-Modus) korrigiert.
 - Tabellenzeilen nicht mehr farbig hervorgehoben, Kapitelverweise in Grau.
 - Pages-Workflow überspringt das Deployment mit Hinweis, solange GitHub Pages nicht aktiviert ist.

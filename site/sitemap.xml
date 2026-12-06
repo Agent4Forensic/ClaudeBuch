@@ -50,6 +50,14 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/teil6"/>
   </url>
   <url>
+    <loc>https://claudbuch.pages.dev/de/rechtliches</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/rechtliches"/>
+  </url>
+  <url>
     <loc>https://claudbuch.pages.dev/de-ch/</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/"/>
@@ -97,6 +105,14 @@
     <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/teil6"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/teil6"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/teil6"/>
+  </url>
+  <url>
+    <loc>https://claudbuch.pages.dev/de-ch/rechtliches</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/rechtliches"/>
   </url>
   <url>
     <loc>https://claudbuch.pages.dev/en/</loc>
@@ -148,6 +164,14 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/teil6"/>
   </url>
   <url>
+    <loc>https://claudbuch.pages.dev/en/rechtliches</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/rechtliches"/>
+  </url>
+  <url>
     <loc>https://claudbuch.pages.dev/fr/</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/"/>
@@ -195,5 +219,13 @@
     <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/teil6"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/teil6"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/teil6"/>
+  </url>
+  <url>
+    <loc>https://claudbuch.pages.dev/fr/rechtliches</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/rechtliches"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/rechtliches"/>
   </url>
 </urlset>

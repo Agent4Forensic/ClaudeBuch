@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- claudbuch:meta -->
+<meta name="description" content="Legal notes on ClaudBuch: liability, privacy without cookies or tracking, hosting on Cloudflare, use of AI, CC BY-NC-ND 4.0 licence and trademarks.">
+<meta name="author" content="Jan (Agent4Forensic)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="canonical" href="https://claudbuch.pages.dev/en/rechtliches">
+<link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/rechtliches">
+<link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/rechtliches">
+<link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/rechtliches">
+<link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/rechtliches">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="author" href="https://github.com/Agent4Forensic">
+<link rel="alternate" type="text/markdown" href="rechtliches.md" title="Markdown">
+<link rel="describedby" href="../llms.txt" type="text/markdown">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClaudBuch">
+<meta property="og:title" content="ClaudBuch – Legal &amp; privacy">
+<meta property="og:description" content="Legal notes on ClaudBuch: liability, privacy without cookies or tracking, hosting on Cloudflare, use of AI, CC BY-NC-ND 4.0 licence and trademarks.">
+<meta property="og:url" content="https://claudbuch.pages.dev/en/rechtliches">
+<meta property="og:image" content="https://claudbuch.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClaudBuch – isometric stack of three layers in Industrial Sketch style">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="de_CH">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/Agent4Forensic#person","name":"Jan","alternateName":"Agent4Forensic","url":"https://github.com/Agent4Forensic"},{"@type":"WebSite","@id":"https://claudbuch.pages.dev/#website","url":"https://claudbuch.pages.dev/","name":"ClaudBuch","description":"Independent handbook for working with Claude, Claude Code and Agent Skills – backed by primary sources.","inLanguage":["de","de-CH","en","fr"],"publisher":{"@id":"https://github.com/Agent4Forensic#person"}},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/rechtliches#seite","name":"ClaudBuch – Legal & privacy","description":"Legal notes on ClaudBuch: liability, privacy without cookies or tracking, hosting on Cloudflare, use of AI, CC BY-NC-ND 4.0 licence and trademarks.","url":"https://claudbuch.pages.dev/en/rechtliches","inLanguage":"en","isPartOf":{"@id":"https://claudbuch.pages.dev/#website"},"dateModified":"2026-12-06","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","author":{"@id":"https://github.com/Agent4Forensic#person"}}]}</script>
+<!-- /claudbuch:meta -->
+<title>ClaudBuch – Legal &amp; privacy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+
+<style>
+body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
+a{color:#A8481F}a:hover{color:#7A3313}
+.gbg{background-image:linear-gradient(#E4E0D5 1px,transparent 1px),linear-gradient(90deg,#E4E0D5 1px,transparent 1px);background-size:24px 24px}
+.mono{font-family:'JetBrains Mono',Consolas,'Courier New',monospace}
+.card{background:#FFFDF8;border:1.5px solid #1B1B19;box-shadow:5px 5px 0 #1B1B19;border-radius:4px;box-sizing:border-box}
+pre{margin:0;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+h2{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:clamp(32px,4.4vw,52px);line-height:1.04;margin:0;letter-spacing:-0.02em;font-weight:700}
+h3{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;font-size:20px;line-height:1.2;margin:0;font-weight:700}
+p{margin:0}
+.sec{max-width:1200px;margin:0 auto;padding:112px 32px 0;box-sizing:border-box}
+.lbl{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#55524A}
+.auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.auto2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px}
+.dim{flex:1;height:0;border-top:1.5px dashed #9C978A;min-width:40px}
+.box{border:1.5px solid #1B1B19;background:#FFFDF8;padding:6px 10px;font-family:'JetBrains Mono',Consolas,'Courier New',monospace;font-size:12px;border-radius:3px;white-space:nowrap}
+.ar{font-family:'JetBrains Mono',Consolas,'Courier New',monospace;color:#B4532F;font-weight:600}
+.slab{animation:drop .75s cubic-bezier(.2,.9,.25,1) both}
+.lead{animation:fadein .6s ease .85s both}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.tab{transition:transform .15s ease,box-shadow .15s ease}.tab:hover,.tab:focus-visible{transform:translate(-2px,-2px);box-shadow:3px 3px 0 #1B1B19}
+a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.slab,.lead{animation:none}.tab{transition:none}}
+ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+<style>.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#1B1B19;color:#F3F1EA;padding:10px 14px;font-family:'JetBrains Mono',Consolas,monospace;font-size:14px}.skip:focus{left:8px}</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
+
+<header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 10px; margin-right: auto">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><g stroke="#1B1B19" stroke-width="1.4" stroke-linejoin="round"><polygon points="14,15 25,20 14,25 3,20" fill="#FFFDF8"></polygon><polygon points="14,9 25,14 14,19 3,14" fill="#FFFDF8"></polygon><polygon points="14,3 25,8 14,13 3,8" fill="#D97757"></polygon></g></svg>
+<span class="mono" style="font-weight: 600; font-size: 15px; letter-spacing: .02em">ClaudBuch</span>
+</div>
+<nav aria-label="Language" style="display: flex; gap: 6px; flex-wrap: wrap"><a href="../de/rechtliches.html" hreflang="de" lang="de" title="Deutsch" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE</a><a href="../de-ch/rechtliches.html" hreflang="de-CH" lang="de-CH" title="Deutsch (Schweiz)" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">DE-CH</a><a href="../en/rechtliches.html" hreflang="en" lang="en" title="English" class="mono tab" aria-current="true" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #1B1B19; color: #F3F1EA; font-weight: 600">EN</a><a href="../fr/rechtliches.html" hreflang="fr" lang="fr" title="Français" class="mono tab" style="font-size: 12px; border: 1.5px solid #1B1B19; padding: 5px 9px; text-decoration: none; background: #FFFDF8; color: #1B1B19">FR</a></nav>
+</div>
+<nav aria-label="Parts" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px 10px; display: flex; flex-wrap: wrap; gap: 8px 10px; box-sizing: border-box">
+<a href="index.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 1 · Foundations</a>
+<a href="teil2.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 2 · Planning &amp; Knowledge</a>
+<a href="teil3.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 3 · Tools &amp; Code</a>
+<a href="teil4.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 4 · Automation &amp; Quality</a>
+<a href="teil5.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 5 · Operations &amp; Practice</a>
+<a href="teil6.html" class="mono tab" style="font-size: 13px; color: #1B1B19; border: 1.5px solid #1B1B19; padding: 6px 10px; text-decoration: none; background: #FFFDF8">Part 6 · Cutting Edge</a>
+</nav>
+<nav aria-label="Chapters" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; box-sizing: border-box">
+<span class="lbl" style="font-size: 11px">In this part:</span>
+<a href="#hinweis" class="mono" style="font-size: 13px; color: #1B1B19">Notice and liability</a>
+<a href="#datenschutz" class="mono" style="font-size: 13px; color: #1B1B19">Privacy</a>
+<a href="#ki" class="mono" style="font-size: 13px; color: #1B1B19">Use of AI</a>
+<a href="#lizenz" class="mono" style="font-size: 13px; color: #1B1B19">Licence and trademarks</a>
+</nav>
+</header>
+<main id="inhalt" tabindex="-1">
+
+<section id="rechtliches" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 14px"><span class="lbl">Appendix</span><span class="dim"></span></div>
+<p class="mono" style="margin-top: 24px; font-size: 16px; font-weight: 600; color: #B4532F">LEGAL</p>
+<h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5.4vw, 72px); line-height: .98; letter-spacing: -0.03em; font-weight: 700">Legal &amp; privacy</h1>
+<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">What you should know about liability, privacy, use of AI, licence and trademarks of this handbook.</p>
+</section>
+
+<section id="hinweis" class="sec" style="padding-top: 72px">
+<h2 style="font-size: clamp(28px, 3.6vw, 40px)">Notice and liability</h2>
+<div class="auto2" style="margin-top: 28px"><div class="card" style="padding: 24px"><h3>A free learning project</h3><div style="margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3832"><p>ClaudBuch is a free, private and non-commercial learning project. Its content is carefully researched and backed by primary sources, but it may contain errors or become outdated; the date of the information is shown in the footer of every page. It does not replace professional, security or legal advice.</p></div></div><div class="card" style="padding: 24px"><h3>Commands, scripts and configurations</h3><div style="margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3832"><p>Read commands, scripts and configurations before running them and try them in a test environment first, such as a VM or a container. This also applies to the downloadable Skill Builder.</p></div></div><div class="card" style="padding: 24px"><h3>Linked pages</h3><div style="margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3832"><p>The operators of linked pages are responsible for their content. Please report incorrect or unlawful content via <a rel="noopener" href="https://github.com/Agent4Forensic/ClaudBuch/issues/new?template=korrektur.md">a correction request on GitHub</a>; reports are checked promptly and the content corrected or removed. Statutory liability for intent and gross negligence remains unaffected.</p></div></div></div>
+</section>
+
+<section id="datenschutz" class="sec" style="padding-top: 72px">
+<h2 style="font-size: clamp(28px, 3.6vw, 40px)">Privacy</h2>
+<div class="auto2" style="margin-top: 28px"><div class="card" style="padding: 24px"><h3>No cookies, no tracking</h3><div style="margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3832"><p>This website is static. It uses no cookies, tracking, analytics or forms and loads no third-party content; even the fonts are served by this website itself.</p></div></div><div class="card" style="padding: 24px"><h3>Hosting on Cloudflare</h3><div style="margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3832"><p>The website is delivered via Cloudflare Pages. Cloudflare processes technically necessary connection data such as IP address, time and requested address; according to Cloudflare, it acts as a processor and bases transfers to the US on the EU-US and Swiss-US Data Privacy Framework and standard contractual clauses (<a rel="noopener" href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>). Access is limited to selected countries; for this, Cloudflare evaluates the country derived from the IP address. The operator of this website stores no visitor data.</p></div></div><div class="card" style="padding: 24px"><h3>Legal basis and your rights</h3><div style="margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3832"><p>The legal basis is the legitimate interest in secure, free provision (Art. 6(1)(f) GDPR) and the Swiss Federal Act on Data Protection. You have the rights of access, rectification, erasure, restriction, data portability and objection, and the right to lodge a complaint with a supervisory authority. When you visit the repository on GitHub, the <a rel="noopener" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a> applies.</p></div></div></div>
+</section>
+
+<section id="ki" class="sec" style="padding-top: 72px">
+<h2 style="font-size: clamp(28px, 3.6vw, 40px)">Use of AI</h2>
+<div class="auto2" style="margin-top: 28px"><div class="card" style="padding: 24px"><h3>Editorial responsibility</h3><div style="margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3832"><p>The texts of this handbook were written with the help of Claude (Anthropic). They were reviewed, checked against the linked primary sources and revised; editorial responsibility lies with the author, Jan (Agent4Forensic).</p></div></div></div>
+</section>
+
+<section id="lizenz" class="sec" style="padding-top: 72px">
+<h2 style="font-size: clamp(28px, 3.6vw, 40px)">Licence and trademarks</h2>
+<div class="auto2" style="margin-top: 28px"><div class="card" style="padding: 24px"><h3>Licence</h3><div style="margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3832"><p>Texts, graphics and design are licensed under <a rel="noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: sharing unchanged copies with attribution for non-commercial purposes is allowed; adaptations and commercial use only with permission. The fonts Space Grotesk, Inter and JetBrains Mono are licensed under the SIL Open Font License 1.1 (licence texts in the <a href="../fonts/OFL-inter.txt">fonts</a> folder).</p></div></div><div class="card" style="padding: 24px"><h3>Trademarks</h3><div style="margin-top: 10px; font-size: 15px; line-height: 1.65; color: #3A3832"><p>Claude is a trademark of Anthropic. ClaudBuch is not created, reviewed or endorsed by Anthropic and uses no Anthropic logos (<a rel="noopener" href="https://www.anthropic.com/legal/trademark-guidelines">Anthropic trademark guidelines</a>).</p></div></div></div>
+</section>
+
+</main>
+<footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><a href="teil6.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; text-decoration: none; color: #1B1B19">← Part 6 · Cutting Edge</a><a href="index.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Back to the start</a></div>
+<div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<span class="mono" style="font-size: 12px; font-weight: 600; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px; box-shadow: 3px 3px 0 #1B1B19">Independent · non-commercial · primary sources</span>
+<span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Appendix</span>
+<a href="rechtliches.html" class="mono" style="font-size: 12px">Legal &amp; privacy</a>
+<a rel="noopener" href="https://github.com/Agent4Forensic/ClaudBuch" class="mono" style="font-size: 12px">Source code on GitHub</a>
+<a href="#rechtliches" class="mono" style="font-size: 12px">↑ Back to the top of this page</a>
+</div>
+<p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.</p>
+</footer>
+</div>
+</body>
+</html>
