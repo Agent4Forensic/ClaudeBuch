@@ -38,7 +38,7 @@ P-04
 
 ### Structure with XML tags
 
-Tags such as <instructions>, <context>, <data> separate instruction, material and input. This keeps Claude from reading data as a task. Names are free to choose but must stay consistent.
+Tags such as <instructions>, <context>, <data> separate instruction, material and input. This lowers the probability that Claude reads data as a task; it is not a security boundary (Chapter 12). Names are free to choose but must stay consistent.
 
 P-05
 
@@ -188,9 +188,9 @@ P-28
 
 ### Model-specific guides
 
-The current models have their own prompting guides. Example Fable 5.2 (as of December 2026): per the docs most of the capability gain comes at high effort; effort has little effect on reply length, which is the prompt’s job; the model treats an instruction containing “never” as absolute – so name exceptions explicitly. When switching models, read the new model’s guide.
+The current models have their own prompting guides. Example Fable 5.2 (as of December 2026): per the docs most of the capability gain is already reached at high effort; effort has little effect on reply length, which is the prompt’s job; the model treats an instruction containing “never” as absolute – so name exceptions explicitly. When switching models, read the new model’s guide.
 
-PROMPT · Choose the technique that fits the taskfor Claude
+PROMPT · Clarify the brief before solvingfor Claude
 
 ```
 <task>
@@ -468,30 +468,30 @@ EXAMPLE · Several building blocks in one requestPOST /v1/messages
 
 ```
 {
-"model": "claude-opus-5-5",
-"max_tokens": 16000,
-"thinking": {"type": "adaptive", "display": "summarized"},
-"output_config": {
-"effort": "high",
-"format": {
-"type": "json_schema",
-"schema": {
-"type": "object",
-"properties": {
-"finding": {"type": "string"},
-"evidence": {"type": "array", "items": {"type": "string"}}
-},
-"required": ["finding", "evidence"],
-"additionalProperties": false
-}
-}
-},
-"system": [
-{"type": "text",
-"text": "[stable instructions and material – these get cached]",
-"cache_control": {"type": "ephemeral"}}
-],
-"messages": [{"role": "user", "content": "[the changing question]"}]
+  "model": "claude-opus-5-5",
+  "max_tokens": 16000,
+  "thinking": {"type": "adaptive", "display": "summarized"},
+  "output_config": {
+    "effort": "high",
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "finding": {"type": "string"},
+          "evidence": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["finding", "evidence"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "system": [
+    {"type": "text",
+     "text": "[stable instructions and material – these get cached]",
+     "cache_control": {"type": "ephemeral"}}
+  ],
+  "messages": [{"role": "user", "content": "[the changing question]"}]
 }
 ```
 
@@ -759,9 +759,9 @@ Sources: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Ex
 
 ## Which technique for which problem?
 
-The table maps observed problems to the techniques in this catalogue. It is a handbook recommendation, not a vendor statement. Work from top to bottom: most problems originate in the brief or the context, not in the model.
+The table maps observed problems to the techniques in this catalogue. It is a handbook recommendation, not a vendor statement. Find the row that matches your observation and check the brief and the context first: most problems originate in the brief or the context, not in the model.
 
-ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](https://claudebuch.pages.dev/en/#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](https://claudebuch.pages.dev/en/#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](https://claudebuch.pages.dev/en/teil4#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](https://claudebuch.pages.dev/en/teil3#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-14, A-21; waiting time only: A-07[Chapter 11](https://claudebuch.pages.dev/en/teil5#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14, A-22[Chapter 09](https://claudebuch.pages.dev/en/teil4#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](https://claudebuch.pages.dev/en/teil5#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-02, C-08, C-11, A-20[Chapter 06](https://claudebuch.pages.dev/en/teil2#s6) Work should run unattendedCheck, limits and stop condition not definedC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15)
+ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](https://claudebuch.pages.dev/en/#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](https://claudebuch.pages.dev/en/#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](https://claudebuch.pages.dev/en/teil4#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](https://claudebuch.pages.dev/en/teil3#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-21; cost only: A-14 (lengthens the wait); waiting time only: A-07 (raises cost)[Chapter 11](https://claudebuch.pages.dev/en/teil5#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14, A-22[Chapter 09](https://claudebuch.pages.dev/en/teil4#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](https://claudebuch.pages.dev/en/teil5#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-02, C-08, C-11, A-20[Chapter 06](https://claudebuch.pages.dev/en/teil2#s6) Work should run unattendedCheck, limits and stop condition not definedC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15)
 
 Handbook recommendation: If a technique does not help, re-diagnose the cause first instead of stacking a second technique on top. Layered countermeasures make prompts long and contradictory – and therefore less reliable.
 

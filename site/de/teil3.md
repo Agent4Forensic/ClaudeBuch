@@ -70,15 +70,15 @@ mcp = MCPServer("sqlite-tools")
 
 @mcp.tool()
 def list_tables(db_path: str) -> list[str]:
-"""Listet alle Tabellen einer SQLite-Datei.
-Öffnet die Datei nur lesend."""
-con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-rows = con.execute(
-"SELECT name FROM sqlite_master WHERE type='table'")
-return [r[0] for r in rows]
+    """Listet alle Tabellen einer SQLite-Datei.
+    Öffnet die Datei nur lesend."""
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    rows = con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'")
+    return [r[0] for r in rows]
 
 if __name__ == "__main__":
-mcp.run(transport="stdio")
+    mcp.run(transport="stdio")
 ```
 
 ```
@@ -169,7 +169,7 @@ Agent
 
 Plant, nutzt Tools, prüft sich – mit klaren Grenzen.
 
-nein → Aufgabe neu zuschneiden oder von Hand erledigen · Querfrage für jeden Zweig ↓
+nein → Aufgabe neu zuschneiden oder von Hand erledigen · Querfrage für die Zweige mit Modell ↓
 
 FRAGE 4
 
@@ -186,17 +186,17 @@ CLAUDE.md · Arbeitsregel „Code zuerst“dauerhaft
 ```
 ## Arbeitsweise mit Daten
 - Verarbeite Daten mit Code (Python, DuckDB, jq),
-nicht durch Lesen in den Kontext. Lies nur
-Stichproben, um die Struktur zu verstehen.
+  nicht durch Lesen in den Kontext. Lies nur
+  Stichproben, um die Struktur zu verstehen.
 - Wiederholbare Schritte werden zu Skripten in
-scripts/ – mit Tests und kurzer Doku.
+  scripts/ – mit Tests und kurzer Doku.
 - Ein LLM-Aufruf nur für Schritte, die
-Sprachverständnis brauchen. Dann: festes
-JSON-Schema, kleinstes passendes Modell.
+  Sprachverständnis brauchen. Dann: festes
+  JSON-Schema, kleinstes passendes Modell.
 - Einen Agenten/Subagenten nur, wenn die Schritte
-vorab nicht festlegbar sind. Begründe das kurz.
+  vorab nicht festlegbar sind. Begründe das kurz.
 - Zahlen, Zeiträume, Summen: immer berechnen,
-nie schätzen.
+  nie schätzen.
 ```
 
 PROMPT · Algorithmus entwickeln lassenmit Absicherung
@@ -207,14 +207,14 @@ Entwickle einen Algorithmus für [Problem].
 Eingabe: [Format, Größe, Randfälle]
 Ausgabe: [Format, Garantien]
 Anforderungen: [Laufzeit z. B. O(n log n),
-Speicher, deterministisch, keine Netzwerkzugriffe]
+  Speicher, deterministisch, keine Netzwerkzugriffe]
 
 Vorgehen:
 1. Zwei Ansätze skizzieren, Komplexität vergleichen,
-einen begründet wählen.
+   einen begründet wählen.
 2. Einfache Referenzimplementierung schreiben.
 3. Tests: Randfälle + zufallsbasierte Tests, die
-die optimierte Version gegen die Referenz prüfen.
+   die optimierte Version gegen die Referenz prüfen.
 4. Optimieren, Benchmark auf [Datengröße].
 5. Annahmen und Grenzen dokumentieren.
 ```
@@ -267,7 +267,7 @@ Kombination Haiku sortiert vor→Opus plant→Sonnet arbeitet→Opus prüft
 
 ### Eine eigene KI bauen lassen – offline, in einer VM
 
-Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, kann Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS, Google Cloud oder Microsoft Azure. Claude baut die Lösung, das lokale Modell betreibt sie ohne Verbindung nach außen.
+Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, kann Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS, Google Cloud oder Microsoft Azure. Claude baut die Lösung, das lokale Modell betreibt sie ohne Verbindung nach außen. Dürfen die Daten die Umgebung nicht verlassen, gilt das auch für die Entwicklung: Claude schreibt dann nur den Code und arbeitet mit synthetischen oder freigegebenen Beispielen; Training und Evaluation auf den echten Daten laufen lokal, ohne dass Claude sie liest.
 
 Abb. 8.2 · Pipeline vom Problem zum eingebundenen lokalen Modell
 
@@ -319,7 +319,7 @@ Einbindung: als MCP-Server mit Tool [name(params)].
 <vorgehen>
 1. Erst Baseline ohne LLM bauen und messen.
 2. Nur wenn sie nicht reicht: kleinstes offenes
-Modell wählen, Lizenz prüfen, begründen.
+   Modell wählen, Lizenz prüfen, begründen.
 3. Prompting vor Fine-Tuning.
 4. Paketieren, zur Laufzeit ohne Netzwerk starten (z. B. docker run --network none), testen.
 Frag nach, bevor du Trainingsdaten veränderst.
@@ -364,7 +364,7 @@ API-02
 
 ### Tokens vorab zählen
 
-POST /v1/messages/count_tokens nimmt dieselben Eingaben wie eine Nachricht (System-Prompt, Tools, Bilder, PDFs) und liefert eine Schätzung der Eingabe-Tokens. Server-Tools (außer dem Advisor Tool), der MCP-Connector und Bilder oder Dokumente per URL bzw. Datei werden dort abgelehnt.
+POST /v1/messages/count_tokens nimmt dieselben Eingaben wie eine Nachricht (System-Prompt, Tools, Bilder, PDFs) und liefert eine Schätzung der Eingabe-Tokens. Server-Tools (außer dem Advisor Tool), der MCP-Connector und Bilder oder Dokumente, die per URL oder Datei-Quelle referenziert statt direkt eingebettet sind, werden dort abgelehnt.
 
 API-03
 

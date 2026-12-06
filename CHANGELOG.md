@@ -2,6 +2,23 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.9.1] – 2026-12-06
+
+### Geprüft
+- Alle sieben Teile unabhängig auf logische Korrektheit gelesen (Deutsch, jede Zeile) und die englische und französische Fassung Absatz für Absatz gegen die deutsche verglichen. Zahlen, Daten, Befehle und Links stimmen in allen Sprachen überein.
+
+### Geändert
+- Teil 2: Rollen-Briefing mit Hinweis, nur eine Stufe stehen zu lassen; Kickoff-Vorlage hält nach `SPEC.md` an (Bau in frischer Sitzung, wie im Text begründet); CLAUDE.md-Vorlage verweist auf die Architekturdatei, statt sie per `@` in jede Sitzung zu laden; Skill-Zeile der Wissenstabelle nennt Name und Beschreibung als immer geladen; Checklisten senken das Risiko übersprungener Schritte, schließen es aber nicht aus.
+- Teil 3: lokales Modell – dürfen Daten die Umgebung nicht verlassen, gilt das auch für die Entwicklung; Token Counting und Entscheidungsbaum präzisiert.
+- Teil 4: Beispiel-Subagent `code-reviewer` ermittelt die geänderten Dateien per `git diff` (Bash ergänzt); Prompts zur Selbstverbesserung wenden Änderungen erst nach Freigabe an und messen danach; Bewertungsschleife als schnelle Variante gekennzeichnet; FIXED/FREE/APPROVAL als Kennzeichnung des Handbuchs ausgewiesen.
+- Teil 5: harte Grenzen als Deny-Regel, Hooks für Prüfungen (bisher „Hook oder Deny-Regel“); Sandbox schützt nur per Read-Deny gesperrte Pfade vor indirektem Lesen; `/loop`-Beispiel mit Abbruchbedingung und Branch-Grenze; `/goal` urteilt nur nach dem Gesprächsverlauf; Bildunterschrift zu Abb. 12.3.
+- Teil 6: Aussagen zu Negativlisten und zur Konzentration auf wenige Absender als Einschätzung des Handbuchs gekennzeichnet; stop-slop mit Installationszahl von skills.sh statt eines nicht mehr belegbaren Rangs; Skill-Synchronisation und Fallback-Modell präzisiert.
+- Teil 7: P-04 (XML-Tags senken das Risiko, sind keine Sicherheitsgrenze), P-28, Entscheidungstabelle (Batch senkt Kosten, verlängert aber die Wartezeit; Fast Mode umgekehrt), Titel des Prompts in Kapitel 20.
+- Englisch und Französisch: 20 kleine Bedeutungsabweichungen an die deutsche Fassung angeglichen (u. a. „should“ statt „must“ bei der MCP-Anzeige von Tool-Eingaben, „Laut Doku“ nicht mehr als Faustregel).
+
+### Behoben
+- Markdown-Fassungen (`site/{lang}/*.md`): Einrückung in Codeblöcken bleibt erhalten; YAML, Python und JSON waren dort zuvor nicht gültig (`scripts/site_meta.py`).
+
 ## [1.9.0] – 2026-12-06
 
 ### Hinzugefügt
@@ -20,7 +37,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Kapitel 01 bis 19 vollständig (nicht mehr nur stichprobenartig) gegen die am 2026-12-06 abgerufene Anthropic-Doku gelesen; Korrekturen siehe 1.8.1.
 - Drittquellen am 2026-12-06 abgerufen und gegengeprüft: OWASP LLM01/LLM06/LLM09 und MCP Security Cheat Sheet, MCP-Spezifikation (Tools, Security Best Practices; aktuelle Version 2026-07-28), Greshake et al., ChatDev, MetaGPT, Zheng et al. (EMNLP 2024), Google Research (Kaskaden), Agent-Skills-Spezifikation, skills.sh, Skillselion sowie die Repositories vercel-labs/skills, mattpocock/skills, anthropics/skills, obra/superpowers und hardikpandya/stop-slop. Alle wörtlichen Zitate stimmen zeichengenau.
 - Daraus geändert: Kapitel 17 mit aktuellen Installationszahlen von skills.sh und aktueller Skillselion-Rangliste (Stand 6. Dez. 2026), Beschreibung von grill-me an die aktuelle Fassung angepasst; Kapitel 04 ordnet die Rollen ChatDev und MetaGPT getrennt zu und kennzeichnet die Schlussfolgerung als Einschätzung des Handbuchs; Kapitel 12 verlinkt die MCP-Tools-Seite der aktuellen Spezifikation.
-- Nicht gegenprüfbar (Hosts nicht erreichbar, Stand 2026-12-06, Aussagen unverändert): AgentPoison (neurips.cc), Sharma et al. (proceedings.iclr.cc), Tagungsangabe „AISec 2023“ zu Greshake et al. (cispa.de), Rang von stop-slop (claudemarketplaces.com) sowie die Regeldateien von vercel-react-best-practices im Repository vercel-labs/agent-skills (geprüft wurde die Fassung auf skills.sh).
+- Nachgeprüft am 2026-12-06 nach Freigabe der Hosts: AgentPoison (neurips.cc und arXiv 2407.12784: mittlere Erfolgsquote mindestens 80 % bei Vergiftungsrate unter 0,1 %), Sharma et al. (ICLR-2024-Tagungsband: fünf Assistenten, teilweise auf menschliche Präferenzurteile zurückgeführt) und die Tagungsangabe AISec 2023 zu Greshake et al. (CISPA-Publikationseintrag) stimmen. Der Rang von stop-slop auf claudemarketplaces.com ließ sich nicht mehr bestätigen; an seiner Stelle steht die Installationszahl von skills.sh (21,8 Tsd., 6. Dez. 2026). Das Regelwerk vercel-react-best-practices wurde in der Fassung auf skills.sh geprüft, die auf das Repository vercel-labs/agent-skills verweist.
 
 ## [1.8.1] – 2026-12-06
 

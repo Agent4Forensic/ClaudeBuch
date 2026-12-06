@@ -192,7 +192,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
     ]
   }
 }</pre>
-<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Rückfragen und Sicherheitsprüfungen abschalten (<span class="mono" style="font-size: 12px">--dangerously-skip-permissions</span>; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read gelten für Claudes Dateiwerkzeuge und für Dateibefehle, die Claude Code in einem Bash-Befehl erkennt (z. B. <span class="mono" style="font-size: 12px">cat .env</span>). Indirekte Zugriffe – etwa ein rekursives grep oder ein Skript, das die Datei selbst öffnet – verhindert erst die Sandbox. Reihenfolge der Auswertung: deny vor ask vor allow.</p></div>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Rückfragen und Sicherheitsprüfungen abschalten (<span class="mono" style="font-size: 12px">--dangerously-skip-permissions</span>; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read gelten für Claudes Dateiwerkzeuge und für Dateibefehle, die Claude Code in einem Bash-Befehl erkennt (z. B. <span class="mono" style="font-size: 12px">cat .env</span>). Indirekte Zugriffe – etwa ein rekursives grep oder ein Skript, das die Datei selbst öffnet – verhindert erst die Sandbox, und zwar für die per Read-Deny gesperrten Pfade; standardmäßig darf sie den ganzen Rechner lesen. Reihenfolge der Auswertung: deny vor ask vor allow.</p></div>
 </div>
 <div class="card" style="padding: 26px">
 <span class="lbl">Bedrohungen &amp; Gegenmittel</span>
@@ -308,7 +308,7 @@ Zusätzlich für diesen Lauf:
 </div>
 
 <div class="card" style="margin-top: 28px; padding: 28px">
-<span class="lbl">Abb. 12.3 · Verteidigung in Schichten – jede Schicht fängt ab, was die vorige durchlässt</span>
+<span class="lbl">Abb. 12.3 · Verteidigung in Schichten – keine reicht allein</span>
 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 8px">
 <div class="kv" style="display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 2.4fr); gap: 14px; align-items: center"><div style="background: #1B1B19; color: #F3F1EA; padding: 10px 14px; font-size: 14px; font-weight: 600">1 · Least Privilege</div><p style="font-size: 13px; line-height: 1.5">Nur die Werkzeuge, Rechte und Scopes, die die Aufgabe braucht. OWASP nennt zu viel Funktionalität, Rechte und Autonomie als Ursachen von Excessive Agency.</p></div>
 <div class="kv" style="display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 2.4fr); gap: 14px; align-items: center"><div style="background: #1B1B19; color: #F3F1EA; padding: 10px 14px; font-size: 14px; font-weight: 600">2 · Sandbox / Isolation</div><p style="font-size: 13px; line-height: 1.5">Dateisystem- <b>und</b> Netzwerkisolation; laut Anthropic braucht wirksames Sandboxing beides. Für Plugins, Hooks und MCP-Server, die außerhalb der Bash-Sandbox laufen: ganzen Prozess in Container oder VM.</p></div>
@@ -482,12 +482,12 @@ Stell mir zuerst Rückfragen, falls etwas Entscheidendes fehlt.</pre>
 <h3 style="font-size: 17px; margin-top: 8px">Terminal, IDE, Headless</h3>
 <ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
 <li><b>Erst planen, dann umsetzen (Empfehlung):</b> Recherche und Planung von der Umsetzung trennen. Plan-Modus mit <span class="mono" style="font-size: 12px">Shift+Tab</span> oder <span class="mono" style="font-size: 12px">/plan</span> vor einem Prompt: Claude liest und plant, editiert aber nicht, bis Sie den Plan freigeben.</li>
-<li><b>Prüfung mitgeben:</b> Test, Build-Exitcode, Linter, Fixture-Diff oder Browser-Screenshot neben dem Mockup. Strenger: <span class="mono" style="font-size: 12px">/goal</span>, ein <span class="mono" style="font-size: 12px">Stop</span>-Hook oder <span class="mono" style="font-size: 12px">/code-review</span> in einem frischen Subagenten. Immer Belege verlangen: Befehl plus Ausgabe.</li>
+<li><b>Prüfung mitgeben:</b> Test, Build-Exitcode, Linter, Fixture-Diff oder Browser-Screenshot neben dem Mockup. Verbindlicher durchgesetzt: <span class="mono" style="font-size: 12px">/goal</span>, ein <span class="mono" style="font-size: 12px">Stop</span>-Hook oder <span class="mono" style="font-size: 12px">/code-review</span> in einem frischen Subagenten. Immer Belege verlangen: Befehl plus Ausgabe.</li>
 <li><b>Spezifisch prompten:</b> Datei nennen, Symptom beschreiben, sagen wie „behoben“ aussieht. Dateien per <span class="mono" style="font-size: 12px">@pfad</span>, Screenshots einfügen. Für den vollen Umfang: „be ambitious“.</li>
 <li><b>Früh gegensteuern:</b> <span class="mono" style="font-size: 12px">Esc</span> stoppt und behält den Stand; <span class="mono" style="font-size: 12px">/rewind</span> (oder zweimal <span class="mono" style="font-size: 12px">Esc</span>) rollt Code und/oder Gespräch zurück. Checkpoints ersetzen git nicht – Dateien, die nur ein Bash-Befehl verändert hat, werden nicht wiederhergestellt.</li>
 <li><b><span class="mono" style="font-size: 12px">/clear</span> zwischen Aufgaben</b>; Neustart nach Fehlversuchen: siehe Fehler 2 unten.</li>
 <li><b>Subagenten gezielt:</b> für Parallelarbeit, lange Ausgaben und unabhängige Reviews (z. B. Reviewer nur mit <span class="mono" style="font-size: 12px">Read, Grep, Glob</span>). Ein Subagent liefert keine klügere Antwort, nur einen unvoreingenommenen Blick.</li>
-<li><b>CLAUDE.md kurz:</b> was hineingehört, steht in Kapitel 05. Start mit <span class="mono" style="font-size: 12px">/init</span>, dann kürzen (Empfehlung unter 200 Zeilen). Was ausnahmslos gelten muss: Hook oder Deny-Regel.</li>
+<li><b>CLAUDE.md kurz:</b> was hineingehört, steht in Kapitel 05. Start mit <span class="mono" style="font-size: 12px">/init</span>, dann kürzen (Empfehlung unter 200 Zeilen). Was ausnahmslos gelten muss: Deny-Regel als harte Grenze, Hooks für Prüfungen.</li>
 <li><b>Nicht-interaktiv (früher „Headless“):</b> <span class="mono" style="font-size: 12px">claude -p</span> für CI und Skripte, mit <span class="mono" style="font-size: 12px">--allowedTools</span>, <span class="mono" style="font-size: 12px">--max-turns</span>; erst an drei Dateien testen, dann skalieren.</li>
 </ul>
 <p style="font-size: 12px; line-height: 2.1; margin-top: 14px; color: #55524A">Quellen: <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/permission-modes">Permission modes (Plan-Modus)</a></p>
@@ -517,8 +517,8 @@ Stell mir zuerst Rückfragen, falls etwas Entscheidendes fehlt.</pre>
 <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px">
 <div><p style="font-size: 15px; font-weight: 600">1 · Alles-in-einer-Session</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Unzusammenhängende Aufgaben füllen den Kontext mit Irrelevantem. → <span class="mono" style="font-size: 12px">/clear</span> bzw. neuer Chat.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">2 · Immer weiter korrigieren</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Fehlversuche bleiben im Kontext und werden mitgelesen. → Nach zwei Korrekturen neu starten mit besserem Prompt.</p></div>
-<div><p style="font-size: 15px; font-weight: 600">3 · „Fertig“ ohne Prüfung</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Plausibler Code, der Randfälle verfehlt. „Alle Tests grün“ allein sagt wenig. → Prüfung mitgeben, Ausgabe als Beleg verlangen.</p></div>
-<div><p style="font-size: 15px; font-weight: 600">4 · Aufgeblähte CLAUDE.md, GROSSBUCHSTABEN</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Lange Dateien lassen Regeln untergehen; Betonung führt eher zu Überanwendung. → Kürzen, harte Regeln als Hook.</p></div>
+<div><p style="font-size: 15px; font-weight: 600">3 · „Fertig“ ohne Prüfung</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Plausibler Code, der Randfälle verfehlt. Die bloße Meldung „alle Tests grün“ ohne Befehl und Ausgabe ist kein Beleg. → Prüfung mitgeben, Ausgabe als Beleg verlangen.</p></div>
+<div><p style="font-size: 15px; font-weight: 600">4 · Aufgeblähte CLAUDE.md, GROSSBUCHSTABEN</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Lange Dateien lassen Regeln untergehen; Betonung führt eher zu Überanwendung. → Kürzen, harte Grenzen als Deny-Regel, Prüfungen als Hook.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">5 · Endlose Erkundung</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Unbegrenztes „untersuche mal“ liest viele Dateien. → Umfang eingrenzen oder Subagent.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">6 · Appelle im Prompt statt Einstellungen</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">„think harder“, „sei gründlich“, „nicht faul sein“ sind normaler Text, erhöhen nicht die Denktiefe und können Überarbeit auslösen. → <span class="mono" style="font-size: 12px">/effort</span>, für einen Turn <span class="mono" style="font-size: 12px">ultrathink</span>; statt „mach weiter“ eine Prüfung.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">7 · Jedes Review-Finding umsetzen</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Ein Reviewer findet immer etwas – Ergebnis: unnötige Abstraktionen. → Gegen die Spezifikation prüfen lassen, „skip style“.</p></div>
@@ -752,7 +752,7 @@ done</pre></div>
 <li><b>Stop-Hook:</b> läuft, wenn Claude den Turn beenden will. Exit-Code 2 schickt Claude zurück an die Arbeit, die Ausgabe auf stderr liefert den Grund. Nach acht Blockaden in Folge ohne Werkzeugaufruf beendet Claude Code den Turn trotzdem (änderbar über <span class="mono" style="font-size: 12px">CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</span>).</li>
 <li><b>PostToolUse</b> mit Matcher <span class="mono" style="font-size: 12px">Edit|Write</span>: formatiert jede bearbeitete Datei, z. B. mit Prettier (braucht <span class="mono" style="font-size: 12px">jq</span>).</li>
 <li><b>Geschützte Dateien</b> wie <span class="mono" style="font-size: 12px">.env</span>, Lockfiles oder <span class="mono" style="font-size: 12px">.git/</span>: ein PreToolUse-Skript, das mit Exit-Code 2 Edit und Write blockiert.</li>
-<li><b>Strenger als ein Prompt:</b> <span class="mono" style="font-size: 12px">/goal</span> setzt eine Bedingung, die ein separates Modell nach jedem Turn prüft – laut Doku vor allem für lange Hintergrundläufe wichtig.</li>
+<li><b>Verbindlicher als ein Prompt:</b> <span class="mono" style="font-size: 12px">/goal</span> setzt eine Bedingung, die ein separates Modell nach jedem Turn prüft – laut Doku vor allem für lange Hintergrundläufe wichtig. Es urteilt nur nach dem Gesprächsverlauf; die Bedingung sollte daher eine sichtbare Befehlsausgabe verlangen.</li>
 </ul>
 <div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">.claude/settings.json · Hooks</span></div><pre style="padding: 16px; font-size: 12px">{
   "hooks": {
@@ -858,7 +858,9 @@ jobs:
 <li><b>Starten:</b> <span class="mono" style="font-size: 12px">/loop</span> wiederholt einen Prompt in der Sitzung, <span class="mono" style="font-size: 12px">/schedule</span> legt eine geplante Cloud-Aufgabe an (claude.ai-Login nötig). Laut Doku vorher <span class="mono" style="font-size: 12px">main</span> mit einer Branch-Regel schützen, die die Aufgabe nicht umgehen kann, und die ersten Läufe beobachten.</li>
 </ul>
 <div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">PROMPT · CI grün halten</span></div><pre style="padding: 16px; font-size: 12px">/loop 15m prüfe CI auf diesem Branch; wenn rot:
-Log des fehlgeschlagenen Jobs holen, beheben, pushen</pre></div>
+Log des fehlgeschlagenen Jobs holen, beheben, pushen.
+Höchstens 3 Versuche, nur auf diesem Feature-Branch,
+nie auf main; danach stoppen und berichten.</pre></div>
 </div>
 <div class="card" style="padding: 26px">
 <span class="lbl">Gedächtnis</span>

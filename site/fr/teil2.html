@@ -230,6 +230,7 @@ chef d'une équipe d'agents] pour [public].
 &lt;/role&gt;
 
 &lt;mandat&gt;
+[Ne garder qu'UN seul niveau, supprimer les autres]
 Niveau 2 · Junior :  Suis exactement ces étapes : [...]
                      Rends compte brièvement après chaque étape.
 Niveau 3 · Senior :  Objectif et critères ci-dessous. Choisis le chemin,
@@ -297,7 +298,7 @@ En cas de doute : poser une question, puis attendre.
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">Préférences / mémoire</p><p style="padding: 14px 18px">Qui vous êtes, quel type de réponses vous souhaitez</p><p style="padding: 14px 18px">à chaque session</p><p style="padding: 14px 18px">« Réponds en français, de façon technique, avec des exemples de code »</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Projet</p><p style="padding: 14px 18px">Fichiers + instructions sur un thème</p><p style="padding: 14px 18px">dans les chats du projet</p><p style="padding: 14px 18px">Supports de cours, guide de style</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">CLAUDE.md</p><p style="padding: 14px 18px">Commandes, architecture, conventions d'un dépôt</p><p style="padding: 14px 18px">au démarrage de Claude Code</p><p style="padding: 14px 18px">« Tests avec cargo test, pas de unwrap() »</p></div>
-<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ chapitre 06</span></p><p style="padding: 14px 18px">Flux de travail réutilisable</p><p style="padding: 14px 18px">uniquement pour une tâche adaptée</p><p style="padding: 14px 18px">Modèle de rapport, workflow d'analyse</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ chapitre 06</span></p><p style="padding: 14px 18px">Flux de travail réutilisable</p><p style="padding: 14px 18px">nom et description toujours, contenu uniquement pour une tâche adaptée</p><p style="padding: 14px 18px">Modèle de rapport, workflow d'analyse</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">MCP / connecteur <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ chapitre 07</span></p><p style="padding: 14px 18px">Accès à des systèmes externes</p><p style="padding: 14px 18px">noms d'outils au démarrage de la session, schémas et résultats à l'appel</p><p style="padding: 14px 18px">Notion, Drive, base de données, système de tickets</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Prompt</p><p style="padding: 14px 18px">Tout ce qui est ponctuel pour la tâche en cours</p><p style="padding: 14px 18px">maintenant</p><p style="padding: 14px 18px">Objectif, données, format de cette demande</p></div>
 </div>
@@ -353,7 +354,8 @@ Non-objectifs : [ce qui n'en fait explicitement pas partie]
 1. Ne construis rien pour l'instant. Pose-moi des questions
    (volontiers à choix multiples) jusqu'à ce que tu
    puisses écrire une spécification.
-   Écris-la dans SPEC.md.
+   Écris-la dans SPEC.md et arrête-toi ; je lance une
+   nouvelle session pour le plan et la réalisation.
 2. Ensuite : un plan avec les étapes, les fichiers
    concernés et les risques. Attends la validation.
 3. Petites étapes. Après chaque étape,
@@ -460,7 +462,7 @@ PROGRESS.md à jour, points ouverts listés.
 <div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #FBE9E0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">MODÈLE · CLAUDE.md</span><span class="mono" style="font-size: 12px">Objectif : moins de 200 lignes</span></div>
 <pre style="padding: 22px"># Vue d'ensemble du projet
 Outil hors ligne d'analyse de bases de données d'apps.
-Détails : @docs/architektur.md
+Détails : docs/architektur.md (à lire seulement pour les questions d'architecture)
 
 # Commandes
 - Installer : uv sync
@@ -586,7 +588,7 @@ description: >-
 
 ## Déroulement
 Copie cette checklist et coche-la :
-- [ ] 1. Calculer le hash du fichier original (travailler sur une copie)
+- [ ] 1. Calculer le hash du fichier original (travailler uniquement sur une copie)
 - [ ] 2. Exécuter `python scripts/extract_tables.py &lt;fichier&gt;`
 - [ ] 3. Convertir les horodatages selon references/horodatages.md
 - [ ] 4. Rédiger le rapport selon assets/modele-rapport.md
@@ -601,7 +603,7 @@ Entrée : msgstore.db → sortie : voir assets/exemple.md</pre>
 <div style="flex: 1 1 300px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 18px; background: #FFFDF8">
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">① NOM</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">64 caractères max. : minuscules, chiffres, traits d'union ; sans « claude »/« anthropic ». Doit correspondre au nom du dossier.</p></div>
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">② DESCRIPTION = DÉCLENCHEUR</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Le champ le plus important. <b>Ce que</b> fait le skill <b>et quand</b> il doit s'appliquer – avec les mots que les utilisateurs emploient vraiment. À la troisième personne. 1 024 caractères max. selon le standard ; l'article d'aide de claude.ai indique 200 pour les skills téléversés. Une limite de 200 caractères garantit la compatibilité partout.</p></div>
-<div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">③ CHECKLIST</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Les déroulements en plusieurs étapes sous forme de liste à cocher – Claude ne saute alors aucune étape.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">③ CHECKLIST</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Les déroulements en plusieurs étapes sous forme de liste à cocher – Claude saute alors moins souvent des étapes ; ce qui est impératif est garanti par un script ou un hook.</p></div>
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">④ SCRIPTS</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Tout ce qui doit toujours se dérouler de la même façon va dans du code – pas dans de la prose.</p></div>
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">⑤ RÈGLES MOTIVÉES</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Justifier brièvement – Claude applique alors la règle intelligemment, même dans les cas limites.</p></div>
 </div>

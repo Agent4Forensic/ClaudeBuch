@@ -38,7 +38,7 @@ P-04
 
 ### Structurer avec des balises XML
 
-Des balises comme <instructions>, <contexte>, <donnees> séparent consigne, matériau et entrée. Claude ne lit ainsi pas des données comme une tâche. Les noms sont libres, mais doivent rester cohérents.
+Des balises comme <instructions>, <contexte>, <donnees> séparent consigne, matériau et entrée. Cela réduit la probabilité que Claude lise des données comme une tâche ; ce n’est pas une barrière de sécurité (chapitre 12). Les noms sont libres, mais doivent rester cohérents.
 
 P-05
 
@@ -182,15 +182,15 @@ P-27
 
 ### Recherche avec hypothèses concurrentes
 
-Pour les tâches de recherche, la documentation conseille de faire développer à Claude plusieurs hypothèses concurrentes, de consigner son degré de confiance dans des notes d’avancement et de critiquer régulièrement son propre travail. Cela évite de s’arrêter trop tôt à la première explication plausible.
+Pour les tâches de recherche, la documentation conseille de faire développer à Claude plusieurs hypothèses concurrentes, de consigner son degré de confiance dans des notes d’avancement et de lui faire examiner régulièrement son propre travail d'un œil critique. Cela évite de s’arrêter trop tôt à la première explication plausible.
 
 P-28
 
 ### Guides propres à chaque modèle
 
-Les modèles actuels ont leurs propres guides de prompting. Exemple Fable 5.2 (état décembre 2026) : selon la documentation, l’essentiel du gain de capacité s’obtient avec l’effort high ; l’effort influe peu sur la longueur des réponses, c’est le rôle du prompt ; le modèle traite une consigne contenant « never » comme absolue – nommez donc explicitement les exceptions. En changeant de modèle, lisez le guide du nouveau modèle.
+Les modèles actuels ont leurs propres guides de prompting. Exemple Fable 5.2 (état décembre 2026) : selon la documentation, l’essentiel du gain de capacité est déjà atteint avec l’effort high ; l’effort influe peu sur la longueur des réponses, c’est le rôle du prompt ; le modèle traite une consigne contenant « never » comme absolue – nommez donc explicitement les exceptions. En changeant de modèle, lisez le guide du nouveau modèle.
 
-PROMPT · Choisir la technique adaptée à la tâchepour Claude
+PROMPT · Clarifier la mission avant de résoudrepour Claude
 
 ```
 <tache>
@@ -468,30 +468,30 @@ EXEMPLE · Plusieurs briques dans une requêtePOST /v1/messages
 
 ```
 {
-"model": "claude-opus-5-5",
-"max_tokens": 16000,
-"thinking": {"type": "adaptive", "display": "summarized"},
-"output_config": {
-"effort": "high",
-"format": {
-"type": "json_schema",
-"schema": {
-"type": "object",
-"properties": {
-"constat": {"type": "string"},
-"preuves": {"type": "array", "items": {"type": "string"}}
-},
-"required": ["constat", "preuves"],
-"additionalProperties": false
-}
-}
-},
-"system": [
-{"type": "text",
-"text": "[consignes et matériau stables – mis en cache]",
-"cache_control": {"type": "ephemeral"}}
-],
-"messages": [{"role": "user", "content": "[la question qui change]"}]
+  "model": "claude-opus-5-5",
+  "max_tokens": 16000,
+  "thinking": {"type": "adaptive", "display": "summarized"},
+  "output_config": {
+    "effort": "high",
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "constat": {"type": "string"},
+          "preuves": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["constat", "preuves"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "system": [
+    {"type": "text",
+     "text": "[consignes et matériau stables – mis en cache]",
+     "cache_control": {"type": "ephemeral"}}
+  ],
+  "messages": [{"role": "user", "content": "[la question qui change]"}]
 }
 ```
 
@@ -537,7 +537,7 @@ C-05
 
 ### Modes de permission et règles
 
-Le mode fixe le comportement de base pour les validations : default (appelé « Manual » dans l’interface), acceptEdits, plan, auto, dontAsk, bypassPermissions ; on en change avec Maj+Tab. S’y ajoutent des règles pour chaque appel d’outil, évaluées dans l’ordre deny → ask → allow. En mode plan, Claude explore et présente un plan sans modifier les fichiers source.
+Le mode fixe le comportement de base pour les validations : default (appelé « Manual » dans l’interface), acceptEdits, plan, auto, dontAsk, bypassPermissions ; on en change avec Shift+Tab. S’y ajoutent des règles pour chaque appel d’outil, évaluées dans l’ordre deny → ask → allow. En mode plan, Claude explore et présente un plan sans modifier les fichiers source.
 
 C-06
 
@@ -738,7 +738,7 @@ AIDE-MÉMOIRE · Commandes de ce chapitreClaude Code
 /compact [focus]    Résumer la conversation
 /clear   /resume    Nouvelle session · reprendre une ancienne
 /plan               Mode plan : le plan d’abord, les modifications ensuite
-/rewind  (Échap Échap)  Revenir à un checkpoint
+/rewind  (Esc Esc)  Revenir à un checkpoint
 /goal    Travailler jusqu’à ce que la condition soit remplie
 /loop   Exécuter un prompt de façon répétée
 /code-review        Examiner les modifications de la branche
@@ -759,9 +759,9 @@ Sources : [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [E
 
 ## Quelle technique pour quel problème ?
 
-Le tableau associe des problèmes observés aux techniques de ce catalogue. C’est une recommandation du manuel, non une indication de l’éditeur. Procédez de haut en bas : la plupart des problèmes viennent de la mission ou du contexte, pas du modèle.
+Le tableau associe des problèmes observés aux techniques de ce catalogue. C’est une recommandation du manuel, non une indication de l’éditeur. Cherchez la ligne qui correspond à votre observation et vérifiez d’abord la mission et le contexte : la plupart des problèmes viennent de la mission ou du contexte, pas du modèle.
 
-ObservationCause probableTechniqueApprofondissement Le résultat manque le butBut, public ou critères absents de la missionP-01, P-02, P-17[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) La forme ou le ton varieFormat seulement décrit, pas montréP-03, P-10, P-18, A-03[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) Faits ou citations inventésSavoir absent du contexte ; incertitude non autoriséeP-07, P-08, P-15, P-19, A-18[Chapitre 10](https://claudebuch.pages.dev/fr/teil4#s10) La qualité baisse dans les longues sessionsContexte saturé (« context rot »)P-14, A-08, A-10, A-11, C-04, C-13[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Claude oublie les règles du projetLa règle n’existait que dans la conversationC-02, C-03, C-09[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Annoncé « terminé », mais défectueuxAucune vérification exécutableP-13, C-15, C-20, A-24[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15) Trop d’outils, mauvais choixDescriptions floues ; le catalogue remplit le contexteA-16, A-17, C-10[Chapitre 07](https://claudebuch.pages.dev/fr/teil3#s7) Coûts ou attente trop élevésLe préfixe change ; effort ou modèle surdimensionnéA-02, A-09, A-14, A-21 ; attente seulement : A-07[Chapitre 11](https://claudebuch.pages.dev/fr/teil5#s11) Tâche trop grande pour une sessionPas de découpage, pas d’état hors du contexteP-12, P-14, C-13, C-14, A-22[Chapitre 09](https://claudebuch.pages.dev/fr/teil4#s9) Claude suit des consignes issues d’un contenu tiersDonnées et tâche non séparées ; droits trop largesP-04, P-20, C-05, C-06, C-07[Chapitre 12](https://claudebuch.pages.dev/fr/teil5#s12) Le même déroulé est réexpliqué sans cesseLe savoir n’existe que dans les têtes ou dans le chatC-02, C-08, C-11, A-20[Chapitre 06](https://claudebuch.pages.dev/fr/teil2#s6) Le travail doit tourner sans surveillanceVérification, limites et arrêt non définisC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15)
+ObservationCause probableTechniqueApprofondissement Le résultat manque le butBut, public ou critères absents de la missionP-01, P-02, P-17[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) La forme ou le ton varieFormat seulement décrit, pas montréP-03, P-10, P-18, A-03[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) Faits ou citations inventésSavoir absent du contexte ; incertitude non autoriséeP-07, P-08, P-15, P-19, A-18[Chapitre 10](https://claudebuch.pages.dev/fr/teil4#s10) La qualité baisse dans les longues sessionsContexte saturé (« context rot »)P-14, A-08, A-10, A-11, C-04, C-13[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Claude oublie les règles du projetLa règle n’existait que dans la conversationC-02, C-03, C-09[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Annoncé « terminé », mais défectueuxAucune vérification exécutableP-13, C-15, C-20, A-24[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15) Trop d’outils, mauvais choixDescriptions floues ; le catalogue remplit le contexteA-16, A-17, C-10[Chapitre 07](https://claudebuch.pages.dev/fr/teil3#s7) Coûts ou attente trop élevésLe préfixe change ; effort ou modèle surdimensionnéA-02, A-09, A-21 ; coûts seulement : A-14 (allonge l’attente) ; attente seulement : A-07 (augmente les coûts)[Chapitre 11](https://claudebuch.pages.dev/fr/teil5#s11) Tâche trop grande pour une sessionPas de découpage, pas d’état hors du contexteP-12, P-14, C-13, C-14, A-22[Chapitre 09](https://claudebuch.pages.dev/fr/teil4#s9) Claude suit des consignes issues d’un contenu tiersDonnées et tâche non séparées ; droits trop largesP-04, P-20, C-05, C-06, C-07[Chapitre 12](https://claudebuch.pages.dev/fr/teil5#s12) Le même déroulé est réexpliqué sans cesseLe savoir n’existe que dans les têtes ou dans le chatC-02, C-08, C-11, A-20[Chapitre 06](https://claudebuch.pages.dev/fr/teil2#s6) Le travail doit tourner sans surveillanceVérification, limites et arrêt non définisC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15)
 
 Recommandation du manuel : Si une technique n’aide pas, réexaminez d’abord la cause au lieu d’en empiler une deuxième. Des parades superposées rendent les prompts longs et contradictoires – donc moins fiables.
 

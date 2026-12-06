@@ -399,7 +399,9 @@ class MD(HTMLParser):
         parts = re.split(r"(```.*?```)", text, flags=re.S)
         text = "".join(p if p.startswith("```") else re.sub(r"(?<=\S) {2,}", " ", p) for p in parts)
         text = re.sub(r"[ \t]+\n", "\n", text)
-        text = re.sub(r"\n(?!```)[ \t]+(?=[^\s-])", "\n", text)
+        # Einrückung nur außerhalb von Codeblöcken entfernen (YAML, Python und JSON brauchen sie)
+        parts = re.split(r"(```.*?```)", text, flags=re.S)
+        text = "".join(p if p.startswith("```") else re.sub(r"\n[ \t]+(?=[^\s-])", "\n", p) for p in parts)
         text = re.sub(r"\n{3,}", "\n\n", text)
         return text.strip() + "\n"
 

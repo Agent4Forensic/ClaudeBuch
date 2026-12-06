@@ -131,12 +131,12 @@ Approach:
    - A: input validation in src/api/
    - B: handling of secrets and configuration
    - C: dependencies and known vulnerabilities
-Each gets goal, paths, boundaries (read only)
-and returns: finding | evidence (file:line) | risk.
+   Each gets goal, paths, boundaries (read only)
+   and returns: finding | evidence (file:line) | risk.
 3. Merge the results, remove duplicates,
-mark contradictions.
+   mark contradictions.
 4. Have an independent review agent verify the three
-most important findings against the code.
+   most important findings against the code.
 5. Change nothing in the code until I approve the report.
 ```
 
@@ -146,13 +146,14 @@ most important findings against the code.
 ---
 name: code-reviewer
 description: Reviews code changes for correctness,
-security and readability. Use proactively after every
-major change.
-tools: Read, Grep, Glob
+  security and readability. Use proactively after every
+  major change.
+tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 You are an experienced reviewer.
-Review only the changed files.
+Find the changed files with git diff
+and review only those.
 For every finding, state:
 - file and line
 - severity (high / medium / low)
@@ -190,7 +191,7 @@ OUTPUT + LOG
 
 Result, log, metrics
 
-Where a workflow lives SkillSkill (formerly slash command)SubagentHookscheduled taskclaude -p in a script / CI
+Where a workflow lives Skillslash command (now a skill)SubagentHookscheduled taskclaude -p in a script / CI
 
 ### Mapping complex workflows into a skill
 
@@ -200,13 +201,13 @@ WF-01
 
 ### Steps and checklist
 
-Numbered steps in a fixed order; as a checklist, Claude does not skip any of them.
+Numbered steps in a fixed order; as a checklist, Claude skips them less often.
 
 WF-02
 
 ### Degree of freedom per step
 
-According to the docs, how specific an instruction is depends on how fragile and variable the step is: prescribe fragile steps exactly (FIXED), give open ones only principles (FREE), make approvals explicit (APPROVAL).
+According to the docs, how specific an instruction is depends on how fragile and variable the step is. This handbook labels it as follows: prescribe fragile steps exactly (FIXED), give open ones only principles (FREE), make approvals explicit (APPROVAL).
 
 WF-03
 
@@ -240,25 +241,25 @@ SKILL.md · skeleton for a multi-step procedureexample
 ---
 name: quarterly-report
 description: Creates the quarterly report from the CSV export and
-ticket data. Use for quarterly report or Q report.
+  ticket data. Use for quarterly report or Q report.
 ---
 # Quarterly report
 
 ## Procedure (copy this checklist and check it off)
 - [ ] 1. FIXED: python scripts/load.py data/ (writes out/data.json)
 - [ ] 2. FIXED: python scripts/check.py out/data.json
-Errors? Fix them, check again.
+        Errors? Fix them, check again.
 - [ ] 3. FREE: interpret anomalies, cite evidence from data.json
 - [ ] 4. Plan in out/plan.md: sections, metrics, sources
 - [ ] 5. APPROVAL: show the plan, wait for approval
 - [ ] 6. Write the report following assets/template.md
 - [ ] 7. FIXED: python scripts/verify.py out/report.md
-(all figures against data.json)
+        (all figures against data.json)
 
 ## Branches
 - Ticket data missing: create part A only, state the gap in the report.
 - More than 5 teams: one subagent per team,
-return: metrics | evidence | open points.
+  return: metrics | evidence | open points.
 
 ## State
 Progress in out/status.md; on restart, continue from there.
@@ -310,7 +311,7 @@ Then propose at most three changes, each with expected effect,
 how we measure it and the risk to quality.
 Preferred: replace a model step with a script, a smaller
 model, drop steps. More agents only with a reason.
-Change nothing without my approval. Afterwards run evals/
+Apply a change only after my approval, then run evals/
 and compare with the baseline.
 ```
 
@@ -451,6 +452,8 @@ Create a draft. Then rate it strictly
 against <criteria>. Revise only the defects.
 Repeat until all scores ≥ 4, at most 3 times.
 Output the final version and the last rating.
+(Quick variant; supply <criteria>. Important work is also
+checked by a reviewer without prior knowledge, see above.)
 ```
 
 Fig. 10.3 · A workflow improves itself
@@ -478,8 +481,8 @@ You adopt it, version in Git
 ```
 At the end of the task: what did I have to correct
 or ask about? Propose minimal changes for that
-to skills/x/SKILL.md as a diff. Change nothing
-without my approval. Then run evals/.
+to skills/x/SKILL.md as a diff. Apply it only
+after my approval, then run evals/.
 ```
 
 GUARDRAILS

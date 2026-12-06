@@ -131,12 +131,12 @@ Démarche :
    - A : validation des entrées dans src/api/
    - B : gestion des secrets et de la configuration
    - C : dépendances et vulnérabilités connues
-Chacun reçoit objectif, chemins, limites (lecture seule)
-et renvoie : constat | preuve (fichier:ligne) | risque.
+   Chacun reçoit objectif, chemins, limites (lecture seule)
+   et renvoie : constat | preuve (fichier:ligne) | risque.
 3. Fusionne les résultats, supprime les doublons,
-signale les contradictions.
+   signale les contradictions.
 4. Fais vérifier par un agent de contrôle indépendant les trois
-constats les plus importants par rapport au code.
+   constats les plus importants par rapport au code.
 5. Ne modifie rien dans le code avant que je valide le rapport.
 ```
 
@@ -146,13 +146,14 @@ constats les plus importants par rapport au code.
 ---
 name: code-reviewer
 description: Vérifie les modifications de code pour la justesse,
-la sécurité et la lisibilité. À utiliser de façon proactive
-après chaque modification importante.
-tools: Read, Grep, Glob
+  la sécurité et la lisibilité. À utiliser de façon proactive
+  après chaque modification importante.
+tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 Tu es un relecteur expérimenté.
-Vérifie uniquement les fichiers modifiés.
+Détermine les fichiers modifiés avec git diff
+et vérifie uniquement ceux-là.
 Pour chaque constat, indique :
 - fichier et ligne
 - gravité (élevée / moyenne / faible)
@@ -190,7 +191,7 @@ SORTIE + JOURNAL
 
 Résultat, journal, indicateurs
 
-Où vit un workflow SkillSkill (anciennement commande slash)Sous-agentHooktâche planifiéeclaude -p dans un script / CI
+Où vit un workflow Skillcommande slash (aujourd'hui un skill)Sous-agentHooktâche planifiéeclaude -p dans un script / CI
 
 ### Représenter des workflows complexes dans un skill
 
@@ -200,13 +201,13 @@ WF-01
 
 ### Étapes et liste de contrôle
 
-Étapes numérotées dans un ordre fixe ; sous forme de liste à cocher, Claude n’en saute aucune.
+Étapes numérotées dans un ordre fixe ; sous forme de liste à cocher, Claude en saute moins souvent.
 
 WF-02
 
 ### Degré de liberté par étape
 
-Selon la documentation, la précision d’une instruction dépend de la fragilité et de la variabilité de l’étape : prescrire exactement les étapes fragiles (FIXED), ne donner que des principes pour les étapes ouvertes (FREE), rendre les validations explicites (APPROVAL).
+Selon la documentation, la précision d’une instruction dépend de la fragilité et de la variabilité de l’étape. Ce manuel le signale ainsi : prescrire exactement les étapes fragiles (FIXED), ne donner que des principes pour les étapes ouvertes (FREE), rendre les validations explicites (APPROVAL).
 
 WF-03
 
@@ -240,25 +241,25 @@ SKILL.md · ossature d’une procédure en plusieurs étapesexemple
 ---
 name: rapport-trimestriel
 description: Crée le rapport trimestriel à partir de l'export CSV et
-des tickets. À utiliser pour rapport trimestriel ou rapport T.
+  des tickets. À utiliser pour rapport trimestriel ou rapport T.
 ---
 # Rapport trimestriel
 
 ## Procédure (copier cette liste et la cocher)
 - [ ] 1. FIXED: python scripts/load.py data/ (écrit out/donnees.json)
 - [ ] 2. FIXED: python scripts/check.py out/donnees.json
-Erreurs ? Les corriger, revérifier.
-- [ ] 3. FREE: interpréter les anomalies, citer les preuves
+        Erreurs ? Les corriger, revérifier.
+- [ ] 3. FREE: interpréter les anomalies, citer les preuves de donnees.json
 - [ ] 4. Plan dans out/plan.md : sections, indicateurs, sources
 - [ ] 5. APPROVAL: montrer le plan, attendre la validation
 - [ ] 6. Rédiger le rapport selon assets/modele.md
 - [ ] 7. FIXED: python scripts/verify.py out/rapport.md
-(tous les chiffres contre donnees.json)
+        (tous les chiffres contre donnees.json)
 
 ## Embranchements
 - Tickets manquants : créer seulement la partie A, signaler la lacune.
 - Plus de 5 équipes : un sous-agent par équipe,
-retour : indicateurs | preuves | points ouverts.
+  retour : indicateurs | preuves | points ouverts.
 
 ## État
 Avancement dans out/status.md ; au redémarrage, reprendre là.
@@ -310,8 +311,8 @@ Propose ensuite au plus trois changements, chacun avec l'effet
 attendu, la manière de le mesurer et le risque pour la qualité.
 De préférence : remplacer une étape de modèle par un script,
 un modèle plus petit, supprimer des étapes. Plus d'agents
-seulement avec justification. Ne change rien sans ma validation.
-Ensuite, exécute evals/ et compare avec la référence.
+seulement avec justification. N'applique un changement qu'après
+ma validation, puis exécute evals/ et compare avec la référence.
 ```
 
 Règle empirique du manuel : un workflow s’améliore rarement avec davantage d’agents, plus souvent avec moins d’étapes de modèle, des critères plus nets et un contrôle au bon endroit.
@@ -451,6 +452,8 @@ Rédige un brouillon. Évalue-le ensuite strictement
 selon <criteres>. Révise uniquement les défauts.
 Répète jusqu'à ce que toutes les notes soient ≥ 4, 3 fois au plus.
 Donne la version finale et la dernière évaluation.
+(Variante rapide ; fournir <criteres>. Un travail important est
+en plus vérifié par un relecteur sans connaissance préalable, voir plus haut.)
 ```
 
 Fig. 10.3 · Un workflow s'améliore lui-même
@@ -478,8 +481,8 @@ Adoption par vous, versionnement dans Git
 ```
 À la fin de la tâche : qu'ai-je dû corriger
 ou demander ? Propose pour cela des modifications minimales
-de skills/x/SKILL.md sous forme de diff. Ne modifie rien
-sans ma validation. Lance ensuite evals/.
+de skills/x/SKILL.md sous forme de diff. Ne l'applique
+qu'après ma validation, puis lance evals/.
 ```
 
 GARDE-FOUS

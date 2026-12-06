@@ -230,6 +230,7 @@ Teamleiter eines Agententeams] für [Publikum].
 &lt;/rolle&gt;
 
 &lt;mandat&gt;
+[Nur EINE Stufe stehen lassen, die anderen löschen]
 Stufe 2 · Junior:  Folge exakt diesen Schritten: [...]
                    Nach jedem Schritt kurz berichten.
 Stufe 3 · Senior:  Ziel und Kriterien unten. Wähle den Weg,
@@ -297,7 +298,7 @@ Bei Unsicherheit: eine Frage stellen, dann warten.
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">Präferenzen / Memory</p><p style="padding: 14px 18px">Wer Sie sind, wie Sie Antworten wünschen</p><p style="padding: 14px 18px">jede Sitzung</p><p style="padding: 14px 18px">„Antworte auf Deutsch, technisch, mit Codebeispielen“</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Projekt</p><p style="padding: 14px 18px">Dateien + Anweisungen zu einem Thema</p><p style="padding: 14px 18px">in Chats des Projekts</p><p style="padding: 14px 18px">Studienunterlagen, Styleguide</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">CLAUDE.md</p><p style="padding: 14px 18px">Befehle, Architektur, Konventionen eines Repos</p><p style="padding: 14px 18px">bei Start in Claude Code</p><p style="padding: 14px 18px">„Tests mit cargo test, kein unwrap()“</p></div>
-<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ Kapitel 06</span></p><p style="padding: 14px 18px">Wiederverwendbarer Arbeitsablauf</p><p style="padding: 14px 18px">nur bei passender Aufgabe</p><p style="padding: 14px 18px">Berichtsvorlage, Analyse-Workflow</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ Kapitel 06</span></p><p style="padding: 14px 18px">Wiederverwendbarer Arbeitsablauf</p><p style="padding: 14px 18px">Name und Beschreibung immer, Inhalt nur bei passender Aufgabe</p><p style="padding: 14px 18px">Berichtsvorlage, Analyse-Workflow</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">MCP / Connector <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ Kapitel 07</span></p><p style="padding: 14px 18px">Zugriff auf externe Systeme</p><p style="padding: 14px 18px">Werkzeugnamen bei Sitzungsstart, Schemas und Ergebnisse bei Aufruf</p><p style="padding: 14px 18px">Notion, Drive, Datenbank, Ticketsystem</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Prompt</p><p style="padding: 14px 18px">Alles Einmalige zur aktuellen Aufgabe</p><p style="padding: 14px 18px">jetzt</p><p style="padding: 14px 18px">Ziel, Daten, Format dieser Anfrage</p></div>
 </div>
@@ -353,7 +354,8 @@ Nicht-Ziele: [was ausdrücklich nicht dazugehört]
 1. Bau noch nichts. Stell mir Rückfragen
    (gern als Auswahlfragen), bis du eine
    Spezifikation schreiben könntest.
-   Schreib sie nach SPEC.md.
+   Schreib sie nach SPEC.md und halte an; für Plan
+   und Bau starte ich eine frische Sitzung.
 2. Dann: Plan mit Schritten, betroffenen
    Dateien und Risiken. Warte auf Freigabe.
 3. Kleine Schritte. Nach jedem Schritt
@@ -460,7 +462,7 @@ PROGRESS.md aktuell, offene Punkte gelistet.
 <div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #FBE9E0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">VORLAGE · CLAUDE.md</span><span class="mono" style="font-size: 12px">Ziel: unter 200 Zeilen</span></div>
 <pre style="padding: 22px"># Projektüberblick
 Offline-Tool zur Analyse von App-Datenbanken.
-Details: @docs/architektur.md
+Details: docs/architektur.md (nur bei Architekturfragen lesen)
 
 # Befehle
 - Installieren: uv sync
@@ -601,7 +603,7 @@ Eingabe: msgstore.db → Ausgabe: siehe assets/beispiel.md</pre>
 <div style="flex: 1 1 300px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 18px; background: #FFFDF8">
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">① NAME</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Max. 64 Zeichen: Kleinbuchstaben, Ziffern, Bindestriche; ohne „claude“/„anthropic“. Muss dem Ordnernamen entsprechen.</p></div>
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">② DESCRIPTION = AUSLÖSER</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Das wichtigste Feld. <b>Was</b> der Skill tut <b>und wann</b> er greifen soll – mit den Wörtern, die Nutzer tatsächlich verwenden. In der dritten Person. Max. 1024 Zeichen laut Standard; der Hilfeartikel zu claude.ai nennt für hochgeladene Skills 200. Mit höchstens 200 Zeichen sind Sie überall auf der sicheren Seite.</p></div>
-<div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">③ CHECKLISTE</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Mehrstufige Abläufe als abhakbare Liste – Claude überspringt dann keine Schritte.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">③ CHECKLISTE</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Mehrstufige Abläufe als abhakbare Liste – Claude überspringt dann seltener Schritte; was zwingend ist, sichert ein Skript oder Hook.</p></div>
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">④ SKRIPTE</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Alles, was immer gleich laufen muss, gehört in Code – nicht in Prosa.</p></div>
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">⑤ REGELN MIT GRUND</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Kurz begründen – dann wendet Claude die Regel auch in Grenzfällen sinnvoll an.</p></div>
 </div>

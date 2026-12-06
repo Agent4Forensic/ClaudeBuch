@@ -166,12 +166,13 @@ lead of an agent team] for [audience].
 </role>
 
 <mandate>
+[Keep only ONE level, delete the others]
 Level 2 · Junior:  Follow exactly these steps: [...]
-Report briefly after each step.
+                   Report briefly after each step.
 Level 3 · Senior:  Goal and criteria below. Choose the path,
-push back if my approach is weak.
+                   push back if my approach is weak.
 Level 4 · Lead:    Break down, distribute to subagents, check
-every partial result against the criteria.
+                   every partial result against the criteria.
 </mandate>
 
 <boundaries>
@@ -298,7 +299,7 @@ Skill → Chapter 06
 
 Reusable workflow
 
-only for a matching task
+name and description always, content only for a matching task
 
 Report template, analysis workflow
 
@@ -398,22 +399,23 @@ Purpose & audience: [who uses it for what]
 <framework>
 Tech: [language, frameworks, versions]
 Limits: [e.g. no cloud services, no new
-dependencies without asking]
+  dependencies without asking]
 Non-goals: [what is explicitly out of scope]
 </framework>
 
 <way_of_working>
 1. Don't build anything yet. Ask me questions
-(multiple choice is fine) until you could
-write a specification.
-Write it to SPEC.md.
+   (multiple choice is fine) until you could
+   write a specification.
+   Write it to SPEC.md and stop; I start a fresh
+   session for the plan and the build.
 2. Then: a plan with steps, affected
-files and risks. Wait for approval.
+   files and risks. Wait for approval.
 3. Small steps. After each step
-run tests/checks and show the command
-plus output as evidence.
+   run tests/checks and show the command
+   plus output as evidence.
 4. Keep the status in PROGRESS.md:
-done / open / decisions.
+   done / open / decisions.
 5. Never without approval: [delete, push, …]
 </way_of_working>
 
@@ -482,13 +484,13 @@ my-project/
 │   └── architektur.md   # detailed knowledge, on demand
 ├── tests/               # the check for Claude
 └── .claude/
-├── settings.json    # permissions, hooks: commit
-├── settings.local.json  # personal: do not commit
-├── rules/           # rules per topic/path
-├── skills/
-│   └── release/SKILL.md # recurring workflow
-└── agents/
-└── reviewer.md  # subagent, own context
+    ├── settings.json    # permissions, hooks: commit
+    ├── settings.local.json  # personal: do not commit
+    ├── rules/           # rules per topic/path
+    ├── skills/
+    │   └── release/SKILL.md # recurring workflow
+    └── agents/
+        └── reviewer.md  # subagent, own context
 ```
 
 - /init analyses the codebase and generates a starter CLAUDE.md with build and test commands and conventions. If one already exists, it suggests improvements instead of overwriting it. According to the docs, the work after that is “mostly removing lines”.
@@ -503,13 +505,13 @@ Sources: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 
 ```
 {
-"permissions": {
-"allow": ["Bash(npm run test *)"],
-"ask":   ["Bash(git push *)"],
-"deny":  ["Read(./.env)",
-"Read(./.env.*)",
-"Read(./secrets/**)"]
-}
+  "permissions": {
+    "allow": ["Bash(npm run test *)"],
+    "ask":   ["Bash(git push *)"],
+    "deny":  ["Read(./.env)",
+              "Read(./.env.*)",
+              "Read(./secrets/**)"]
+  }
 }
 ```
 
@@ -534,7 +536,7 @@ TEMPLATE · CLAUDE.mdGoal: under 200 lines
 ```
 # Project overview
 Offline tool for analysing app databases.
-Details: @docs/architektur.md
+Details: docs/architektur.md (read only for architecture questions)
 
 # Commands
 - Install: uv sync
@@ -544,15 +546,15 @@ Details: @docs/architektur.md
 
 # Architecture (non-obvious only)
 - src/legacy/ is still active, but don't
-carry its patterns into new code
+  carry its patterns into new code
 
 # Conventions
 - Errors via src/lib/errors.py,
-never raise bare exceptions
+  never raise bare exceptions
 
 # Gotchas
 - Integration tests need DB_PATH,
-see .env.example
+  see .env.example
 
 # Prohibitions (reminder, enforced
 # via deny rule/hook)
@@ -666,8 +668,8 @@ sqlite-artifact-analysis/
 ├── scripts/
 │   └── extract_tables.py  ← deterministic steps
 └── assets/
-├── report-template.md ← templates for the output
-└── example.md         ← sample output
+    ├── report-template.md ← templates for the output
+    └── example.md         ← sample output
 ```
 
 - Reference only one level deep – no chains of references between reference files.
@@ -682,9 +684,9 @@ SKILL.md · examplecopy-ready template
 ---
 name: sqlite-artifact-analysis
 description: >-
-Forensically analyses SQLite databases from app extractions
-(tables, timestamps, artefacts). Use when the user mentions a
-.db/.sqlite file, WAL files or an “app database”.
+  Forensically analyses SQLite databases from app extractions
+  (tables, timestamps, artefacts). Use when the user mentions a
+  .db/.sqlite file, WAL files or an “app database”.
 ---
 
 # SQLite artefact analysis
@@ -715,7 +717,7 @@ The most important field. What the skill does and when it should apply – using
 
 ③ CHECKLIST
 
-Multi-step workflows as a tickable list – so that Claude does not skip any steps.
+Multi-step workflows as a tickable list – so that Claude skips steps less often; whatever is mandatory is secured by a script or hook.
 
 ④ SCRIPTS
 

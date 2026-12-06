@@ -287,7 +287,7 @@ Radar 12 · Claude API & Plattform: was sich für eigene Pipelines geändert hat
 
 FALLBACK BEI ABLEHNUNG
 
-Bricht ein Modell mit stop_reason: "refusal" ab (Kategorien u. a. cyber, bio), antwortet ein Ersatzmodell. Serverseitig (Beta): fallbacks="default" oder eine Liste mit bis zu drei Modellen, Header server-side-fallback-2026-07-01. Clientseitig per SDK-Middleware. Nicht in der Batch-API, kein serverseitiger Fallback für Haiku 5.5.
+Bricht ein Modell mit stop_reason: "refusal" ab (Kategorien u. a. cyber, bio), kann ein konfiguriertes Ersatzmodell antworten. Serverseitig (Beta): fallbacks="default" oder eine Liste mit bis zu drei Modellen, Header server-side-fallback-2026-07-01. Clientseitig per SDK-Middleware. Nicht in der Batch-API, kein serverseitiger Fallback für Haiku 5.5.
 
 COMPACTION ON DEMAND
 
@@ -387,9 +387,9 @@ Hardik Pandya
 
 Entfernt typische KI-Floskeln aus Texten
 
-Platz 1 der Kategorie Dokumentation (claudemarketplaces.com, Nov. 2026)
+rund 21 800 (skills.sh, 6. Dez. 2026)
 
-Auffällig: In der Rangliste von Skillselion vom 6. Dez. 2026 stammten die zehn meistinstallierten Skills von nur drei Absendern – HeyGen (4), Matt Pocock (4) und Vercel Labs (2). Vertrauen in den Absender fördert Installationen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
+Auffällig: In der Rangliste von Skillselion vom 6. Dez. 2026 stammten die zehn meistinstallierten Skills von nur drei Absendern – HeyGen (4), Matt Pocock (4) und Vercel Labs (2). Mögliche Erklärung (Einschätzung des Handbuchs): bekannte Absender und Sammel-Repositories. stop-slop gehört nicht zu den meistinstallierten Skills; es ist wegen seiner Technik aufgenommen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
 
 ### Seziert: welche Technik steckt dahinter?
 
@@ -431,7 +431,7 @@ Benennt konkret die Klischees, die generierte Oberflächen verraten, und verlang
 
 - Selbstkritik vor und nach dem Bauen.
 
-Übertragbar: Festhalten, welche Standardlösung Sie nicht wollen – das steuert stärker als jede Wunschliste.
+Übertragbar: Festhalten, welche Standardlösung Sie nicht wollen – nach Einschätzung des Handbuchs ergänzt das die positive Vorgabe wirksam, ersetzt sie aber nicht.
 
 ### vercel-react-best-practices
 
@@ -529,8 +529,8 @@ VORLAGE · Bestseller-Bauplan für eigene Skillsalle acht Muster
 ---
 name: [taetigkeit-in-zwei-worten]
 description: [Was der Skill tut, ein Satz]. Verwenden, wenn
-[echte Nutzerphrasen, Dateitypen, Situationen]. Nicht für
-[Abgrenzung].
+  [echte Nutzerphrasen, Dateitypen, Situationen]. Nicht für
+  [Abgrenzung].
 ---
 
 # [Name]
@@ -612,7 +612,7 @@ ZIP mit dem Ordner claudbuch-skill-builder/ als oberster Ebene – so, wie claud
 
 ### Installieren
 
-Zwischen claude.ai und der API synchronisieren eigene Skills laut Anthropic nicht. Claude Code (ab v2.1.273, angemeldet mit demselben Claude-Konto) lädt die in claude.ai eingeschalteten Skills aber automatisch nach ~/.claude/skills/synced/ herunter – nur in diese Richtung, nicht bei API-Key-Anmeldung oder Cloud-Anbietern wie Amazon Bedrock. Installieren Sie den Skill also dort, wo Sie ihn nutzen.
+Zwischen claude.ai und der API synchronisieren eigene Skills laut Anthropic nicht. Claude Code (ab v2.1.273, angemeldet mit demselben Claude-Konto) lädt die in claude.ai eingeschalteten Skills aber automatisch nach ~/.claude/skills/synced/ herunter – nur in diese Richtung, nicht bei API-Key-Anmeldung oder Cloud-Anbietern wie Amazon Bedrock. Wo diese Synchronisation nicht greift – etwa an der API –, installieren Sie den Skill dort, wo Sie ihn nutzen.
 
 A · claude.ai / Desktop-AppZIP hochladen
 
@@ -677,18 +677,18 @@ STARTSÄTZE · in vier Sprachen
 
 ```
 DE     Ich will einen Skill bauen, der meine SQLite-Auswertungen
-aus App-Extraktionen immer im gleichen Berichtsformat
-dokumentiert. Vorlage und Beispielbericht hängen an.
+       aus App-Extraktionen immer im gleichen Berichtsformat
+       dokumentiert. Vorlage und Beispielbericht hängen an.
 
 DE-CH  Ich möchte einen Skill erstellen, der unsere Pendenzenliste
-jeden Montag zusammenfasst. Bitte in Schweizer Hochdeutsch,
-also mit ss statt scharfem s.
+       jeden Montag zusammenfasst. Bitte in Schweizer Hochdeutsch,
+       also mit ss statt scharfem s.
 
 EN     Help me build a skill for our code review checklist.
-Here is the checklist and two reviews I liked.
+       Here is the checklist and two reviews I liked.
 
 FR     Aide-moi à créer un skill qui rédige nos rapports
-d'intervention selon notre modèle (ci-joint).
+       d'intervention selon notre modèle (ci-joint).
 
 Claude Code, direkt:   /claudbuch-skill-builder
 ```
@@ -724,7 +724,7 @@ claudbuch-skill-builder/
 │   ├── validate_skill.py    ← prüft Frontmatter & Regeln
 │   └── package_skill.py     ← baut das Upload-ZIP
 └── evals/
-└── evals.json           ← eigene Trigger-Tests
+    └── evals.json           ← eigene Trigger-Tests
 ```
 
 Empfehlung: Den erzeugten Skill in einer frischen Sitzung testen, die das Interview nicht kennt (Tipp 08 aus Kapitel 06), und ihn wie Code versionieren.
@@ -755,7 +755,7 @@ claudbuch-work-guide/
 │   ├── orchestration-quality.md ← Kapitel 09, 10, 15
 │   └── security.md              ← Kapitel 12
 └── evals/
-└── evals.json               ← Trigger- und Testaufgaben
+    └── evals.json               ← Trigger- und Testaufgaben
 ```
 
 19 — Quellen & Weiterlesen

@@ -199,11 +199,12 @@ name: code-reviewer
 description: Reviews code changes for correctness,
   security and readability. Use proactively after every
   major change.
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 You are an experienced reviewer.
-Review only the changed files.
+Find the changed files with git diff
+and review only those.
 For every finding, state:
 - file and line
 - severity (high / medium / low)
@@ -227,14 +228,14 @@ Don't invent problems; if everything is fine, say so.</pre>
 </div>
 <div style="margin-top: 22px; border-top: 1.5px dashed #9C978A; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <span class="lbl" style="margin-right: 6px">Where a workflow lives</span>
-<span class="box">Skill</span><span class="box">Skill (formerly slash command)</span><span class="box">Subagent</span><span class="box">Hook</span><span class="box">scheduled task</span><span class="box">claude -p in a script / CI</span>
+<span class="box">Skill</span><span class="box">slash command (now a skill)</span><span class="box">Subagent</span><span class="box">Hook</span><span class="box">scheduled task</span><span class="box">claude -p in a script / CI</span>
 </div>
 </div>
 <h3 id="workflow-skill" style="margin-top: 64px; font-size: 26px">Mapping complex workflows into a skill</h3>
 <p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">A skill can carry a whole procedure, not just rules. For complex tasks the docs recommend breaking the procedure into clear, sequential steps and, for particularly complex workflows, providing a checklist that Claude copies and checks off. The building blocks below come from the skill and subagent docs; the labels FIXED / FREE / APPROVAL are a convention of this handbook (Chapter 18).</p>
 <div class="auto" style="margin-top: 24px">
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-01</p><h3 style="margin-top: 8px; font-size: 17px">Steps and checklist</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Numbered steps in a fixed order; as a checklist, Claude does not skip any of them.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-02</p><h3 style="margin-top: 8px; font-size: 17px">Degree of freedom per step</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">According to the docs, how specific an instruction is depends on how fragile and variable the step is: prescribe fragile steps exactly (FIXED), give open ones only principles (FREE), make approvals explicit (APPROVAL).</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-01</p><h3 style="margin-top: 8px; font-size: 17px">Steps and checklist</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Numbered steps in a fixed order; as a checklist, Claude skips them less often.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-02</p><h3 style="margin-top: 8px; font-size: 17px">Degree of freedom per step</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">According to the docs, how specific an instruction is depends on how fragile and variable the step is. This handbook labels it as follows: prescribe fragile steps exactly (FIXED), give open ones only principles (FREE), make approvals explicit (APPROVAL).</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-03</p><h3 style="margin-top: 8px; font-size: 17px">Plan, validate, execute</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">For bulk, destructive or high-stakes steps: first create a plan file (e.g. <code>changes.json</code>), validate it with a script, then execute and verify the result.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-04</p><h3 style="margin-top: 8px; font-size: 17px">Feedback loop</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Run the validator → fix errors → run again. Scripts with specific error messages help Claude correct the problem itself.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-05</p><h3 style="margin-top: 8px; font-size: 17px">Branches</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Name decision points explicitly (“Creating new? → workflow A. Editing? → workflow B”). Put long sub-procedures into separate reference files, referenced only one level deep.</p></div>
@@ -289,7 +290,7 @@ Then propose at most three changes, each with expected effect,
 how we measure it and the risk to quality.
 Preferred: replace a model step with a script, a smaller
 model, drop steps. More agents only with a reason.
-Change nothing without my approval. Afterwards run evals/
+Apply a change only after my approval, then run evals/
 and compare with the baseline.</pre>
 </div>
 <p style="font-size: 14px; line-height: 1.55; margin-top: 20px; max-width: 820px; border-left: 3px solid #D97757; padding-left: 14px"><b>The handbook’s rule of thumb:</b> a workflow rarely gets better through more agents, more often through fewer model steps, sharper criteria and a check in the right place.</p>
@@ -382,7 +383,9 @@ Don't invent defects. Score 5 only with evidence.</pre>
 <pre style="margin-top: 20px; font-size: 13px; border-top: 1.5px dashed #9C978A; padding-top: 16px">Create a draft. Then rate it strictly
 against &lt;criteria&gt;. Revise only the defects.
 Repeat until all scores ≥ 4, at most 3 times.
-Output the final version and the last rating.</pre>
+Output the final version and the last rating.
+(Quick variant; supply &lt;criteria&gt;. Important work is also
+checked by a reviewer without prior knowledge, see above.)</pre>
 </div>
 <div class="card" style="padding: 28px">
 <span class="lbl">Fig. 10.3 · A workflow improves itself</span>
@@ -395,8 +398,8 @@ Output the final version and the last rating.</pre>
 </div>
 <pre style="margin-top: 20px; font-size: 13px; border-top: 1.5px dashed #9C978A; padding-top: 16px">At the end of the task: what did I have to correct
 or ask about? Propose minimal changes for that
-to skills/x/SKILL.md as a diff. Change nothing
-without my approval. Then run evals/.</pre>
+to skills/x/SKILL.md as a diff. Apply it only
+after my approval, then run evals/.</pre>
 </div>
 </div>
 <div class="card" style="margin-top: 28px; padding: 22px 26px; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">

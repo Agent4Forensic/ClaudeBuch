@@ -131,12 +131,12 @@ Vorgehen:
    - A: Eingabevalidierung in src/api/
    - B: Umgang mit Secrets und Konfiguration
    - C: Abhängigkeiten und bekannte Schwachstellen
-Jeder bekommt Ziel, Pfade, Grenzen (nur lesen)
-und liefert: Befund | Beleg (Datei:Zeile) | Risiko.
+   Jeder bekommt Ziel, Pfade, Grenzen (nur lesen)
+   und liefert: Befund | Beleg (Datei:Zeile) | Risiko.
 3. Führe die Ergebnisse zusammen, entferne Dubletten,
-markiere Widersprüche.
+   markiere Widersprüche.
 4. Lass einen unabhängigen Prüf-Agenten die drei
-wichtigsten Befunde gegen den Code verifizieren.
+   wichtigsten Befunde gegen den Code verifizieren.
 5. Ändere nichts am Code, bis ich den Bericht freigebe.
 ```
 
@@ -146,13 +146,14 @@ wichtigsten Befunde gegen den Code verifizieren.
 ---
 name: code-reviewer
 description: Prüft Code-Änderungen auf Korrektheit,
-Sicherheit und Lesbarkeit. Proaktiv nach jeder
-grösseren Änderung verwenden.
-tools: Read, Grep, Glob
+  Sicherheit und Lesbarkeit. Proaktiv nach jeder
+  grösseren Änderung verwenden.
+tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 Du bist ein erfahrener Reviewer.
-Prüfe nur die geänderten Dateien.
+Ermittle die geänderten Dateien mit git diff
+und prüfe nur diese.
 Gib für jeden Befund an:
 - Datei und Zeile
 - Schwere (hoch / mittel / gering)
@@ -190,7 +191,7 @@ AUSGABE + LOG
 
 Ergebnis, Protokoll, Kennzahlen
 
-Wo ein Workflow lebt SkillSkill (früher Slash-Command)SubagentHookgeplante Aufgabeclaude -p im Skript / CI
+Wo ein Workflow lebt SkillSlash-Command (heute ein Skill)SubagentHookgeplante Aufgabeclaude -p im Skript / CI
 
 ### Komplexe Workflows als Skill abbilden
 
@@ -200,13 +201,13 @@ WF-01
 
 ### Schritte und Checkliste
 
-Nummerierte Schritte in fester Reihenfolge; als abhakbare Liste überspringt Claude keine Schritte.
+Nummerierte Schritte in fester Reihenfolge; als abhakbare Liste überspringt Claude seltener Schritte.
 
 WF-02
 
 ### Freiheitsgrad je Schritt
 
-Laut Doku richtet sich die Genauigkeit der Anweisung danach, wie fehleranfällig und variabel ein Schritt ist: fragile Schritte exakt vorgeben (FIXED), offene nur mit Prinzipien (FREE), Freigaben ausdrücklich (APPROVAL).
+Laut Doku richtet sich die Genauigkeit der Anweisung danach, wie fehleranfällig und variabel ein Schritt ist. Dieses Handbuch kennzeichnet das so: fragile Schritte exakt vorgeben (FIXED), offene nur mit Prinzipien (FREE), Freigaben ausdrücklich (APPROVAL).
 
 WF-03
 
@@ -240,25 +241,25 @@ SKILL.md · Gerüst für einen mehrstufigen AblaufBeispiel
 ---
 name: quartalsbericht
 description: Erstellt den Quartalsbericht aus Export-CSV und
-Ticketdaten. Verwenden bei Quartalsbericht oder Q-Bericht.
+  Ticketdaten. Verwenden bei Quartalsbericht oder Q-Bericht.
 ---
 # Quartalsbericht
 
 ## Ablauf (Checkliste kopieren und abhaken)
 - [ ] 1. FIXED: python scripts/load.py data/ (schreibt out/daten.json)
 - [ ] 2. FIXED: python scripts/check.py out/daten.json
-Fehler? Beheben, erneut prüfen.
+        Fehler? Beheben, erneut prüfen.
 - [ ] 3. FREE: Auffälligkeiten deuten, Belege aus daten.json nennen
 - [ ] 4. Plan in out/plan.md: Abschnitte, Kennzahlen, Quellen
 - [ ] 5. APPROVAL: Plan zeigen, auf Freigabe warten
 - [ ] 6. Bericht nach assets/vorlage.md schreiben
 - [ ] 7. FIXED: python scripts/verify.py out/bericht.md
-(alle Zahlen gegen daten.json)
+        (alle Zahlen gegen daten.json)
 
 ## Verzweigungen
 - Ticketdaten fehlen: nur Teil A erstellen, Lücke im Bericht nennen.
 - Mehr als 5 Teams: je Team ein Subagent,
-Rückgabe: Kennzahlen | Belege | offene Punkte.
+  Rückgabe: Kennzahlen | Belege | offene Punkte.
 
 ## Zustand
 Fortschritt in out/status.md; bei Neustart dort weitermachen.
@@ -310,8 +311,8 @@ Schlage danach höchstens drei Änderungen vor, jeweils mit
 erwarteter Wirkung, Messweg und Risiko für die Qualität.
 Bevorzugt: Modellschritt durch Skript ersetzen, kleineres
 Modell, Schritte streichen. Mehr Agenten nur mit Begründung.
-Ändere nichts ohne meine Freigabe. Danach evals/ ausführen
-und mit der Baseline vergleichen.
+Wende eine Änderung erst nach meiner Freigabe an, führe
+danach evals/ aus und vergleiche mit der Baseline.
 ```
 
 Faustregel des Handbuchs: Ein Workflow wird selten durch mehr Agenten besser, häufiger durch weniger Modellschritte, schärfere Kriterien und eine Prüfung an der richtigen Stelle.
@@ -451,6 +452,8 @@ Erstelle einen Entwurf. Bewerte ihn danach streng
 nach <kriterien>. Überarbeite nur die Mängel.
 Wiederhole, bis alle Noten ≥ 4, höchstens 3-mal.
 Gib die finale Fassung und die letzte Bewertung aus.
+(Schnelle Variante; <kriterien> mitgeben. Wichtiges prüft
+zusätzlich ein Prüfer ohne Vorwissen, siehe oben.)
 ```
 
 Abb. 10.3 · Workflow verbessert sich selbst
@@ -478,8 +481,8 @@ Sie übernehmen, Version in Git
 ```
 Am Ende der Aufgabe: Was musste ich korrigieren
 oder nachfragen? Schlage dafür minimale Änderungen
-an skills/x/SKILL.md als Diff vor. Ändere nichts
-ohne meine Freigabe. Lass danach evals/ laufen.
+an skills/x/SKILL.md als Diff vor. Wende ihn erst nach
+meiner Freigabe an und lass danach evals/ laufen.
 ```
 
 LEITPLANKEN

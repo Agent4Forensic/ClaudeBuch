@@ -166,12 +166,13 @@ chef d'une équipe d'agents] pour [public].
 </role>
 
 <mandat>
+[Ne garder qu'UN seul niveau, supprimer les autres]
 Niveau 2 · Junior :  Suis exactement ces étapes : [...]
-Rends compte brièvement après chaque étape.
+                     Rends compte brièvement après chaque étape.
 Niveau 3 · Senior :  Objectif et critères ci-dessous. Choisis le chemin,
-contredis-moi si mon approche est faible.
+                     contredis-moi si mon approche est faible.
 Niveau 4 · Chef :    Décompose, répartis entre des sous-agents, vérifie
-chaque résultat partiel selon les critères.
+                     chaque résultat partiel selon les critères.
 </mandat>
 
 <limites>
@@ -298,7 +299,7 @@ Skill → chapitre 06
 
 Flux de travail réutilisable
 
-uniquement pour une tâche adaptée
+nom et description toujours, contenu uniquement pour une tâche adaptée
 
 Modèle de rapport, workflow d'analyse
 
@@ -398,22 +399,23 @@ But & public : [qui l'utilise pour quoi]
 <cadre>
 Technique : [langage, frameworks, versions]
 Limites : [p. ex. pas de services cloud, pas de nouvelles
-dépendances sans demander]
+  dépendances sans demander]
 Non-objectifs : [ce qui n'en fait explicitement pas partie]
 </cadre>
 
 <demarche>
 1. Ne construis rien pour l'instant. Pose-moi des questions
-(volontiers à choix multiples) jusqu'à ce que tu
-puisses écrire une spécification.
-Écris-la dans SPEC.md.
+   (volontiers à choix multiples) jusqu'à ce que tu
+   puisses écrire une spécification.
+   Écris-la dans SPEC.md et arrête-toi ; je lance une
+   nouvelle session pour le plan et la réalisation.
 2. Ensuite : un plan avec les étapes, les fichiers
-concernés et les risques. Attends la validation.
+   concernés et les risques. Attends la validation.
 3. Petites étapes. Après chaque étape,
-lance les tests/checks et montre la commande
-plus la sortie comme preuve.
+   lance les tests/checks et montre la commande
+   plus la sortie comme preuve.
 4. Tiens l'état à jour dans PROGRESS.md :
-fait / ouvert / décisions.
+   fait / ouvert / décisions.
 5. Jamais sans validation : [supprimer, pousser, …]
 </demarche>
 
@@ -482,13 +484,13 @@ mon-projet/
 │   └── architektur.md   # savoir détaillé, au besoin
 ├── tests/               # le contrôle pour Claude
 └── .claude/
-├── settings.json    # droits, hooks : à commiter
-├── settings.local.json  # personnel : ne pas commiter
-├── rules/           # règles par thème/chemin
-├── skills/
-│   └── release/SKILL.md # processus récurrent
-└── agents/
-└── reviewer.md  # sous-agent, contexte propre
+    ├── settings.json    # droits, hooks : à commiter
+    ├── settings.local.json  # personnel : ne pas commiter
+    ├── rules/           # règles par thème/chemin
+    ├── skills/
+    │   └── release/SKILL.md # processus récurrent
+    └── agents/
+        └── reviewer.md  # sous-agent, contexte propre
 ```
 
 - /init analyse la base de code et génère un CLAUDE.md de départ avec les commandes de build et de test et les conventions. S'il en existe déjà un, il propose des améliorations au lieu de l'écraser. Ensuite, selon la doc, le travail consiste « mostly removing lines » (surtout à supprimer des lignes).
@@ -503,13 +505,13 @@ Sources : [Explore the .claude directory](https://code.claude.com/docs/en/claude
 
 ```
 {
-"permissions": {
-"allow": ["Bash(npm run test *)"],
-"ask":   ["Bash(git push *)"],
-"deny":  ["Read(./.env)",
-"Read(./.env.*)",
-"Read(./secrets/**)"]
-}
+  "permissions": {
+    "allow": ["Bash(npm run test *)"],
+    "ask":   ["Bash(git push *)"],
+    "deny":  ["Read(./.env)",
+              "Read(./.env.*)",
+              "Read(./secrets/**)"]
+  }
 }
 ```
 
@@ -534,7 +536,7 @@ MODÈLE · CLAUDE.mdObjectif : moins de 200 lignes
 ```
 # Vue d'ensemble du projet
 Outil hors ligne d'analyse de bases de données d'apps.
-Détails : @docs/architektur.md
+Détails : docs/architektur.md (à lire seulement pour les questions d'architecture)
 
 # Commandes
 - Installer : uv sync
@@ -544,15 +546,15 @@ Détails : @docs/architektur.md
 
 # Architecture (seulement le non-évident)
 - src/legacy/ est encore actif, mais ne pas
-reprendre ses patterns dans le nouveau code
+  reprendre ses patterns dans le nouveau code
 
 # Conventions
 - Erreurs via src/lib/errors.py,
-ne jamais lever d'exceptions brutes
+  ne jamais lever d'exceptions brutes
 
 # Pièges
 - Les tests d'intégration ont besoin de DB_PATH,
-voir .env.example
+  voir .env.example
 
 # Interdits (rappel, application
 # par règle deny/hook)
@@ -666,8 +668,8 @@ analyse-artefacts-sqlite/
 ├── scripts/
 │   └── extract_tables.py  ← étapes déterministes
 └── assets/
-├── modele-rapport.md  ← modèles pour la sortie
-└── exemple.md         ← exemple de sortie
+    ├── modele-rapport.md  ← modèles pour la sortie
+    └── exemple.md         ← exemple de sortie
 ```
 
 - Renvoyer seulement à un niveau de profondeur – pas de chaînes de renvois entre fichiers de référence.
@@ -682,16 +684,16 @@ SKILL.md · exemplemodèle prêt à copier
 ---
 name: analyse-artefacts-sqlite
 description: >-
-Analyse forensique des bases SQLite issues d'apps (tables,
-horodatages, artefacts). À utiliser quand l'utilisateur mentionne
-un fichier .db/.sqlite, des fichiers WAL ou une « base d'app ».
+  Analyse forensique des bases SQLite issues d'apps (tables,
+  horodatages, artefacts). À utiliser quand l'utilisateur mentionne
+  un fichier .db/.sqlite, des fichiers WAL ou une « base d'app ».
 ---
 
 # Analyse d'artefacts SQLite
 
 ## Déroulement
 Copie cette checklist et coche-la :
-- [ ] 1. Calculer le hash du fichier original (travailler sur une copie)
+- [ ] 1. Calculer le hash du fichier original (travailler uniquement sur une copie)
 - [ ] 2. Exécuter `python scripts/extract_tables.py <fichier>`
 - [ ] 3. Convertir les horodatages selon references/horodatages.md
 - [ ] 4. Rédiger le rapport selon assets/modele-rapport.md
@@ -715,7 +717,7 @@ Le champ le plus important. Ce que fait le skill et quand il doit s'appliquer �
 
 ③ CHECKLIST
 
-Les déroulements en plusieurs étapes sous forme de liste à cocher – Claude ne saute alors aucune étape.
+Les déroulements en plusieurs étapes sous forme de liste à cocher – Claude saute alors moins souvent des étapes ; ce qui est impératif est garanti par un script ou un hook.
 
 ④ SCRIPTS
 

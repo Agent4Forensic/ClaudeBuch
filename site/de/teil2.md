@@ -166,12 +166,13 @@ Teamleiter eines Agententeams] für [Publikum].
 </rolle>
 
 <mandat>
+[Nur EINE Stufe stehen lassen, die anderen löschen]
 Stufe 2 · Junior:  Folge exakt diesen Schritten: [...]
-Nach jedem Schritt kurz berichten.
+                   Nach jedem Schritt kurz berichten.
 Stufe 3 · Senior:  Ziel und Kriterien unten. Wähle den Weg,
-widersprich, wenn mein Ansatz schwach ist.
+                   widersprich, wenn mein Ansatz schwach ist.
 Stufe 4 · Leitung: Zerlege, verteile an Subagenten, prüfe
-jedes Teilergebnis gegen die Kriterien.
+                   jedes Teilergebnis gegen die Kriterien.
 </mandat>
 
 <grenzen>
@@ -298,7 +299,7 @@ Skill → Kapitel 06
 
 Wiederverwendbarer Arbeitsablauf
 
-nur bei passender Aufgabe
+Name und Beschreibung immer, Inhalt nur bei passender Aufgabe
 
 Berichtsvorlage, Analyse-Workflow
 
@@ -398,22 +399,23 @@ Zweck & Zielgruppe: [wer nutzt es wofür]
 <rahmen>
 Technik: [Sprache, Frameworks, Versionen]
 Grenzen: [z. B. keine Cloud-Dienste, keine neuen
-Abhängigkeiten ohne Rückfrage]
+  Abhängigkeiten ohne Rückfrage]
 Nicht-Ziele: [was ausdrücklich nicht dazugehört]
 </rahmen>
 
 <arbeitsweise>
 1. Bau noch nichts. Stell mir Rückfragen
-(gern als Auswahlfragen), bis du eine
-Spezifikation schreiben könntest.
-Schreib sie nach SPEC.md.
+   (gern als Auswahlfragen), bis du eine
+   Spezifikation schreiben könntest.
+   Schreib sie nach SPEC.md und halte an; für Plan
+   und Bau starte ich eine frische Sitzung.
 2. Dann: Plan mit Schritten, betroffenen
-Dateien und Risiken. Warte auf Freigabe.
+   Dateien und Risiken. Warte auf Freigabe.
 3. Kleine Schritte. Nach jedem Schritt
-Tests/Checks laufen lassen und Befehl
-plus Ausgabe als Beleg zeigen.
+   Tests/Checks laufen lassen und Befehl
+   plus Ausgabe als Beleg zeigen.
 4. Stand in PROGRESS.md pflegen:
-erledigt / offen / Entscheidungen.
+   erledigt / offen / Entscheidungen.
 5. Ohne Freigabe nie: [löschen, pushen, …]
 </arbeitsweise>
 
@@ -482,13 +484,13 @@ mein-projekt/
 │   └── architektur.md   # Detailwissen, bei Bedarf
 ├── tests/               # der Check für Claude
 └── .claude/
-├── settings.json    # Rechte, Hooks: committen
-├── settings.local.json  # persönlich: nicht committen
-├── rules/           # Regeln je Thema/Pfad
-├── skills/
-│   └── release/SKILL.md # wiederkehrender Ablauf
-└── agents/
-└── reviewer.md  # Subagent, eigener Kontext
+    ├── settings.json    # Rechte, Hooks: committen
+    ├── settings.local.json  # persönlich: nicht committen
+    ├── rules/           # Regeln je Thema/Pfad
+    ├── skills/
+    │   └── release/SKILL.md # wiederkehrender Ablauf
+    └── agents/
+        └── reviewer.md  # Subagent, eigener Kontext
 ```
 
 - /init analysiert die Codebasis und erzeugt eine Start-CLAUDE.md mit Build-, Test-Befehlen und Konventionen. Gibt es schon eine, schlägt es Verbesserungen vor statt zu überschreiben. Danach ist die Arbeit laut Doku „mostly removing lines“ (überwiegend Streichen).
@@ -503,13 +505,13 @@ Quellen: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 
 ```
 {
-"permissions": {
-"allow": ["Bash(npm run test *)"],
-"ask":   ["Bash(git push *)"],
-"deny":  ["Read(./.env)",
-"Read(./.env.*)",
-"Read(./secrets/**)"]
-}
+  "permissions": {
+    "allow": ["Bash(npm run test *)"],
+    "ask":   ["Bash(git push *)"],
+    "deny":  ["Read(./.env)",
+              "Read(./.env.*)",
+              "Read(./secrets/**)"]
+  }
 }
 ```
 
@@ -534,7 +536,7 @@ VORLAGE · CLAUDE.mdZiel: unter 200 Zeilen
 ```
 # Projektüberblick
 Offline-Tool zur Analyse von App-Datenbanken.
-Details: @docs/architektur.md
+Details: docs/architektur.md (nur bei Architekturfragen lesen)
 
 # Befehle
 - Installieren: uv sync
@@ -544,15 +546,15 @@ Details: @docs/architektur.md
 
 # Architektur (nur Nicht-Offensichtliches)
 - src/legacy/ ist noch aktiv, Muster
-aber nicht in neuen Code übernehmen
+  aber nicht in neuen Code übernehmen
 
 # Konventionen
 - Fehler über src/lib/errors.py,
-nie nackte Exceptions werfen
+  nie nackte Exceptions werfen
 
 # Stolperfallen
 - Integrationstests brauchen DB_PATH,
-siehe .env.example
+  siehe .env.example
 
 # Verbote (Erinnerung, Durchsetzung
 # per deny-Regel/Hook)
@@ -666,8 +668,8 @@ sqlite-artefakt-analyse/
 ├── scripts/
 │   └── extract_tables.py  ← deterministische Schritte
 └── assets/
-├── bericht-vorlage.md ← Vorlagen für die Ausgabe
-└── beispiel.md        ← Beispielausgabe
+    ├── bericht-vorlage.md ← Vorlagen für die Ausgabe
+    └── beispiel.md        ← Beispielausgabe
 ```
 
 - Verweise nur eine Ebene tief – keine Kettenverweise zwischen Referenzdateien.
@@ -682,9 +684,9 @@ SKILL.md · Beispielkopierbare Vorlage
 ---
 name: sqlite-artefakt-analyse
 description: >-
-Analysiert SQLite-Datenbanken aus App-Extraktionen forensisch
-(Tabellen, Zeitstempel, Artefakte). Verwenden, wenn der Nutzer
-eine .db/.sqlite-Datei, WAL-Dateien oder „App-Datenbank“ erwähnt.
+  Analysiert SQLite-Datenbanken aus App-Extraktionen forensisch
+  (Tabellen, Zeitstempel, Artefakte). Verwenden, wenn der Nutzer
+  eine .db/.sqlite-Datei, WAL-Dateien oder „App-Datenbank“ erwähnt.
 ---
 
 # SQLite-Artefaktanalyse
@@ -715,7 +717,7 @@ Das wichtigste Feld. Was der Skill tut und wann er greifen soll – mit den Wör
 
 ③ CHECKLISTE
 
-Mehrstufige Abläufe als abhakbare Liste – Claude überspringt dann keine Schritte.
+Mehrstufige Abläufe als abhakbare Liste – Claude überspringt dann seltener Schritte; was zwingend ist, sichert ein Skript oder Hook.
 
 ④ SKRIPTE
 

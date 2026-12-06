@@ -199,11 +199,12 @@ name: code-reviewer
 description: Prüft Code-Änderungen auf Korrektheit,
   Sicherheit und Lesbarkeit. Proaktiv nach jeder
   grösseren Änderung verwenden.
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 Du bist ein erfahrener Reviewer.
-Prüfe nur die geänderten Dateien.
+Ermittle die geänderten Dateien mit git diff
+und prüfe nur diese.
 Gib für jeden Befund an:
 - Datei und Zeile
 - Schwere (hoch / mittel / gering)
@@ -227,14 +228,14 @@ Erfinde keine Probleme; wenn alles passt, sag es.</pre>
 </div>
 <div style="margin-top: 22px; border-top: 1.5px dashed #9C978A; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <span class="lbl" style="margin-right: 6px">Wo ein Workflow lebt</span>
-<span class="box">Skill</span><span class="box">Skill (früher Slash-Command)</span><span class="box">Subagent</span><span class="box">Hook</span><span class="box">geplante Aufgabe</span><span class="box">claude -p im Skript / CI</span>
+<span class="box">Skill</span><span class="box">Slash-Command (heute ein Skill)</span><span class="box">Subagent</span><span class="box">Hook</span><span class="box">geplante Aufgabe</span><span class="box">claude -p im Skript / CI</span>
 </div>
 </div>
 <h3 id="workflow-skill" style="margin-top: 64px; font-size: 26px">Komplexe Workflows als Skill abbilden</h3>
 <p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Ein Skill kann einen ganzen Ablauf tragen, nicht nur Regeln. Für komplexe Aufgaben empfiehlt die Doku, den Ablauf in klare, aufeinanderfolgende Schritte zu gliedern und bei besonders komplexen Abläufen eine Checkliste mitzugeben, die Claude kopiert und abhakt. Die folgenden Bausteine stammen aus der Skill- und Subagent-Doku; die Etiketten FIXED / FREE / APPROVAL sind eine Konvention dieses Handbuchs (Kapitel 18).</p>
 <div class="auto" style="margin-top: 24px">
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-01</p><h3 style="margin-top: 8px; font-size: 17px">Schritte und Checkliste</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Nummerierte Schritte in fester Reihenfolge; als abhakbare Liste überspringt Claude keine Schritte.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-02</p><h3 style="margin-top: 8px; font-size: 17px">Freiheitsgrad je Schritt</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Laut Doku richtet sich die Genauigkeit der Anweisung danach, wie fehleranfällig und variabel ein Schritt ist: fragile Schritte exakt vorgeben (FIXED), offene nur mit Prinzipien (FREE), Freigaben ausdrücklich (APPROVAL).</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-01</p><h3 style="margin-top: 8px; font-size: 17px">Schritte und Checkliste</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Nummerierte Schritte in fester Reihenfolge; als abhakbare Liste überspringt Claude seltener Schritte.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-02</p><h3 style="margin-top: 8px; font-size: 17px">Freiheitsgrad je Schritt</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Laut Doku richtet sich die Genauigkeit der Anweisung danach, wie fehleranfällig und variabel ein Schritt ist. Dieses Handbuch kennzeichnet das so: fragile Schritte exakt vorgeben (FIXED), offene nur mit Prinzipien (FREE), Freigaben ausdrücklich (APPROVAL).</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-03</p><h3 style="margin-top: 8px; font-size: 17px">Planen, prüfen, ausführen</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Bei Massenänderungen, zerstörenden oder folgenreichen Schritten: erst eine Plan-Datei (z. B. <code>changes.json</code>) erzeugen, sie per Skript prüfen, dann ausführen und das Ergebnis verifizieren.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-04</p><h3 style="margin-top: 8px; font-size: 17px">Rückkopplungsschleife</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Validator ausführen → Fehler beheben → erneut ausführen. Skripte mit konkreten Fehlermeldungen helfen Claude, den Fehler selbst zu korrigieren.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">WF-05</p><h3 style="margin-top: 8px; font-size: 17px">Verzweigungen</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Entscheidungspunkte ausdrücklich nennen („Neu erstellen? → Ablauf A. Bearbeiten? → Ablauf B“). Lange Teilabläufe in eigene Referenzdateien, nur eine Ebene tief verweisen.</p></div>
@@ -289,8 +290,8 @@ Schlage danach höchstens drei Änderungen vor, jeweils mit
 erwarteter Wirkung, Messweg und Risiko für die Qualität.
 Bevorzugt: Modellschritt durch Skript ersetzen, kleineres
 Modell, Schritte streichen. Mehr Agenten nur mit Begründung.
-Ändere nichts ohne meine Freigabe. Danach evals/ ausführen
-und mit der Baseline vergleichen.</pre>
+Wende eine Änderung erst nach meiner Freigabe an, führe
+danach evals/ aus und vergleiche mit der Baseline.</pre>
 </div>
 <p style="font-size: 14px; line-height: 1.55; margin-top: 20px; max-width: 820px; border-left: 3px solid #D97757; padding-left: 14px"><b>Faustregel des Handbuchs:</b> Ein Workflow wird selten durch mehr Agenten besser, häufiger durch weniger Modellschritte, schärfere Kriterien und eine Prüfung an der richtigen Stelle.</p>
 <p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Quellen: <a rel="noopener" href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> · <a rel="noopener" href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a> · <a rel="noopener" href="https://code.claude.com/docs/en/sub-agents">Doku Subagents</a> · <a rel="noopener" href="https://code.claude.com/docs/en/hooks">Doku Hooks</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Skill authoring best practices</a> · <a rel="noopener" href="https://code.claude.com/docs/en/skills">Doku Skills (context: fork, Evaluierung)</a></p>
@@ -382,7 +383,9 @@ Erfinde keine Mängel. Note 5 nur mit Beleg.</pre>
 <pre style="margin-top: 20px; font-size: 13px; border-top: 1.5px dashed #9C978A; padding-top: 16px">Erstelle einen Entwurf. Bewerte ihn danach streng
 nach &lt;kriterien&gt;. Überarbeite nur die Mängel.
 Wiederhole, bis alle Noten ≥ 4, höchstens 3-mal.
-Gib die finale Fassung und die letzte Bewertung aus.</pre>
+Gib die finale Fassung und die letzte Bewertung aus.
+(Schnelle Variante; &lt;kriterien&gt; mitgeben. Wichtiges prüft
+zusätzlich ein Prüfer ohne Vorwissen, siehe oben.)</pre>
 </div>
 <div class="card" style="padding: 28px">
 <span class="lbl">Abb. 10.3 · Workflow verbessert sich selbst</span>
@@ -395,8 +398,8 @@ Gib die finale Fassung und die letzte Bewertung aus.</pre>
 </div>
 <pre style="margin-top: 20px; font-size: 13px; border-top: 1.5px dashed #9C978A; padding-top: 16px">Am Ende der Aufgabe: Was musste ich korrigieren
 oder nachfragen? Schlage dafür minimale Änderungen
-an skills/x/SKILL.md als Diff vor. Ändere nichts
-ohne meine Freigabe. Lass danach evals/ laufen.</pre>
+an skills/x/SKILL.md als Diff vor. Wende ihn erst nach
+meiner Freigabe an und lass danach evals/ laufen.</pre>
 </div>
 </div>
 <div class="card" style="margin-top: 28px; padding: 22px 26px; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">

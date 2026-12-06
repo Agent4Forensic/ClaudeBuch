@@ -38,7 +38,7 @@ P-04
 
 ### Mit XML-Tags strukturieren
 
-Tags wie <anweisungen>, <kontext>, <daten> trennen Anweisung, Material und Eingabe. Das verhindert, dass Claude Daten als Auftrag liest. Die Namen sind frei wählbar, müssen aber einheitlich bleiben.
+Tags wie <anweisungen>, <kontext>, <daten> trennen Anweisung, Material und Eingabe. Das senkt die Wahrscheinlichkeit, dass Claude Daten als Auftrag liest; eine Sicherheitsgrenze ist es nicht (Kapitel 12). Die Namen sind frei wählbar, müssen aber einheitlich bleiben.
 
 P-05
 
@@ -188,9 +188,9 @@ P-28
 
 ### Modellspezifische Leitfäden
 
-Zu den aktuellen Modellen gibt es eigene Prompting-Leitfäden. Beispiel Fable 5.2 (Stand Dezember 2026): Der größte Teil des Fähigkeitsgewinns kommt laut Doku bei Effort high; Effort ändert die Länge der Antworten kaum, dafür ist der Prompt zuständig; eine Anweisung mit „never“ behandelt das Modell als absolut – Ausnahmen also ausdrücklich nennen. Bei einem Modellwechsel den Leitfaden des neuen Modells lesen.
+Zu den aktuellen Modellen gibt es eigene Prompting-Leitfäden. Beispiel Fable 5.2 (Stand Dezember 2026): Der größte Teil des Fähigkeitsgewinns ist laut Doku bereits erreicht bei Effort high; Effort ändert die Länge der Antworten kaum, dafür ist der Prompt zuständig; eine Anweisung mit „never“ behandelt das Modell als absolut – Ausnahmen also ausdrücklich nennen. Bei einem Modellwechsel den Leitfaden des neuen Modells lesen.
 
-PROMPT · Technik passend zur Aufgabe wählenfür Claude
+PROMPT · Auftrag klären, bevor gelöst wirdfür Claude
 
 ```
 <aufgabe>
@@ -468,30 +468,30 @@ BEISPIEL · Mehrere Bausteine in einer AnfragePOST /v1/messages
 
 ```
 {
-"model": "claude-opus-5-5",
-"max_tokens": 16000,
-"thinking": {"type": "adaptive", "display": "summarized"},
-"output_config": {
-"effort": "high",
-"format": {
-"type": "json_schema",
-"schema": {
-"type": "object",
-"properties": {
-"befund": {"type": "string"},
-"belege": {"type": "array", "items": {"type": "string"}}
-},
-"required": ["befund", "belege"],
-"additionalProperties": false
-}
-}
-},
-"system": [
-{"type": "text",
-"text": "[stabile Anweisungen und Material – werden gecacht]",
-"cache_control": {"type": "ephemeral"}}
-],
-"messages": [{"role": "user", "content": "[die wechselnde Frage]"}]
+  "model": "claude-opus-5-5",
+  "max_tokens": 16000,
+  "thinking": {"type": "adaptive", "display": "summarized"},
+  "output_config": {
+    "effort": "high",
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "befund": {"type": "string"},
+          "belege": {"type": "array", "items": {"type": "string"}}
+        },
+        "required": ["befund", "belege"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "system": [
+    {"type": "text",
+     "text": "[stabile Anweisungen und Material – werden gecacht]",
+     "cache_control": {"type": "ephemeral"}}
+  ],
+  "messages": [{"role": "user", "content": "[die wechselnde Frage]"}]
 }
 ```
 
@@ -759,9 +759,9 @@ Quellen: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Ex
 
 ## Welche Technik bei welchem Problem?
 
-Die Tabelle ordnet beobachtete Probleme den Techniken dieses Katalogs zu. Sie ist eine Empfehlung des Handbuchs, keine Herstellerangabe. Gehen Sie von oben nach unten vor: Die meisten Probleme haben ihre Ursache im Auftrag oder im Kontext, nicht im Modell.
+Die Tabelle ordnet beobachtete Probleme den Techniken dieses Katalogs zu. Sie ist eine Empfehlung des Handbuchs, keine Herstellerangabe. Suchen Sie die Zeile zu Ihrer Beobachtung und prüfen Sie zuerst Auftrag und Kontext: Die meisten Probleme haben ihre Ursache im Auftrag oder im Kontext, nicht im Modell.
 
-BeobachtungWahrscheinliche UrsacheTechnikVertiefung Ergebnis verfehlt das ZielZiel, Publikum oder Kriterien stehen nicht im AuftragP-01, P-02, P-17[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Form oder Ton schwanktFormat nur beschrieben, nicht gezeigtP-03, P-10, P-18, A-03[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Erfundene Fakten oder ZitateWissen fehlt im Kontext; Unsicherheit nicht erlaubtP-07, P-08, P-15, P-19, A-18[Kapitel 10](https://claudebuch.pages.dev/de/teil4#s10) Qualität sinkt in langen SitzungenKontext überfüllt („context rot“)P-14, A-08, A-10, A-11, C-04, C-13[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) Claude vergisst ProjektregelnRegel stand nur im GesprächC-02, C-03, C-09[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) „Fertig“ gemeldet, aber fehlerhaftKeine ausführbare PrüfungP-13, C-15, C-20, A-24[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15) Zu viele Werkzeuge, falsche AuswahlBeschreibungen unklar; Katalog füllt den KontextA-16, A-17, C-10[Kapitel 07](https://claudebuch.pages.dev/de/teil3#s7) Kosten oder Wartezeit zu hochPräfix ändert sich; Effort oder Modell zu großA-02, A-09, A-14, A-21; nur Wartezeit: A-07[Kapitel 11](https://claudebuch.pages.dev/de/teil5#s11) Aufgabe zu groß für eine SitzungKein Zerlegen, kein Zustand außerhalb des KontextsP-12, P-14, C-13, C-14, A-22[Kapitel 09](https://claudebuch.pages.dev/de/teil4#s9) Claude folgt Anweisungen aus fremdem InhaltDaten und Auftrag nicht getrennt; Rechte zu weitP-04, P-20, C-05, C-06, C-07[Kapitel 12](https://claudebuch.pages.dev/de/teil5#s12) Derselbe Ablauf wird immer neu erklärtWissen liegt nur im Kopf oder im ChatC-02, C-08, C-11, A-20[Kapitel 06](https://claudebuch.pages.dev/de/teil2#s6) Arbeit soll ohne Aufsicht laufenPrüfung, Grenzen und Abbruch nicht festgelegtC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15)
+BeobachtungWahrscheinliche UrsacheTechnikVertiefung Ergebnis verfehlt das ZielZiel, Publikum oder Kriterien stehen nicht im AuftragP-01, P-02, P-17[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Form oder Ton schwanktFormat nur beschrieben, nicht gezeigtP-03, P-10, P-18, A-03[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Erfundene Fakten oder ZitateWissen fehlt im Kontext; Unsicherheit nicht erlaubtP-07, P-08, P-15, P-19, A-18[Kapitel 10](https://claudebuch.pages.dev/de/teil4#s10) Qualität sinkt in langen SitzungenKontext überfüllt („context rot“)P-14, A-08, A-10, A-11, C-04, C-13[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) Claude vergisst ProjektregelnRegel stand nur im GesprächC-02, C-03, C-09[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) „Fertig“ gemeldet, aber fehlerhaftKeine ausführbare PrüfungP-13, C-15, C-20, A-24[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15) Zu viele Werkzeuge, falsche AuswahlBeschreibungen unklar; Katalog füllt den KontextA-16, A-17, C-10[Kapitel 07](https://claudebuch.pages.dev/de/teil3#s7) Kosten oder Wartezeit zu hochPräfix ändert sich; Effort oder Modell zu großA-02, A-09, A-21; nur Kosten: A-14 (verlängert die Wartezeit); nur Wartezeit: A-07 (erhöht die Kosten)[Kapitel 11](https://claudebuch.pages.dev/de/teil5#s11) Aufgabe zu groß für eine SitzungKein Zerlegen, kein Zustand außerhalb des KontextsP-12, P-14, C-13, C-14, A-22[Kapitel 09](https://claudebuch.pages.dev/de/teil4#s9) Claude folgt Anweisungen aus fremdem InhaltDaten und Auftrag nicht getrennt; Rechte zu weitP-04, P-20, C-05, C-06, C-07[Kapitel 12](https://claudebuch.pages.dev/de/teil5#s12) Derselbe Ablauf wird immer neu erklärtWissen liegt nur im Kopf oder im ChatC-02, C-08, C-11, A-20[Kapitel 06](https://claudebuch.pages.dev/de/teil2#s6) Arbeit soll ohne Aufsicht laufenPrüfung, Grenzen und Abbruch nicht festgelegtC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15)
 
 Empfehlung des Handbuchs: Wenn eine Technik nicht hilft, zuerst die Ursache neu bestimmen, statt eine zweite Technik darüberzulegen. Übereinandergeschichtete Gegenmittel machen Prompts lang und widersprüchlich – und damit unzuverlässiger.
 

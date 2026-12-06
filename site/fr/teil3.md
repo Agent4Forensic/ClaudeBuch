@@ -70,15 +70,15 @@ mcp = MCPServer("sqlite-tools")
 
 @mcp.tool()
 def list_tables(db_path: str) -> list[str]:
-"""Liste toutes les tables d'un fichier SQLite.
-Ouvre le fichier en lecture seule."""
-con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-rows = con.execute(
-"SELECT name FROM sqlite_master WHERE type='table'")
-return [r[0] for r in rows]
+    """Liste toutes les tables d'un fichier SQLite.
+    Ouvre le fichier en lecture seule."""
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    rows = con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'")
+    return [r[0] for r in rows]
 
 if __name__ == "__main__":
-mcp.run(transport="stdio")
+    mcp.run(transport="stdio")
 ```
 
 ```
@@ -93,7 +93,7 @@ OUTIL-01
 
 ### Description = prompt
 
-Le nom, la description (docstring) et le schéma typé des paramètres sont tout ce que Claude voit de l'outil. Expliquez quand, dans quel but et dans quelles limites – comme pour une nouvelle collègue.
+Le nom, la description (docstring) et le schéma typé des paramètres sont tout ce que Claude voit de l'outil. Elle doit expliquer quand, dans quel but et dans quelles limites utiliser l'outil – avec autant de détail que pour une nouvelle collègue.
 
 OUTIL-02
 
@@ -169,7 +169,7 @@ Agent
 
 Planifie, utilise des outils, se vérifie – dans des limites claires.
 
-non → redécouper la tâche ou la faire à la main · question transversale pour chaque branche ↓
+non → redécouper la tâche ou la faire à la main · question transversale pour les branches avec modèle ↓
 
 QUESTION 4
 
@@ -186,17 +186,17 @@ CLAUDE.md · règle de travail « code d'abord »permanent
 ```
 ## Travailler avec des données
 - Traite les données avec du code (Python, DuckDB, jq),
-pas en les lisant dans le contexte. Ne lis que
-des échantillons pour comprendre la structure.
+  pas en les lisant dans le contexte. Ne lis que
+  des échantillons pour comprendre la structure.
 - Les étapes répétables deviennent des scripts dans
-scripts/ – avec tests et courte doc.
+  scripts/ – avec tests et courte doc.
 - Un appel LLM seulement pour les étapes qui exigent
-de comprendre la langue. Alors : schéma JSON
-fixe, plus petit modèle adapté.
+  de comprendre la langue. Alors : schéma JSON
+  fixe, plus petit modèle adapté.
 - Un agent/sous-agent seulement si les étapes
-ne peuvent pas être fixées à l'avance. Justifie-le brièvement.
+  ne peuvent pas être fixées à l'avance. Justifie-le brièvement.
 - Nombres, périodes, sommes : toujours calculer,
-jamais estimer.
+  jamais estimer.
 ```
 
 PROMPT · Faire développer un algorithmeavec garde-fous
@@ -207,14 +207,14 @@ Développe un algorithme pour [problème].
 Entrée : [format, taille, cas limites]
 Sortie : [format, garanties]
 Exigences : [temps d'exécution p. ex. O(n log n),
-mémoire, déterministe, aucun accès réseau]
+  mémoire, déterministe, aucun accès réseau]
 
 Démarche :
 1. Esquisser deux approches, comparer la complexité,
-en choisir une de façon motivée.
+   en choisir une de façon motivée.
 2. Écrire une implémentation de référence simple.
 3. Tests : cas limites + tests aléatoires qui
-comparent la version optimisée à la référence.
+   comparent la version optimisée à la référence.
 4. Optimiser, benchmark sur [taille des données].
 5. Documenter hypothèses et limites.
 ```
@@ -267,7 +267,7 @@ Combinaison Haiku pré-trie→Opus planifie→Sonnet travaille→Opus vérifie
 
 ### Faire construire sa propre IA – hors ligne, dans une VM
 
-Si les données ne doivent pas quitter l'environnement ou si une tâche très spécifique revient des millions de fois, vous pouvez faire développer par Claude votre propre modèle exécuté en local. Important : Claude lui-même ne tourne pas en local, il a besoin d'une connexion au cloud – vers Anthropic ou un fournisseur cloud comme AWS, Google Cloud ou Microsoft Azure. Claude construit la solution, le modèle local l'exploite sans aucune connexion vers l'extérieur.
+Si les données ne doivent pas quitter l'environnement ou si une tâche très spécifique revient des millions de fois, vous pouvez faire développer par Claude votre propre modèle exécuté en local. Important : Claude lui-même ne tourne pas en local, il a besoin d'une connexion au cloud – vers Anthropic ou un fournisseur cloud comme AWS, Google Cloud ou Microsoft Azure. Claude construit la solution, le modèle local l'exploite sans aucune connexion vers l'extérieur. Si les données ne doivent pas quitter l'environnement, cela vaut aussi pour le développement : Claude n'écrit alors que le code et travaille avec des exemples synthétiques ou autorisés ; l'entraînement et l'évaluation sur les données réelles se font en local, sans que Claude les lise.
 
 Fig. 8.2 · Pipeline du problème au modèle local intégré
 
@@ -319,7 +319,7 @@ Intégration : comme serveur MCP avec l'outil [nom(params)].
 <demarche>
 1. D'abord construire et mesurer une baseline sans LLM.
 2. Seulement si elle ne suffit pas : choisir le plus petit
-modèle ouvert, vérifier la licence, justifier.
+   modèle ouvert, vérifier la licence, justifier.
 3. Prompting avant fine-tuning.
 4. Empaqueter, démarrer sans réseau à l'exécution (p. ex. docker run --network none), tester.
 Demande avant de modifier les données d'entraînement.
@@ -364,7 +364,7 @@ API-02
 
 ### Compter les tokens d’abord
 
-POST /v1/messages/count_tokens accepte les mêmes entrées qu’un message (prompt système, outils, images, PDF) et renvoie une estimation des tokens d’entrée. Les outils serveur (sauf l’advisor tool), le connecteur MCP et les images ou documents par URL ou fichier y sont refusés.
+POST /v1/messages/count_tokens accepte les mêmes entrées qu’un message (prompt système, outils, images, PDF) et renvoie une estimation des tokens d’entrée. Les outils serveur (sauf l’advisor tool), le connecteur MCP et les images ou documents référencés par URL ou par fichier au lieu d’être intégrés directement y sont refusés.
 
 API-03
 

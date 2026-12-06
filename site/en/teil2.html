@@ -230,6 +230,7 @@ lead of an agent team] for [audience].
 &lt;/role&gt;
 
 &lt;mandate&gt;
+[Keep only ONE level, delete the others]
 Level 2 · Junior:  Follow exactly these steps: [...]
                    Report briefly after each step.
 Level 3 · Senior:  Goal and criteria below. Choose the path,
@@ -297,7 +298,7 @@ If unsure: ask one question, then wait.
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">Preferences / memory</p><p style="padding: 14px 18px">Who you are, how you want answers</p><p style="padding: 14px 18px">every session</p><p style="padding: 14px 18px">“Answer in English, technically, with code examples”</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Project</p><p style="padding: 14px 18px">Files + instructions on one topic</p><p style="padding: 14px 18px">in the project's chats</p><p style="padding: 14px 18px">Study materials, style guide</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">CLAUDE.md</p><p style="padding: 14px 18px">Commands, architecture, conventions of a repo</p><p style="padding: 14px 18px">on start in Claude Code</p><p style="padding: 14px 18px">“Tests with cargo test, no unwrap()”</p></div>
-<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ Chapter 06</span></p><p style="padding: 14px 18px">Reusable workflow</p><p style="padding: 14px 18px">only for a matching task</p><p style="padding: 14px 18px">Report template, analysis workflow</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ Chapter 06</span></p><p style="padding: 14px 18px">Reusable workflow</p><p style="padding: 14px 18px">name and description always, content only for a matching task</p><p style="padding: 14px 18px">Report template, analysis workflow</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">MCP / Connector <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ Chapter 07</span></p><p style="padding: 14px 18px">Access to external systems</p><p style="padding: 14px 18px">tool names at session start, schemas and results on call</p><p style="padding: 14px 18px">Notion, Drive, database, ticket system</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Prompt</p><p style="padding: 14px 18px">Everything one-off for the current task</p><p style="padding: 14px 18px">now</p><p style="padding: 14px 18px">Goal, data, format of this request</p></div>
 </div>
@@ -353,7 +354,8 @@ Non-goals: [what is explicitly out of scope]
 1. Don't build anything yet. Ask me questions
    (multiple choice is fine) until you could
    write a specification.
-   Write it to SPEC.md.
+   Write it to SPEC.md and stop; I start a fresh
+   session for the plan and the build.
 2. Then: a plan with steps, affected
    files and risks. Wait for approval.
 3. Small steps. After each step
@@ -460,7 +462,7 @@ PROGRESS.md up to date, open items listed.
 <div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #FBE9E0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">TEMPLATE · CLAUDE.md</span><span class="mono" style="font-size: 12px">Goal: under 200 lines</span></div>
 <pre style="padding: 22px"># Project overview
 Offline tool for analysing app databases.
-Details: @docs/architektur.md
+Details: docs/architektur.md (read only for architecture questions)
 
 # Commands
 - Install: uv sync
@@ -601,7 +603,7 @@ Input: msgstore.db → output: see assets/example.md</pre>
 <div style="flex: 1 1 300px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 18px; background: #FFFDF8">
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">① NAME</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Max. 64 characters: lowercase letters, digits, hyphens; no “claude”/“anthropic”. Must match the folder name.</p></div>
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">② DESCRIPTION = TRIGGER</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">The most important field. <b>What</b> the skill does <b>and when</b> it should apply – using the words users actually use. In the third person. Max. 1,024 characters per the standard; the claude.ai help article states 200 for uploaded skills. With at most 200 characters you are safe everywhere.</p></div>
-<div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">③ CHECKLIST</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Multi-step workflows as a tickable list – so that Claude does not skip any steps.</p></div>
+<div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">③ CHECKLIST</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Multi-step workflows as a tickable list – so that Claude skips steps less often; whatever is mandatory is secured by a script or hook.</p></div>
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">④ SCRIPTS</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Anything that must always run the same way belongs in code – not in prose.</p></div>
 <div><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">⑤ RULES WITH REASONS</p><p style="font-size: 14px; line-height: 1.5; margin-top: 4px">Give a short reason – then Claude applies the rule sensibly in edge cases too.</p></div>
 </div>

@@ -70,15 +70,15 @@ mcp = MCPServer("sqlite-tools")
 
 @mcp.tool()
 def list_tables(db_path: str) -> list[str]:
-"""Lists all tables of a SQLite file.
-Opens the file read-only."""
-con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-rows = con.execute(
-"SELECT name FROM sqlite_master WHERE type='table'")
-return [r[0] for r in rows]
+    """Lists all tables of a SQLite file.
+    Opens the file read-only."""
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    rows = con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'")
+    return [r[0] for r in rows]
 
 if __name__ == "__main__":
-mcp.run(transport="stdio")
+    mcp.run(transport="stdio")
 ```
 
 ```
@@ -93,7 +93,7 @@ TOOL-01
 
 ### Description = prompt
 
-Name, description (docstring) and the typed parameter schema are all Claude sees of the tool. Explain when, what for and within which limits – as for a new colleague.
+Name, description (docstring) and the typed parameter schema are all Claude sees of the tool. It should explain when, what for and within which limits to use the tool – as thoroughly as for a new team member.
 
 TOOL-02
 
@@ -169,7 +169,7 @@ Agent
 
 Plans, uses tools, checks itself – within clear limits.
 
-no → re-scope the task or do it manually · cross-question for every branch ↓
+no → re-scope the task or do it manually · cross-question for the branches that use a model ↓
 
 QUESTION 4
 
@@ -186,17 +186,17 @@ CLAUDE.md · working rule “code first”permanent
 ```
 ## Working with data
 - Process data with code (Python, DuckDB, jq),
-not by reading it into the context. Read only
-samples to understand the structure.
+  not by reading it into the context. Read only
+  samples to understand the structure.
 - Repeatable steps become scripts in
-scripts/ – with tests and short docs.
+  scripts/ – with tests and short docs.
 - An LLM call only for steps that need
-language understanding. Then: fixed
-JSON schema, smallest suitable model.
+  language understanding. Then: fixed
+  JSON schema, smallest suitable model.
 - An agent/subagent only if the steps
-can't be fixed in advance. Briefly justify it.
+  can't be fixed in advance. Briefly justify it.
 - Numbers, periods, sums: always calculate,
-never estimate.
+  never estimate.
 ```
 
 PROMPT · Have an algorithm developedwith safeguards
@@ -207,14 +207,14 @@ Develop an algorithm for [problem].
 Input: [format, size, edge cases]
 Output: [format, guarantees]
 Requirements: [runtime e.g. O(n log n),
-memory, deterministic, no network access]
+  memory, deterministic, no network access]
 
 Approach:
 1. Sketch two approaches, compare complexity,
-choose one with reasons.
+   choose one with reasons.
 2. Write a simple reference implementation.
 3. Tests: edge cases + randomised tests that
-check the optimised version against the reference.
+   check the optimised version against the reference.
 4. Optimise, benchmark on [data size].
 5. Document assumptions and limits.
 ```
@@ -267,7 +267,7 @@ Combination Haiku pre-sorts→Opus plans→Sonnet works→Opus reviews
 
 ### Building your own AI model – offline, in a VM
 
-If data must not leave the environment or a very specific task occurs millions of times, have Claude develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS, Google Cloud or Microsoft Azure. Claude builds the solution, the local model runs it without any outside connection.
+If data must not leave the environment or a very specific task occurs millions of times, Claude can develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS, Google Cloud or Microsoft Azure. Claude builds the solution, the local model runs it without any outside connection. If the data must not leave the environment, this also applies to development: Claude then only writes the code and works with synthetic or released examples; training and evaluation on the real data run locally, without Claude reading them.
 
 Fig. 8.2 · Pipeline from problem to integrated local model
 
@@ -319,7 +319,7 @@ Integration: as an MCP server with tool [name(params)].
 <approach>
 1. First build and measure a baseline without an LLM.
 2. Only if it isn't enough: choose the smallest open
-model, check the licence, justify the choice.
+   model, check the licence, justify the choice.
 3. Prompting before fine-tuning.
 4. Package, run without network at runtime (e.g. docker run --network none), test.
 Ask before you change training data.
@@ -364,7 +364,7 @@ API-02
 
 ### Count tokens first
 
-POST /v1/messages/count_tokens takes the same inputs as a message (system prompt, tools, images, PDFs) and returns an estimate of the input tokens. Server tools (except the advisor tool), the MCP connector and images or documents with a URL or file source are rejected there.
+POST /v1/messages/count_tokens takes the same inputs as a message (system prompt, tools, images, PDFs) and returns an estimate of the input tokens. Server tools (except the advisor tool), the MCP connector and images or documents referenced by a URL or file source instead of being embedded directly are rejected there.
 
 API-03
 

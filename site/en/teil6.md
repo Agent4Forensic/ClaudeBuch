@@ -4,7 +4,7 @@ PART 6
 
 # Cutting Edge
 
-The current state of the art, the most-used skills in detail, your own skill builder – and the primary sources for further reading.
+The current state of the art, the most-used skills in detail, this handbook's Skill Builder – and the primary sources for further reading.
 
 [16 Cutting Edge](https://claudebuch.pages.dev/en/teil6#s16)[17 Skills dissected](https://claudebuch.pages.dev/en/teil6#s17)[18 Skill Builder](https://claudebuch.pages.dev/en/teil6#s18)[19 Sources](https://claudebuch.pages.dev/en/teil6#s19)
 
@@ -100,7 +100,7 @@ Radar 5 · Autonomy with a sandbox
 
 Claude Code includes a built-in Bash sandbox with file and network isolation at operating-system level: Seatbelt on macOS, bubblewrap (+ socat) on Linux and WSL2. Command: /sandbox.
 
-- By default, writes only in the working directory, a per-user temp directory and explicitly added directories; new domains only after approval.
+- By default, writes only in the working directory, a dedicated temp directory and explicitly added directories; new domains only after approval.
 
 - According to Anthropic, around 84% fewer permission prompts in internal use.
 
@@ -241,7 +241,7 @@ Projects
 
 An ongoing conversation on claude.ai/code or in the desktop app. Claude starts a thread per task, which runs in the cloud or, if you wish, on your machine via Remote Control. Public beta (Pro, Max, Ultra, Team, Enterprise).
 
-Rule of thumb: according to the docs, start teams with 3–5 teammates, ideally first for research and review rather than parallel implementation. Every parallel session consumes its own tokens.
+According to the docs: start teams with 3–5 teammates, ideally first for research and review rather than parallel implementation. Every parallel session consumes its own tokens.
 
 Sources: [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Agent view](https://code.claude.com/docs/en/agent-view) · [Agent teams](https://code.claude.com/docs/en/agent-teams) · [Projects](https://code.claude.com/docs/en/claude-projects)
 
@@ -287,7 +287,7 @@ Radar 12 · Claude API & Platform: what has changed for your own pipelines
 
 FALLBACK ON REFUSAL
 
-If a model stops with stop_reason: "refusal" (categories include cyber, bio), a fallback model answers. Server-side (beta): fallbacks="default" or a list of up to three models, header server-side-fallback-2026-07-01. Client-side via SDK middleware. Not in the Batch API, no server-side fallback for Haiku 5.5.
+If a model stops with stop_reason: "refusal" (categories include cyber, bio), a configured fallback model can answer. Server-side (beta): fallbacks="default" or a list of up to three models, header server-side-fallback-2026-07-01. Client-side via SDK middleware. Not in the Batch API, no server-side fallback for Haiku 5.5.
 
 COMPACTION ON DEMAND
 
@@ -387,9 +387,9 @@ Hardik Pandya
 
 Removes typical AI filler phrases from texts
 
-No. 1 in the documentation category (claudemarketplaces.com, Nov. 2026)
+about 21,800 (skills.sh, 6 Dec. 2026)
 
-Notable: in Skillselion's ranking of 6 Dec. 2026, the ten most-installed skills came from just three publishers – HeyGen (4), Matt Pocock (4) and Vercel Labs (2). Trust in the publisher drives installs. Popularity is still no substitute for review: read the SKILL.md and scripts before installing.
+Notable: in Skillselion's ranking of 6 Dec. 2026, the ten most-installed skills came from just three publishers – HeyGen (4), Matt Pocock (4) and Vercel Labs (2). A possible explanation (the handbook's assessment): well-known publishers and collection repositories. stop-slop is not among the most-installed skills; it is included for its technique. Popularity is still no substitute for review: read the SKILL.md and scripts before installing.
 
 ### Dissected: which technique is behind it?
 
@@ -431,7 +431,7 @@ Names the clichés that give away generated interfaces and calls for deliberate,
 
 - Self-critique before and after building.
 
-Adopt: Write down which default solution you do not want – this steers more effectively than a list of requirements.
+Adopt: Write down which default solution you do not want – in the handbook's assessment this complements the positive instruction effectively but does not replace it.
 
 ### vercel-react-best-practices
 
@@ -529,8 +529,8 @@ TEMPLATE · Blueprint for your own skillsall eight patterns
 ---
 name: [activity-in-two-words]
 description: [What the skill does, one sentence]. Use when
-[real user phrases, file types, situations]. Not for
-[boundary].
+  [real user phrases, file types, situations]. Not for
+  [boundary].
 ---
 
 # [Name]
@@ -612,7 +612,7 @@ ZIP with the folder claudbuch-skill-builder/ as the top level – the way claude
 
 ### Install
 
-According to Anthropic, your own skills do not sync between claude.ai and the API. Claude Code (from v2.1.273, signed in with the same Claude account) does, however, automatically download the skills enabled in claude.ai to ~/.claude/skills/synced/ – only in this direction, not with API key sign-in or cloud providers such as Amazon Bedrock. So install the skill where you use it.
+According to Anthropic, your own skills do not sync between claude.ai and the API. Claude Code (from v2.1.273, signed in with the same Claude account) does, however, automatically download the skills enabled in claude.ai to ~/.claude/skills/synced/ – only in this direction, not with API key sign-in or cloud providers such as Amazon Bedrock. Where this synchronisation does not apply – for example on the API – install the skill where you use it.
 
 A · claude.ai / desktop appUpload ZIP
 
@@ -677,18 +677,18 @@ STARTER SENTENCES · in four languages
 
 ```
 DE     Ich will einen Skill bauen, der meine SQLite-Auswertungen
-aus App-Extraktionen immer im gleichen Berichtsformat
-dokumentiert. Vorlage und Beispielbericht hängen an.
+       aus App-Extraktionen immer im gleichen Berichtsformat
+       dokumentiert. Vorlage und Beispielbericht hängen an.
 
 DE-CH  Ich möchte einen Skill erstellen, der unsere Pendenzenliste
-jeden Montag zusammenfasst. Bitte in Schweizer Hochdeutsch,
-also mit ss statt scharfem s.
+       jeden Montag zusammenfasst. Bitte in Schweizer Hochdeutsch,
+       also mit ss statt scharfem s.
 
 EN     Help me build a skill for our code review checklist.
-Here is the checklist and two reviews I liked.
+       Here is the checklist and two reviews I liked.
 
 FR     Aide-moi à créer un skill qui rédige nos rapports
-d'intervention selon notre modèle (ci-joint).
+       d'intervention selon notre modèle (ci-joint).
 
 Claude Code, directly:   /claudbuch-skill-builder
 ```
@@ -724,7 +724,7 @@ claudbuch-skill-builder/
 │   ├── validate_skill.py    ← checks frontmatter & rules
 │   └── package_skill.py     ← builds the upload ZIP
 └── evals/
-└── evals.json           ← its own trigger tests
+    └── evals.json           ← its own trigger tests
 ```
 
 Recommendation: Test the generated skill in a fresh session that doesn't know the interview (tip 08 from Chapter 06), and version it like code.
@@ -755,7 +755,7 @@ claudbuch-work-guide/
 │   ├── orchestration-quality.md ← chapters 09, 10, 15
 │   └── security.md              ← chapter 12
 └── evals/
-└── evals.json               ← trigger and test tasks
+    └── evals.json               ← trigger and test tasks
 ```
 
 19 — Sources & further reading
