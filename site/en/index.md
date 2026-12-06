@@ -1,10 +1,10 @@
 <!-- Quelle: https://claudebuch.pages.dev/en/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-# Master Claude. A blueprint for real work.
+# Working with Claude – from your first prompt to a team of agents.
 
-Six parts, eighteen chapters: how Claude thinks, how you communicate precisely, how you write skills that trigger reliably, and how you distribute tasks across multiple agents – with principles, diagrams and copy-ready templates.
+A handbook in six parts and eighteen chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates and primary sources.
 
-[Get started](https://claudebuch.pages.dev/en/#s1)
+[Get started](https://claudebuch.pages.dev/en/#grundgesetz)
 
 GROUND RULE
 

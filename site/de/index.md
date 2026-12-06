@@ -1,10 +1,10 @@
 <!-- Quelle: https://claudebuch.pages.dev/de/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-# Claude meistern. Bauplan für echte Arbeit.
+# Mit Claude arbeiten – vom ersten Prompt bis zum Agenten-Team.
 
-Sechs Teile, achtzehn Kapitel: wie Claude denkt, wie du präzise kommunizierst, wie du Skills schreibst, die zuverlässig greifen, und wie du Aufgaben auf mehrere Agenten verteilst – mit Prinzipien, Diagrammen und Vorlagen zum Kopieren.
+Ein Lernhandbuch in sechs Teilen und achtzehn Kapiteln: wie Claude mit Kontext umgeht, wie du klar formulierst, Skills baust und Aufgaben auf mehrere Agenten verteilst. Mit Diagrammen, Kopiervorlagen und Primärquellen.
 
-[Jetzt starten](https://claudebuch.pages.dev/de/#s1)
+[Jetzt starten](https://claudebuch.pages.dev/de/#grundgesetz)
 
 GRUNDGESETZ
 

@@ -18,6 +18,11 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Startseite: interaktiver Turm in der Titelgrafik (nur CSS, ohne Skript). Beim Überfahren fächern sich die sechs Platten auf. Die Platte unter der Maus bleibt stehen, die übrigen weichen aus (Lücke per `:has()`). Platte, Führungslinie und Beschriftung werden hervorgehoben, die anderen Beschriftungen treten zurück. Jede Platte verlinkt auf ihren Teil und ist per Tastatur erreichbar; `prefers-reduced-motion` schaltet die Bewegung ab.
 - Schaltflächen (`.tab`) mit kurzem Druck-Effekt beim Klicken.
 
+### Geändert (Startseite)
+- Titelbereich neu aufgeteilt: zwei gleich breite Spalten (Text | Turm), auf schmalen Bildschirmen untereinander.
+- Überschrift ruhiger und kleiner, neu formuliert („Mit Claude arbeiten – vom ersten Prompt bis zum Agenten-Team.“), Einleitung gestrafft; Grundgesetz-Zitat etwas kleiner. In allen Sprachen.
+- „Jetzt starten“ springt direkt zum folgenden Abschnitt „Grundgesetz“ (Anker `#grundgesetz`).
+
 ## [1.1.0] – 2026-12-06
 
 ### Hinzugefügt

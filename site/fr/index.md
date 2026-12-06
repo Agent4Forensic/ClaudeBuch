@@ -1,10 +1,10 @@
 <!-- Quelle: https://claudebuch.pages.dev/fr/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-# Maîtriser Claude. Un plan de construction pour le vrai travail.
+# Travailler avec Claude – du premier prompt à l’équipe d’agents.
 
-Six parties, dix-huit chapitres : comment Claude pense, comment communiquer avec précision, comment écrire des skills qui se déclenchent de façon fiable et comment répartir des tâches entre plusieurs agents – avec des principes, des diagrammes et des modèles à copier.
+Un manuel en six parties et dix-huit chapitres : comment Claude traite le contexte, comment formuler clairement, créer des skills et répartir des tâches entre plusieurs agents. Avec des diagrammes, des modèles à copier et des sources primaires.
 
-[Commencer](https://claudebuch.pages.dev/fr/#s1)
+[Commencer](https://claudebuch.pages.dev/fr/#grundgesetz)
 
 RÈGLE DE BASE
 
