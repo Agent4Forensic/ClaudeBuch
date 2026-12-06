@@ -5,6 +5,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 ## [1.1.1] – 2026-12-06
 
 ### Behoben
+- Links zwischen den Seiten schlugen lokal (`scripts/start.sh`, http://127.0.0.1:8080) fehl, vor allem in Safari: Der Meta-CSP der Inhaltsseiten enthielt `upgrade-insecure-requests` und schrieb jeden Seitenwechsel auf `https://` um, das der lokale Server nicht kann. Die Anweisung steht jetzt nur noch im HTTP-Header (`_headers`, Cloudflare). Neue Prüfung (k) in `scripts/check_site.py`. Alle 436 internen Verweise der 28 Seiten über http im Browser geprüft.
 - Sprachwahl auf der Startseite: Es werden alle bevorzugten Browsersprachen der Reihe nach geprüft (bisher nur die erste; z. B. „it, fr“ landete auf Englisch, „gsw“ bzw. „rm, de-CH“ nicht auf DE-CH).
 - Startseite leitet nicht mehr weiter, wenn sie von einer Seite des ClaudeBuchs aus oder mit `?wahl` bzw. `#wahl` aufgerufen wird; die Sprache lässt sich dort dann von Hand wählen.
 - Sprachumschalter zusätzlich im Footer jeder Seite (alle vier Sprachen), damit der Wechsel auch am Ende langer Seiten möglich ist; erzeugt von `scripts/site_meta.py` aus dem Umschalter im Kopf.

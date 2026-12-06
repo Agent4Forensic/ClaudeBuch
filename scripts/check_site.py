@@ -12,6 +12,7 @@ Prüft:
   (g) SOURCES.md enthält jeden externen https-Link aus site/de
   (j) Markenname: kein „ClaudBuch“ außerhalb von URL-Pfaden (Repository, /ClaudBuch/)
   (i) Metadaten, Markdown-Fassungen, llms.txt, Sitemap aktuell (scripts/site_meta.py --check)
+  (k) kein upgrade-insecure-requests im Meta-CSP der Seiten (bricht lokale Seitenwechsel über http)
   (h) keine extern geladenen Ressourcen (src=, url(), @import, <link rel=stylesheet|icon|…> mit http/https) –
       Datenschutz: z. B. keine Google Fonts; nur <a>-Links dürfen nach außen zeigen
 
@@ -395,6 +396,18 @@ def main() -> int:
                 for m in old_brand.finditer(read(path)):
                     errs.append(f"{rel(path)}: alter Markenname bei Zeichen {m.start()}")
     check("j: Markenname ClaudeBuch", errs)
+
+    # (k) Seitenwechsel lokal über http: kein upgrade-insecure-requests im Meta-CSP
+    errs = []
+    for dirpath, _, files in os.walk(SITE):
+        for f in files:
+            if f.endswith(".html"):
+                path = os.path.join(dirpath, f)
+                for m in re.finditer(r'<meta http-equiv="Content-Security-Policy" content="([^"]*)"', read(path)):
+                    if "upgrade-insecure-requests" in m.group(1):
+                        errs.append(f"{rel(path)}: Meta-CSP enthält upgrade-insecure-requests "
+                                    "(lokal über http schlagen Links fehl; nur in _headers verwenden)")
+    check("k: lokale Seitenwechsel über http", errs)
 
     # Bericht
     print("ClaudeBuch – Seitenprüfung")
