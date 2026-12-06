@@ -29,6 +29,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 ## [1.2.0] – 2026-12-06
 
 ### Hinzugefügt
+- Logo und Schriftzug „ClaudeBuch“ oben links verlinken auf jeder Seite zur Startseite der jeweiligen Sprache (Teil 1), mit Hover- und Fokus-Hervorhebung.
 - `SECURITY.md` (Deutsch/Englisch): Meldeweg für Schwachstellen, Geltungsbereich, umgesetzte Schutzmaßnahmen, empfohlene GitHub-Einstellungen.
 - README in allen Sprachen: `README.md` (Deutsch), `README.de-CH.md` (erzeugt mit `--sync-de-ch`, geprüft in Prüfung f), `README.en.md`, `README.fr.md`, mit Sprachumschalter.
 - `.github/dependabot.yml`: monatliche Aktualisierung der GitHub Actions.
