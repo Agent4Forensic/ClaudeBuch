@@ -23,7 +23,7 @@
 
 ## À propos
 
-Le ClaudeBuch comprend six parties et 18 chapitres, chacun en allemand, allemand (Suisse), anglais et français. Chaque chapitre associe explications, diagrammes et modèles à copier.
+Le ClaudeBuch comprend six parties et 19 chapitres, chacun en allemand, allemand (Suisse), anglais et français. Chaque chapitre associe explications, diagrammes et modèles à copier.
 
 ### Contenu
 
@@ -33,8 +33,8 @@ Le ClaudeBuch comprend six parties et 18 chapitres, chacun en allemand, allemand
 | 2 · Planifier & savoir | 04 Objectifs & démarches (y c. modèles de rôles et de conduite) · 05 Contexte & mémoire (y c. démarrage de projet) · 06 Skills |
 | 3 · Outils & code | 07 Intégration : MCP & logiciels · 08 Code, agent ou modèle propre |
 | 4 · Automatiser & qualité | 09 Orchestration & workflows · 10 Qualité : unslop, revue, auto-amélioration |
-| 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide en étapes simples |
-| 6 · Cutting edge | 15 Cutting edge · 16 Les skills les plus utilisés, disséqués · 17 Le Skill Builder du ClaudeBuch · 18 Sources & lectures complémentaires |
+| 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide en étapes simples · 15 Projet logiciel avec Claude Code : du dépôt à la release |
+| 6 · Cutting edge | 16 Cutting edge · 17 Les skills les plus utilisés, disséqués · 18 Le Skill Builder du ClaudeBuch · 19 Sources & lectures complémentaires |
 
 ### Exigences de qualité
 
@@ -88,7 +88,7 @@ Le dossier [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) 
 
 Le skill contient deux scripts Python d’aide (validateur, empaqueteur) sous forme de code source lisible, sans fichiers binaires. Lis-les avant de les exécuter ; chaque release contient en plus une somme de contrôle SHA-256 du ZIP.
 
-Détails et sources : [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) et chapitre 17. Pour commencer : « Aide-moi à créer un skill ».
+Détails et sources : [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) et chapitre 18. Pour commencer : « Aide-moi à créer un skill ».
 
 ## Maintenance
 

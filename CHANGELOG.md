@@ -2,6 +2,18 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.3.0] – 2026-12-06
+
+### Hinzugefügt
+- Neues Kapitel 15 „Softwareprojekt mit Claude Code: vom Repo bis zum Release“ in Teil 5, alle vier Sprachen: Feature-Zyklus (Abb. 15.1), Einstieg in bestehende Codebasen, testgetriebenes Arbeiten, Fehlersuche, Umbau und Migration (`claude -p`-Schleife), Stop-Hook und Formatter, Review (`/code-review`, Code Review), Worktrees, Commits und Pull Requests, GitHub Actions, Läufe ohne Aufsicht (fünf Fragen, `/loop`, `/schedule`), Entscheidungen festhalten (ADR, Empfehlung), Aufräumen von Worktrees und Branches, Release-Checkliste.
+
+### Geändert
+- Kapitel 15–18 heißen jetzt 16–19 (Anker `#s16`–`#s19` in Teil 6, Abbildungsnummern, Verweise in Teil 4 und 5, READMEs, Skill-Builder-Referenzen). Startseite: neunzehn Kapitel.
+- Skill-Builder 1.0.2: Kapitelverweise angepasst, ZIP neu erstellt.
+
+### Geprüft
+- Neue Quellen abgerufen am 2026-12-06: code.claude.com/docs (best-practices, common-workflows, large-codebases, worktrees, hooks-guide, code-review-local, code-review, github-actions, headless, goal), claude.com/blog/ai-code-migration, git-scm.com (git-worktree, git-branch, git-fetch).
+
 ## [1.2.2] – 2026-12-06
 
 ### Behoben

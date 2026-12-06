@@ -112,7 +112,7 @@ LEVIER 03
 
 ### Les hooks comme garde-fous
 
-Formateur après chaque modification, blocage des commandes dangereuses – de façon déterministe plutôt que par prompt (types de hooks : chapitre 15).
+Formateur après chaque modification, blocage des commandes dangereuses – de façon déterministe plutôt que par prompt (types de hooks : chapitre 16).
 
 LEVIER 04
 

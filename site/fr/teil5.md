@@ -4,9 +4,9 @@ PARTIE 5
 
 # Exploitation & pratique
 
-Économe et sûr au quotidien – plus un aide-mémoire et un guide simple pas à pas à emporter.
+Économe et sûr au quotidien – plus un aide-mémoire et un guide simple pas à pas à emporter – et un projet logiciel avec Claude Code, du dépôt à la release.
 
-[11 Efficacité](https://claudebuch.pages.dev/fr/teil5#s11)[12 Sécurité](https://claudebuch.pages.dev/fr/teil5#s12)[13 Aide-mémoire](https://claudebuch.pages.dev/fr/teil5#s13)[14 Guide](https://claudebuch.pages.dev/fr/teil5#s14)
+[11 Efficacité](https://claudebuch.pages.dev/fr/teil5#s11)[12 Sécurité](https://claudebuch.pages.dev/fr/teil5#s12)[13 Aide-mémoire](https://claudebuch.pages.dev/fr/teil5#s13)[14 Guide](https://claudebuch.pages.dev/fr/teil5#s14)[15 Projet logiciel](https://claudebuch.pages.dev/fr/teil5#s15)
 
 11 — Efficacité & tokens
 
@@ -847,7 +847,339 @@ workflow, skill, modèle local) et pourquoi,
 Ne commence que lorsque je suis d'accord.
 ```
 
-Le même principe existe sous forme de skill prêt à l'emploi : grill-me (chapitre 16).
+Le même principe existe sous forme de skill prêt à l'emploi : grill-me (chapitre 17).
+
+15 — Projet logiciel avec Claude Code
+
+## Du dépôt à la release : développer un logiciel avec Claude Code
+
+Le chapitre 05 pose les fondations : SPEC.md, CLAUDE.md, permissions et une vérification exécutable. Ce chapitre couvre le reste d’un projet – entrer dans une base de code, construire par tranches, tester, relire, travailler en parallèle, pull requests, CI, exécutions sans surveillance et nettoyage. Les briques viennent de la documentation de Claude Code ; quand le manuel ajoute ses propres recommandations, il l’indique.
+
+Fig. 15.1 · Le cycle de fonctionnalité – une tranche par passage (recommandation)
+
+01 · CHOISIR UNE TRANCHE
+
+Une fonctionnalité de SPEC.md ou PROGRESS.md, assez petite pour une session.
+
+02 · PLAN
+
+Mode plan : fichiers concernés, risques, ordre. Lire, corriger, valider.
+
+03 · TEST D’ABORD
+
+Un test qui montre le comportement voulu ou le bug et qui échoue encore.
+
+04 · IMPLÉMENTER
+
+Jusqu’à ce que la vérification passe. Commande et sortie comme preuve.
+
+05 · REVUE
+
+Un sous-agent neuf compare le diff à SPEC.md, sans questions de style.
+
+06 · COMMIT
+
+Commit, mettre à jour PROGRESS.md, /clear, tranche suivante.
+
+↺ 05 trouve des lacunes → retour à 03 06 → pull request quand la fonctionnalité est complète
+
+Cycle comme synthèse des sources (représentation propre). Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+
+Prise en main
+
+### Entrer dans une base de code existante
+
+- Commencer large, puis préciser : vue d’ensemble, patterns d’architecture, modèles de données, puis faire suivre des flux précis du front-end à la base de données.
+
+- Demander les conventions et un glossaire des termes du projet (conseils de la documentation).
+
+- Déléguer l’exploration : un sous-agent lit dans son propre contexte ; seul le résultat revient.
+
+- Grands dépôts : un CLAUDE.md par répertoire (les sous-dossiers se chargent à la demande), règles deny Read pour le code généré et tiers, lancer Claude dans le sous-dossier si le travail y reste.
+
+- Plugin d’intelligence de code pour ton langage : définitions et appelants via le serveur de langage au lieu de parcourir les fichiers.
+
+PROMPTS · Prise en main
+
+```
+Donne-moi une vue d’ensemble de cette base de code.
+Quels patterns d’architecture sont utilisés ici ?
+Quels sont les modèles de données centraux ?
+Suis le login du front-end jusqu’à la base de données.
+Analyse avec un sous-agent comment notre système
+d’authentification renouvelle les jetons.
+```
+
+Tests
+
+### Piloté par les tests : le test fait office de recette
+
+- Sans vérification, c’est toi la suite de tests : selon la documentation, Claude s’arrête quand le travail a l’air fini. Avec quelque chose qui répond réussi ou échoué, il boucle tout seul.
+
+- Correction de bug selon l’exemple de la doc : d’abord un test qui échoue et reproduit le bug, puis la correction.
+
+- Patterns existants : Claude reprend le style, le framework et les assertions des tests existants. Dis précisément quel comportement vérifier et demande les cas limites oubliés : erreurs, valeurs limites, entrées inattendues.
+
+- Ne pas affaiblir les tests (recommandation) : si un test semble faux, Claude doit le signaler au lieu de le modifier. Protège les fichiers de test par un hook si besoin.
+
+PROMPT · Corriger un bug, piloté par les tests
+
+```
+Des utilisateurs signalent que le login échoue après expiration
+de la session. Regarde le rafraîchissement du jeton dans src/auth/.
+1. Écris un test qui reproduit le bug
+et montre qu’il échoue.
+2. Corrige le bug jusqu’à ce que le test passe.
+3. Lance toute la suite de tests.
+Montre la commande et la sortie. Ne modifie pas
+les tests existants sans me demander.
+```
+
+Bugs
+
+### Trouver et corriger des bugs
+
+- Rendre reproductible : donner la commande qui déclenche l’erreur et la stack trace, citer les étapes, dire si l’erreur est systématique ou intermittente (doc).
+
+- D’abord des pistes, puis la correction : faire proposer plusieurs solutions, en choisir une, puis l’appliquer.
+
+- Tests verts, appli toujours fausse : /verify fait construire et lancer l’appli par Claude, qui regarde le résultat.
+
+- Bloqué : après deux corrections infructueuses, recommencer avec un meilleur prompt (chapitre 13, erreur 2).
+
+Refactorisation
+
+### Refactoriser et migrer par petites étapes
+
+- Ordre selon la doc : faire repérer le code hérité (p. ex. API obsolètes), obtenir une proposition, refactoriser à comportement égal, lancer les tests.
+
+- Petites étapes testables ; exiger explicitement la rétrocompatibilité si nécessaire.
+
+- Beaucoup de fichiers similaires : claude -p dans une boucle avec --allowedTools, --permission-mode dontAsk et --max-turns. Selon la doc, tester d’abord sur trois fichiers, améliorer le prompt, puis traiter le reste.
+
+- --bare ignore hooks, skills, serveurs MCP et CLAUDE.md et n’utilise pas la connexion claude.ai, mais p. ex. ANTHROPIC_API_KEY.
+
+- À l’échelle du dépôt avec contre-vérification : workflows dynamiques (chapitre 16). Pour porter une base de code entière, la doc renvoie à un article du blog d’Anthropic.
+
+BASH · Migration fichier par fichier (exemple de la doc)
+
+```
+for file in $(cat files.txt); do
+claude --bare -p "Migrate $file to the new logger API and commit. Reply OK or FAIL." \
+    --allowedTools "Read,Edit,Bash(git add *),Bash(git commit *)" \
+    --permission-mode dontAsk \
+    --max-turns 20
+done
+```
+
+Garde-fous
+
+### Imposer la vérification : hook Stop et formateur
+
+- Hook Stop : s’exécute quand Claude veut terminer son tour. Le code de sortie 2 renvoie Claude au travail ; la sortie sur stderr donne la raison. Après huit blocages consécutifs sans appel d’outil, Claude Code termine quand même le tour (réglable via CLAUDE_CODE_STOP_HOOK_BLOCK_CAP).
+
+- PostToolUse avec le matcher Edit|Write : formate chaque fichier modifié, p. ex. avec Prettier (nécessite jq).
+
+- Fichiers protégés comme .env, les lockfiles ou .git/ : un script PreToolUse qui bloque Edit et Write avec le code de sortie 2.
+
+- Plus strict qu’un prompt : /goal fixe une condition qu’un modèle séparé vérifie après chaque tour – selon la doc, surtout utile pour les longues exécutions en arrière-plan.
+
+.claude/settings.json · Hooks
+
+```
+{
+"hooks": {
+"Stop": [
+{ "hooks": [
+{ "type": "command",
+"command": "pnpm tsc --noEmit 1>&2 || exit 2" }
+] }
+],
+"PostToolUse": [
+{ "matcher": "Edit|Write",
+"hooks": [
+{ "type": "command",
+"command": "f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\"" }
+] }
+]
+}
+}
+```
+
+Revue
+
+### Revue avant le merge
+
+- /code-review (alias /review) vérifie les modifications de ta branche à la recherche de bugs de correction, avec tous les forfaits. --fix applique les résultats, --comment les publie dans la pull request.
+
+- Comparer à la spécification : écrire son propre prompt de revue avec « skip style ». Selon la doc, un relecteur trouve sinon toujours quelque chose, et appliquer chaque remarque mène à des abstractions inutiles.
+
+- Code Review comme service (Team et Enterprise, GitHub) : plusieurs agents relisent chaque pull request, une étape de vérification écarte les faux positifs, les résultats arrivent en commentaires en ligne. Une revue n’approuve ni ne bloque d’elle-même, et aucun résultat ne signifie pas sans bug.
+
+PROMPT · Revue par rapport à la spec
+
+```
+Fais relire par un sous-agent le diff du rate limiter
+par rapport à SPEC.md : chaque exigence est-elle
+implémentée, les cas limites cités ont-ils des tests ?
+Signale les lacunes de correction et ignore le style.
+```
+
+Parallèle
+
+### Travailler en parallèle avec des worktrees
+
+- Checkout séparé : chaque worktree est un checkout distinct sur sa propre branche ; les modifications ne se heurtent pas. Prérequis : au moins un commit.
+
+- Démarrage : claude --worktree nom ou claude -w nom ; dans un second terminal avec un autre nom.
+
+- Checkout neuf : les fichiers ignorés comme .env manquent et les dépendances ne sont pas installées. Liste les petits fichiers dans .worktreeinclude (même syntaxe que .gitignore) ; la commande d’installation va dans CLAUDE.md.
+
+- Beaucoup de sessions en vue : agent view et agent teams (chapitre 16).
+
+BASH · deux tâches en parallèle
+
+```
+# terminal 1
+claude --worktree feature-auth
+# terminal 2
+claude --worktree bugfix-123
+
+# .worktreeinclude à la racine du dépôt
+.env
+.env.local
+```
+
+Git
+
+### Commits et pull requests
+
+- Pull request : « create a pr » suffit. Étape par étape : faire résumer les modifications, créer la PR, affiner la description.
+
+- La lire avant de l’envoyer et demander à Claude de mettre en avant les risques (conseil de la doc).
+
+- claude --from-pr 1234 retrouve la session d’une PR. Claude Code la relie quand Claude crée la PR avec gh pr create.
+
+- Recommandation : une branche par fonctionnalité, un commit après chaque étape verte, git push en règle ask (chapitre 05), protéger main par une règle de branche.
+
+CI
+
+### Claude dans GitHub Actions
+
+- Mise en place : dans Claude Code, /install-github-app (github.com uniquement, GitHub CLI connecté). Installe l’app Claude GitHub, ajoute les workflows via une pull request et stocke l’identifiant comme secret (ANTHROPIC_API_KEY ou CLAUDE_CODE_OAUTH_TOKEN).
+
+- Deux modes : sans entrée prompt, Claude réagit à @claude dans les issues et pull requests. Avec un prompt, il s’exécute sans mention, et le résultat va par défaut dans le journal du workflow.
+
+- Coûts : minutes GitHub Actions plus tokens. Les limiter avec --max-turns dans claude_args, des timeouts et des règles de concurrence.
+
+- Sécurité : ne jamais committer de clés, uniquement des GitHub Secrets. Donner au workflow les seules permissions nécessaires et relire les modifications de Claude avant le merge.
+
+.github/workflows/claude.yml · @claude (exemple de la doc)
+
+```
+name: Claude Code
+on:
+issue_comment:
+types: [created]
+pull_request_review_comment:
+types: [created]
+jobs:
+claude:
+if: contains(github.event.comment.body, '@claude')
+runs-on: ubuntu-latest
+permissions:
+contents: write
+pull-requests: write
+issues: write
+id-token: write
+actions: read
+steps:
+      - uses: actions/checkout@v6
+with:
+fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+with:
+anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+```
+
+Sans surveillance
+
+### Exécutions sans surveillance : cinq questions avant
+
+- 1 · Fini ? L’exécution sait-elle à quoi ressemble « fini » : condition d’objectif, spec ou test qui échoue ?
+
+- 2 · Vérifiable ? Peut-elle vérifier son travail : tests, hook Stop, revue ?
+
+- 3 · Limites ? Que peut-elle toucher : permissions, dontAsk, sandbox, worktree, une seule branche ?
+
+- 4 · Arrêt ? Qu’est-ce qui l’arrête : --max-turns, --max-budget-usd, une limite de dépenses ?
+
+- 5 · Validation ? Où va le résultat (PR, commentaire), et quelle personne approuve le merge ou le déploiement ?
+
+- Lancer : /loop répète un prompt dans la session, /schedule crée une tâche planifiée dans le cloud (connexion claude.ai requise). Selon la doc, protéger d’abord main par une règle de branche que la tâche ne peut pas contourner, et observer les premières exécutions.
+
+PROMPT · Garder la CI au vert
+
+```
+/loop 15m vérifie la CI de cette branche ; si elle est rouge :
+récupère le journal du job en échec, corrige, pousse
+```
+
+Mémoire
+
+### Consigner les décisions
+
+- Recommandation, pas une fonction de Claude Code : consigner les décisions d’architecture dans de courts fichiers sous docs/adr/ : contexte, décision, conséquences.
+
+- Dans CLAUDE.md seulement le renvoi, chemin entre backticks : il n’est pas importé automatiquement, Claude le lit au besoin (chapitre 05).
+
+- Selon la doc, CLAUDE.md contient les décisions qui ne figurent pas dans le dépôt. Une fois dans le dépôt sous forme d’ADR, le renvoi suffit.
+
+- À la fin : archiver PROGRESS.md ; ce qui reste valable passe dans un ADR ou dans CLAUDE.md.
+
+Nettoyage
+
+### Nettoyer à la fin : worktrees et branches
+
+- Worktrees de Claude Code : en quittant une session interactive, Claude vérifie les modifications et les nouveaux commits. Si tout est propre, il supprime automatiquement worktree et branche pour les sessions sans nom ; sinon il demande.
+
+- Attention : les fichiers ignorés comme .env ne comptent pas comme travail et peuvent être perdus – copie-les avant.
+
+- Les exécutions avec -p ne nettoient pas : git worktree remove, et d’abord git worktree unlock s’il est verrouillé. Claude Code supprime les worktrees orphelins de sous-agents et de sessions en arrière-plan après cleanupPeriodDays s’ils ne contiennent pas de travail.
+
+- Branches (recommandation) : les supprimer après le merge. git branch -d ne supprime que les branches entièrement mergées ; git fetch --prune retire les références vers des branches distantes supprimées. Ne supprimer une branche distante qu’une fois qu’aucune PR ouverte n’en dépend.
+
+BASH · nettoyer après la release
+
+```
+git worktree list
+git worktree remove ../projet-feature-a
+git fetch --prune
+git branch --merged main
+git branch -d feature-auth
+```
+
+Checklist de release (recommandation)
+
+- [ ] Chaque fonctionnalité a un test qui échouait avant et passe maintenant.
+
+- [ ] Suite de tests complète, lint et typecheck au vert ; commande et sortie disponibles.
+
+- [ ] Revue par rapport à SPEC.md sans remarque de correction ouverte.
+
+- [ ] La description de la PR cite les modifications, les risques et les points ouverts.
+
+- [ ] Aucun secret dans le diff ; workflows avec les seules permissions nécessaires.
+
+- [ ] CHANGELOG, PROGRESS.md et ADR à jour.
+
+- [ ] Une personne valide le merge et le déploiement.
+
+- [ ] Branches mergées et worktrees nettoyés.
+
+Checklist : compilation propre basée sur [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)
+
+Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Common workflows](https://code.claude.com/docs/en/common-workflows) · [Monorepos and large codebases](https://code.claude.com/docs/en/large-codebases) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Code Review](https://code.claude.com/docs/en/code-review) · [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [How Anthropic runs large-scale code migrations](https://claude.com/blog/ai-code-migration) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [git worktree](https://git-scm.com/docs/git-worktree) · [git branch](https://git-scm.com/docs/git-branch) · [git fetch](https://git-scm.com/docs/git-fetch)
 
 [← Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)[Suite : Partie 6 · Cutting edge](https://claudebuch.pages.dev/fr/teil6)
 

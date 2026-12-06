@@ -112,7 +112,7 @@ LEVER 03
 
 ### Hooks as guardrails
 
-Formatter after every change, blocking of dangerous commands – deterministic instead of by prompt (hook types: Chapter 15).
+Formatter after every change, blocking of dangerous commands – deterministic instead of by prompt (hook types: Chapter 16).
 
 LEVER 04
 

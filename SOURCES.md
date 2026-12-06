@@ -72,6 +72,19 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [My prompt isn't giving a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-a-helpful-answer)
 - [What are artifacts?](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them.md)
 - [Extend Claude with skills (Claude Code Docs)](https://code.claude.com/docs/en/skills)
+- [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)
+- [Common workflows](https://code.claude.com/docs/en/common-workflows)
+- [Monorepos and large codebases](https://code.claude.com/docs/en/large-codebases)
+- [Worktrees](https://code.claude.com/docs/en/worktrees)
+- [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide)
+- [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local)
+- [Code Review](https://code.claude.com/docs/en/code-review)
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless)
+- [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal)
+- [How Anthropic runs large-scale code migrations](https://claude.com/blog/ai-code-migration)
+- [git worktree](https://git-scm.com/docs/git-worktree)
+- [git branch](https://git-scm.com/docs/git-branch)
+- [git fetch](https://git-scm.com/docs/git-fetch)
 
 ## Teil 6 · Cutting Edge
 

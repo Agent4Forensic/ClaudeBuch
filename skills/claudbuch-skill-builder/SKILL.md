@@ -4,7 +4,7 @@ description: Builds one new Agent Skill via a short interview, writing SKILL.md,
 license: CC-BY-NC-ND-4.0 (see LICENSE.txt)
 metadata:
   author: ClaudeBuch (Agent4Forensic)
-  version: "1.0.1"
+  version: "1.0.2"
   source: https://github.com/Agent4Forensic/ClaudeBuch
 ---
 
@@ -157,4 +157,4 @@ Write files directly if you have file tools; otherwise output each file in its o
 ## Related
 
 - To edit, test or tune an existing skill, use an evaluation skill such as Anthropic's `skill-creator` instead. After delivery it can also run the evals with and without the skill and help tune the description.
-- Background: ClaudeBuch, chapters 06 (Skills), 16 (Bestseller patterns M1–M8) and 17 (this skill).
+- Background: ClaudeBuch, chapters 06 (Skills), 17 (Bestseller patterns M1–M8) and 18 (this skill).

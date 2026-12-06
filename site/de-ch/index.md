@@ -2,7 +2,7 @@
 
 # Mit Claude arbeiten – vom ersten Prompt bis zum Agenten-Team.
 
-Ein Lernhandbuch in sechs Teilen und achtzehn Kapiteln: wie Claude mit Kontext umgeht, wie du klar formulierst, Skills baust und Aufgaben auf mehrere Agenten verteilst. Mit Diagrammen, Kopiervorlagen und Primärquellen.
+Ein Lernhandbuch in sechs Teilen und neunzehn Kapiteln: wie Claude mit Kontext umgeht, wie du klar formulierst, Skills baust und Aufgaben auf mehrere Agenten verteilst. Mit Diagrammen, Kopiervorlagen und Primärquellen.
 
 [Jetzt starten](https://claudebuch.pages.dev/de-ch/#grundgesetz)
 

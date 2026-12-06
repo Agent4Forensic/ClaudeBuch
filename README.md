@@ -23,7 +23,7 @@
 
 ## About
 
-ClaudeBuch has six parts with 18 chapters, each available in German, Swiss German, English and French. Every chapter combines explanations, diagrams and copy-ready templates.
+ClaudeBuch has six parts with 19 chapters, each available in German, Swiss German, English and French. Every chapter combines explanations, diagrams and copy-ready templates.
 
 ### What's inside
 
@@ -33,8 +33,8 @@ ClaudeBuch has six parts with 18 chapters, each available in German, Swiss Germa
 | 2 · Planning & Knowledge | 04 Goals & approaches (incl. role and leadership models) · 05 Context & memory (incl. project start) · 06 Skills |
 | 3 · Tools & Code | 07 Integration: MCP & software · 08 Code, agent or your own model |
 | 4 · Automation & Quality | 09 Orchestration & workflows · 10 Quality: unslop, review, self-improvement |
-| 5 · Operations & Practice | 11 Efficiency & tokens · 12 Security & isolation (incl. manipulation techniques) · 13 Cheat sheet (incl. best-result playbook) · 14 Guide in simple steps |
-| 6 · Cutting Edge | 15 Cutting edge · 16 The most-used skills, dissected · 17 The ClaudeBuch Skill Builder · 18 Sources & further reading |
+| 5 · Operations & Practice | 11 Efficiency & tokens · 12 Security & isolation (incl. manipulation techniques) · 13 Cheat sheet (incl. best-result playbook) · 14 Guide in simple steps · 15 Software project with Claude Code: from repo to release |
+| 6 · Cutting Edge | 16 Cutting edge · 17 The most-used skills, dissected · 18 The ClaudeBuch Skill Builder · 19 Sources & further reading |
 
 ### Quality standards
 
@@ -88,7 +88,7 @@ The folder [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) 
 
 The skill contains two Python helper scripts (validator, packer) as readable source code, no binaries. Read them before running them; every release also includes a SHA-256 checksum of the ZIP.
 
-Details and sources: [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) and chapter 17. To start: "Help me build a skill".
+Details and sources: [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) and chapter 18. To start: "Help me build a skill".
 
 ## Maintenance
 

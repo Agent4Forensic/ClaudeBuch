@@ -112,7 +112,7 @@ HEBEL 03
 
 ### Hooks als Leitplanken
 
-Formatter nach jeder Änderung, Blockade gefährlicher Befehle – deterministisch statt per Prompt (Hook-Typen: Kapitel 15).
+Formatter nach jeder Änderung, Blockade gefährlicher Befehle – deterministisch statt per Prompt (Hook-Typen: Kapitel 16).
 
 HEBEL 04
 

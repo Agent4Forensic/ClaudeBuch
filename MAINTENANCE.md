@@ -63,12 +63,13 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 - [ ] Rollenzuordnung groß/klein-Modelle (Teil 2, Kapitel 04) noch stimmig mit der aktuellen Modellpalette
 
 **Claude Code (Teil 2–5, Spickzettel in Teil 5)**
+- [ ] Kapitel 15 (Softwareprojekt): `/install-github-app`, `claude --worktree`, `/code-review`, `/goal`, `/verify`, `/loop`, `/schedule`, Stop-Hook-Limit, `claude --from-pr`, Workflow-Beispiel der GitHub Action (Versionen von `actions/checkout` und `claude-code-action`)
 - [ ] Slash-Befehle (z. B. `/sandbox`) existieren noch und heißen gleich
 - [ ] Syntax von `.claude/settings.json` (Permissions `allow`/`deny`, Hooks), Pfade wie `.claude/agents/`
 - [ ] Subagents-, Hooks-, Plugins- und MCP-Dokumentation: Felder und Befehle unverändert
 - [ ] Sandboxing und Permission-Modi
 
-**Skills (Teil 2, Kapitel 06; Teil 6, Kapitel 16)**
+**Skills (Teil 2, Kapitel 06; Teil 6, Kapitel 17)**
 - [ ] Limits laut Agent-Skills-Spezifikation: `name` max. 64 Zeichen, `description` max. 1024 Zeichen
 - [ ] Limit für in claude.ai hochgeladene Skills: `description` max. 200 Zeichen
 - [ ] Richtwert Umfang der SKILL.md (unter 500 Zeilen bzw. 5000 Tokens) und Regeln zu `references/`, `scripts/`, `assets/`

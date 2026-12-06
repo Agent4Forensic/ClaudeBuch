@@ -6,9 +6,9 @@ TEIL 6
 
 Der aktuelle Stand der Technik, die meistgenutzten Skills im Detail, dein eigener Skill-Builder – und die Primärquellen zum Weiterlesen.
 
-[15 Cutting Edge](https://claudebuch.pages.dev/de/teil6#s15)[16 Skills seziert](https://claudebuch.pages.dev/de/teil6#s16)[17 Skill-Builder](https://claudebuch.pages.dev/de/teil6#s17)[18 Quellen](https://claudebuch.pages.dev/de/teil6#s18)
+[16 Cutting Edge](https://claudebuch.pages.dev/de/teil6#s16)[17 Skills seziert](https://claudebuch.pages.dev/de/teil6#s17)[18 Skill-Builder](https://claudebuch.pages.dev/de/teil6#s18)[19 Quellen](https://claudebuch.pages.dev/de/teil6#s19)
 
-15 — Cutting Edge
+16 — Cutting Edge
 
 ## Was die besten Projekte heute anders machen
 
@@ -305,7 +305,7 @@ Empfehlung für Forensik- und Security-Arbeit: Laut Doku kann die Kategorie cybe
 
 Quellen: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Claude Code commands](https://code.claude.com/docs/en/commands)
 
-16 — Die meistgenutzten Skills – seziert
+17 — Die meistgenutzten Skills – seziert
 
 ## Was die Bestseller anders machen
 
@@ -489,7 +489,7 @@ Keiner verstößt gegen die Anti-Patterns aus Kapitel 06: kein Allgemeinwissen, 
 
 Quellen der Analyse: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion-Rangliste](https://skillselion.com/leaderboard)
 
-Abb. 16.1 · Acht Muster, die in den Bestsellern immer wiederkehren
+Abb. 17.1 · Acht Muster, die in den Bestsellern immer wiederkehren
 
 M1 · FOKUS
 
@@ -558,13 +558,13 @@ Danach üblicherweise: [anderer-skill]
 evals/: 5 Anfragen, die auslösen sollen, 5, die es nicht sollen.
 ```
 
-Kapitel 17 — Der ClaudeBuch Skill-Builder
+Kapitel 18 — Der ClaudeBuch Skill-Builder
 
 ## Dein Skill, im Interview gebaut: der Skill-Builder
 
 Alles aus diesem Handbuch in einem installierbaren Skill: claudbuch-skill-builder führt dich durch ein kurzes Interview und baut genau den einen Skill, den du wirklich brauchst – mit Auslösern, Ablauf, Gates, Skripten, Testfällen und Installationsanleitung. Oder er sagt dir ehrlich, dass ein Skill gar nicht das richtige Werkzeug ist.
 
-Abb. 17.1 · Die Phasen des Skill-Builders
+Abb. 18.1 · Die Phasen des Skill-Builders
 
 0 · PASST EIN SKILL?
 
@@ -730,7 +730,7 @@ Empfehlung: Den erzeugten Skill in einer frischen Sitzung testen, die das Interv
 
 Regeln für name und description im Validierungsskript: [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (reservierte Wörter, keine XML-Tags)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center: 200 Zeichen für Uploads)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs: 1.024 Zeichen)](https://claude.com/docs/skills/how-to). Interview-Ablauf, Fragenbank und Checkliste sind Empfehlungen dieses Handbuchs.
 
-18 — Quellen & Weiterlesen
+19 — Quellen & Weiterlesen
 
 ## Primärquellen zum Vertiefen
 
@@ -792,6 +792,6 @@ Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktue
 
 [← Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)[Zurück zum Anfang](https://claudebuch.pages.dev/de/)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 6 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil6#s15)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 6 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil6#s16)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
