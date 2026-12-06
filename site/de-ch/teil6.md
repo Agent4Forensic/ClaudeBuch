@@ -731,6 +731,33 @@ Empfehlung: Den erzeugten Skill in einer frischen Sitzung testen, die das Interv
 
 Regeln für name und description im Validierungsskript: [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (reservierte Wörter, keine XML-Tags)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center: 200 Zeichen für Uploads)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs: 1.024 Zeichen)](https://claude.com/docs/skills/how-to). Interview-Ablauf, Fragenbank und Checkliste sind Empfehlungen dieses Handbuchs.
 
+### Zweiter Skill: der ClaudeBuch-Arbeitsleitfaden
+
+Der Skill-Builder baut neue Skills. Für die tägliche Arbeit gibt es einen zweiten, schlanken Skill: claudbuch-work-guide bündelt die Regeln dieses Handbuchs als knappe Anweisungen für Claude, jeweils mit Verweis auf das Kapitel. Er prüft und verbessert Prompts, schlägt den richtigen Ort für Kontext vor, hilft bei Modell-, Werkzeug- und API-Fragen, bei Workflows, Reviews und einem sicheren Aufbau. Er enthält keine Skripte, nur Markdown.
+
+[claudbuch-work-guide.zip herunterladen](https://claudebuch.pages.dev/downloads/claudbuch-work-guide.zip)
+- claude.ai: ZIP hochladen wie oben beim Skill-Builder beschrieben.
+
+- Claude Code: Ordner nach ~/.claude/skills/claudbuch-work-guide/ (persönlich) oder .claude/skills/claudbuch-work-guide/ (Projekt) kopieren.
+
+- Starten: „Prüf meinen Prompt nach dem ClaudeBuch“ oder „Wie richte ich diesen Workflow am besten ein?“
+
+Alle Regeln im Skill sind Empfehlungen des Handbuchs, keine Angaben von Anthropic. Belege stehen in den jeweiligen Kapiteln.
+
+```
+claudbuch-work-guide/
+├── LICENSE.txt                  ← Lizenz (CC BY-NC-ND 4.0)
+├── SKILL.md                     ← Ablauf, 16 Kernregeln
+├── references/
+│   ├── prompting.md             ← Kapitel 01, 03, 04, 13, 14
+│   ├── context-and-skills.md    ← Kapitel 05, 06, 17
+│   ├── models-tools-api.md      ← Kapitel 02, 07, 08, 11
+│   ├── orchestration-quality.md ← Kapitel 09, 10, 15
+│   └── security.md              ← Kapitel 12
+└── evals/
+└── evals.json               ← Trigger- und Testaufgaben
+```
+
 19 — Quellen & Weiterlesen
 
 ## Primärquellen zum Vertiefen

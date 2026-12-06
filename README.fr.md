@@ -31,7 +31,7 @@ Le ClaudeBuch comprend six parties et 19 chapitres, chacun en allemand, allemand
 |---|---|
 | 1 · Fondamentaux | 01 Comprendre le modèle · 02 La boîte à outils · 03 Communication |
 | 2 · Planifier & savoir | 04 Objectifs & démarches (y c. modèles de rôles et de conduite) · 05 Contexte & mémoire (y c. démarrage de projet) · 06 Skills |
-| 3 · Outils & code | 07 Intégration : MCP & logiciels · 08 Code, agent ou modèle maison |
+| 3 · Outils & code | 07 Intégration : MCP & logiciels · 08 Code, agent ou modèle maison (y c. utiliser l’API Claude) |
 | 4 · Automatiser & qualité | 09 Orchestration & workflows · 10 Qualité : unslop, revue, auto-amélioration |
 | 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide en étapes simples · 15 Projet logiciel avec Claude Code : du dépôt à la release |
 | 6 · Cutting edge | 16 Cutting edge · 17 Les skills les plus utilisés, disséqués · 18 Le Skill-Builder ClaudeBuch · 19 Sources & lectures complémentaires |
@@ -90,6 +90,10 @@ Le skill contient deux scripts Python d’aide (validateur, empaqueteur) sous fo
 
 Détails et sources : [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) et chapitre 18. Pour commencer : « Aide-moi à créer un skill ».
 
+### Guide de travail : les règles du manuel sous forme de skill
+
+[`skills/claudbuch-work-guide/`](skills/claudbuch-work-guide/) regroupe les règles du ClaudeBuch sous forme d’instructions concises pour Claude, chacune avec un renvoi au chapitre : vérifier un prompt, le bon emplacement pour le contexte, le choix du modèle, des outils et de l’API, les workflows, les revues et une configuration sûre. Uniquement du Markdown, aucun script. Installation comme pour le Skill Builder ([ZIP](site/downloads/claudbuch-work-guide.zip) ou copier le dossier dans `~/.claude/skills/claudbuch-work-guide/`). Pour commencer : « Vérifie mon prompt selon le ClaudeBuch ».
+
 ## Maintenance
 
 Le ClaudeBuch est conçu pour être tenu à jour conjointement par des personnes et par Claude Code :
@@ -109,14 +113,14 @@ site/                     site web (HTML statique, répertoire de sortie)
 ├── index.html            choix de la langue selon le navigateur
 ├── de/ de-ch/ en/ fr/    7 pages chacun (index.html, teil2.html … teil6.html, rechtliches.html), aussi en .md
 ├── fonts/                polices hébergées sur le site avec textes de licence OFL
-├── downloads/            Skill Builder en ZIP
-├── llms.txt              aperçu pour assistants IA (llmstxt.org), llms-full.txt (texte intégral DE/EN)
+├── downloads/            les deux skills en ZIP
+├── llms.txt              aperçu pour assistants IA (llmstxt.org), llms-full.txt (texte intégral DE/EN/FR)
 ├── sitemap.xml, robots.txt
 ├── _headers              en-têtes HTTP de sécurité (générés)
 ├── og.png                image d’aperçu des liens (1200 × 630)
 └── 404.html, favicon.svg
 functions/_middleware.js  restriction géographique (test : scripts/test_middleware.mjs)
-skills/                   Skill Builder (Agent Skill) avec validateur et empaqueteur
+skills/                   Skill Builder (avec validateur et empaqueteur) et guide de travail (Agent Skills)
 scripts/                  start.sh, start.bat, serve.ps1   serveur web local
                           check_site.py                    contrôle de cohérence (avant chaque commit)
                           site_meta.py                     métadonnées, Markdown, sitemap, en-têtes

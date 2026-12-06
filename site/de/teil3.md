@@ -350,7 +350,69 @@ Ziel, Eval-Labels, Freigabe für den Einsatz.
 
 Warnsignal: Wenn du das Eval-Set nicht definieren kannst, ist das Problem noch nicht reif für ein eigenes Modell – zurück zu Kapitel 04.
 
-Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+### Die Claude API direkt nutzen: Streaming, Tokens, Fehler, Limits
+
+Wer Claude in eigene Software einbaut, spricht mit der Claude API, einer REST-Schnittstelle unter api.anthropic.com. Der zentrale Endpunkt ist POST /v1/messages; daneben gibt es unter anderem Message Batches, Token Counting, Models und Files. Die offiziellen SDKs setzen Authentifizierung, anthropic-version und content-type selbst und bringen Wiederholungen, Timeouts und Streaming mit (Stand Dezember 2026).
+
+API-01
+
+### Streaming
+
+Mit "stream": true kommt die Antwort als Server-Sent Events: message_start, je Inhaltsblock content_block_start, content_block_delta, content_block_stop, dann message_delta und message_stop, dazwischen ping. Fehler können nach einer 200-Antwort als error-Event im Stream kommen.
+
+API-02
+
+### Tokens vorab zählen
+
+POST /v1/messages/count_tokens nimmt dieselben Eingaben wie eine Nachricht (System-Prompt, Tools, Bilder, PDFs) und liefert eine Schätzung der Eingabe-Tokens. Server-Tools, der MCP-Connector und Bilder oder Dokumente per URL bzw. Datei werden dort abgelehnt.
+
+API-03
+
+### Fehler lesen
+
+Fehler sind JSON mit error.type, error.message und request_id. Wichtige Codes: 400 ungültige Anfrage, 401 Authentifizierung, 403 Berechtigung, 413 zu groß, 429 Limit erreicht, 500 interner Fehler, 529 überlastet.
+
+API-04
+
+### Wiederholen, aber richtig
+
+Die SDKs wiederholen standardmäßig bis zu zweimal (einstellbar mit max_retries), u. a. bei Verbindungsfehlern, 408, 409, 429 und 5xx. Sie warten auf retry-after, sonst exponentiell. Ein Fehler mitten im Stream wird nicht wiederholt.
+
+API-05
+
+### Rate Limits
+
+Gemessen in Anfragen (RPM), Eingabe-Tokens (ITPM) und Ausgabe-Tokens (OTPM) pro Minute, je Nutzungsstufe der Organisation, nachgefüllt nach dem Token-Bucket-Prinzip. Aus dem Cache gelesene Tokens zählen nicht zum ITPM-Limit; max_tokens zählt nicht zum OTPM-Limit.
+
+API-06
+
+### Zitate (Citations)
+
+Bei Dokumenten (Text, PDF, eigene Inhalte) kann Claude Belegstellen zurückgeben: char_location, page_location oder content_block_location mit cited_text, das nicht als Ausgabe-Token zählt. Nicht kombinierbar mit Structured Outputs (Fehler 400).
+
+Cloud-Plattformen: Claude ist auch über Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (von Google oder von Anthropic betrieben) und Microsoft Foundry erreichbar – mit Abrechnung und Rechteverwaltung des jeweiligen Cloud-Anbieters, eigenen Zugangsdaten und je nach Plattform unterschiedlichem Funktionsumfang. Vor dem Einsatz die Seite der Plattform prüfen.
+
+PROMPT · API-Anbindung robust bauenfür Claude Code
+
+```
+<ziel>
+Binde die Claude API in [Dienst] ein (offizielles SDK, [Sprache]).
+</ziel>
+
+<abnahmekriterien>
+- Antworten werden gestreamt; Fehler-Events im Stream werden behandelt
+- Vor großen Anfragen Tokens zählen, Grenze [n] einhalten
+- Wiederholungen nur über max_retries des SDK, retry-after beachten
+- 400/401/403 nicht wiederholen, sondern klar melden
+- request_id jedes Fehlers wird geloggt, der API-Schlüssel nie
+- Tests mit simulierten 429-, 529- und Stream-Fehlern
+</abnahmekriterien>
+Prüfe Parameter und Header gegen die aktuelle Doku, nicht aus dem Gedächtnis.
+```
+
+Empfehlung des Handbuchs: Lange Antworten immer streamen (die Doku rät bei langen Anfragen, besonders über 10 Minuten, zu Streaming oder Message Batches), Tokens vor teuren Läufen zählen, request_id mitloggen und 429/529 nicht mit eigenen Schleifen ohne Wartezeit beantworten.
+
+Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (Endpunkte, Header, Cloud-Plattformen)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (Fehlercodes, Wiederholungen)](https://platform.claude.com/docs/en/api/errors) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
 [← Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)[Weiter: Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)
 

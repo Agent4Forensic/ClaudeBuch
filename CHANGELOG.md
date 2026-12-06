@@ -2,6 +2,17 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.6.0] – 2026-12-06
+
+### Hinzugefügt
+- Teil 3, Kapitel 08: neuer Abschnitt „Die Claude API direkt nutzen: Streaming, Tokens, Fehler, Limits“ (Endpunkte und SDKs, Server-Sent Events und Fehler im Stream, Token Counting, Fehlercodes und Wiederholungen der SDKs, Rate Limits samt Cache-Regel, Citations, Cloud-Plattformen) mit Prompt-Vorlage; Quellen: API overview, Streaming, Token counting, Errors, Rate limits, Citations (platform.claude.com, abgerufen am 2026-12-06).
+- Zweiter Skill `claudbuch-work-guide` (Version 1.0.0): bündelt die Regeln des Handbuchs als knappe Anweisungen für Claude mit Kapitelverweisen (Prompting, Kontext und Skills, Modelle/Werkzeuge/API, Orchestrierung und Qualität, Sicherheit), nur Markdown, mit Evals. Download `site/downloads/claudbuch-work-guide.zip`, vorgestellt in Teil 6, Kapitel 18.
+
+### Geändert
+- `site/llms-full.txt` enthält jetzt auch die französische Fassung (Deutsch, Englisch, Französisch).
+- CI und Release validieren und vergleichen beide Skill-ZIPs; das Release hängt beide ZIPs mit SHA-256-Prüfsummen an.
+- READMEs, `CLAUDE.md`, `MAINTENANCE.md` und `SECURITY.md` nennen den zweiten Skill und den API-Abschnitt.
+
 ## [1.5.0] – 2026-12-06
 
 Ergebnis einer Gesamtprüfung durch 20 parallele Prüf-Agenten (Text, Fakten, Darstellung, Diagramme, Barrierefreiheit, Übersetzungen, Rechtliches, Code, Sicherheit, Doku).

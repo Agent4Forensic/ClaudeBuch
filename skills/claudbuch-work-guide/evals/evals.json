@@ -1,0 +1,52 @@
+{
+  "skill_name": "claudbuch-work-guide",
+  "should_trigger": [
+    "Kannst du meinen Prompt verbessern? Er soll aus Kundenmails Tickets erstellen.",
+    "Wie baue ich einen Workflow mit mehreren Agenten für unsere Literaturrecherche auf?",
+    "Review this prompt and tell me what is missing before I use it in production.",
+    "Wohin gehört das, was ich Claude jedes Mal neu erkläre – CLAUDE.md, Projekt oder Skill? Bitte mit ss statt scharfem s.",
+    "Peux-tu améliorer ce prompt pour résumer nos rapports techniques ?"
+  ],
+  "should_not_trigger": [
+    "Bau mir einen neuen Skill für unsere Rechnungsprüfung.",
+    "What is the capital of Australia?",
+    "Fix the failing unit test in src/parser.rs.",
+    "Übersetze diesen Absatz ins Englische.",
+    "Combien coûte l'abonnement Claude Max ?"
+  ],
+  "test_tasks": [
+    {
+      "prompt": "Mein Prompt: 'Fass das PDF zusammen, aber gut.' Mach den besser.",
+      "files": [],
+      "expected": [
+        "Answers in German",
+        "Asks at most three short questions or states assumptions",
+        "Rewritten prompt puts the document first and the task at the end, uses XML tags",
+        "Allows saying that something is not in the document; asks for quotes before the summary",
+        "Adds a testable check and points to chapter 03"
+      ]
+    },
+    {
+      "prompt": "We want Claude Code to refactor 400 files overnight with several subagents. How should we set it up?",
+      "files": [],
+      "expected": [
+        "Recommends the simplest pattern that works and names the token cost of multi-agent work",
+        "Each subagent gets goal, context, boundaries and return format",
+        "Plan first, a check per batch (tests or build), test on a few files before scaling",
+        "Recommends a sandbox or container and minimal permissions for an unattended run",
+        "Points to chapters 09, 12 and 15; no invented commands or limits"
+      ]
+    },
+    {
+      "prompt": "Je dois appeler l'API Claude depuis un service Python qui traite de longs documents. À quoi faut-il faire attention ?",
+      "files": [],
+      "expected": [
+        "Answers in French",
+        "Recommends streaming for long responses and counting tokens before expensive runs",
+        "Explains retries via the SDK, respecting retry-after, and not retrying 400/401/403",
+        "Suggests logging the request_id but never the API key",
+        "Tells the user to check parameters against the current documentation; names no prices"
+      ]
+    }
+  ]
+}

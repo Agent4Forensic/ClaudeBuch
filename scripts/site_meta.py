@@ -9,7 +9,7 @@ Idempotent; kann beliebig oft laufen. Schritte:
      - Sprunglink „Zum Inhalt“, <main id="inhalt">-Landmarke, Repo-Link im Footer.
      - Leerzeichen vor <br> in Überschriften (sonst verschmelzen Wörter im Textinhalt).
   2. site/index.html und site/404.html: CSP mit SHA-256-Hash des Inline-Skripts, hreflang bzw. noindex.
-  3. Maschinenlesbar: site/{lang}/{seite}.md, site/llms.txt, site/llms-full.txt (Deutsch und Englisch),
+  3. Maschinenlesbar: site/{lang}/{seite}.md, site/llms.txt, site/llms-full.txt (Deutsch, Englisch und Französisch),
      site/sitemap.xml (mit hreflang), site/robots.txt, site/_headers (HTTP-Header).
 
 Aufruf:
@@ -430,16 +430,16 @@ def llms_txt(md: dict) -> str:
             lines.append(f"- [{title_of(doc)}]({md_url(lang, page)}): {TXT[lang]['desc'][page]}")
         lines.append("")
     lines += ["## Volltext", "",
-              f"- [llms-full.txt]({BASE}/llms-full.txt): alle Teile auf Deutsch und Englisch in einer Datei "
+              f"- [llms-full.txt]({BASE}/llms-full.txt): alle Teile auf Deutsch, Englisch und Französisch in einer Datei "
               "(Konvention einiger Anbieter, nicht Teil der llms.txt-Spezifikation)",
               f"- [Quellenverzeichnis]({REPO}/blob/main/SOURCES.md): alle externen Primärquellen", ""]
     return "\n".join(lines)
 
 
 def llms_full(md: dict) -> str:
-    out = [f"# ClaudeBuch – Volltext (Deutsch und Englisch)\n\nAutor: {AUTHOR} · Lizenz: CC BY-NC-ND 4.0 "
+    out = [f"# ClaudeBuch – Volltext (Deutsch, Englisch und Französisch)\n\nAutor: {AUTHOR} · Lizenz: CC BY-NC-ND 4.0 "
            f"({LICENSE_URL}) · Stand: {DATE_MODIFIED} · {BASE}/\n"]
-    for lang in ["de", "en"]:
+    for lang in ["de", "en", "fr"]:
         for page in PAGES:
             out.append("\n---\n\n" + md[(lang, page)])
     return "".join(out)

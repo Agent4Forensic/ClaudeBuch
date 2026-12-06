@@ -44,5 +44,5 @@ Entspricht der deutschen Fassung mit „ss“ statt „ß“.
 
 ## Volltext
 
-- [llms-full.txt](https://claudebuch.pages.dev/llms-full.txt): alle Teile auf Deutsch und Englisch in einer Datei (Konvention einiger Anbieter, nicht Teil der llms.txt-Spezifikation)
+- [llms-full.txt](https://claudebuch.pages.dev/llms-full.txt): alle Teile auf Deutsch, Englisch und Französisch in einer Datei (Konvention einiger Anbieter, nicht Teil der llms.txt-Spezifikation)
 - [Quellenverzeichnis](https://github.com/Agent4Forensic/ClaudeBuch/blob/main/SOURCES.md): alle externen Primärquellen

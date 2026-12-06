@@ -13,8 +13,9 @@ site/404.html             erkennt den Basispfad (/ oder /ClaudeBuch/) per Inline
 site/{lang}/*.md, site/llms.txt, site/llms-full.txt, site/sitemap.xml, site/robots.txt, site/_headers
                           ERZEUGT von scripts/site_meta.py – nicht von Hand bearbeiten
 functions/_middleware.js  Ländersperre (EU, CH, US, CA), Test: scripts/test_middleware.mjs
-site/downloads/           Downloads, z. B. claudbuch-skill-builder.zip (falls vorhanden)
-skills/claudbuch-skill-builder/   Quellordner des Skills (falls vorhanden)
+site/downloads/           Downloads: claudbuch-skill-builder.zip, claudbuch-work-guide.zip
+skills/claudbuch-skill-builder/   Quellordner des Skill-Builders (Interview, baut neue Skills)
+skills/claudbuch-work-guide/      Quellordner des Arbeitsleitfadens (Handbuchregeln als Anweisungen, nur Markdown)
 scripts/check_site.py     Konsistenzprüfung (vor jedem Commit)
 scripts/site_meta.py      Metadaten im <head> (zwischen <!-- claudbuch:meta -->-Markern), Sprunglink, <main>,
                           Link „Rechtliches“ im Burger-Menü, Sprachumschalter im Footer, Markdown-Fassungen, llms.txt, Sitemap, robots.txt, _headers
@@ -32,7 +33,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 ## Inhaltsregeln (verbindlich)
 
 - Kein Paragraphenzeichen (U+00A7) irgendwo – weder in `site/` noch in Markdown-Dateien. Stattdessen „Abschnitt“ bzw. „Kapitel“ schreiben.
-- Markenname immer **ClaudeBuch** (nicht „ClaudBuch“, „Claude-Buch“, „Claudebuch“). Ausnahme: der Skill-Name `claudbuch-skill-builder` (Skill-Namen dürfen „claude“ nicht enthalten). `check_site.py` prüft das (Prüfung j).
+- Markenname immer **ClaudeBuch** (nicht „ClaudBuch“, „Claude-Buch“, „Claudebuch“). Ausnahme: die Skill-Namen `claudbuch-skill-builder` und `claudbuch-work-guide` (Skill-Namen dürfen „claude“ nicht enthalten). `check_site.py` prüft das (Prüfung j).
 - Jede überprüfbare Aussage hat einen Primärquellen-Link in einer Zeile `Quellen:` (en: `Sources:`, fr: `Sources :`) am Ende des Kapitels.
 - Wörtliche Zitate in „…“ mit Quelle; nie Zitate erfinden oder umformulieren und als Zitat ausgeben.
 - Zahlen (Installationen, Limits, Versionen) immer mit Datum bzw. Stand und Quelle.
@@ -69,6 +70,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 ```
 python3 scripts/check_site.py
 python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-skill-builder
+python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-work-guide
 node scripts/test_middleware.mjs
 ```
 
@@ -83,10 +85,11 @@ Exit-Code muss jeweils 0 sein. Fehler nicht durch Anpassen des Skripts verstecke
 5. Geänderte Fakten in allen vier Sprachen nachziehen, Datum aktualisieren, CHANGELOG-Eintrag unter „Geprüft“/„Geändert“.
 6. Am Ende kurzer Bericht: was geprüft, was geändert, was offen ist.
 
-## Skill (skills/claudbuch-skill-builder/)
+## Skills (skills/claudbuch-skill-builder/, skills/claudbuch-work-guide/)
 
 - Frontmatter von `SKILL.md`: `name` max. 64 Zeichen (Kleinbuchstaben, Ziffern, Bindestriche), `description` max. 200 Zeichen (Limit für Uploads in claude.ai).
-- Nach Änderungen das ZIP `site/downloads/claudbuch-skill-builder.zip` neu erstellen (Ordner `claudbuch-skill-builder/` als oberste Ebene im ZIP: `python3 skills/claudbuch-skill-builder/scripts/package_skill.py skills/claudbuch-skill-builder site/downloads/claudbuch-skill-builder.zip`) und Links auf den Download in allen Sprachen prüfen.
+- Nach Änderungen das ZIP `site/downloads/claudbuch-skill-builder.zip` neu erstellen (Ordner `claudbuch-skill-builder/` als oberste Ebene im ZIP: `python3 skills/claudbuch-skill-builder/scripts/package_skill.py skills/claudbuch-skill-builder site/downloads/claudbuch-skill-builder.zip`) und Links auf den Download in allen Sprachen prüfen. Für den Arbeitsleitfaden ebenso: `python3 skills/claudbuch-skill-builder/scripts/package_skill.py skills/claudbuch-work-guide site/downloads/claudbuch-work-guide.zip`. CI vergleicht beide ZIPs mit ihren Quellordnern.
+- Der Arbeitsleitfaden gibt die Regeln des Handbuchs wieder und verweist auf Kapitel. Ändern sich Regeln oder Kapitelnummern im Handbuch, `skills/claudbuch-work-guide/` (SKILL.md, references/) nachziehen und `metadata.version` erhöhen.
 
 ## Sicherheit
 

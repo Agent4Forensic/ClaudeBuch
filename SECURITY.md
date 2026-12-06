@@ -30,7 +30,7 @@ Bitte halte dich bei Tests an die Regeln für verantwortungsvolles Vorgehen: kei
 
 - Umgehung der Content Security Policy, eingeschleuste Skripte (XSS) oder sonstige ausführbare Inhalte auf den Seiten
 - Fehler in den Sicherheitsheadern (`site/_headers`) oder in `functions/_middleware.js`
-- Schwachstellen in den Skripten unter `scripts/` (z. B. Pfad-Traversal im lokalen Webserver) und in `skills/claudbuch-skill-builder/scripts/`
+- Schwachstellen in den Skripten unter `scripts/` (z. B. Pfad-Traversal im lokalen Webserver) und in `skills/claudbuch-skill-builder/scripts/` (der Skill `claudbuch-work-guide` enthält keine Skripte)
 - Unsichere GitHub-Workflows (`.github/workflows/`), etwa zu weit gefasste Rechte oder Einschleusung von Befehlen
 - Versehentlich veröffentlichte Geheimnisse (Tokens, Schlüssel) oder personenbezogene Daten im Repository oder in seiner Historie
 - Manipulierte oder vom Quellordner abweichende Downloads (`site/downloads/`)
@@ -50,7 +50,7 @@ Bitte halte dich bei Tests an die Regeln für verantwortungsvolles Vorgehen: kei
 - **Externe Links** tragen `rel="noopener"`.
 - **GitHub-Workflows** mit minimalen Rechten (`contents: read`, Schreibrechte nur wo nötig). Werte aus Ereignissen werden über Umgebungsvariablen übergeben, nicht direkt in Shell-Befehle eingesetzt. Dependabot hält die Actions aktuell (`.github/dependabot.yml`).
 - **Lokale Webserver** (`scripts/start.sh`, `start.bat`, `serve.ps1`) sind nur an `127.0.0.1` bzw. `localhost` gebunden. `serve.ps1` liefert nur Dateien innerhalb von `site/` aus.
-- **Skill-Download:** Der Skill enthält nur lesbaren Quelltext, keine Binärdateien. Jedes Release enthält eine SHA-256-Prüfsumme des ZIP.
+- **Skill-Downloads:** Beide Skills enthalten nur lesbaren Quelltext, keine Binärdateien; `claudbuch-work-guide` besteht nur aus Markdown und JSON. Die CI vergleicht jedes ZIP mit seinem Quellordner, jedes Release enthält SHA-256-Prüfsummen.
 - **Keine Geheimnisse im Repository.** Die `.gitignore` schließt `.env`, Schlüsseldateien und lokale Einstellungen aus. Die Website benötigt keine Zugangsdaten.
 
 ### Empfohlene Einstellungen für den Betreiber
@@ -81,4 +81,4 @@ Please include the affected file or URL, steps to reproduce, expected and actual
 
 **Out of scope:** bypassing the geo-restriction with a VPN or proxy (it is an access hurdle, not a protection of confidential data), content errors (please use the [correction template](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md)), vulnerabilities in third-party services, and scanner findings without demonstrated impact.
 
-**Measures in place:** no scripts on content pages (CSP `default-src 'none'`; the two inline scripts are allowed by SHA-256 hash), no external resources, trackers, cookies, forms or iframes, HTTP security headers incl. HSTS, `rel="noopener"` on external links, least-privilege GitHub workflows, local web servers bound to `127.0.0.1`, readable skill source without binaries plus a SHA-256 checksum in every release. Details in the German section above.
+**Measures in place:** no scripts on content pages (CSP `default-src 'none'`; the two inline scripts are allowed by SHA-256 hash), no external resources, trackers, cookies, forms or iframes, HTTP security headers incl. HSTS, `rel="noopener"` on external links, least-privilege GitHub workflows, local web servers bound to `127.0.0.1`, readable skill source without binaries (the work guide skill is Markdown and JSON only) plus SHA-256 checksums in every release. Details in the German section above.

@@ -350,7 +350,69 @@ Objectif, étiquettes d'évaluation, validation pour la mise en service.
 
 Signal d'alarme : Si tu ne peux pas définir le jeu d'évaluation, le problème n'est pas encore mûr pour un modèle maison – retour au chapitre 04.
 
-Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+### Utiliser directement l’API Claude : streaming, tokens, erreurs, limites
+
+Pour intégrer Claude à ton propre logiciel, tu passes par l’API Claude, une interface REST sur api.anthropic.com. Le point de terminaison central est POST /v1/messages ; il existe aussi notamment Message Batches, Token Counting, Models et Files. Les SDK officiels gèrent l’authentification, anthropic-version et content-type, et intègrent nouvelles tentatives, délais d’attente et streaming (état décembre 2026).
+
+API-01
+
+### Streaming
+
+Avec "stream": true, la réponse arrive en server-sent events : message_start, pour chaque bloc content_block_start, content_block_delta, content_block_stop, puis message_delta et message_stop, avec des ping entre les deux. Des erreurs peuvent arriver après une réponse 200, sous forme d’événement error dans le flux.
+
+API-02
+
+### Compter les tokens d’abord
+
+POST /v1/messages/count_tokens accepte les mêmes entrées qu’un message (prompt système, outils, images, PDF) et renvoie une estimation des tokens d’entrée. Les outils serveur, le connecteur MCP et les images ou documents par URL ou fichier y sont refusés.
+
+API-03
+
+### Lire les erreurs
+
+Les erreurs sont du JSON avec error.type, error.message et request_id. Codes importants : 400 requête invalide, 401 authentification, 403 autorisation, 413 trop volumineux, 429 limite atteinte, 500 erreur interne, 529 surchargé.
+
+API-04
+
+### Réessayer, mais correctement
+
+Par défaut, les SDK réessaient jusqu’à deux fois (réglable avec max_retries), par exemple en cas d’erreur de connexion, 408, 409, 429 et 5xx. Ils attendent retry-after, sinon un délai exponentiel. Une erreur au milieu d’un flux n’est pas réessayée.
+
+API-05
+
+### Limites de débit
+
+Mesurées en requêtes (RPM), tokens d’entrée (ITPM) et tokens de sortie (OTPM) par minute, selon le niveau d’usage de l’organisation, réapprovisionnées selon le principe du seau à jetons. Les tokens lus dans le cache ne comptent pas pour la limite ITPM ; max_tokens ne compte pas pour la limite OTPM.
+
+API-06
+
+### Citations
+
+Pour des documents (texte, PDF, contenu personnalisé), Claude peut renvoyer les passages justificatifs : char_location, page_location ou content_block_location avec cited_text, qui ne compte pas comme tokens de sortie. Incompatible avec les structured outputs (erreur 400).
+
+Plateformes cloud : Claude est aussi disponible via Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (géré par Google ou par Anthropic) et Microsoft Foundry – avec la facturation et la gestion des droits du fournisseur cloud, ses propres identifiants et des fonctionnalités qui varient selon la plateforme. Vérifie la page de la plateforme avant de compter sur une fonction.
+
+PROMPT · Construire une intégration API robustepour Claude Code
+
+```
+<objectif>
+Intègre l'API Claude dans [service] (SDK officiel, [langage]).
+</objectif>
+
+<criteres_acceptation>
+- Les réponses sont streamées ; les événements d'erreur du flux sont traités
+- Compter les tokens avant les grosses requêtes, rester sous [n]
+- Nouvelles tentatives uniquement via max_retries du SDK, respecter retry-after
+- Ne pas réessayer 400/401/403, les signaler clairement
+- Journaliser le request_id de chaque erreur, jamais la clé API
+- Tests avec erreurs 429, 529 et de flux simulées
+</criteres_acceptation>
+Vérifie paramètres et en-têtes dans la documentation actuelle, pas de mémoire.
+```
+
+Recommandation du manuel : toujours streamer les longues réponses (la documentation recommande le streaming ou Message Batches pour les longues requêtes, surtout au-delà de 10 minutes), compter les tokens avant les traitements coûteux, journaliser le request_id et ne jamais répondre à un 429/529 par des boucles maison sans attente.
+
+Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (points de terminaison, en-têtes, plateformes cloud)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (codes d’erreur, nouvelles tentatives)](https://platform.claude.com/docs/en/api/errors) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
 [← Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)
 

@@ -731,6 +731,33 @@ Recommendation: Test the generated skill in a fresh session that doesn't know th
 
 Rules for name and description in the validation script: [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (reserved words, no XML tags)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center: 200 characters for uploads)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs: 1,024 characters)](https://claude.com/docs/skills/how-to). Interview flow, question bank and checklist are recommendations of this handbook.
 
+### Second skill: the ClaudeBuch work guide
+
+The Skill Builder builds new skills. For everyday work there is a second, lean skill: claudbuch-work-guide bundles the rules of this handbook as concise instructions for Claude, each with a reference to its chapter. It reviews and improves prompts, suggests the right place for context, helps with model, tool and API questions, with workflows, reviews and a safe setup. It contains no scripts, only Markdown.
+
+[Download claudbuch-work-guide.zip](https://claudebuch.pages.dev/downloads/claudbuch-work-guide.zip)
+- claude.ai: upload the ZIP as described above for the Skill Builder.
+
+- Claude Code: copy the folder to ~/.claude/skills/claudbuch-work-guide/ (personal) or .claude/skills/claudbuch-work-guide/ (project).
+
+- Start: “Review my prompt using ClaudeBuch” or “How do I best set up this workflow?”
+
+All rules in the skill are recommendations of the handbook, not statements by Anthropic. The evidence is in the respective chapters.
+
+```
+claudbuch-work-guide/
+├── LICENSE.txt                  ← licence (CC BY-NC-ND 4.0)
+├── SKILL.md                     ← workflow, 16 core rules
+├── references/
+│   ├── prompting.md             ← chapters 01, 03, 04, 13, 14
+│   ├── context-and-skills.md    ← chapters 05, 06, 17
+│   ├── models-tools-api.md      ← chapters 02, 07, 08, 11
+│   ├── orchestration-quality.md ← chapters 09, 10, 15
+│   └── security.md              ← chapter 12
+└── evals/
+└── evals.json               ← trigger and test tasks
+```
+
 19 — Sources & further reading
 
 ## Primary sources for going deeper

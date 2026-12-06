@@ -604,6 +604,28 @@ Claude Code, direkt:   /claudbuch-skill-builder</pre>
 </div>
 </div>
 <p style="font-size: 12px; line-height: 1.6; margin-top: 18px; color: #55524A">Regeln für name und description im Validierungsskript: <a rel="noopener" href="https://agentskills.io/specification">Agent Skills Specification</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Agent Skills overview (reservierte Wörter, keine XML-Tags)</a> · <a rel="noopener" href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">How to create custom skills (Help Center: 200 Zeichen für Uploads)</a> · <a rel="noopener" href="https://claude.com/docs/skills/how-to">Create custom skills (claude.com/docs: 1.024 Zeichen)</a>. Interview-Ablauf, Fragenbank und Checkliste sind Empfehlungen dieses Handbuchs.</p>
+<h3 id="work-guide" style="margin-top: 56px; font-size: 26px">Zweiter Skill: der ClaudeBuch-Arbeitsleitfaden</h3>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Der Skill-Builder baut <b>neue</b> Skills. Für die tägliche Arbeit gibt es einen zweiten, schlanken Skill: <code>claudbuch-work-guide</code> bündelt die Regeln dieses Handbuchs als knappe Anweisungen für Claude, jeweils mit Verweis auf das Kapitel. Er prüft und verbessert Prompts, schlägt den richtigen Ort für Kontext vor, hilft bei Modell-, Werkzeug- und API-Fragen, bei Workflows, Reviews und einem sicheren Aufbau. Er enthält keine Skripte, nur Markdown.</p>
+<div class="auto2" style="margin-top: 24px">
+<div class="card" style="padding: 26px">
+<a class="card mono" href="../downloads/claudbuch-work-guide.zip" download="" style="display: inline-block; padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">claudbuch-work-guide.zip herunterladen</a>
+<ul class="l" style="margin-top: 18px; font-size: 14px"><li><b>claude.ai:</b> ZIP hochladen wie oben beim Skill-Builder beschrieben.</li><li><b>Claude Code:</b> Ordner nach <code>~/.claude/skills/claudbuch-work-guide/</code> (persönlich) oder <code>.claude/skills/claudbuch-work-guide/</code> (Projekt) kopieren.</li><li><b>Starten:</b> „Prüf meinen Prompt nach dem ClaudeBuch“ oder „Wie richte ich diesen Workflow am besten ein?“</li></ul>
+<p style="font-size: 14px; line-height: 1.5; margin-top: 14px; border-top: 1.5px dashed #9C978A; padding-top: 12px">Alle Regeln im Skill sind Empfehlungen des Handbuchs, keine Angaben von Anthropic. Belege stehen in den jeweiligen Kapiteln.</p>
+</div>
+<div class="card" style="padding: 26px">
+<pre style="font-size: 13px">claudbuch-work-guide/
+├── LICENSE.txt                  ← Lizenz (CC BY-NC-ND 4.0)
+├── SKILL.md                     ← Ablauf, 16 Kernregeln
+├── references/
+│   ├── prompting.md             ← Kapitel 01, 03, 04, 13, 14
+│   ├── context-and-skills.md    ← Kapitel 05, 06, 17
+│   ├── models-tools-api.md      ← Kapitel 02, 07, 08, 11
+│   ├── orchestration-quality.md ← Kapitel 09, 10, 15
+│   └── security.md              ← Kapitel 12
+└── evals/
+    └── evals.json               ← Trigger- und Testaufgaben</pre>
+</div>
+</div>
 </section>
 
 <!-- 18 QUELLEN -->

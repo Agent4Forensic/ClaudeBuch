@@ -51,6 +51,12 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [MCP Python SDK: Migration Guide](https://py.sdk.modelcontextprotocol.io/migration/)
 - [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
 - [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+- [API overview (Endpunkte, Header, Cloud-Plattformen)](https://platform.claude.com/docs/en/api/overview)
+- [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming)
+- [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
+- [API errors (Fehlercodes, Wiederholungen)](https://platform.claude.com/docs/en/api/errors)
+- [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)
+- [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
 ## Teil 4 · Automatisieren & Qualität
 

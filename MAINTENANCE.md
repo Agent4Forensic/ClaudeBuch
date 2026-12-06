@@ -19,6 +19,7 @@ python3 scripts/check_site.py --sync-de-ch    # site/de-ch aus site/de erzeugen 
 python3 scripts/check_site.py --fix-sources   # SOURCES.md aus site/de neu erzeugen
 python3 scripts/site_meta.py                  # Metadaten, Markdown, llms.txt, Sitemap, _headers
 python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-skill-builder
+python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-work-guide
 node scripts/test_middleware.mjs              # Test der Ländersperre
 sh scripts/start.sh                           # lokal ansehen: http://127.0.0.1:8080
 ```
@@ -77,7 +78,8 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 - [ ] Limit für in claude.ai hochgeladene Skills: `description` max. 200 Zeichen
 - [ ] Richtwert Umfang der SKILL.md (unter 500 Zeilen bzw. 5000 Tokens) und Regeln zu `references/`, `scripts/`, `assets/`
 - [ ] Installationspfade für Skills (persönlich, Projekt, Plugin) und Upload-Weg in claude.ai
-- [ ] Skill-Builder-Skill (`skills/claudbuch-skill-builder/`, falls vorhanden) hält die obigen Limits ein; ZIP unter `site/downloads/` aktuell
+- [ ] Beide Skills (`skills/claudbuch-skill-builder/`, `skills/claudbuch-work-guide/`) halten die obigen Limits ein; ZIPs unter `site/downloads/` aktuell
+- [ ] Arbeitsleitfaden (`skills/claudbuch-work-guide/`) stimmt mit den Regeln und Kapitelnummern des Handbuchs überein (u. a. 16 Regeln in Kapitel 13, API-Abschnitt in Kapitel 08)
 
 **Zahlen und Ranglisten (Teil 6)**
 - [ ] Installationszahlen von Skills/Plugins (skills.sh, Skillselion, claude.com/plugins) neu abrufen, mit neuem Datum versehen
@@ -116,7 +118,7 @@ Mit Claude Code genügt: „Bearbeite Issue #<Nummer> nach MAINTENANCE.md, Absch
 2. Entweder Tag pushen (`git tag -a vX.Y.Z -m "ClaudeBuch X.Y.Z" && git push origin vX.Y.Z`)
    oder auf GitHub unter **Actions → Release → Run workflow** die Version (ohne `v`) eintragen.
 3. Vorher `version` und `date-released` in `CITATION.cff` anpassen.
-4. Der Workflow prüft Seite und Skill, legt Tag und Release an und hängt `claudbuch-skill-builder.zip` an.
+4. Der Workflow prüft Seite und Skill, legt Tag und Release an und hängt `claudbuch-skill-builder.zip` und `claudbuch-work-guide.zip` samt SHA-256-Prüfsummen an.
 
 ## Veröffentlichung
 

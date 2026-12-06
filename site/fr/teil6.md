@@ -731,6 +731,33 @@ Recommandation : Tester le skill généré dans une session neuve qui ne connaî
 
 Règles pour name et description dans le script de validation : [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (mots réservés, pas de balises XML)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center : 200 caractères pour les téléversements)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs : 1 024 caractères)](https://claude.com/docs/skills/how-to). Le déroulement de l'entretien, la banque de questions et la liste de contrôle sont des recommandations de ce manuel.
 
+### Deuxième skill : le guide de travail ClaudeBuch
+
+Le Skill Builder construit de nouveaux skills. Pour le travail quotidien, il existe un deuxième skill, léger : claudbuch-work-guide regroupe les règles de ce manuel sous forme d’instructions concises pour Claude, chacune avec un renvoi au chapitre. Il vérifie et améliore les prompts, propose le bon emplacement pour le contexte, aide pour les questions de modèle, d’outils et d’API, pour les workflows, les revues et une configuration sûre. Il ne contient aucun script, seulement du Markdown.
+
+[Télécharger claudbuch-work-guide.zip](https://claudebuch.pages.dev/downloads/claudbuch-work-guide.zip)
+- claude.ai : téléverser le ZIP comme décrit plus haut pour le Skill Builder.
+
+- Claude Code : copier le dossier dans ~/.claude/skills/claudbuch-work-guide/ (personnel) ou .claude/skills/claudbuch-work-guide/ (projet).
+
+- Démarrer : « Vérifie mon prompt selon le ClaudeBuch » ou « Comment organiser au mieux ce workflow ? »
+
+Toutes les règles du skill sont des recommandations du manuel, pas des indications d’Anthropic. Les preuves figurent dans les chapitres concernés.
+
+```
+claudbuch-work-guide/
+├── LICENSE.txt                  ← licence (CC BY-NC-ND 4.0)
+├── SKILL.md                     ← déroulement, 16 règles clés
+├── references/
+│   ├── prompting.md             ← chapitres 01, 03, 04, 13, 14
+│   ├── context-and-skills.md    ← chapitres 05, 06, 17
+│   ├── models-tools-api.md      ← chapitres 02, 07, 08, 11
+│   ├── orchestration-quality.md ← chapitres 09, 10, 15
+│   └── security.md              ← chapitre 12
+└── evals/
+└── evals.json               ← tâches de déclenchement et de test
+```
+
 19 — Sources & lectures complémentaires
 
 ## Sources primaires pour approfondir

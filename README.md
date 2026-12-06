@@ -31,7 +31,7 @@ ClaudeBuch has six parts with 19 chapters, each available in German, German (Swi
 |---|---|
 | 1 · Foundations | 01 Understanding the model · 02 The toolbox · 03 Communication |
 | 2 · Planning & Knowledge | 04 Goals & approaches (incl. role and leadership models) · 05 Context & memory (incl. project start) · 06 Skills |
-| 3 · Tools & Code | 07 Integration: MCP & software · 08 Code, agent or your own model |
+| 3 · Tools & Code | 07 Integration: MCP & software · 08 Code, agent or your own model (incl. using the Claude API) |
 | 4 · Automation & Quality | 09 Orchestration & workflows · 10 Quality: unslop, review, self-improvement |
 | 5 · Operations & Practice | 11 Efficiency & tokens · 12 Security & isolation (incl. manipulation techniques) · 13 Cheat sheet (incl. best-result playbook) · 14 Guide in simple steps · 15 Software project with Claude Code: from repo to release |
 | 6 · Cutting Edge | 16 Cutting edge · 17 The most-used skills, dissected · 18 The ClaudeBuch Skill Builder · 19 Sources & further reading |
@@ -90,6 +90,10 @@ The skill contains two Python helper scripts (validator, packer) as readable sou
 
 Details and sources: [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) and chapter 18. To start: "Help me build a skill".
 
+### Work guide: the handbook's rules as a skill
+
+[`skills/claudbuch-work-guide/`](skills/claudbuch-work-guide/) bundles the rules of ClaudeBuch as concise instructions for Claude, each with a chapter reference: prompt review, the right place for context, model, tool and API choices, workflows, reviews and a safe setup. Markdown only, no scripts. Install it like the Skill Builder ([ZIP](site/downloads/claudbuch-work-guide.zip), or copy the folder to `~/.claude/skills/claudbuch-work-guide/`). To start: "Review my prompt using ClaudeBuch".
+
 ## Maintenance
 
 ClaudeBuch is designed to be kept up to date by people and Claude Code together:
@@ -109,14 +113,14 @@ site/                     website (static HTML, output directory)
 ├── index.html            language selection based on the browser language
 ├── de/ de-ch/ en/ fr/    7 pages each (index.html, teil2.html … teil6.html, rechtliches.html), also as .md
 ├── fonts/                self-hosted fonts with OFL licence texts
-├── downloads/            Skill Builder as ZIP
-├── llms.txt              overview for AI assistants (llmstxt.org), llms-full.txt (full text DE/EN)
+├── downloads/            both skills as ZIP
+├── llms.txt              overview for AI assistants (llmstxt.org), llms-full.txt (full text DE/EN/FR)
 ├── sitemap.xml, robots.txt
 ├── _headers              HTTP security headers (generated)
 ├── og.png                link preview image (1200 × 630)
 └── 404.html, favicon.svg
 functions/_middleware.js  geo-restriction (test: scripts/test_middleware.mjs)
-skills/                   Skill Builder (Agent Skill) incl. validator and packer
+skills/                   Skill Builder (incl. validator and packer) and work guide (Agent Skills)
 scripts/                  start.sh, start.bat, serve.ps1   local web server
                           check_site.py                    consistency check (before every commit)
                           site_meta.py                     metadata, Markdown, sitemap, headers
