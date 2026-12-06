@@ -55,6 +55,7 @@ jobs:
             --exclude-loopback
             'site/**/*.html'
             README.md
+            README.de.md
             SOURCES.md
             CHANGELOG.md
 

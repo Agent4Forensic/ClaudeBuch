@@ -19,8 +19,8 @@ scripts/check_site.py     Konsistenzprüfung (vor jedem Commit)
 scripts/site_meta.py      Metadaten im <head> (zwischen <!-- claudbuch:meta -->-Markern), Sprunglink, <main>,
                           Link „Rechtliches“ im Burger-Menü, Sprachumschalter im Footer, Markdown-Fassungen, llms.txt, Sitemap, robots.txt, _headers
 SOURCES.md                alle externen Quellen, aus site/de erzeugt
-README.md                 Deutsch (Hauptfassung); README.de-CH.md wird mit --sync-de-ch daraus erzeugt,
-                          README.en.md und README.fr.md werden von Hand gleich übersetzt (ohne Angaben zum Hosting, ohne Online-Link)
+README.md                 Englisch (Hauptfassung, die GitHub zeigt); README.de.md Deutsch, README.de-CH.md wird mit --sync-de-ch
+                          aus README.de.md erzeugt; README.md und README.fr.md werden von Hand gleich gehalten (ohne Angaben zum Hosting, ohne Online-Link)
 SECURITY.md               Sicherheitsrichtlinie (Meldeweg, Geltungsbereich, Schutzmaßnahmen)
 CHANGELOG.md              Änderungshistorie (Keep a Changelog)
 MAINTENANCE.md            Pflegeanleitung, Aktualitätsprüfung, Checkliste
@@ -61,7 +61,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 ## Version und Datum
 
 - `CHANGELOG.md`: neuer Abschnitt `## [x.y.z] – JJJJ-MM-TT`. Patch = Korrektur/Linkfix, Minor = neue Inhalte/Kapitelteile, Major = Umbau der Struktur.
-- Bei inhaltlicher Aktualisierung „Stand der Angaben“ in **allen** Footern (28 Seiten) anpassen, ebenso das Datum in `SOURCES.md` (Kopfzeile, auch in `scripts/check_site.py` → `SOURCES_HEADER`) und in `README.md` („Datiert“, englischer Absatz).
+- Bei inhaltlicher Aktualisierung „Stand der Angaben“ in **allen** Footern (28 Seiten) anpassen, ebenso das Datum in `SOURCES.md` (Kopfzeile, auch in `scripts/check_site.py` → `SOURCES_HEADER`) und in allen READMEs („Datiert“ bzw. „Dated“).
 - Momentaufnahmen (z. B. Skill-Installationszahlen) mit eigenem Datum im Text.
 
 ## Vor jedem Commit

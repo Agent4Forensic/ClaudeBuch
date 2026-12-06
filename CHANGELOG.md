@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.2.1] – 2026-12-06
+
+### Geändert
+- `README.md` ist jetzt die englische Fassung (Startseite des Repositorys auf GitHub); die deutsche Fassung heißt `README.de.md`, `README.de-CH.md` wird daraus erzeugt. `check_site.py`, `CLAUDE.md`, `MAINTENANCE.md` und der Wartungs-Workflow angepasst.
+- READMEs in allen Sprachen neu gegliedert: Über das ClaudeBuch (Inhalt, Qualitätsanspruch), Lokal ansehen, Skill-Builder, Pflege, Projektstruktur (aufklappbar), Autor, Lizenz & Rechtliches.
+
 ## [1.1.1] – 2026-12-06
 
 ### Behoben

@@ -45,7 +45,7 @@ Lies zuerst CLAUDE.md, MAINTENANCE.md (Checkliste zeitkritischer Angaben) und SO
    Nicht verifizierbare Angaben kennzeichnen („nicht verifiziert, Stand <Monat Jahr>“) oder
    streichen. Wörtliche Zitate nur unverändert und mit Quelle.
 6. „Stand der Angaben“ in allen Footern, SOURCES.md-Kopf (und SOURCES_HEADER in
-   scripts/check_site.py) sowie README.md aktualisieren, falls Inhalte geändert wurden.
+   scripts/check_site.py) sowie die READMEs (README.md, README.de.md, README.fr.md) aktualisieren, falls Inhalte geändert wurden.
 7. `python3 scripts/check_site.py --fix-sources` und danach `python3 scripts/check_site.py`
    ausführen; Exit-Code muss 0 sein.
 8. CHANGELOG.md: neuen Abschnitt mit Datum anlegen (Geändert / Geprüft).
@@ -83,7 +83,7 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 **Allgemein**
 - [ ] Keine Preise im Text (bewusst preisfrei; nur auf offizielle Preisseiten verweisen)
 - [ ] Umgezogene oder gelöschte Quellen (Wartungsbericht des Workflows beachten)
-- [ ] „Stand der Angaben“ in allen 28 Footern, README.md und SOURCES.md konsistent
+- [ ] „Stand der Angaben“ in allen 28 Footern, den READMEs und SOURCES.md konsistent
 
 ## Wöchentlicher Wartungsbericht
 

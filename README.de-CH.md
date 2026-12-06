@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">Deutsch</a> · <strong>Deutsch (Schweiz)</strong> · <a href="README.en.md">English</a> · <a href="README.fr.md">Français</a>
+  <a href="README.de.md">Deutsch</a> · <strong>Deutsch (Schweiz)</strong> · <a href="README.md">English</a> · <a href="README.fr.md">Français</a>
 </p>
 
 <p align="center">
@@ -21,9 +21,11 @@
 
 ---
 
-## Inhalt
+## Über das ClaudeBuch
 
 Das ClaudeBuch besteht aus sechs Teilen mit 18 Kapiteln, jeweils in Deutsch, Deutsch (Schweiz), Englisch und Französisch. Jedes Kapitel verbindet Erklärungen, Diagramme und Vorlagen zum Kopieren.
+
+### Inhalt
 
 | Teil | Kapitel |
 |---|---|
@@ -34,7 +36,7 @@ Das ClaudeBuch besteht aus sechs Teilen mit 18 Kapiteln, jeweils in Deutsch, Deu
 | 5 · Betrieb & Praxis | 11 Effizienz & Tokens · 12 Sicherheit & Isolation (inkl. Manipulationstechniken) · 13 Spickzettel (inkl. Best-Result-Playbook) · 14 Anleitung in einfachen Schritten |
 | 6 · Cutting Edge | 15 Was die besten Projekte heute anders machen · 16 Die meistgenutzten Skills – seziert · 17 Der ClaudeBuch Skill-Builder · 18 Quellen |
 
-## Qualitätsanspruch
+### Qualitätsanspruch
 
 - **Belegt:** Überprüfbare Aussagen sind mit Primärquellen verlinkt, vor allem mit Anthropics Dokumentation und Engineering-Blog. Die vollständige Liste steht in [SOURCES.md](SOURCES.md).
 - **Gekennzeichnet:** Wörtliche Zitate stehen in Anführungszeichen, mit Original und Quelle.
@@ -42,21 +44,6 @@ Das ClaudeBuch besteht aus sechs Teilen mit 18 Kapiteln, jeweils in Deutsch, Deu
 - **Getrennt:** Empfehlungen und Faustregeln des Handbuchs sind als solche formuliert und nicht als Herstellerangabe ausgegeben.
 
 Produkte rund um Claude ändern sich schnell. Wenn dir eine veraltete oder falsche Angabe auffällt, [melde sie bitte](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md), idealerweise mit Quelle.
-
-## Skill-Builder: dein eigener Skill per Interview
-
-Im Ordner [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) liegt ein installierbarer Agent Skill. Er wendet alles aus dem ClaudeBuch an und baut per Interview genau den einen Skill, den du brauchst – auf Deutsch, Schweizer Hochdeutsch, Englisch oder Französisch.
-
-| Umgebung | Installation |
-|---|---|
-| claude.ai | [ZIP herunterladen](site/downloads/claudbuch-skill-builder.zip) → Customize › Skills → „+“ → Upload a skill (Code-Ausführung muss aktiviert sein) |
-| Claude Code (persönlich) | Ordner nach `~/.claude/skills/claudbuch-skill-builder/` kopieren |
-| Claude Code (Projekt) | Ordner nach `.claude/skills/claudbuch-skill-builder/` im Projekt kopieren |
-| skills CLI | `npx skills add Agent4Forensic/ClaudeBuch --skill claudbuch-skill-builder -a claude-code` |
-
-Der Skill enthält zwei Python-Hilfsskripte (Validator, Packer) als lesbaren Quelltext, keine Binärdateien. Vor dem Ausführen lesen; jedes Release enthält zusätzlich eine SHA-256-Prüfsumme des ZIP.
-
-Details und Quellen: [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) sowie Kapitel 17. Start: „Hilf mir, einen Skill zu bauen“.
 
 ## Lokal ansehen
 
@@ -88,7 +75,34 @@ Der Browser öffnet sich automatisch mit **http://127.0.0.1:8080**. Falls nicht,
 
 Der lokale Server ist nur auf dem eigenen Rechner erreichbar (gebunden an `127.0.0.1`), nicht im Netzwerk.
 
+## Skill-Builder: dein eigener Skill per Interview
+
+Im Ordner [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) liegt ein installierbarer Agent Skill. Er wendet alles aus dem ClaudeBuch an und baut per Interview genau den einen Skill, den du brauchst – auf Deutsch, Schweizer Hochdeutsch, Englisch oder Französisch.
+
+| Umgebung | Installation |
+|---|---|
+| claude.ai | [ZIP herunterladen](site/downloads/claudbuch-skill-builder.zip) → Customize › Skills → „+“ → Upload a skill (Code-Ausführung muss aktiviert sein) |
+| Claude Code (persönlich) | Ordner nach `~/.claude/skills/claudbuch-skill-builder/` kopieren |
+| Claude Code (Projekt) | Ordner nach `.claude/skills/claudbuch-skill-builder/` im Projekt kopieren |
+| skills CLI | `npx skills add Agent4Forensic/ClaudeBuch --skill claudbuch-skill-builder -a claude-code` |
+
+Der Skill enthält zwei Python-Hilfsskripte (Validator, Packer) als lesbaren Quelltext, keine Binärdateien. Vor dem Ausführen lesen; jedes Release enthält zusätzlich eine SHA-256-Prüfsumme des ZIP.
+
+Details und Quellen: [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) sowie Kapitel 17. Start: „Hilf mir, einen Skill zu bauen“.
+
+## Pflege & Aktualität
+
+Das ClaudeBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam aktuell gehalten zu werden:
+
+- [CLAUDE.md](CLAUDE.md) – verbindliche Regeln für Claude Code (Inhaltsregeln, Sprachfassungen, Quellen, Faktenprüfung).
+- [MAINTENANCE.md](MAINTENANCE.md) – Pflegeanleitung mit monatlichem Prompt zur Aktualitätsprüfung, Checkliste zeitkritischer Angaben und Ablauf für Korrekturmeldungen.
+- Nach Inhaltsänderungen: `python3 scripts/check_site.py --sync-de-ch`, `python3 scripts/site_meta.py`, dann `python3 scripts/check_site.py` (Struktur, Links, Quellen, Footer, Sicherheitsregeln).
+- Ein [wöchentlicher Workflow](.github/workflows/maintenance.yml) prüft die Seite und alle externen Links und meldet Probleme im Issue „Wöchentlicher Wartungsbericht“.
+
 ## Projektstruktur
+
+<details>
+<summary>Dateibaum anzeigen</summary>
 
 ```
 site/                     Website (statisches HTML, Ausgabeverzeichnis)
@@ -113,7 +127,7 @@ scripts/                  start.sh, start.bat, serve.ps1   lokaler Webserver
                           workflows/pages.yml        optionales GitHub-Pages-Deployment, nur manuell
                           dependabot.yml             Aktualisierung der GitHub Actions
                           ISSUE_TEMPLATE/            Vorlage für Korrekturen
-README.md                 Deutsch; README.de-CH.md (diese Datei), README.en.md, README.fr.md
+README.md                 English · README.de.md Deutsch · README.de-CH.md Deutsch (Schweiz) · README.fr.md Français
 SECURITY.md               Sicherheitsrichtlinie, Meldung von Schwachstellen
 SOURCES.md                alle Quellen (erzeugt aus site/de)
 CHANGELOG.md              Änderungshistorie
@@ -122,20 +136,15 @@ MAINTENANCE.md            Pflegeanleitung und Aktualitätsprüfung
 CITATION.cff, LICENSE     Zitierangaben, Lizenztext
 ```
 
-## Pflege & Aktualität
+</details>
 
-Das ClaudeBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam aktuell gehalten zu werden:
+## Autor, Lizenz & Rechtliches
 
-- [CLAUDE.md](CLAUDE.md) – verbindliche Regeln für Claude Code (Inhaltsregeln, Sprachfassungen, Quellen, Faktenprüfung).
-- [MAINTENANCE.md](MAINTENANCE.md) – Pflegeanleitung mit monatlichem Prompt zur Aktualitätsprüfung, Checkliste zeitkritischer Angaben und Ablauf für Korrekturmeldungen.
-- Nach Inhaltsänderungen: `python3 scripts/check_site.py --sync-de-ch`, `python3 scripts/site_meta.py`, dann `python3 scripts/check_site.py` (Struktur, Links, Quellen, Footer, Sicherheitsregeln).
-- Ein [wöchentlicher Workflow](.github/workflows/maintenance.yml) prüft die Seite und alle externen Links und meldet Probleme im Issue „Wöchentlicher Wartungsbericht“.
-
-## Autor
+### Autor
 
 Idee, Konzept und inhaltliche Vorgaben: **Jan ([@Agent4Forensic](https://github.com/Agent4Forensic))**. Umsetzung mit Unterstützung von Claude (Anthropic). Zitierhinweis: [CITATION.cff](CITATION.cff).
 
-## Lizenz
+### Lizenz
 
 © 2026 Jan (Agent4Forensic). Das ClaudeBuch steht unter der Lizenz **[Creative Commons Namensnennung – Nicht kommerziell – Keine Bearbeitungen 4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.de)**, Volltext in [LICENSE](LICENSE).
 
@@ -144,10 +153,10 @@ Idee, Konzept und inhaltliche Vorgaben: **Jan ([@Agent4Forensic](https://github.
 - Skills, die du mit dem Skill-Builder für dich erstellst, sind deine eigenen Inhalte.
 - Zitierte Fremdinhalte und verlinkte Quellen unterliegen den Rechten ihrer Inhaber.
 
-## Rechtliches
+### Rechtliches
 
 Haftungshinweis, Datenschutz, KI-Einsatz, Lizenz und Marken: Seite **Rechtliches & Datenschutz** ([`site/de/rechtliches.html`](site/de/rechtliches.html)). Sicherheitslücken bitte vertraulich melden, siehe [SECURITY.md](SECURITY.md).
 
-## Hinweis
+### Hinweis
 
 Das ClaudeBuch ist ein unabhängiges Lernprojekt. Es wurde nicht von Anthropic erstellt, geprüft oder freigegeben. Claude ist eine Marke von Anthropic. Alle Angaben ohne Gewähr; massgeblich ist die jeweils aktuelle Herstellerdokumentation.
