@@ -1,6 +1,7 @@
 ---
 name: claudbuch-skill-builder
 description: Builds one tailored Agent Skill via a short guided interview and writes SKILL.md, scripts and evals. Use to create a skill, Skill erstellen, Skill bauen, créer un skill. DE, DE-CH, EN, FR.
+license: CC-BY-NC-ND-4.0 (see LICENSE.txt)
 metadata:
   author: ClaudBuch (Agent4Forensic)
   version: "1.0.0"

@@ -12,7 +12,7 @@ Alle nennenswerten Änderungen am ClaudBuch. Format angelehnt an [Keep a Changel
 - Pflege: `CLAUDE.md`, `MAINTENANCE.md`, `scripts/check_site.py` und wöchentlicher Wartungs-Workflow.
 - Kapitel 15: „Neu seit Herbst 2026“ mit Handoff (Sitzungsübergabe, Übergabedokument, Cross-Session-Messaging, Refusal Fallback), Workflows, Parallelarbeit, Skills über MCP, Agenten-Gedächtnis und API-Neuerungen.
 - Release-Workflow (Tag `v*` oder manuell über Actions) und `CITATION.cff`.
-- `LICENSE`: Alle Rechte vorbehalten; Ansehen, Zitieren und eigene, nicht kommerzielle Nutzung des Skill-Builders erlaubt. Lizenzdatei auch im Skill-ZIP.
+- Lizenz: Creative Commons BY-NC-ND 4.0 (`LICENSE`, offizieller Volltext; auch im Skill-ZIP, in `CITATION.cff` und im Skill-Frontmatter).
 
 ### Geändert
 - Ergebnisse einer unabhängigen Faktenprüfung (207 Aussagen) und einer Dubletten-Prüfung umgesetzt: Widersprüche aufgelöst, Wiederholungen durch Verweise ersetzt, veraltete Angaben (u. a. Skill-Synchronisierung, Auto-Modus) korrigiert.
