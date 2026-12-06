@@ -6,9 +6,9 @@ PARTIE 6
 
 L'état actuel de la technique, les skills les plus utilisés en détail, ton propre Skill-Builder – et les sources primaires pour aller plus loin.
 
-[15 Cutting edge](https://claudebuch.pages.dev/fr/teil6#s15)[16 Skills disséqués](https://claudebuch.pages.dev/fr/teil6#s16)[17 Skill-Builder](https://claudebuch.pages.dev/fr/teil6#s17)[18 Sources](https://claudebuch.pages.dev/fr/teil6#s18)
+[16 Cutting edge](https://claudebuch.pages.dev/fr/teil6#s16)[17 Skills disséqués](https://claudebuch.pages.dev/fr/teil6#s17)[18 Skill-Builder](https://claudebuch.pages.dev/fr/teil6#s18)[19 Sources](https://claudebuch.pages.dev/fr/teil6#s19)
 
-15 — Cutting edge
+16 — Cutting edge
 
 ## Ce que les meilleurs projets font différemment aujourd'hui
 
@@ -305,7 +305,7 @@ Recommandation pour le travail de forensique et de sécurité : selon la documen
 
 Sources : [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Claude Code commands](https://code.claude.com/docs/en/commands)
 
-16 — Les skills les plus utilisés, disséqués
+17 — Les skills les plus utilisés, disséqués
 
 ## Ce que les best-sellers font différemment
 
@@ -489,7 +489,7 @@ Appréciation du manuel : tous ont un objectif étroitement délimité et une de
 
 Sources de l'analyse : [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Classement Skillselion](https://skillselion.com/leaderboard)
 
-Fig. 16.1 · Huit motifs récurrents chez les best-sellers
+Fig. 17.1 · Huit motifs récurrents chez les best-sellers
 
 M1 · FOCUS
 
@@ -558,13 +558,13 @@ En général ensuite : [autre-skill]
 evals/ : 5 requêtes qui doivent déclencher, 5 qui ne doivent pas.
 ```
 
-17 — Le Skill-Builder ClaudeBuch
+18 — Le Skill-Builder ClaudeBuch
 
 ## Ton skill, construit par entretien : le Skill-Builder
 
 Tout ce manuel dans un skill installable : claudbuch-skill-builder te guide à travers un court entretien et construit exactement le skill dont tu as vraiment besoin – avec déclencheurs, déroulement, portes, scripts, cas de test et instructions d'installation. Ou il te dit honnêtement qu'un skill n'est pas du tout le bon outil.
 
-Fig. 17.1 · Les phases du Skill-Builder
+Fig. 18.1 · Les phases du Skill-Builder
 
 0 · UN SKILL CONVIENT-IL ?
 
@@ -731,7 +731,7 @@ Recommandation : Tester le skill généré dans une session neuve qui ne connaî
 
 Règles pour name et description dans le script de validation : [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (mots réservés, pas de balises XML)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center : 200 caractères pour les téléversements)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs : 1 024 caractères)](https://claude.com/docs/skills/how-to). Le déroulement de l'entretien, la banque de questions et la liste de contrôle sont des recommandations de ce manuel.
 
-18 — Sources & lectures complémentaires
+19 — Sources & lectures complémentaires
 
 ## Sources primaires pour approfondir
 
@@ -793,6 +793,6 @@ Les produits évoluent vite. Vérifie les détails dans la documentation actuell
 
 [← Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)[Retour au début](https://claudebuch.pages.dev/fr/)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil6#s15)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil6#s16)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

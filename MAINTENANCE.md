@@ -48,7 +48,7 @@ Lies zuerst CLAUDE.md, MAINTENANCE.md (Checkliste zeitkritischer Angaben) und SO
    Nicht verifizierbare Angaben kennzeichnen („nicht verifiziert, Stand <Monat Jahr>“) oder
    streichen. Wörtliche Zitate nur unverändert und mit Quelle.
 6. „Stand der Angaben“ in allen Footern, SOURCES.md-Kopf (und SOURCES_HEADER in
-   scripts/check_site.py) sowie README.md aktualisieren, falls Inhalte geändert wurden.
+   scripts/check_site.py) sowie die READMEs (README.md, README.de.md, README.fr.md) aktualisieren, falls Inhalte geändert wurden.
 7. `python3 scripts/check_site.py --fix-sources` und danach `python3 scripts/check_site.py`
    ausführen; Exit-Code muss 0 sein.
 8. CHANGELOG.md: neuen Abschnitt mit Datum anlegen (Geändert / Geprüft).
@@ -66,12 +66,13 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 - [ ] Rollenzuordnung groß/klein-Modelle (Teil 2, Kapitel 04) noch stimmig mit der aktuellen Modellpalette
 
 **Claude Code (Teil 2–5, Spickzettel in Teil 5)**
+- [ ] Kapitel 15 (Softwareprojekt): `/install-github-app`, `claude --worktree`, `/code-review`, `/goal`, `/verify`, `/loop`, `/schedule`, Stop-Hook-Limit, `claude --from-pr`, Workflow-Beispiel der GitHub Action (Versionen von `actions/checkout` und `claude-code-action`)
 - [ ] Slash-Befehle (z. B. `/sandbox`) existieren noch und heißen gleich
 - [ ] Syntax von `.claude/settings.json` (Permissions `allow`/`deny`, Hooks), Pfade wie `.claude/agents/`
 - [ ] Subagents-, Hooks-, Plugins- und MCP-Dokumentation: Felder und Befehle unverändert
 - [ ] Sandboxing und Permission-Modi
 
-**Skills (Teil 2, Kapitel 06; Teil 6, Kapitel 16)**
+**Skills (Teil 2, Kapitel 06; Teil 6, Kapitel 17)**
 - [ ] Limits laut Agent-Skills-Spezifikation: `name` max. 64 Zeichen, `description` max. 1024 Zeichen
 - [ ] Limit für in claude.ai hochgeladene Skills: `description` max. 200 Zeichen
 - [ ] Richtwert Umfang der SKILL.md (unter 500 Zeilen bzw. 5000 Tokens) und Regeln zu `references/`, `scripts/`, `assets/`
@@ -86,7 +87,7 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 **Allgemein**
 - [ ] Keine Preise im Text (bewusst preisfrei; nur auf offizielle Preisseiten verweisen)
 - [ ] Umgezogene oder gelöschte Quellen (Wartungsbericht des Workflows beachten)
-- [ ] „Stand der Angaben“ in allen 28 Footern, in den vier READMEs, SOURCES.md (auch `SOURCES_HEADER` in `scripts/check_site.py`) und `CITATION.cff` (Version, Datum) konsistent
+- [ ] „Stand der Angaben“ in allen 28 Footern, den READMEs, SOURCES.md (auch `SOURCES_HEADER` in `scripts/check_site.py`) und `CITATION.cff` (Version, Datum) konsistent
 
 ## Wöchentlicher Wartungsbericht
 

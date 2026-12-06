@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [1.4.0] – 2026-12-06
+## [1.5.0] – 2026-12-06
 
 Ergebnis einer Gesamtprüfung durch 20 parallele Prüf-Agenten (Text, Fakten, Darstellung, Diagramme, Barrierefreiheit, Übersetzungen, Rechtliches, Code, Sicherheit, Doku).
 
@@ -12,7 +12,7 @@ Ergebnis einer Gesamtprüfung durch 20 parallele Prüf-Agenten (Text, Fakten, Da
 - Teil 3: MCP-Beispiel auf das aktuelle Python-SDK umgestellt (`from mcp.server import MCPServer`, Quelle Migration Guide). Fable-Schutzmechanismen präzisiert, Modellversionen mit Stand, Azure ergänzt, Abb. 8.1 mit „nein“-Zweig bei Frage 3, TOOL-01 (Name, Beschreibung, Parameterschema), Laufzeit ohne Netzwerk (`--network none`).
 - Teil 5: `--dangerously-skip-permissions` korrekt beschrieben (Deny-Regeln greifen weiter, Nicht-root-Nutzer), Grenzen von Read-Deny-Regeln, Hinweis zu Umgebungsvariablen statt „Secrets über Umgebungsvariablen“; Abb. 13.1 „05 nicht bestanden → 06“; Opus-5-Hinweis eingegrenzt; „Course-correct early“ → „Steer the session“.
 - Teil 4: Bewertungsskala eindeutig (5 = voll erfüllt), Prüfer erhält Auftrag, Kriterien, Stilvorgabe und Ergebnis, Hooks nur als Befehls-Hooks deterministisch, Todo-Liste je nach Version, 4×/15× mit Herkunft und Datum, Abb. 10.1 „Prüfablauf“, Grammatik.
-- Teil 6: nicht belegbare Pauschalaussage über Bestseller-Skills ersetzt; nicht verifizierbare Installationszahlen gekennzeichnet; Skillselion als Sekundärquelle benannt; vercel-react-best-practices „70 Regeln“ mit Stand; Testaufgaben wie im Skill (2–3); Kontext-Editing-Doku verlinkt; `LICENSE.txt` im Ordnerbaum; Label „17 —“ wie die übrigen Kapitel.
+- Teil 6: nicht belegbare Pauschalaussage über Bestseller-Skills ersetzt; nicht verifizierbare Installationszahlen gekennzeichnet; Skillselion als Sekundärquelle benannt; vercel-react-best-practices „70 Regeln“ mit Stand; Testaufgaben wie im Skill (2–3); Kontext-Editing-Doku verlinkt; `LICENSE.txt` im Ordnerbaum; Label „18 —“ wie die übrigen Kapitel.
 - Teil 1: Kapitel 02 hatte keine Quellenzeile; T-03 (kein Schutz allein), T-05 (adaptives Denken/Effort), T-07, T-08 mit Beleg, Stichtag des Trainingswissens, Sandbox „Risiko begrenzen“, Schwächen als Einschätzung gekennzeichnet.
 - Englisch/Französisch: fehlende Leerzeichen nach Inline-Elementen, Leerzeichen vor Satzzeichen, „modèle propre“ → „modèle maison“, einheitlich „Chapter NN“, weitere Formulierungen.
 - Darstellung auf schmalen Bildschirmen (320–600 px): Raster mit `min(100%, …)`, Schlüssel-Wert-Raster einspaltig, Abb. 1.1, 4.2 und 7.2 umbrechend, Codebäume scrollbar, Burger-Menü im Fluss statt über dem Inhalt.
@@ -21,19 +21,48 @@ Ergebnis einer Gesamtprüfung durch 20 parallele Prüf-Agenten (Text, Fakten, Da
 - Barrierefreiheit: Textfarbe mit höherem Kontrast (#A8481F), scrollbare Bereiche per Tastatur erreichbar und benannt, reine Pfeile für Screenreader ausgeblendet, beschriftetes Burger-Menü und Sprachlinks, sanftes Scrollen nur ohne `prefers-reduced-motion`, größere Zeilenhöhe in Quellenzeilen.
 - Rechtliches: konkrete Länderliste der Sperre (EU, CH, US, CA; ohne Land 403), „wertet keine Besucherdaten aus“, Rechtsgrundlage für EU und Schweiz getrennt, EDÖB und Art. 21 DSGVO genannt, Lizenzhinweis mit ©, Namensnennung und Skill-Builder, „ohne Gewähr“.
 - Kennzeichnungen „Empfehlung/Einschätzung des Handbuchs“ und „Stand“ an mehreren Stellen ergänzt.
-- Skill: Stopp nach drei erfolglosen Korrekturversuchen, Beispielablauf, du/Sie-Hinweis in der Fragenbank, Validator prüft auch Dateien ohne Endung auf Geheimnisse, Packer schließt SSH-Schlüssel und Zugangsdateien aus; ZIP neu erstellt.
+- Skill-Builder 1.0.3: Stopp nach drei erfolglosen Korrekturversuchen, Beispielablauf, du/Sie-Hinweis in der Fragenbank, Packer schließt SSH-Schlüssel und Zugangsdateien aus; ZIP neu erstellt.
 - `check_site.py`: neue Prüfung (l) – externe Links mit `rel="noopener"`, keine Skripte, Inline-Event-Handler, iframes oder Formulare auf Inhaltsseiten.
 - Workflows: `persist-credentials: false`, Vergleich des Skill-ZIP mit dem Quellordner (CI und Release), Prüfung des Versionsformats im Release.
 - Ländersperre: 403-Antwort mit HSTS, `X-Robots-Tag: noindex` und `X-Frame-Options`.
 - Startskripte: Portprüfung, kein versehentlicher Start mit Python 2 bzw. dem Microsoft-Store-Platzhalter.
-- Doku: `CLAUDE.md` (Veröffentlichung, Prüfbefehle vor dem Commit, ZIP-Befehl, Ausnahmen der Hosting-Regel), `MAINTENANCE.md` (falscher Release-Abschnitt entfernt, Prüfungen h–l, Checkliste), READMEs (Kapitelnamen, CI-Auslöser), `SECURITY.md` (Schutzmaßnahmen auf Englisch, Name der CI-Prüfung), `CITATION.cff` 1.4.0; Hosting-Namen aus dem CHANGELOG entfernt.
+- Doku: `CLAUDE.md` (Veröffentlichung, Prüfbefehle vor dem Commit, ZIP-Befehl, Ausnahmen der Hosting-Regel), `MAINTENANCE.md` (falscher Release-Abschnitt entfernt, Prüfungen h–l, Checkliste), READMEs (Kapitelnamen, CI-Auslöser), `SECURITY.md` (Schutzmaßnahmen auf Englisch, Name der CI-Prüfung), `CITATION.cff` 1.5.0; Hosting-Namen aus dem CHANGELOG entfernt.
 
-## [1.3.0] – 2026-12-06
+## [1.4.0] – 2026-12-06
 
 ### Hinzugefügt
 - Teil 5, Abb. 11.2 „Kaskade – grob vorsortieren, fein nacharbeiten“: Trichter von 10.000 Einträgen über 50 Kandidaten zum geprüften Ergebnis (veranschaulicht Muster 01, schematisch, nicht maßstäblich).
 - Teil 5, Abb. 14.1 „Acht Schritte auf einen Blick“: alle acht Schritte als Übersicht; Schritte 1–3 als Pflicht für jede Aufgabe hervorgehoben, 4–8 als Zusatz je nach Größe, Kosten und Risiko, mit Verweis auf die zugehörigen Kapitel.
 - Beide Diagramme in allen vier Sprachen, reines CSS, mit dezentem Hover-Effekt (abgeschaltet bei `prefers-reduced-motion`). Keine neuen Aussagen, nur Darstellung vorhandener Inhalte.
+
+## [1.3.0] – 2026-12-06
+
+### Hinzugefügt
+- Neues Kapitel 15 „Softwareprojekt mit Claude Code: vom Repo bis zum Release“ in Teil 5, alle vier Sprachen: Feature-Zyklus (Abb. 15.1), Einstieg in bestehende Codebasen, testgetriebenes Arbeiten, Fehlersuche, Umbau und Migration (`claude -p`-Schleife), Stop-Hook und Formatter, Review (`/code-review`, Code Review), Worktrees, Commits und Pull Requests, GitHub Actions, Läufe ohne Aufsicht (fünf Fragen, `/loop`, `/schedule`), Entscheidungen festhalten (ADR, Empfehlung), Aufräumen von Worktrees und Branches, Release-Checkliste.
+
+### Geändert
+- Kapitel 15–18 heißen jetzt 16–19 (Anker `#s16`–`#s19` in Teil 6, Abbildungsnummern, Verweise in Teil 4 und 5, READMEs, Skill-Builder-Referenzen). Startseite: neunzehn Kapitel.
+- Skill-Builder 1.0.2: Kapitelverweise angepasst, ZIP neu erstellt.
+
+### Geprüft
+- Neue Quellen abgerufen am 2026-12-06: code.claude.com/docs (best-practices, common-workflows, large-codebases, worktrees, hooks-guide, code-review-local, code-review, github-actions, headless, goal), claude.com/blog/ai-code-migration, git-scm.com (git-worktree, git-branch, git-fetch).
+
+## [1.2.2] – 2026-12-06
+
+### Behoben
+- Skill-Builder: `validate_skill.py` durchsucht jetzt alle Dateien ohne Binärinhalt nach Zugangsdaten, unabhängig von der Endung. Bisher fiel z. B. ein API-Schlüssel in einer Datei `config` nicht auf und landete über `package_skill.py` im ZIP.
+
+### Geändert
+- Skill-Builder 1.0.1: `description` grenzt ab („Not for editing existing skills“), damit er nicht mit Anthropics `skill-creator` konkurriert; Hinweis unter „Related“. ZIP in `site/downloads/` neu erstellt.
+
+### Hinzugefügt
+- `scripts/test_skill_scripts.py` (Test für Validator und Packer), läuft in der CI.
+
+## [1.2.1] – 2026-12-06
+
+### Geändert
+- `README.md` ist jetzt die englische Fassung (Startseite des Repositorys auf GitHub); die deutsche Fassung heißt `README.de.md`, `README.de-CH.md` wird daraus erzeugt. `check_site.py`, `CLAUDE.md`, `MAINTENANCE.md` und der Wartungs-Workflow angepasst.
+- READMEs in allen Sprachen neu gegliedert: Über das ClaudeBuch (Inhalt, Qualitätsanspruch), Lokal ansehen, Skill-Builder, Pflege, Projektstruktur (aufklappbar), Autor, Lizenz & Rechtliches.
 
 ## [1.2.0] – 2026-12-06
 

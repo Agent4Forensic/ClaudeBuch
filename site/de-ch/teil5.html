@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- claudbuch:meta -->
-<meta name="description" content="Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln und eine Schritt-für-Schritt-Anleitung.">
+<meta name="description" content="Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln, eine Schritt-für-Schritt-Anleitung und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.">
 <meta name="author" content="Jan (Agent4Forensic)">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
@@ -22,7 +22,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ClaudeBuch">
 <meta property="og:title" content="ClaudeBuch – Teil 5: Betrieb &amp; Praxis">
-<meta property="og:description" content="Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln und eine Schritt-für-Schritt-Anleitung.">
+<meta property="og:description" content="Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln, eine Schritt-für-Schritt-Anleitung und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.">
 <meta property="og:url" content="https://claudebuch.pages.dev/de-ch/teil5">
 <meta property="og:image" content="https://claudebuch.pages.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/Agent4Forensic#person","name":"Jan","alternateName":"Agent4Forensic","url":"https://github.com/Agent4Forensic"},{"@type":"WebSite","@id":"https://claudebuch.pages.dev/#website","url":"https://claudebuch.pages.dev/","name":"ClaudeBuch","description":"Unabhängiges Lernhandbuch für die Arbeit mit Claude, Claude Code und Skills – mit Primärquellen.","inLanguage":["de","de-CH","en","fr"],"publisher":{"@id":"https://github.com/Agent4Forensic#person"}},{"@type":"TechArticle","@id":"https://claudebuch.pages.dev/de-ch/teil5#artikel","headline":"ClaudeBuch – Teil 5: Betrieb & Praxis","description":"Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln und eine Schritt-für-Schritt-Anleitung.","url":"https://claudebuch.pages.dev/de-ch/teil5","inLanguage":"de-CH","author":{"@id":"https://github.com/Agent4Forensic#person"},"publisher":{"@id":"https://github.com/Agent4Forensic#person"},"datePublished":"2026-12-06","dateModified":"2026-12-06","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"image":"https://claudebuch.pages.dev/og.png","about":[{"@type":"SoftwareApplication","name":"Claude","applicationCategory":"AI assistant","creator":{"@type":"Organization","name":"Anthropic"}}],"keywords":"Claude, Claude Code, Agent Skills, Prompt Engineering, MCP, Context Engineering, Multi-Agent, KI-Sicherheit","articleSection":["Mehr Ergebnis pro Token: effizientes Design","Sicher arbeiten: lokal, Container, VM, air-gapped","Sechzehn Regeln zum Mitnehmen","So sagst du Claude, welches Problem wie am besten zu lösen ist"],"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://claudebuch.pages.dev/de-ch/#reihe","name":"ClaudeBuch – Lernhandbuch für die Arbeit mit Claude","url":"https://claudebuch.pages.dev/de-ch/","hasPart":[{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/#seite","url":"https://claudebuch.pages.dev/de-ch/","name":"ClaudeBuch – Teil 1: Grundlagen"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil2#seite","url":"https://claudebuch.pages.dev/de-ch/teil2","name":"ClaudeBuch – Teil 2: Planen & Wissen"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil3#seite","url":"https://claudebuch.pages.dev/de-ch/teil3","name":"ClaudeBuch – Teil 3: Werkzeuge & Code"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil4#seite","url":"https://claudebuch.pages.dev/de-ch/teil4","name":"ClaudeBuch – Teil 4: Automatisieren & Qualität"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil5#seite","url":"https://claudebuch.pages.dev/de-ch/teil5","name":"ClaudeBuch – Teil 5: Betrieb & Praxis"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil6#seite","url":"https://claudebuch.pages.dev/de-ch/teil6","name":"ClaudeBuch – Teil 6: Cutting Edge"}]},"mainEntityOfPage":"https://claudebuch.pages.dev/de-ch/teil5","sameAs":"https://github.com/Agent4Forensic/ClaudeBuch"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/Agent4Forensic#person","name":"Jan","alternateName":"Agent4Forensic","url":"https://github.com/Agent4Forensic"},{"@type":"WebSite","@id":"https://claudebuch.pages.dev/#website","url":"https://claudebuch.pages.dev/","name":"ClaudeBuch","description":"Unabhängiges Lernhandbuch für die Arbeit mit Claude, Claude Code und Skills – mit Primärquellen.","inLanguage":["de","de-CH","en","fr"],"publisher":{"@id":"https://github.com/Agent4Forensic#person"}},{"@type":"TechArticle","@id":"https://claudebuch.pages.dev/de-ch/teil5#artikel","headline":"ClaudeBuch – Teil 5: Betrieb & Praxis","description":"Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln, eine Schritt-für-Schritt-Anleitung und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.","url":"https://claudebuch.pages.dev/de-ch/teil5","inLanguage":"de-CH","author":{"@id":"https://github.com/Agent4Forensic#person"},"publisher":{"@id":"https://github.com/Agent4Forensic#person"},"datePublished":"2026-12-06","dateModified":"2026-12-06","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"image":"https://claudebuch.pages.dev/og.png","about":[{"@type":"SoftwareApplication","name":"Claude","applicationCategory":"AI assistant","creator":{"@type":"Organization","name":"Anthropic"}}],"keywords":"Claude, Claude Code, Agent Skills, Prompt Engineering, MCP, Context Engineering, Multi-Agent, KI-Sicherheit","articleSection":["Mehr Ergebnis pro Token: effizientes Design","Sicher arbeiten: lokal, Container, VM, air-gapped","Sechzehn Regeln zum Mitnehmen","So sagst du Claude, welches Problem wie am besten zu lösen ist","Vom Repo bis zum Release: Software bauen mit Claude Code"],"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://claudebuch.pages.dev/de-ch/#reihe","name":"ClaudeBuch – Lernhandbuch für die Arbeit mit Claude","url":"https://claudebuch.pages.dev/de-ch/","hasPart":[{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/#seite","url":"https://claudebuch.pages.dev/de-ch/","name":"ClaudeBuch – Teil 1: Grundlagen"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil2#seite","url":"https://claudebuch.pages.dev/de-ch/teil2","name":"ClaudeBuch – Teil 2: Planen & Wissen"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil3#seite","url":"https://claudebuch.pages.dev/de-ch/teil3","name":"ClaudeBuch – Teil 3: Werkzeuge & Code"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil4#seite","url":"https://claudebuch.pages.dev/de-ch/teil4","name":"ClaudeBuch – Teil 4: Automatisieren & Qualität"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil5#seite","url":"https://claudebuch.pages.dev/de-ch/teil5","name":"ClaudeBuch – Teil 5: Betrieb & Praxis"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil6#seite","url":"https://claudebuch.pages.dev/de-ch/teil6","name":"ClaudeBuch – Teil 6: Cutting Edge"}]},"mainEntityOfPage":"https://claudebuch.pages.dev/de-ch/teil5","sameAs":"https://github.com/Agent4Forensic/ClaudeBuch"}]}</script>
 <!-- /claudbuch:meta -->
 <title>ClaudeBuch – Teil 5: Betrieb & Praxis</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -104,6 +104,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <a href="#s12" class="mono" style="font-size: 13px; color: #1B1B19">12 Sicherheit</a>
 <a href="#s13" class="mono" style="font-size: 13px; color: #1B1B19">13 Spickzettel</a>
 <a href="#s14" class="mono" style="font-size: 13px; color: #1B1B19">14 Anleitung</a>
+<a href="#s15" class="mono" style="font-size: 13px; color: #1B1B19">15 Softwareprojekt</a>
 </nav>
 </header>
 <main id="inhalt" tabindex="-1">
@@ -114,9 +115,9 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <div style="flex: 1 1 560px; min-width: 0">
 <p class="mono" style="font-size: 16px; font-weight: 600; color: #A8481F">TEIL 5</p>
 <h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6vw, 80px); line-height: .98; letter-spacing: -0.03em; font-weight: 700">Betrieb &amp; Praxis</h1>
-<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">Sparsam und sicher im Alltag – plus Spickzettel und eine einfache Schritt-für-Schritt-Anleitung zum Mitnehmen.</p>
+<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">Sparsam und sicher im Alltag – plus Spickzettel und eine einfache Schritt-für-Schritt-Anleitung zum Mitnehmen – und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="#s11" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">11 Effizienz</a><a href="#s12" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">12 Sicherheit</a><a href="#s13" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">13 Spickzettel</a><a href="#s14" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">14 Anleitung</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="#s11" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">11 Effizienz</a><a href="#s12" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">12 Sicherheit</a><a href="#s13" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">13 Spickzettel</a><a href="#s14" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">14 Anleitung</a><a href="#s15" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">15 Softwareprojekt</a></div>
 </div>
 </section>
 <!-- 11 EFFIZIENZ -->
@@ -623,7 +624,251 @@ Schlag danach vor:
 - was du dafür von mir brauchst.
 Fang erst an, wenn ich zustimme.</pre>
 </div>
-<p style="font-size: 14px; line-height: 1.55; margin-top: 12px; color: #3A3832">Ein ähnliches Prinzip gibt es als fertigen Skill: <b>grill-me</b> (Kapitel 16).</p>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px; color: #3A3832">Ein ähnliches Prinzip gibt es als fertigen Skill: <b>grill-me</b> (Kapitel 17).</p>
+</section>
+
+<section id="s15" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">15 — Softwareprojekt mit Claude Code</span><span class="dim"></span></div>
+<h2>Vom Repo bis zum Release: <br>Software bauen mit Claude Code</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Kapitel 05 legt das Fundament: SPEC.md, CLAUDE.md, Rechte und ein ausführbarer Check. Dieses Kapitel führt durch den Rest eines Projekts – einsteigen, in Scheiben bauen, testen, prüfen, parallel arbeiten, Pull Request, CI, Läufe ohne Aufsicht und Aufräumen. Die Bausteine stammen aus der Claude-Code-Doku; wo das Handbuch eigene Empfehlungen gibt, steht es dabei.</p>
+
+<div class="card" style="margin-top: 36px; padding: 28px">
+<span class="lbl">Abb. 15.1 · Der Feature-Zyklus – eine Scheibe pro Durchlauf (Empfehlung)</span>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px">
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; background: #FFFDF8; padding: 14px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">01 · SCHEIBE WÄHLEN</p><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Ein Feature aus SPEC.md bzw. PROGRESS.md, klein genug für eine Sitzung.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; background: #FFFDF8; padding: 14px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">02 · PLAN</p><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Plan-Modus: betroffene Dateien, Risiken, Reihenfolge. Lesen, korrigieren, freigeben.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; background: #FBE9E0; padding: 14px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">03 · TEST ZUERST</p><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Ein Test, der das gewünschte Verhalten bzw. den Fehler zeigt und noch fehlschlägt.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; background: #FBE9E0; padding: 14px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">04 · UMSETZEN</p><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Bis der Check grün ist. Befehl und Ausgabe als Beleg.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 5px 5px 0 #D97757; background: #D97757; padding: 14px"><p class="mono" style="font-size: 11px; font-weight: 600">05 · REVIEW</p><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Frischer Subagent prüft den Diff gegen SPEC.md, ohne Stilfragen.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; background: #1B1B19; padding: 14px; color: #F3F1EA"><p class="mono" style="font-size: 11px; color: #E8A285; font-weight: 600">06 · COMMIT</p><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Commit, PROGRESS.md aktualisieren, /clear, nächste Scheibe.</p></div>
+</div>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span class="ar">↺ 05 findet Lücken → zurück zu 03</span>
+<span class="box">06 → Pull Request, wenn das Feature komplett ist</span>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Zyklus als Synthese der Quellen (eigene Darstellung). Quellen: <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></p>
+</div>
+
+<div class="auto2" style="margin-top: 32px">
+<div class="card" style="padding: 26px">
+<span class="lbl">Einstieg</span>
+<h3 style="font-size: 17px; margin-top: 8px">In eine bestehende Codebasis einsteigen</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Breit anfangen, dann eingrenzen:</b> Überblick, Architekturmuster, Datenmodelle, danach einzelne Abläufe vom Frontend bis zur Datenbank verfolgen lassen.</li>
+<li><b>Nach Konventionen fragen</b> und ein Glossar der Projektbegriffe anfordern (Tipps aus der Doku).</li>
+<li><b>Erkundung delegieren:</b> Ein Subagent liest im eigenen Kontext, zurück kommt nur der Befund.</li>
+<li><b>Grosse Repos:</b> CLAUDE.md je Verzeichnis (Unterordner laden bei Bedarf), <span class="mono" style="font-size: 12px">Read</span>-deny-Regeln für generierten und fremden Code, Claude im Unterordner starten, wenn die Arbeit dort bleibt.</li>
+<li><b>Code-Intelligence-Plugin</b> für die Sprache: Definitionen und Aufrufer über den Language Server statt Dateien zu durchsuchen.</li>
+</ul>
+<div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">PROMPTS · Einstieg</span></div><pre style="padding: 16px; font-size: 12px">Gib mir einen Überblick über diese Codebasis.
+Welche Architekturmuster werden hier verwendet?
+Was sind die zentralen Datenmodelle?
+Verfolge den Login vom Frontend bis zur Datenbank.
+Untersuche mit einem Subagenten, wie unser
+Auth-System Tokens erneuert.</pre></div>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Tests</span>
+<h3 style="font-size: 17px; margin-top: 8px">Testgetrieben: Der Test ist die Abnahme</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Ohne Check bist du die Testsuite:</b> Laut Doku hört Claude auf, wenn die Arbeit fertig aussieht. Mit etwas, das „bestanden“ oder „nicht bestanden“ meldet, schliesst es die Schleife selbst.</li>
+<li><b>Bugfix nach dem Doku-Beispiel:</b> erst einen fehlschlagenden Test schreiben, der den Fehler reproduziert, dann beheben.</li>
+<li><b>Vorhandene Muster:</b> Claude übernimmt Stil, Framework und Assertions der bestehenden Tests. Konkret sagen, welches Verhalten geprüft wird, und nach übersehenen Randfällen fragen: Fehlerfälle, Grenzwerte, unerwartete Eingaben.</li>
+<li><b>Tests nicht aufweichen (Empfehlung):</b> Scheint ein Test falsch, soll Claude das melden statt ihn anzupassen. Testdateien bei Bedarf per Hook schützen.</li>
+</ul>
+<div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">PROMPT · Fehler beheben, testgetrieben</span></div><pre style="padding: 16px; font-size: 12px">Nutzer melden: Login schlägt nach Ablauf der Sitzung fehl.
+Schau dir den Token-Refresh in src/auth/ an.
+1. Schreib einen Test, der den Fehler reproduziert,
+   und zeig, dass er fehlschlägt.
+2. Behebe den Fehler, bis der Test grün ist.
+3. Lass die ganze Testsuite laufen.
+Zeig Befehl und Ausgabe. Ändere bestehende Tests
+nicht, ohne mich zu fragen.</pre></div>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Fehler</span>
+<h3 style="font-size: 17px; margin-top: 8px">Fehler finden und beheben</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Reproduzierbar machen:</b> Befehl zum Auslösen und den Stacktrace mitgeben, Schritte nennen, sagen, ob der Fehler immer oder nur manchmal auftritt (Doku).</li>
+<li><b>Erst Wege, dann Umsetzung:</b> mehrere Lösungswege vorschlagen lassen, einen auswählen, dann umsetzen.</li>
+<li><b>Tests grün, App trotzdem falsch:</b> <span class="mono" style="font-size: 12px">/verify</span> lässt Claude die App bauen, starten und das Ergebnis ansehen.</li>
+<li><b>Festgefahren:</b> nach zwei erfolglosen Korrekturen neu starten mit besserem Prompt (Kapitel 13, Fehler 2).</li>
+</ul>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Umbau</span>
+<h3 style="font-size: 17px; margin-top: 8px">Umbauen und migrieren in kleinen Schritten</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Reihenfolge aus der Doku:</b> Altlasten finden lassen (z. B. veraltete API-Aufrufe), Vorschlag einholen, mit gleichem Verhalten umbauen, Tests laufen lassen.</li>
+<li><b>Kleine, testbare Schritte;</b> Abwärtskompatibilität ausdrücklich verlangen, wenn sie nötig ist.</li>
+<li><b>Viele gleichartige Dateien:</b> <span class="mono" style="font-size: 12px">claude -p</span> in einer Schleife mit <span class="mono" style="font-size: 12px">--allowedTools</span>, <span class="mono" style="font-size: 12px">--permission-mode dontAsk</span> und <span class="mono" style="font-size: 12px">--max-turns</span>. Laut Doku erst an drei Dateien testen, den Prompt verbessern, dann den Rest.</li>
+<li><span class="mono" style="font-size: 12px">--bare</span> überspringt Hooks, Skills, MCP-Server und CLAUDE.md und nutzt kein claude.ai-Login, sondern z. B. <span class="mono" style="font-size: 12px">ANTHROPIC_API_KEY</span>.</li>
+<li><b>Repoweit mit Gegenprüfung:</b> Dynamic Workflows (Kapitel 16). Für die Portierung ganzer Codebasen verweist die Doku auf einen Anthropic-Blogartikel.</li>
+</ul>
+<div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">BASH · Migration Datei für Datei (Doku-Beispiel)</span></div><pre style="padding: 16px; font-size: 12px">for file in $(cat files.txt); do
+  claude --bare -p "Migrate $file to the new logger API and commit. Reply OK or FAIL." \
+    --allowedTools "Read,Edit,Bash(git add *),Bash(git commit *)" \
+    --permission-mode dontAsk \
+    --max-turns 20
+done</pre></div>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Leitplanken</span>
+<h3 style="font-size: 17px; margin-top: 8px">Prüfung erzwingen: Stop-Hook und Formatter</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Stop-Hook:</b> läuft, wenn Claude den Turn beenden will. Exit-Code 2 schickt Claude zurück an die Arbeit, die Ausgabe auf stderr liefert den Grund. Nach acht Blockaden in Folge ohne Werkzeugaufruf beendet Claude Code den Turn trotzdem (änderbar über <span class="mono" style="font-size: 12px">CLAUDE_CODE_STOP_HOOK_BLOCK_CAP</span>).</li>
+<li><b>PostToolUse</b> mit Matcher <span class="mono" style="font-size: 12px">Edit|Write</span>: formatiert jede bearbeitete Datei, z. B. mit Prettier (braucht <span class="mono" style="font-size: 12px">jq</span>).</li>
+<li><b>Geschützte Dateien</b> wie <span class="mono" style="font-size: 12px">.env</span>, Lockfiles oder <span class="mono" style="font-size: 12px">.git/</span>: ein PreToolUse-Skript, das mit Exit-Code 2 Edit und Write blockiert.</li>
+<li><b>Strenger als ein Prompt:</b> <span class="mono" style="font-size: 12px">/goal</span> setzt eine Bedingung, die ein separates Modell nach jedem Turn prüft – laut Doku vor allem für lange Hintergrundläufe wichtig.</li>
+</ul>
+<div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">.claude/settings.json · Hooks</span></div><pre style="padding: 16px; font-size: 12px">{
+  "hooks": {
+    "Stop": [
+      { "hooks": [
+        { "type": "command",
+          "command": "pnpm tsc --noEmit 1&gt;&amp;2 || exit 2" }
+      ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write",
+        "hooks": [
+        { "type": "command",
+          "command": "f=$(jq -r '.tool_input.file_path') &amp;&amp; npx prettier --write --ignore-unknown \"$f\"" }
+      ] }
+    ]
+  }
+}</pre></div>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Review</span>
+<h3 style="font-size: 17px; margin-top: 8px">Review vor dem Merge</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><span class="mono" style="font-size: 12px">/code-review</span> (Alias <span class="mono" style="font-size: 12px">/review</span>) prüft die Änderungen deines Branches auf Korrektheitsfehler, in jedem Plan. <span class="mono" style="font-size: 12px">--fix</span> wendet die Funde an, <span class="mono" style="font-size: 12px">--comment</span> postet sie in den Pull Request.</li>
+<li><b>Gegen die Spezifikation prüfen:</b> eigener Review-Prompt mit „skip style“. Laut Doku findet ein Reviewer sonst immer etwas, und wer jeden Fund umsetzt, bekommt unnötige Abstraktionen.</li>
+<li><b>Code Review als Dienst</b> (Team und Enterprise, GitHub): Mehrere Agenten prüfen jeden Pull Request, ein Verifikationsschritt filtert Fehlalarme, Funde kommen als Inline-Kommentare. Ein Review genehmigt oder blockiert nicht von sich aus, und keine Funde heisst nicht fehlerfrei.</li>
+</ul>
+<div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">PROMPT · Review gegen die Spec</span></div><pre style="padding: 16px; font-size: 12px">Prüfe den Diff des Rate-Limiters mit einem Subagenten
+gegen SPEC.md: Ist jede Anforderung umgesetzt, haben
+die genannten Randfälle Tests? Melde Lücken, die die
+Korrektheit betreffen, und überspringe Stilfragen.</pre></div>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Parallel</span>
+<h3 style="font-size: 17px; margin-top: 8px">Parallel arbeiten mit Worktrees</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Eigener Checkout:</b> Jede Worktree ist ein separater Checkout auf eigenem Branch, die Änderungen kollidieren nicht. Voraussetzung: mindestens ein Commit.</li>
+<li><b>Start:</b> <span class="mono" style="font-size: 12px">claude --worktree name</span> bzw. <span class="mono" style="font-size: 12px">claude -w name</span>; im zweiten Terminal mit anderem Namen.</li>
+<li><b>Frischer Checkout:</b> Ignorierte Dateien wie <span class="mono" style="font-size: 12px">.env</span> fehlen, Abhängigkeiten sind nicht installiert. Kleine Dateien listet <span class="mono" style="font-size: 12px">.worktreeinclude</span> (Syntax wie .gitignore), den Installationsbefehl gehört in CLAUDE.md.</li>
+<li><b>Viele Sitzungen im Blick:</b> Agent View und Agent Teams (Kapitel 16).</li>
+</ul>
+<div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">BASH · zwei Aufgaben parallel</span></div><pre style="padding: 16px; font-size: 12px"># Terminal 1
+claude --worktree feature-auth
+# Terminal 2
+claude --worktree bugfix-123
+
+# .worktreeinclude in der Repo-Wurzel
+.env
+.env.local</pre></div>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Git</span>
+<h3 style="font-size: 17px; margin-top: 8px">Commits und Pull Requests</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Pull Request:</b> „create a pr“ genügt. Schritt für Schritt: Änderungen zusammenfassen lassen, PR erstellen, Beschreibung nachschärfen.</li>
+<li><b>Vor dem Absenden lesen</b> und Claude mögliche Risiken hervorheben lassen (Tipp aus der Doku).</li>
+<li><span class="mono" style="font-size: 12px">claude --from-pr 1234</span> findet die Sitzung zu einem PR wieder. Claude Code verknüpft sie, wenn Claude den PR mit <span class="mono" style="font-size: 12px">gh pr create</span> erstellt.</li>
+<li><b>Empfehlung:</b> ein Branch pro Feature, Commit nach jedem grünen Schritt, <span class="mono" style="font-size: 12px">git push</span> als ask-Regel (Kapitel 05), <span class="mono" style="font-size: 12px">main</span> mit einer Branch-Regel schützen.</li>
+</ul>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">CI</span>
+<h3 style="font-size: 17px; margin-top: 8px">Claude in GitHub Actions</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Einrichten:</b> in Claude Code <span class="mono" style="font-size: 12px">/install-github-app</span> (nur github.com, GitHub CLI angemeldet). Installiert die Claude GitHub App, legt die Workflows per Pull Request an und speichert den Schlüssel als Secret (<span class="mono" style="font-size: 12px">ANTHROPIC_API_KEY</span> oder <span class="mono" style="font-size: 12px">CLAUDE_CODE_OAUTH_TOKEN</span>).</li>
+<li><b>Zwei Modi:</b> Ohne <span class="mono" style="font-size: 12px">prompt</span> reagiert Claude auf <span class="mono" style="font-size: 12px">@claude</span> in Issues und Pull Requests. Mit <span class="mono" style="font-size: 12px">prompt</span> läuft es ohne Erwähnung, das Ergebnis steht dann standardmässig im Run-Log.</li>
+<li><b>Kosten:</b> GitHub-Actions-Minuten plus Tokens. Begrenzen mit <span class="mono" style="font-size: 12px">--max-turns</span> in <span class="mono" style="font-size: 12px">claude_args</span>, Timeouts und Concurrency-Regeln.</li>
+<li><b>Sicherheit:</b> Schlüssel nie committen, nur als GitHub Secret. Dem Workflow nur die nötigen Rechte geben und Claudes Änderungen vor dem Merge prüfen.</li>
+</ul>
+<div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">.github/workflows/claude.yml · @claude (Doku-Beispiel)</span></div><pre style="padding: 16px; font-size: 12px">name: Claude Code
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+jobs:
+  claude:
+    if: contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}</pre></div>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Ohne Aufsicht</span>
+<h3 style="font-size: 17px; margin-top: 8px">Läufe ohne Aufsicht: fünf Fragen vorab</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>1 · Fertig?</b> Weiss der Lauf, wie „fertig“ aussieht: Ziel-Bedingung, Spec oder ein fehlschlagender Test?</li>
+<li><b>2 · Prüfbar?</b> Kann er seine Arbeit prüfen: Tests, Stop-Hook, Review?</li>
+<li><b>3 · Grenzen?</b> Was darf er anfassen: Rechte, <span class="mono" style="font-size: 12px">dontAsk</span>, Sandbox, Worktree, ein einziger Branch?</li>
+<li><b>4 · Stopp?</b> Was hält ihn an: <span class="mono" style="font-size: 12px">--max-turns</span>, <span class="mono" style="font-size: 12px">--max-budget-usd</span>, ein Ausgabenlimit?</li>
+<li><b>5 · Freigabe?</b> Wohin geht das Ergebnis (PR, Kommentar), und welcher Mensch genehmigt Merge oder Deploy?</li>
+<li><b>Starten:</b> <span class="mono" style="font-size: 12px">/loop</span> wiederholt einen Prompt in der Sitzung, <span class="mono" style="font-size: 12px">/schedule</span> legt eine geplante Cloud-Aufgabe an (claude.ai-Login nötig). Laut Doku vorher <span class="mono" style="font-size: 12px">main</span> mit einer Branch-Regel schützen, die die Aufgabe nicht umgehen kann, und die ersten Läufe beobachten.</li>
+</ul>
+<div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">PROMPT · CI grün halten</span></div><pre style="padding: 16px; font-size: 12px">/loop 15m prüfe CI auf diesem Branch; wenn rot:
+Log des fehlgeschlagenen Jobs holen, beheben, pushen</pre></div>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Gedächtnis</span>
+<h3 style="font-size: 17px; margin-top: 8px">Entscheidungen festhalten</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Empfehlung, kein Claude-Code-Feature:</b> Architekturentscheidungen als kurze Dateien in <span class="mono" style="font-size: 12px">docs/adr/</span> ablegen: Kontext, Entscheidung, Folgen.</li>
+<li><b>In CLAUDE.md nur der Verweis</b> mit Pfad in Backticks: Er wird nicht automatisch importiert, Claude liest bei Bedarf nach (Kapitel 05).</li>
+<li><b>Laut Doku gehören in CLAUDE.md</b> Entscheidungen, die nicht im Repo stehen. Liegen sie als ADR im Repo, reicht der Verweis.</li>
+<li><b>Nach Abschluss:</b> PROGRESS.md archivieren; dauerhaft Gültiges wandert in ADR oder CLAUDE.md.</li>
+</ul>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Aufräumen</span>
+<h3 style="font-size: 17px; margin-top: 8px">Am Ende aufräumen: Worktrees und Branches</h3>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55">
+<li><b>Worktrees von Claude Code:</b> Beim Beenden einer interaktiven Sitzung prüft Claude auf Änderungen und neue Commits. Ist alles sauber, entfernt es bei unbenannten Sitzungen Worktree und Branch automatisch, sonst fragt es.</li>
+<li><b>Achtung:</b> Ignorierte Dateien wie <span class="mono" style="font-size: 12px">.env</span> zählen dabei nicht als Arbeit und können verloren gehen – vorher herauskopieren.</li>
+<li><b>Läufe mit <span class="mono" style="font-size: 12px">-p</span></b> räumen nicht auf: <span class="mono" style="font-size: 12px">git worktree remove</span>, bei Sperre vorher <span class="mono" style="font-size: 12px">git worktree unlock</span>. Verwaiste Worktrees von Subagenten und Hintergrundsitzungen entfernt Claude Code nach <span class="mono" style="font-size: 12px">cleanupPeriodDays</span>, sofern keine Arbeit darin liegt.</li>
+<li><b>Branches (Empfehlung):</b> nach dem Merge löschen. <span class="mono" style="font-size: 12px">git branch -d</span> löscht nur, was vollständig gemergt ist; <span class="mono" style="font-size: 12px">git fetch --prune</span> entfernt Verweise auf gelöschte Remote-Branches. Remote-Branches erst löschen, wenn kein offener PR mehr daran hängt.</li>
+</ul>
+<div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">BASH · aufräumen nach dem Release</span></div><pre style="padding: 16px; font-size: 12px">git worktree list
+git worktree remove ../projekt-feature-a
+git fetch --prune
+git branch --merged main
+git branch -d feature-auth</pre></div>
+</div>
+</div>
+
+<div class="card" style="margin-top: 32px; padding: 26px">
+<span class="lbl">Release-Checkliste (Empfehlung)</span>
+<ul class="l" style="margin-top: 12px; font-size: 14px; line-height: 1.55; list-style: none; padding-left: 0">
+<li><span class="mono" style="font-size: 12px; color: #A8481F">[ ]</span> Jedes Feature hat einen Test, der vorher fehlschlug und jetzt grün ist.</li>
+<li><span class="mono" style="font-size: 12px; color: #A8481F">[ ]</span> Ganze Testsuite, Lint und Typecheck grün; Befehl und Ausgabe liegen vor.</li>
+<li><span class="mono" style="font-size: 12px; color: #A8481F">[ ]</span> Review gegen SPEC.md ohne offene Korrektheitsfunde.</li>
+<li><span class="mono" style="font-size: 12px; color: #A8481F">[ ]</span> PR-Beschreibung nennt Änderungen, Risiken und offene Punkte.</li>
+<li><span class="mono" style="font-size: 12px; color: #A8481F">[ ]</span> Keine Secrets im Diff; Workflows nur mit den nötigen Rechten.</li>
+<li><span class="mono" style="font-size: 12px; color: #A8481F">[ ]</span> CHANGELOG, PROGRESS.md und ADRs aktuell.</li>
+<li><span class="mono" style="font-size: 12px; color: #A8481F">[ ]</span> Merge und Deploy gibt ein Mensch frei.</li>
+<li><span class="mono" style="font-size: 12px; color: #A8481F">[ ]</span> Gemergte Branches und Worktrees aufgeräumt.</li>
+</ul>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Checkliste: eigene Zusammenstellung auf Basis von <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/github-actions">Claude Code GitHub Actions</a></p>
+</div>
+<p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Quellen: <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/common-workflows">Common workflows</a> · <a rel="noopener" href="https://code.claude.com/docs/en/large-codebases">Monorepos and large codebases</a> · <a rel="noopener" href="https://code.claude.com/docs/en/worktrees">Worktrees</a> · <a rel="noopener" href="https://code.claude.com/docs/en/hooks-guide">Automate actions with hooks</a> · <a rel="noopener" href="https://code.claude.com/docs/en/code-review-local">Review locally with /code-review</a> · <a rel="noopener" href="https://code.claude.com/docs/en/code-review">Code Review</a> · <a rel="noopener" href="https://code.claude.com/docs/en/github-actions">Claude Code GitHub Actions</a> · <a rel="noopener" href="https://code.claude.com/docs/en/headless">Run Claude Code programmatically</a> · <a rel="noopener" href="https://code.claude.com/docs/en/goal">Keep Claude working toward a goal</a> · <a rel="noopener" href="https://claude.com/blog/ai-code-migration">How Anthropic runs large-scale code migrations</a> · <a rel="noopener" href="https://anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a> · <a rel="noopener" href="https://git-scm.com/docs/git-worktree">git worktree</a> · <a rel="noopener" href="https://git-scm.com/docs/git-branch">git branch</a> · <a rel="noopener" href="https://git-scm.com/docs/git-fetch">git fetch</a></p>
 </section>
 
 </main>

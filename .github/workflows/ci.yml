@@ -28,6 +28,9 @@ jobs:
           python3 -B skills/claudbuch-skill-builder/scripts/package_skill.py skills/claudbuch-skill-builder "$RUNNER_TEMP/skill.zip" --no-validate
           cmp "$RUNNER_TEMP/skill.zip" site/downloads/claudbuch-skill-builder.zip || { echo "::error::site/downloads/claudbuch-skill-builder.zip weicht vom Quellordner ab – ZIP neu erstellen (siehe CLAUDE.md)"; exit 1; }
 
+      - name: Skill-Skripte testen
+        run: python3 scripts/test_skill_scripts.py
+
       - name: Node einrichten
         uses: actions/setup-node@v4
         with:

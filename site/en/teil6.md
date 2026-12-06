@@ -6,9 +6,9 @@ PART 6
 
 The current state of the art, the most-used skills in detail, your own skill builder – and the primary sources for further reading.
 
-[15 Cutting Edge](https://claudebuch.pages.dev/en/teil6#s15)[16 Skills dissected](https://claudebuch.pages.dev/en/teil6#s16)[17 Skill Builder](https://claudebuch.pages.dev/en/teil6#s17)[18 Sources](https://claudebuch.pages.dev/en/teil6#s18)
+[16 Cutting Edge](https://claudebuch.pages.dev/en/teil6#s16)[17 Skills dissected](https://claudebuch.pages.dev/en/teil6#s17)[18 Skill Builder](https://claudebuch.pages.dev/en/teil6#s18)[19 Sources](https://claudebuch.pages.dev/en/teil6#s19)
 
-15 — Cutting Edge
+16 — Cutting Edge
 
 ## What the best projects do differently today
 
@@ -305,7 +305,7 @@ Recommendation for forensics and security work: according to the docs, the categ
 
 Sources: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Claude Code commands](https://code.claude.com/docs/en/commands)
 
-16 — The most-used skills, dissected
+17 — The most-used skills, dissected
 
 ## What the bestsellers do differently
 
@@ -489,7 +489,7 @@ The handbook's assessment: all of them have a narrowly defined purpose and a des
 
 Sources of the analysis: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion leaderboard](https://skillselion.com/leaderboard)
 
-Fig. 16.1 · Eight patterns that recur in the bestsellers
+Fig. 17.1 · Eight patterns that recur in the bestsellers
 
 M1 · FOCUS
 
@@ -558,13 +558,13 @@ Usually next: [other-skill]
 evals/: 5 requests that should trigger, 5 that should not.
 ```
 
-17 — The ClaudeBuch Skill Builder
+18 — The ClaudeBuch Skill Builder
 
 ## Your skill, built in an interview: the Skill Builder
 
 Everything from this handbook in one installable skill: claudbuch-skill-builder guides you through a short interview and builds exactly the one skill you really need – with triggers, workflow, gates, scripts, test cases and installation instructions. Or it tells you honestly that a skill isn't the right tool at all.
 
-Fig. 17.1 · The phases of the Skill Builder
+Fig. 18.1 · The phases of the Skill Builder
 
 0 · IS A SKILL THE RIGHT FIT?
 
@@ -731,7 +731,7 @@ Recommendation: Test the generated skill in a fresh session that doesn't know th
 
 Rules for name and description in the validation script: [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (reserved words, no XML tags)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center: 200 characters for uploads)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs: 1,024 characters)](https://claude.com/docs/skills/how-to). Interview flow, question bank and checklist are recommendations of this handbook.
 
-18 — Sources & further reading
+19 — Sources & further reading
 
 ## Primary sources for going deeper
 
@@ -793,6 +793,6 @@ Products change quickly. Check details in the current documentation before using
 
 [← Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)[Back to the start](https://claudebuch.pages.dev/en/)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 6 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil6#s15)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 6 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil6#s16)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

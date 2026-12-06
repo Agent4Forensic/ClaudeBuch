@@ -4,9 +4,9 @@ PART 5
 
 # Operations & Practice
 
-Economical and secure in everyday use – plus a cheat sheet and a simple step-by-step guide to take away.
+Economical and secure in everyday use – plus a cheat sheet and a simple step-by-step guide to take away – and a software project with Claude Code from repo to release.
 
-[11 Efficiency](https://claudebuch.pages.dev/en/teil5#s11)[12 Security](https://claudebuch.pages.dev/en/teil5#s12)[13 Cheat sheet](https://claudebuch.pages.dev/en/teil5#s13)[14 Guide](https://claudebuch.pages.dev/en/teil5#s14)
+[11 Efficiency](https://claudebuch.pages.dev/en/teil5#s11)[12 Security](https://claudebuch.pages.dev/en/teil5#s12)[13 Cheat sheet](https://claudebuch.pages.dev/en/teil5#s13)[14 Guide](https://claudebuch.pages.dev/en/teil5#s14)[15 Software project](https://claudebuch.pages.dev/en/teil5#s15)
 
 11 — Efficiency & tokens
 
@@ -881,7 +881,339 @@ workflow, skill, local model) and why,
 Only start once I agree.
 ```
 
-A similar principle is available as a ready-made skill: grill-me (Chapter 16).
+A similar principle is available as a ready-made skill: grill-me (Chapter 17).
+
+15 — Software project with Claude Code
+
+## From repo to release: building software with Claude Code
+
+Chapter 05 lays the foundation: SPEC.md, CLAUDE.md, permissions and a check Claude can run. This chapter covers the rest of a project – getting into a codebase, building in slices, testing, reviewing, working in parallel, pull requests, CI, unattended runs and cleaning up. The building blocks come from the Claude Code documentation; where the handbook adds its own recommendations, it says so.
+
+Fig. 15.1 · The feature cycle – one slice per pass (recommendation)
+
+01 · PICK A SLICE
+
+One feature from SPEC.md or PROGRESS.md, small enough for one session.
+
+02 · PLAN
+
+Plan mode: affected files, risks, order. Read, correct, approve.
+
+03 · TEST FIRST
+
+A test that shows the desired behaviour or the bug and still fails.
+
+04 · IMPLEMENT
+
+Until the check is green. Command and output as evidence.
+
+05 · REVIEW
+
+A fresh subagent checks the diff against SPEC.md, skipping style.
+
+06 · COMMIT
+
+Commit, update PROGRESS.md, /clear, next slice.
+
+↺ 05 finds gaps → back to 03 06 → pull request once the feature is complete
+
+Cycle as a synthesis of the sources (own illustration). Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+
+Getting started
+
+### Getting into an existing codebase
+
+- Start broad, then narrow down: overview, architecture patterns, data models, then have Claude trace individual flows from front end to database.
+
+- Ask about conventions and request a glossary of project terms (tips from the docs).
+
+- Delegate exploration: a subagent reads in its own context; only the findings come back.
+
+- Large repos: one CLAUDE.md per directory (subdirectories load on demand), Read deny rules for generated and vendored code, start Claude in the subdirectory when the work stays there.
+
+- Code intelligence plugin for your language: definitions and callers via the language server instead of searching files.
+
+PROMPTS · Getting started
+
+```
+give me an overview of this codebase
+explain the main architecture patterns used here
+what are the key data models?
+trace the login process from front-end to database
+use a subagent to investigate how our auth system
+handles token refresh
+```
+
+Tests
+
+### Test-driven: the test is the acceptance criterion
+
+- Without a check, you are the test suite: according to the docs, Claude stops when the work looks done. With something that reports pass or fail, it closes the loop itself.
+
+- Bug fix following the docs example: first write a failing test that reproduces the bug, then fix it.
+
+- Existing patterns: Claude follows the style, framework and assertions of your existing tests. Say exactly which behaviour to verify and ask for edge cases you might have missed: error conditions, boundary values, unexpected inputs.
+
+- Don't let tests be weakened (recommendation): if a test looks wrong, Claude should report it rather than change it. Protect test files with a hook if needed.
+
+PROMPT · Fix a bug, test-driven
+
+```
+Users report that login fails after the session times out.
+Look at token refresh in src/auth/.
+1. Write a test that reproduces the bug
+and show that it fails.
+2. Fix the bug until the test passes.
+3. Run the full test suite.
+Show the command and output. Don't change existing
+tests without asking me.
+```
+
+Bugs
+
+### Finding and fixing bugs
+
+- Make it reproducible: give the command that triggers it and the stack trace, list the steps, say whether the error is consistent or intermittent (docs).
+
+- Options first, then the fix: have Claude suggest several fixes, pick one, then apply it.
+
+- Tests green, app still wrong: /verify has Claude build and run the app and look at the result.
+
+- Stuck: after two failed corrections, start over with a better prompt (Chapter 13, mistake 2).
+
+Refactoring
+
+### Refactoring and migrating in small steps
+
+- Order from the docs: have Claude find legacy code (e.g. deprecated API usage), get a proposal, refactor while keeping behaviour, run the tests.
+
+- Small, testable increments; ask explicitly for backward compatibility when you need it.
+
+- Many similar files: claude -p in a loop with --allowedTools, --permission-mode dontAsk and --max-turns. According to the docs, try three files first, fix the prompt, then run the rest.
+
+- --bare skips hooks, skills, MCP servers and CLAUDE.md and does not use your claude.ai login but, for example, ANTHROPIC_API_KEY.
+
+- Repo-wide with cross-checking: dynamic workflows (Chapter 16). For porting whole codebases, the docs point to an Anthropic blog post.
+
+BASH · Migration file by file (docs example)
+
+```
+for file in $(cat files.txt); do
+claude --bare -p "Migrate $file to the new logger API and commit. Reply OK or FAIL." \
+    --allowedTools "Read,Edit,Bash(git add *),Bash(git commit *)" \
+    --permission-mode dontAsk \
+    --max-turns 20
+done
+```
+
+Guardrails
+
+### Enforcing the check: Stop hook and formatter
+
+- Stop hook: runs when Claude tries to end its turn. Exit code 2 sends Claude back to work; output on stderr gives the reason. After eight blocks in a row with no tool call in between, Claude Code ends the turn anyway (adjustable via CLAUDE_CODE_STOP_HOOK_BLOCK_CAP).
+
+- PostToolUse with matcher Edit|Write: formats every edited file, e.g. with Prettier (needs jq).
+
+- Protected files such as .env, lockfiles or .git/: a PreToolUse script that blocks Edit and Write with exit code 2.
+
+- Stricter than a prompt: /goal sets a condition that a separate model checks after every turn – according to the docs, mainly relevant for long background runs.
+
+.claude/settings.json · Hooks
+
+```
+{
+"hooks": {
+"Stop": [
+{ "hooks": [
+{ "type": "command",
+"command": "pnpm tsc --noEmit 1>&2 || exit 2" }
+] }
+],
+"PostToolUse": [
+{ "matcher": "Edit|Write",
+"hooks": [
+{ "type": "command",
+"command": "f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\"" }
+] }
+]
+}
+}
+```
+
+Review
+
+### Review before merging
+
+- /code-review (alias /review) checks the changes on your branch for correctness bugs, on any plan. --fix applies the findings, --comment posts them on the pull request.
+
+- Review against the spec: write your own review prompt with “skip style”. According to the docs, a reviewer will otherwise always find something, and fixing every finding leads to needless abstraction.
+
+- Code Review as a service (Team and Enterprise, GitHub): several agents review each pull request, a verification step filters false positives, findings arrive as inline comments. A review does not approve or block on its own, and no findings does not mean bug-free.
+
+PROMPT · Review against the spec
+
+```
+use a subagent to review the rate limiter diff
+against SPEC.md, check every requirement is
+implemented and the listed edge cases have tests,
+report gaps that affect correctness and skip style
+```
+
+Parallel
+
+### Working in parallel with worktrees
+
+- Separate checkout: each worktree is its own checkout on its own branch, so edits don't collide. Requirement: at least one commit.
+
+- Start: claude --worktree name or claude -w name; in a second terminal with a different name.
+
+- Fresh checkout: gitignored files such as .env are missing and dependencies aren't installed. List small files in .worktreeinclude (same syntax as .gitignore); the install command belongs in CLAUDE.md.
+
+- Many sessions at a glance: agent view and agent teams (Chapter 16).
+
+BASH · two tasks in parallel
+
+```
+# terminal 1
+claude --worktree feature-auth
+# terminal 2
+claude --worktree bugfix-123
+
+# .worktreeinclude at the repo root
+.env
+.env.local
+```
+
+Git
+
+### Commits and pull requests
+
+- Pull request: “create a pr” is enough. Step by step: have Claude summarise the changes, create the PR, refine the description.
+
+- Read it before submitting and ask Claude to highlight potential risks (tip from the docs).
+
+- claude --from-pr 1234 finds the session for a PR again. Claude Code links it when Claude creates the PR with gh pr create.
+
+- Recommendation: one branch per feature, commit after every green step, git push as an ask rule (Chapter 05), protect main with a branch rule.
+
+CI
+
+### Claude in GitHub Actions
+
+- Setup: in Claude Code run /install-github-app (github.com only, GitHub CLI signed in). It installs the Claude GitHub App, adds the workflows via a pull request and stores the credential as a secret (ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN).
+
+- Two modes: without a prompt input, Claude responds to @claude in issues and pull requests. With a prompt, it runs without a mention, and results go to the workflow run log by default.
+
+- Costs: GitHub Actions minutes plus tokens. Cap them with --max-turns in claude_args, timeouts and concurrency rules.
+
+- Security: never commit keys, only use GitHub Secrets. Grant the workflow only the permissions it needs and review Claude's changes before merging.
+
+.github/workflows/claude.yml · @claude (docs example)
+
+```
+name: Claude Code
+on:
+issue_comment:
+types: [created]
+pull_request_review_comment:
+types: [created]
+jobs:
+claude:
+if: contains(github.event.comment.body, '@claude')
+runs-on: ubuntu-latest
+permissions:
+contents: write
+pull-requests: write
+issues: write
+id-token: write
+actions: read
+steps:
+      - uses: actions/checkout@v6
+with:
+fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+with:
+anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+```
+
+Unattended
+
+### Unattended runs: five questions first
+
+- 1 · Done? Does the run know what done looks like: a goal condition, a spec or a failing test?
+
+- 2 · Checkable? Can it check its own work: tests, a Stop hook, a review?
+
+- 3 · Limits? What may it touch: permissions, dontAsk, sandbox, a worktree, a single branch?
+
+- 4 · Stop? What stops it: --max-turns, --max-budget-usd, a spend limit?
+
+- 5 · Sign-off? Where does the result go (PR, comment), and which person approves the merge or deploy?
+
+- Starting runs: /loop repeats a prompt in the session, /schedule creates a cloud scheduled task (needs a claude.ai login). According to the docs, first protect main with a branch rule the task can't bypass, and watch the first runs.
+
+PROMPT · Keep CI green
+
+```
+/loop 15m check CI on this branch, and if it's red
+pull the failing job's log, fix it and push
+```
+
+Memory
+
+### Recording decisions
+
+- Recommendation, not a Claude Code feature: keep architecture decisions as short files in docs/adr/: context, decision, consequences.
+
+- In CLAUDE.md only the pointer, with the path in backticks: it is not imported automatically, Claude reads it when needed (Chapter 05).
+
+- According to the docs, CLAUDE.md should hold decisions that aren't in the repo. Once they are in the repo as ADRs, the pointer is enough.
+
+- When done: archive PROGRESS.md; anything permanently valid moves to an ADR or CLAUDE.md.
+
+Cleanup
+
+### Cleaning up at the end: worktrees and branches
+
+- Claude Code worktrees: when you exit an interactive session, Claude checks for changes and new commits. If the worktree is clean, it removes worktree and branch automatically for unnamed sessions; otherwise it asks.
+
+- Caution: gitignored files such as .env don't count as work and can be lost – copy them out first.
+
+- Runs with -p don't clean up: use git worktree remove, and git worktree unlock first if it is locked. Claude Code removes leftover subagent and background-session worktrees after cleanupPeriodDays if they hold no work.
+
+- Branches (recommendation): delete them after merging. git branch -d only deletes fully merged branches; git fetch --prune removes references to deleted remote branches. Delete remote branches only once no open PR depends on them.
+
+BASH · cleaning up after the release
+
+```
+git worktree list
+git worktree remove ../project-feature-a
+git fetch --prune
+git branch --merged main
+git branch -d feature-auth
+```
+
+Release checklist (recommendation)
+
+- [ ] Every feature has a test that failed before and passes now.
+
+- [ ] Full test suite, lint and typecheck green; command and output are available.
+
+- [ ] Review against SPEC.md with no open correctness findings.
+
+- [ ] The PR description lists changes, risks and open points.
+
+- [ ] No secrets in the diff; workflows only with the permissions they need.
+
+- [ ] CHANGELOG, PROGRESS.md and ADRs up to date.
+
+- [ ] A person approves merge and deploy.
+
+- [ ] Merged branches and worktrees cleaned up.
+
+Checklist: own compilation based on [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)
+
+Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Common workflows](https://code.claude.com/docs/en/common-workflows) · [Monorepos and large codebases](https://code.claude.com/docs/en/large-codebases) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Code Review](https://code.claude.com/docs/en/code-review) · [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [How Anthropic runs large-scale code migrations](https://claude.com/blog/ai-code-migration) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [git worktree](https://git-scm.com/docs/git-worktree) · [git branch](https://git-scm.com/docs/git-branch) · [git fetch](https://git-scm.com/docs/git-fetch)
 
 [← Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)
 

@@ -159,17 +159,15 @@ def make_de_ch(de_html: str) -> str:
     return NAV_RE.sub(fix_nav, out)
 
 
-README_DE = os.path.join(ROOT, "README.md")
+README_DE = os.path.join(ROOT, "README.de.md")
 README_DE_CH = os.path.join(ROOT, "README.de-CH.md")
 
 
 def make_readme_de_ch(de_md: str) -> str:
-    """README.de-CH.md aus README.md: ß -> ss, Sprachumschalter auf Deutsch (Schweiz) aktiv."""
+    """README.de-CH.md aus README.de.md: ß -> ss, Sprachumschalter auf Deutsch (Schweiz) aktiv."""
     out = de_md.replace(SHARP_S, "ss")
-    out = out.replace('<strong>Deutsch</strong> · <a href="README.de-CH.md">Deutsch (Schweiz)</a>',
-                      '<a href="README.md">Deutsch</a> · <strong>Deutsch (Schweiz)</strong>', 1)
-    return out.replace("README.md                 diese Datei; README.de-CH.md,",
-                       "README.md                 Deutsch; README.de-CH.md (diese Datei),", 1)
+    return out.replace('<strong>Deutsch</strong> · <a href="README.de-CH.md">Deutsch (Schweiz)</a>',
+                       '<a href="README.de.md">Deutsch</a> · <strong>Deutsch (Schweiz)</strong>', 1)
 
 
 def find_char(path: str, char: str, msg: str, limit: int = 5) -> list[str]:
@@ -361,7 +359,7 @@ def main() -> int:
     if not os.path.exists(README_DE_CH):
         errs.append("README.de-CH.md fehlt (python3 scripts/check_site.py --sync-de-ch)")
     elif read(README_DE_CH) != make_readme_de_ch(read(README_DE)):
-        warns.append("README.de-CH.md weicht von README.md (mit ß -> ss) ab "
+        warns.append("README.de-CH.md weicht von README.de.md (mit ß -> ss) ab "
                      "(gewollt? sonst: python3 scripts/check_site.py --sync-de-ch)")
     check("f: de-ch ohne ß", errs, warns)
 

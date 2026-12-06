@@ -2,7 +2,7 @@
 
 # Working with Claude – from your first prompt to a team of agents.
 
-A handbook in six parts and eighteen chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates and primary sources.
+A handbook in six parts and nineteen chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates and primary sources.
 
 [Get started](https://claudebuch.pages.dev/en/#grundgesetz)
 

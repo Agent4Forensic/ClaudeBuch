@@ -2,7 +2,7 @@
 
 # Travailler avec Claude – du premier prompt à l’équipe d’agents.
 
-Un manuel en six parties et dix-huit chapitres : comment Claude traite le contexte, comment formuler clairement, créer des skills et répartir des tâches entre plusieurs agents. Avec des diagrammes, des modèles à copier et des sources primaires.
+Un manuel en six parties et dix-neuf chapitres : comment Claude traite le contexte, comment formuler clairement, créer des skills et répartir des tâches entre plusieurs agents. Avec des diagrammes, des modèles à copier et des sources primaires.
 
 [Commencer](https://claudebuch.pages.dev/fr/#grundgesetz)
 
