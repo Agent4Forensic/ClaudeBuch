@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/en/rechtliches · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/en/rechtliches · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Appendix
 
@@ -12,7 +12,7 @@ What you should know about liability, privacy, use of AI, licence and trademarks
 
 ### A free learning project
 
-ClaudBuch is a free, private and non-commercial learning project. Its content is carefully researched and backed by primary sources, but it may contain errors or become outdated; the date of the information is shown in the footer of every page. It does not replace professional, security or legal advice.
+ClaudeBuch is a free, private and non-commercial learning project. Its content is carefully researched and backed by primary sources, but it may contain errors or become outdated; the date of the information is shown in the footer of every page. It does not replace professional, security or legal advice.
 
 ### Commands, scripts and configurations
 
@@ -46,14 +46,14 @@ The texts of this handbook were written with the help of Claude (Anthropic). The
 
 ### Licence
 
-Texts, graphics and design are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): sharing unchanged copies with attribution for non-commercial purposes is allowed; adaptations and commercial use only with permission. The fonts Space Grotesk, Inter and JetBrains Mono are licensed under the SIL Open Font License 1.1 (licence texts in the [fonts](https://claudbuch.pages.dev/fonts/OFL-inter.txt) folder).
+Texts, graphics and design are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): sharing unchanged copies with attribution for non-commercial purposes is allowed; adaptations and commercial use only with permission. The fonts Space Grotesk, Inter and JetBrains Mono are licensed under the SIL Open Font License 1.1 (licence texts in the [fonts](https://claudebuch.pages.dev/fonts/OFL-inter.txt) folder).
 
 ### Trademarks
 
-Claude is a trademark of Anthropic. ClaudBuch is not created, reviewed or endorsed by Anthropic and uses no Anthropic logos ([Anthropic trademark guidelines](https://www.anthropic.com/legal/trademark-guidelines)).
+Claude is a trademark of Anthropic. ClaudeBuch is not created, reviewed or endorsed by Anthropic and uses no Anthropic logos ([Anthropic trademark guidelines](https://www.anthropic.com/legal/trademark-guidelines)).
 
-[← Part 6 · Cutting Edge](https://claudbuch.pages.dev/en/teil6)[Back to the start](https://claudbuch.pages.dev/en/)
+[← Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)[Back to the start](https://claudebuch.pages.dev/en/)
 
-MADE IN SWITZERLAND ClaudBuch · Appendix [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the top of this page](https://claudbuch.pages.dev/en/rechtliches#rechtliches)
+MADE IN SWITZERLAND ClaudeBuch · Appendix [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the top of this page](https://claudebuch.pages.dev/en/rechtliches#rechtliches)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

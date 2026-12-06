@@ -12,7 +12,7 @@ Report each item as PASS, FIXED or OPEN. Do not deliver with OPEN items in secti
 - [ ] YAML parses: values containing `: ` or starting with special characters are quoted.
 - [ ] `scripts/validate_skill.py` exits with code 0.
 
-## 2. Bestseller patterns (ClaudBuch, chapter 16)
+## 2. Bestseller patterns (ClaudeBuch, chapter 16)
 
 - [ ] **M1 Focus:** one task, one unmistakable name. Unrelated jobs are split.
 - [ ] **M2 Triggers:** description says what + when, third person, with phrases users really type, file types, situations; optional "Not for ...".

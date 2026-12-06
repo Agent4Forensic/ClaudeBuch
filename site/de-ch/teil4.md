@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/de-ch/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/de-ch/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Blatt 4 von 6
 
@@ -8,7 +8,7 @@ TEIL 4
 
 Aufgaben auf mehrere Agenten verteilen, wiederholbare Workflows bauen und die Qualität mit Rastern und Selbstverbesserung sichern.
 
-[09 Orchestrierung](https://claudbuch.pages.dev/de-ch/teil4#s9)[10 Qualität](https://claudbuch.pages.dev/de-ch/teil4#s10)
+[09 Orchestrierung](https://claudebuch.pages.dev/de-ch/teil4#s9)[10 Qualität](https://claudebuch.pages.dev/de-ch/teil4#s10)
 
 09 — Orchestrierung & Workflows
 
@@ -366,8 +366,8 @@ Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und mensch
 
 Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/engineering/harness-design-long-running-apps)
 
-[← Teil 3 · Werkzeuge & Code](https://claudbuch.pages.dev/de-ch/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudbuch.pages.dev/de-ch/teil5)
+[← Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de-ch/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de-ch/teil5)
 
-MADE IN SWITZERLAND ClaudBuch · Blatt 4 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de-ch/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de-ch/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 4 von 6 [Rechtliches & Datenschutz](https://claudebuch.pages.dev/de-ch/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de-ch/teil4#s9)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

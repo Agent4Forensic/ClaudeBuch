@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/fr/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/fr/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Feuille 5 sur 6
 
@@ -8,7 +8,7 @@ PARTIE 5
 
 Économe et sûr au quotidien – plus un aide-mémoire et un guide simple pas à pas à emporter.
 
-[11 Efficacité](https://claudbuch.pages.dev/fr/teil5#s11)[12 Sécurité](https://claudbuch.pages.dev/fr/teil5#s12)[13 Aide-mémoire](https://claudbuch.pages.dev/fr/teil5#s13)[14 Guide](https://claudbuch.pages.dev/fr/teil5#s14)
+[11 Efficacité](https://claudebuch.pages.dev/fr/teil5#s11)[12 Sécurité](https://claudebuch.pages.dev/fr/teil5#s12)[13 Aide-mémoire](https://claudebuch.pages.dev/fr/teil5#s13)[14 Guide](https://claudebuch.pages.dev/fr/teil5#s14)
 
 11 — Efficacité & tokens
 
@@ -851,8 +851,8 @@ Ne commence que lorsque je suis d'accord.
 
 Le même principe existe sous forme de skill prêt à l'emploi : grill-me (chapitre 16).
 
-[← Partie 4 · Automatiser & qualité](https://claudbuch.pages.dev/fr/teil4)[Suite : Partie 6 · Cutting edge](https://claudbuch.pages.dev/fr/teil6)
+[← Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)[Suite : Partie 6 · Cutting edge](https://claudebuch.pages.dev/fr/teil6)
 
-MADE IN SWITZERLAND ClaudBuch · Feuille 5 sur 6 [Juridique & confidentialité](https://claudbuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudbuch.pages.dev/fr/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 5 sur 6 [Juridique & confidentialité](https://claudebuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil5#s11)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

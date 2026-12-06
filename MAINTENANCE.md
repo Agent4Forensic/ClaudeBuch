@@ -1,6 +1,6 @@
-# Pflege und Aktualität des ClaudBuch
+# Pflege und Aktualität des ClaudeBuch
 
-Diese Anleitung richtet sich an Menschen, die das ClaudBuch pflegen – allein oder zusammen mit Claude Code. Die verbindlichen Regeln für Claude stehen in [CLAUDE.md](CLAUDE.md); hier geht es um Abläufe, Rhythmus und Checklisten.
+Diese Anleitung richtet sich an Menschen, die das ClaudeBuch pflegen – allein oder zusammen mit Claude Code. Die verbindlichen Regeln für Claude stehen in [CLAUDE.md](CLAUDE.md); hier geht es um Abläufe, Rhythmus und Checklisten.
 
 ## Überblick
 
@@ -27,7 +27,7 @@ Geprüft werden: kein Paragraphenzeichen, gleiche Dateien und gleiche Struktur (
 Im Repository-Ordner `claude` starten und folgenden Prompt einfügen:
 
 ```text
-Aktualitätsprüfung ClaudBuch (monatlich).
+Aktualitätsprüfung ClaudeBuch (monatlich).
 
 Lies zuerst CLAUDE.md, MAINTENANCE.md (Checkliste zeitkritischer Angaben) und SOURCES.md.
 
@@ -116,7 +116,7 @@ Mit Claude Code genügt: „Bearbeite Issue #<Nummer> nach MAINTENANCE.md, Absch
 ## Release erstellen
 
 1. Alles auf `main`, `python3 scripts/check_site.py` grün, Abschnitt `## [x.y.z]` in `CHANGELOG.md` vorhanden.
-2. Entweder Tag pushen (`git tag -a vX.Y.Z -m "ClaudBuch X.Y.Z" && git push origin vX.Y.Z`)
+2. Entweder Tag pushen (`git tag -a vX.Y.Z -m "ClaudeBuch X.Y.Z" && git push origin vX.Y.Z`)
    oder auf GitHub unter **Actions → Release → Run workflow** die Version (ohne `v`) eintragen.
 3. Der Workflow prüft Seite und Skill, legt Tag und Release an und hängt `claudbuch-skill-builder.zip` an.
 

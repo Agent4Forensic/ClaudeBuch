@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/de/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/de/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Blatt 00 · Übersicht · Rev. 12/2026
 
@@ -6,7 +6,7 @@ Blatt 00 · Übersicht · Rev. 12/2026
 
 Sechs Teile, achtzehn Kapitel: wie Claude denkt, wie du präzise kommunizierst, wie du Skills schreibst, die zuverlässig greifen, und wie du Aufgaben auf mehrere Agenten verteilst – mit Prinzipien, Diagrammen und Vorlagen zum Kopieren.
 
-[Jetzt starten](https://claudbuch.pages.dev/de/#s1)
+[Jetzt starten](https://claudebuch.pages.dev/de/#s1)
 
 GRUNDGESETZ
 
@@ -290,8 +290,8 @@ Claude ist darauf ausgelegt, direkt und ehrlich zu antworten, Unsicherheit zu be
 
 Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
 
-[Weiter: Teil 2 · Planen & Wissen](https://claudbuch.pages.dev/de/teil2)
+[Weiter: Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)
 
-MADE IN SWITZERLAND ClaudBuch · Blatt 1 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 1 von 6 [Rechtliches & Datenschutz](https://claudebuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/#s1)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

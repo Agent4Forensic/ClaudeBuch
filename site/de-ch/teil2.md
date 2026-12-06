@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/de-ch/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/de-ch/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Blatt 2 von 6
 
@@ -8,7 +8,7 @@ TEIL 2
 
 Bevor Claude loslegt: ein klares Ziel, der richtige Kontext und Skills, die wiederkehrendes Wissen bündeln.
 
-[04 Ziele](https://claudbuch.pages.dev/de-ch/teil2#s4)[05 Kontext](https://claudbuch.pages.dev/de-ch/teil2#s5)[06 Skills](https://claudbuch.pages.dev/de-ch/teil2#s6)
+[04 Ziele](https://claudebuch.pages.dev/de-ch/teil2#s4)[05 Kontext](https://claudebuch.pages.dev/de-ch/teil2#s5)[06 Skills](https://claudebuch.pages.dev/de-ch/teil2#s6)
 
 04 — Ziele & Lösungswege
 
@@ -794,8 +794,8 @@ ANTI-PATTERNS
 
 Quellen: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: Skills erstellen](https://claude.com/docs/skills/how-to.md)
 
-[← Teil 1 · Grundlagen](https://claudbuch.pages.dev/de-ch/)[Weiter: Teil 3 · Werkzeuge & Code](https://claudbuch.pages.dev/de-ch/teil3)
+[← Teil 1 · Grundlagen](https://claudebuch.pages.dev/de-ch/)[Weiter: Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de-ch/teil3)
 
-MADE IN SWITZERLAND ClaudBuch · Blatt 2 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de-ch/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de-ch/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 2 von 6 [Rechtliches & Datenschutz](https://claudebuch.pages.dev/de-ch/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de-ch/teil2#s4)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

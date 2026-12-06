@@ -12,7 +12,7 @@ $mime = @{
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$Port/")   # localhost: keine Admin-Rechte nötig
 $listener.Start()
-Write-Host "ClaudBuch läuft auf http://localhost:$Port  (Beenden: Strg+C)"
+Write-Host "ClaudeBuch läuft auf http://localhost:$Port  (Beenden: Strg+C)"
 Start-Process "http://localhost:$Port/"
 
 try {

@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/en/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/en/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Sheet 2 of 6
 
@@ -8,7 +8,7 @@ PART 2
 
 Before Claude gets going: a clear goal, the right context and skills that bundle recurring knowledge.
 
-[04 Goals](https://claudbuch.pages.dev/en/teil2#s4)[05 Context](https://claudbuch.pages.dev/en/teil2#s5)[06 Skills](https://claudbuch.pages.dev/en/teil2#s6)
+[04 Goals](https://claudebuch.pages.dev/en/teil2#s4)[05 Context](https://claudebuch.pages.dev/en/teil2#s5)[06 Skills](https://claudebuch.pages.dev/en/teil2#s6)
 
 04 — Goals & approaches
 
@@ -794,8 +794,8 @@ ANTI-PATTERNS
 
 Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: creating skills](https://claude.com/docs/skills/how-to.md)
 
-[← Part 1 · Foundations](https://claudbuch.pages.dev/en/)[Next: Part 3 · Tools & Code](https://claudbuch.pages.dev/en/teil3)
+[← Part 1 · Foundations](https://claudebuch.pages.dev/en/)[Next: Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)
 
-MADE IN SWITZERLAND ClaudBuch · Sheet 2 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 2 of 6 [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil2#s4)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

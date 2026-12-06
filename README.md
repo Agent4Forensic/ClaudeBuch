@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://claudbuch.pages.dev/"><strong>Online lesen</strong></a> ·
+  <a href="https://claudebuch.pages.dev/"><strong>Online lesen</strong></a> ·
   <a href="SOURCES.md">Quellen</a> ·
   <a href="CHANGELOG.md">Änderungen</a> ·
   <a href="https://github.com/Agent4Forensic/ClaudBuch/issues/new?template=korrektur.md">Fehler melden</a>
@@ -20,7 +20,7 @@
 
 ## Inhalt
 
-Das ClaudBuch besteht aus sechs Teilen mit 18 Kapiteln. Jedes Kapitel kombiniert Erklärungen, Diagramme und Vorlagen zum Kopieren.
+Das ClaudeBuch besteht aus sechs Teilen mit 18 Kapiteln. Jedes Kapitel kombiniert Erklärungen, Diagramme und Vorlagen zum Kopieren.
 
 | Teil | Kapitel |
 |---|---|
@@ -29,7 +29,7 @@ Das ClaudBuch besteht aus sechs Teilen mit 18 Kapiteln. Jedes Kapitel kombiniert
 | 3 · Werkzeuge & Code | 07 Anbindung: MCP & Software · 08 Code, Agent oder eigenes Modell |
 | 4 · Automatisieren & Qualität | 09 Orchestrierung & Workflows · 10 Qualität: Unslop, Review, Selbstverbesserung |
 | 5 · Betrieb & Praxis | 11 Effizienz & Tokens · 12 Sicherheit & Isolation (inkl. Manipulationstechniken) · 13 Spickzettel (inkl. Best-Result-Playbook) · 14 Anleitung in einfachen Schritten |
-| 6 · Cutting Edge | 15 Was die besten Projekte heute anders machen · 16 Die meistgenutzten Skills – seziert · 17 Der ClaudBuch Skill-Builder · 18 Quellen |
+| 6 · Cutting Edge | 15 Was die besten Projekte heute anders machen · 16 Die meistgenutzten Skills – seziert · 17 Der ClaudeBuch Skill-Builder · 18 Quellen |
 
 ## Qualitätsanspruch
 
@@ -42,7 +42,7 @@ Produkte rund um Claude ändern sich schnell. Wenn dir eine veraltete oder falsc
 
 ## Skill-Builder: dein eigener Skill per Interview
 
-Im Ordner [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) liegt ein installierbarer Agent Skill. Er wendet alles aus dem ClaudBuch an und baut per Interview genau den einen Skill, den du brauchst – auf Deutsch, Schweizer Hochdeutsch, Englisch oder Französisch.
+Im Ordner [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) liegt ein installierbarer Agent Skill. Er wendet alles aus dem ClaudeBuch an und baut per Interview genau den einen Skill, den du brauchst – auf Deutsch, Schweizer Hochdeutsch, Englisch oder Französisch.
 
 | Umgebung | Installation |
 |---|---|
@@ -57,15 +57,33 @@ Details und Quellen: [`references/install.md`](skills/claudbuch-skill-builder/re
 
 ## Lokal ansehen
 
-Die Seite besteht aus statischem HTML ohne Build-Schritt und ohne Abhängigkeiten. Schriften (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) liegen selbst gehostet in `site/fonts/`; die Seite lädt keine externen Ressourcen und funktioniert vollständig offline.
+Die Website ist reines statisches HTML: kein Build, keine Installation von Paketen, keine Internetverbindung nötig. Schriften (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) liegen in `site/fonts/`; die Seite lädt nichts von außen.
 
-| System | Befehl | Voraussetzung |
+**1. Dateien holen** – eine der beiden Varianten:
+
+- Ohne Git: auf GitHub **Code → Download ZIP**, ZIP entpacken.
+- Mit Git:
+  ```sh
+  git clone https://github.com/Agent4Forensic/ClaudBuch.git
+  cd ClaudBuch
+  ```
+
+**2. Starten** – im entpackten bzw. geklonten Ordner:
+
+| System | So geht's | Voraussetzung |
 |---|---|---|
-| Windows | `scripts\start.bat` | Python – oder nur PowerShell (Fallback `scripts\serve.ps1`) |
-| Linux / macOS | `sh scripts/start.sh` | Python 3 |
-| Ohne Server | `site/index.html` im Browser öffnen | – |
+| Windows | Doppelklick auf `scripts\start.bat` (oder in der Eingabeaufforderung: `scripts\start.bat`) | keine – nutzt Python, falls installiert, sonst PowerShell (`scripts\serve.ps1`) |
+| macOS / Linux | im Terminal: `sh scripts/start.sh` | Python 3 (unter macOS und den meisten Linux-Systemen vorhanden) |
 
-Der lokale Server ist nur auf dem eigenen Rechner erreichbar (`127.0.0.1` bzw. `localhost`), Standardport `8080`.
+Der Browser öffnet sich automatisch mit **http://127.0.0.1:8080**. Falls nicht, die Adresse von Hand aufrufen. Die Startseite leitet in die Sprache des Browsers weiter; oben rechts lässt sich DE, DE-CH, EN oder FR wählen.
+
+**3. Beenden** – im Fenster des Servers **Strg+C** (macOS: **Ctrl+C**) drücken oder das Fenster schließen.
+
+**Anderer Port**, falls 8080 belegt ist: `scripts\start.bat 9000` bzw. `sh scripts/start.sh 9000`, dann http://127.0.0.1:9000 öffnen.
+
+**Ganz ohne Server:** `site/index.html` (oder direkt `site/de/index.html`) per Doppelklick im Browser öffnen. Inhalte, Grafiken und Schriften funktionieren auch so.
+
+Der lokale Server ist nur auf dem eigenen Rechner erreichbar (gebunden an `127.0.0.1`), nicht im Netzwerk.
 
 ## Projektstruktur
 
@@ -99,7 +117,7 @@ DEPLOY.md             Deploy-Checkliste (Cloudflare Pages, Smoke-Tests, Rollback
 
 ## Pflege & Aktualität
 
-Das ClaudBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam aktuell gehalten zu werden:
+Das ClaudeBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam aktuell gehalten zu werden:
 
 - [CLAUDE.md](CLAUDE.md) – verbindliche Regeln für Claude Code (Inhaltsregeln, Sprachfassungen, Quellen, Faktenprüfung).
 - [MAINTENANCE.md](MAINTENANCE.md) – Pflegeanleitung mit monatlichem Prompt zur Aktualitätsprüfung, Checkliste zeitkritischer Angaben und Ablauf für Korrekturmeldungen.
@@ -110,11 +128,11 @@ Das ClaudBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam a
 
 Die Website läuft auf **Cloudflare Pages** (Free-Plan) und wird bei jedem Push auf `main` automatisch neu veröffentlicht (Git-Integration). Einmalige Einrichtung im Cloudflare-Dashboard:
 
-1. **Workers & Pages → Create → Pages → Import an existing Git repository**, GitHub verbinden und nur das Repository `ClaudBuch` freigeben.
-2. Projektname `claudbuch`, Produktionszweig `main`, Framework preset **None**, Build command **leer**, Build output directory **`site`**, Root directory leer (Repository-Wurzel, damit `functions/` gefunden wird).
+1. **Workers & Pages → Create → Pages → Import an existing Git repository**, GitHub verbinden und nur das Repository `ClaudeBuch` freigeben.
+2. Projektname `claudebuch`, Produktionszweig `main`, Framework preset **None**, Build command **leer**, Build output directory **`site`**, Root directory leer (Repository-Wurzel, damit `functions/` gefunden wird).
 3. Optional unter **Settings → Build → Branch control** Vorschau-Deployments abschalten.
 
-Zugriff ist nur aus der EU, der Schweiz, den USA und Kanada möglich (`functions/_middleware.js`, Landeserkennung durch Cloudflare). Weicht die zugewiesene Adresse von `claudbuch.pages.dev` ab, `BASE` in `scripts/site_meta.py` anpassen und das Skript ausführen.
+Zugriff ist nur aus der EU, der Schweiz, den USA und Kanada möglich (`functions/_middleware.js`, Landeserkennung durch Cloudflare). Weicht die zugewiesene Adresse von `claudebuch.pages.dev` ab, `BASE` in `scripts/site_meta.py` anpassen und das Skript ausführen.
 
 Nach Inhaltsänderungen: `python3 scripts/site_meta.py` (Metadaten, Markdown, Sitemap, Header), dann `python3 scripts/check_site.py`.
 
@@ -124,9 +142,9 @@ Idee, Konzept und inhaltliche Vorgaben: **Jan ([@Agent4Forensic](https://github.
 
 ## Lizenz
 
-© 2026 Jan (Agent4Forensic). Das ClaudBuch steht unter der Lizenz **[Creative Commons Namensnennung – Nicht kommerziell – Keine Bearbeitungen 4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.de)**, Volltext in [LICENSE](LICENSE).
+© 2026 Jan (Agent4Forensic). Das ClaudeBuch steht unter der Lizenz **[Creative Commons Namensnennung – Nicht kommerziell – Keine Bearbeitungen 4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.de)**, Volltext in [LICENSE](LICENSE).
 
-- **Erlaubt:** ansehen, lesen, zitieren sowie unveränderte Kopien nicht kommerziell weitergeben, jeweils mit Namensnennung („ClaudBuch, Jan (Agent4Forensic)“ samt Link) und Hinweis auf die Lizenz. Den Skill-Builder herunterladen und für sich nutzen.
+- **Erlaubt:** ansehen, lesen, zitieren sowie unveränderte Kopien nicht kommerziell weitergeben, jeweils mit Namensnennung („ClaudeBuch, Jan (Agent4Forensic)“ samt Link) und Hinweis auf die Lizenz. Den Skill-Builder herunterladen und für sich nutzen.
 - **Nicht erlaubt ohne Zustimmung:** bearbeitete oder übersetzte Fassungen weitergeben, kommerzielle Nutzung.
 - Skills, die du mit dem Skill-Builder für dich erstellst, sind deine eigenen Inhalte.
 - Zitierte Fremdinhalte und verlinkte Quellen unterliegen den Rechten ihrer Inhaber.
@@ -137,10 +155,10 @@ Haftungshinweis, Datenschutz, KI-Einsatz, Lizenz und Marken: Seite **Rechtliches
 
 ## Hinweis
 
-Das ClaudBuch ist ein unabhängiges Lernprojekt. Es wurde nicht von Anthropic erstellt, geprüft oder freigegeben. Claude ist eine Marke von Anthropic. Alle Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle Herstellerdokumentation.
+Das ClaudeBuch ist ein unabhängiges Lernprojekt. Es wurde nicht von Anthropic erstellt, geprüft oder freigegeben. Claude ist eine Marke von Anthropic. Alle Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle Herstellerdokumentation.
 
 ---
 
 ## English
 
-**ClaudBuch** is an independent handbook on working with Claude – prompting, context, skills, MCP, orchestration, quality assurance and security – available in German, Swiss German, English and French. Verifiable statements link to primary sources (see [SOURCES.md](SOURCES.md)); all information reflects the state of December 2026. The live site is https://claudbuch.pages.dev/ (Cloudflare Pages, access limited to the EU, Switzerland, the US and Canada). The site is plain static HTML: open `site/index.html` or run `scripts/start.sh` / `scripts\start.bat`. © 2026 Jan (Agent4Forensic), licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): share unchanged copies non-commercially with attribution; no modified versions, no commercial use without permission. Full text: [LICENSE](LICENSE). ClaudBuch is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
+**ClaudeBuch** is an independent handbook on working with Claude – prompting, context, skills, MCP, orchestration, quality assurance and security – available in German, Swiss German, English and French. Verifiable statements link to primary sources (see [SOURCES.md](SOURCES.md)); all information reflects the state of December 2026. The live site is https://claudebuch.pages.dev/ (Cloudflare Pages, access limited to the EU, Switzerland, the US and Canada). The site is plain static HTML: open `site/index.html` or run `scripts/start.sh` / `scripts\start.bat`. © 2026 Jan (Agent4Forensic), licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): share unchanged copies non-commercially with attribution; no modified versions, no commercial use without permission. Full text: [LICENSE](LICENSE). ClaudeBuch is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.

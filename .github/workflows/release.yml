@@ -52,7 +52,7 @@ jobs:
         with:
           tag_name: ${{ env.TAG }}
           target_commitish: ${{ github.sha }}
-          name: ClaudBuch ${{ env.TAG }}
+          name: ClaudeBuch ${{ env.TAG }}
           body_path: release-notes.md
           files: |
             site/downloads/claudbuch-skill-builder.zip

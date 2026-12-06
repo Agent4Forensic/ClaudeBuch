@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/en/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/en/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Sheet 00 · Overview · Rev. 12/2026
 
@@ -6,7 +6,7 @@ Sheet 00 · Overview · Rev. 12/2026
 
 Six parts, eighteen chapters: how Claude thinks, how you communicate precisely, how you write skills that trigger reliably, and how you distribute tasks across multiple agents – with principles, diagrams and copy-ready templates.
 
-[Get started](https://claudbuch.pages.dev/en/#s1)
+[Get started](https://claudebuch.pages.dev/en/#s1)
 
 GROUND RULE
 
@@ -290,8 +290,8 @@ Claude is designed to answer directly and honestly, to name uncertainty and to a
 
 Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
 
-[Next: Part 2 · Planning & Knowledge](https://claudbuch.pages.dev/en/teil2)
+[Next: Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)
 
-MADE IN SWITZERLAND ClaudBuch · Sheet 1 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 1 of 6 [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudebuch.pages.dev/en/#s1)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

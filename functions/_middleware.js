@@ -1,4 +1,4 @@
-// ClaudBuch – Zugriff nur aus freigegebenen Ländern (Cloudflare Pages Functions, Root-Middleware).
+// ClaudeBuch – Zugriff nur aus freigegebenen Ländern (Cloudflare Pages Functions, Root-Middleware).
 // Läuft vor jeder Anfrage, auch für statische Dateien. Land laut Cloudflare: request.cf.country (zwei Buchstaben).
 // Hinweis: Geo-Sperren lassen sich per VPN umgehen; sie sind eine Zugangshürde, kein Schutz vertraulicher Daten.
 
@@ -13,7 +13,7 @@ const ALLOWED = new Set([
 
 const BLOCKED_PAGE = `<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>403 · ClaudBuch</title>
+<meta name="robots" content="noindex"><title>403 · ClaudeBuch</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F3F1EA;color:#1B1B19;
 font-family:Consolas,'Courier New',monospace;padding:24px;box-sizing:border-box}main{max-width:640px}
 h1{margin:0 0 16px;font-size:32px}p{margin:0 0 10px;line-height:1.6}</style></head>

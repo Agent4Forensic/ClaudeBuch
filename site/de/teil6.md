@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudbuch.pages.dev/de/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: https://claudebuch.pages.dev/de/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 Blatt 6 von 6
 
@@ -8,7 +8,7 @@ TEIL 6
 
 Der aktuelle Stand der Technik, die meistgenutzten Skills im Detail, dein eigener Skill-Builder – und die Primärquellen zum Weiterlesen.
 
-[15 Cutting Edge](https://claudbuch.pages.dev/de/teil6#s15)[16 Skills seziert](https://claudbuch.pages.dev/de/teil6#s16)[17 Skill-Builder](https://claudbuch.pages.dev/de/teil6#s17)[18 Quellen](https://claudbuch.pages.dev/de/teil6#s18)
+[15 Cutting Edge](https://claudebuch.pages.dev/de/teil6#s15)[16 Skills seziert](https://claudebuch.pages.dev/de/teil6#s16)[17 Skill-Builder](https://claudebuch.pages.dev/de/teil6#s17)[18 Quellen](https://claudebuch.pages.dev/de/teil6#s18)
 
 15 — Cutting Edge
 
@@ -560,7 +560,7 @@ Danach üblicherweise: [anderer-skill]
 evals/: 5 Anfragen, die auslösen sollen, 5, die es nicht sollen.
 ```
 
-Kapitel 17 — Der ClaudBuch Skill-Builder
+Kapitel 17 — Der ClaudeBuch Skill-Builder
 
 ## Dein Skill, im Interview gebaut: der Skill-Builder
 
@@ -608,7 +608,7 @@ Der Skill erkennt deine Sprache und führt Interview und erzeugten Skill darin. 
 
 Herunterladen
 
-[claudbuch-skill-builder.zip herunterladen](https://claudbuch.pages.dev/downloads/claudbuch-skill-builder.zip) [Quellordner auf GitHub ansehen →](https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder)
+[claudbuch-skill-builder.zip herunterladen](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [Quellordner auf GitHub ansehen →](https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder)
 
 ZIP mit dem Ordner claudbuch-skill-builder/ als oberster Ebene – so, wie claude.ai es zum Hochladen erwartet. Lies SKILL.md und die beiden Python-Skripte vor der Installation; beide nutzen nur die Standardbibliothek und ändern den geprüften Ordner nicht.
 
@@ -792,8 +792,8 @@ Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktue
 
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 
-[← Teil 5 · Betrieb & Praxis](https://claudbuch.pages.dev/de/teil5)[Zurück zum Anfang](https://claudbuch.pages.dev/de/)
+[← Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)[Zurück zum Anfang](https://claudebuch.pages.dev/de/)
 
-MADE IN SWITZERLAND ClaudBuch · Blatt 6 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil6#s15)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 6 von 6 [Rechtliches & Datenschutz](https://claudebuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil6#s15)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
