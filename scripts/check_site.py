@@ -121,7 +121,7 @@ def rel(path: str) -> str:
     return os.path.relpath(path, ROOT).replace(os.sep, "/")
 
 
-NAV_RE = re.compile(r'<nav aria-label="Sprache".*?</nav>', re.S)
+NAV_RE = re.compile(r'<nav aria-label="Sprache[^"]*".*?</nav>', re.S)  # Kopf und Footer
 A_TAG_RE = re.compile(r"<a\b[^>]*>")
 STYLE_RE = re.compile(r'style="[^"]*"')
 

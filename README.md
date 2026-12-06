@@ -75,7 +75,7 @@ Die Website ist reines statisches HTML: kein Build, keine Installation von Paket
 | Windows | Doppelklick auf `scripts\start.bat` (oder in der Eingabeaufforderung: `scripts\start.bat`) | keine – nutzt Python, falls installiert, sonst PowerShell (`scripts\serve.ps1`) |
 | macOS / Linux | im Terminal: `sh scripts/start.sh` | Python 3 (unter macOS und den meisten Linux-Systemen vorhanden) |
 
-Der Browser öffnet sich automatisch mit **http://127.0.0.1:8080**. Falls nicht, die Adresse von Hand aufrufen. Die Startseite leitet in die Sprache des Browsers weiter; oben rechts lässt sich DE, DE-CH, EN oder FR wählen.
+Der Browser öffnet sich automatisch mit **http://127.0.0.1:8080**. Falls nicht, die Adresse von Hand aufrufen. Die Startseite leitet in die Sprache des Browsers weiter (Auswahl ohne Weiterleitung: `/?wahl`); oben rechts und im Footer jeder Seite lässt sich DE, DE-CH, EN oder FR wählen.
 
 **3. Beenden** – im Fenster des Servers **Strg+C** (macOS: **Ctrl+C**) drücken oder das Fenster schließen.
 

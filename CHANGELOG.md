@@ -2,6 +2,14 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.1.1] – 2026-12-06
+
+### Behoben
+- Sprachwahl auf der Startseite: Es werden alle bevorzugten Browsersprachen der Reihe nach geprüft (bisher nur die erste; z. B. „it, fr“ landete auf Englisch, „gsw“ bzw. „rm, de-CH“ nicht auf DE-CH).
+- Startseite leitet nicht mehr weiter, wenn sie von einer Seite des ClaudeBuchs aus oder mit `?wahl` bzw. `#wahl` aufgerufen wird; die Sprache lässt sich dort dann von Hand wählen.
+- Sprachumschalter zusätzlich im Footer jeder Seite (alle vier Sprachen), damit der Wechsel auch am Ende langer Seiten möglich ist; erzeugt von `scripts/site_meta.py` aus dem Umschalter im Kopf.
+- `scripts/check_site.py --sync-de-ch` setzt den aktiven Eintrag auch im Footer-Umschalter auf DE-CH.
+
 ## [1.1.0] – 2026-12-06
 
 ### Hinzugefügt
