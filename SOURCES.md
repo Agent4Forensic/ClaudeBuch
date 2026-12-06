@@ -12,6 +12,13 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 
 ## Teil 2 · Planen & Wissen
 
+- [Zheng et al., Findings of EMNLP 2024](https://aclanthology.org/2024.findings-emnlp.888/)
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+- [The advisor strategy](https://claude.com/blog/the-advisor-strategy)
+- [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
+- [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924)
+- [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352)
+- [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
 - [Doku Claude Code](https://code.claude.com/docs/en/claude_code_docs_map)
 - [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 - [Agent Skills Specification](https://agentskills.io/specification)
@@ -25,11 +32,9 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 
 ## Teil 4 · Automatisieren & Qualität
 
-- [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 - [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 - [Doku Subagents](https://code.claude.com/docs/en/subagents)
 - [Doku Hooks](https://code.claude.com/docs/en/hooks)
-- [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/engineering/harness-design-long-running-apps)
 
 ## Teil 5 · Betrieb & Praxis
 
