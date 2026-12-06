@@ -520,7 +520,7 @@ Pose-moi d'abord des questions s'il manque quelque chose d'essentiel.</pre>
 <div><p style="font-size: 15px; font-weight: 600">3 · « Terminé » sans vérification</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Du code plausible qui rate les cas limites. La simple annonce « tous les tests au vert », sans la commande ni sa sortie, n'est pas une preuve. → Fournir une vérification, exiger la sortie comme preuve.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">4 · CLAUDE.md surchargé, MAJUSCULES</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Dans les fichiers longs, les règles se perdent ; l'insistance mène plutôt à une sur-application. → Raccourcir, limites strictes sous forme de règle deny, vérifications sous forme de hook.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">5 · Exploration sans fin</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Un « examine un peu » illimité lit beaucoup de fichiers. → Délimiter le périmètre ou sous-agent.</p></div>
-<div><p style="font-size: 15px; font-weight: 600">6 · Formules d'insistance au lieu de réglages</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">« think harder », « sois minutieux », « ne sois pas paresseux » sont du texte normal, n'augmentent pas la profondeur de réflexion et peuvent provoquer du sur-travail. → <span class="mono" style="font-size: 12px">/effort</span>, pour un seul tour <span class="mono" style="font-size: 12px">ultrathink</span>; au lieu de « continue », une vérification.</p></div>
+<div><p style="font-size: 15px; font-weight: 600">6 · Formules d'insistance au lieu de réglages</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">« think harder », « sois minutieux », « ne sois pas paresseux » sont du texte normal, n'augmentent pas la profondeur de réflexion et peuvent provoquer du sur-travail. → <span class="mono" style="font-size: 12px">/effort</span>, pour un seul tour <span class="mono" style="font-size: 12px">ultrathink</span> (un mot-clé que Claude Code reconnaît) ; au lieu de « continue », une vérification.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">7 · Appliquer chaque constat de revue</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Un relecteur trouve toujours quelque chose ; il en résulte des abstractions inutiles. → Faire vérifier par rapport à la spécification, « skip style ».</p></div>
 <div><p style="font-size: 15px; font-weight: 600">8 · Description de skill vague, trop d'options</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Le skill ne se déclenche pas ou se déclenche à tort ; Claude doit deviner entre les variantes. → Mots-clés concrets, une variante par défaut.</p></div>
 </div>
@@ -560,7 +560,7 @@ Périmètre : [minimal | complet, cas limites compris]
 - Si un critère est irréalisable ou si un test
   semble faux : dis-le, au lieu de le contourner.
   Nomme l'incertitude au lieu de deviner.</pre>
-<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Recommandation : dans Claude Code, imposer l'étape « Plan » avec le mode plan au lieu de simplement la demander. Avec Claude Opus 5 (pas automatiquement 5.5), le paragraphe d'auto-vérification peut être omis – selon le guide de prompting, Opus 5 vérifie bien son travail même sans instruction explicite, et des instructions de vérification reprises telles quelles peuvent y conduire à une sur-vérification. Pour les autres modèles, le guide ne mentionne pas cette exception.</p></div>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Recommandation : dans Claude Code, imposer l'étape « Plan » avec le mode plan au lieu de simplement la demander. Avec Claude Opus 5 (pas automatiquement 5.5), la section « vérification » peut être plus courte (continuer d'exiger des preuves) – selon le guide de prompting, Opus 5 vérifie bien son travail même sans instruction explicite, et des instructions de vérification reprises telles quelles peuvent y conduire à une sur-vérification. Pour les autres modèles, le guide ne mentionne pas cette exception.</p></div>
 <p style="font-size: 12px; line-height: 1.6; margin: 0; padding: 12px 22px; color: #55524A; border-top: 1.5px solid #1B1B19">Le modèle est une compilation du manuel. Sources : <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> · <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/permission-modes">Permission modes</a></p>
 </div>
 
@@ -650,7 +650,7 @@ revient-elle ? Le chemin dépend-il de résultats intermédiaires ?
 Code : fichiers, tests avec cas limites, validation des entrées, usage dans le README.
 Sous-agent : .claude/agents/[nom].md avec name, description, tools, model ;
   rôle, objectif, limites, format de retour.
-Skill : skills/[nom]/SKILL.md (description : quoi + quand), procédure en
+Skill : .claude/skills/[nom]/SKILL.md (description : quoi + quand), procédure en
   liste de contrôle, scripts/ pour les étapes fixes, evals/ avec 3 tâches de test.
 &lt;/livrables&gt;
 
@@ -882,10 +882,10 @@ fonctionnalité, jamais sur main ; puis arrête-toi et rends compte.</pre></div>
 <li><b>Branches (recommandation) :</b> les supprimer après le merge. <span class="mono" style="font-size: 12px">git branch -d</span> ne supprime que les branches entièrement mergées ; <span class="mono" style="font-size: 12px">git fetch --prune</span> retire les références vers des branches distantes supprimées. Ne supprimer une branche distante qu’une fois qu’aucune PR ouverte n’en dépend.</li>
 </ul>
 <div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">BASH · nettoyer après la release</span></div><pre style="padding: 16px; font-size: 12px">git worktree list
-git worktree remove ../projet-feature-a
+git worktree remove .claude/worktrees/feature-auth
 git fetch --prune
 git branch --merged main
-git branch -d feature-auth</pre></div>
+git branch -d worktree-feature-auth</pre></div>
 </div>
 </div>
 

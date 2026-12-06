@@ -70,7 +70,7 @@ COST / BENEFIT
 
 - Worth it for broad, parallelisable tasks, hardly for tightly interlinked ones.
 
-- A well-written single prompt achieves more than a poorly briefed group of agents.
+- The handbook's assessment: a well-written single prompt achieves more than a poorly briefed group of agents.
 
 Fig. 9.1 · A good subtask – what every worker needs to receive
 
@@ -481,7 +481,7 @@ You adopt it, version in Git
 ```
 At the end of the task: what did I have to correct
 or ask about? Propose minimal changes for that
-to skills/x/SKILL.md as a diff. Apply it only
+to .claude/skills/x/SKILL.md as a diff. Apply it only
 after my approval, then run evals/.
 ```
 

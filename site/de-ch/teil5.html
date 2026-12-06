@@ -520,7 +520,7 @@ Stell mir zuerst Rückfragen, falls etwas Entscheidendes fehlt.</pre>
 <div><p style="font-size: 15px; font-weight: 600">3 · „Fertig“ ohne Prüfung</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Plausibler Code, der Randfälle verfehlt. Die blosse Meldung „alle Tests grün“ ohne Befehl und Ausgabe ist kein Beleg. → Prüfung mitgeben, Ausgabe als Beleg verlangen.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">4 · Aufgeblähte CLAUDE.md, GROSSBUCHSTABEN</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Lange Dateien lassen Regeln untergehen; Betonung führt eher zu Überanwendung. → Kürzen, harte Grenzen als Deny-Regel, Prüfungen als Hook.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">5 · Endlose Erkundung</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Unbegrenztes „untersuche mal“ liest viele Dateien. → Umfang eingrenzen oder Subagent.</p></div>
-<div><p style="font-size: 15px; font-weight: 600">6 · Appelle im Prompt statt Einstellungen</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">„think harder“, „sei gründlich“, „nicht faul sein“ sind normaler Text, erhöhen nicht die Denktiefe und können Überarbeit auslösen. → <span class="mono" style="font-size: 12px">/effort</span>, für einen Turn <span class="mono" style="font-size: 12px">ultrathink</span>; statt „mach weiter“ eine Prüfung.</p></div>
+<div><p style="font-size: 15px; font-weight: 600">6 · Appelle im Prompt statt Einstellungen</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">„think harder“, „sei gründlich“, „nicht faul sein“ sind normaler Text, erhöhen nicht die Denktiefe und können Überarbeit auslösen. → <span class="mono" style="font-size: 12px">/effort</span>, für einen Turn <span class="mono" style="font-size: 12px">ultrathink</span> (ein Schlüsselwort, das Claude Code erkennt); statt „mach weiter“ eine Prüfung.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">7 · Jedes Review-Finding umsetzen</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Ein Reviewer findet immer etwas – Ergebnis: unnötige Abstraktionen. → Gegen die Spezifikation prüfen lassen, „skip style“.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">8 · Vage Skill-Beschreibung, zu viele Optionen</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Skill löst nicht oder falsch aus; Claude muss zwischen Varianten raten. → Konkrete Schlüsselwörter, eine Standardvariante.</p></div>
 </div>
@@ -560,7 +560,7 @@ Umfang: [minimal | vollständig inkl. Randfälle]
 - Wenn ein Kriterium unerfüllbar ist oder ein Test
   falsch scheint: sag es, statt es zu umgehen.
   Benenne Unsicherheit, statt zu raten.</pre>
-<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 (nicht automatisch 5.5) kann der Selbstprüf-Absatz entfallen – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.</p></div>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 (nicht automatisch 5.5) kann der Abschnitt „Verifikation“ kürzer ausfallen (Belege weiterhin verlangen) – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.</p></div>
 <p style="font-size: 12px; line-height: 1.6; margin: 0; padding: 12px 22px; color: #55524A; border-top: 1.5px solid #1B1B19">Vorlage ist eigene Zusammenstellung. Quellen: <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> · <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/permission-modes">Permission modes</a></p>
 </div>
 
@@ -650,7 +650,7 @@ wieder? Hängt der Weg von Zwischenergebnissen ab?
 Code: Dateien, Tests mit Grenzfällen, Eingabeprüfung, Aufruf in README.
 Subagent: .claude/agents/[name].md mit name, description, tools, model;
   Rolle, Ziel, Grenzen, Rückgabeformat.
-Skill: skills/[name]/SKILL.md (description: was + wann), Ablauf als
+Skill: .claude/skills/[name]/SKILL.md (description: was + wann), Ablauf als
   Checkliste, scripts/ für feste Schritte, evals/ mit 3 Testaufgaben.
 &lt;/lieferumfang&gt;
 
@@ -882,10 +882,10 @@ nie auf main; danach stoppen und berichten.</pre></div>
 <li><b>Branches (Empfehlung):</b> nach dem Merge löschen. <span class="mono" style="font-size: 12px">git branch -d</span> löscht nur, was vollständig gemergt ist; <span class="mono" style="font-size: 12px">git fetch --prune</span> entfernt Verweise auf gelöschte Remote-Branches. Remote-Branches erst löschen, wenn kein offener PR mehr daran hängt.</li>
 </ul>
 <div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">BASH · aufräumen nach dem Release</span></div><pre style="padding: 16px; font-size: 12px">git worktree list
-git worktree remove ../projekt-feature-a
+git worktree remove .claude/worktrees/feature-auth
 git fetch --prune
 git branch --merged main
-git branch -d feature-auth</pre></div>
+git branch -d worktree-feature-auth</pre></div>
 </div>
 </div>
 

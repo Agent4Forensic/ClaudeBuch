@@ -63,7 +63,7 @@ Base de données, fichiers, service
 server.py · serveur MCP minimalSDK Python
 
 ```
-from mcp.server.mcpserver import MCPServer
+from mcp.server import MCPServer
 import sqlite3
 
 mcp = MCPServer("sqlite-tools")
@@ -310,7 +310,7 @@ Intégration : comme serveur MCP avec l'outil [nom(params)].
 
 <criteres_acceptation>
 - Métrique [p. ex. F1 ≥ 0,9] sur data/eval/ (pas dans l'entraînement)
-- Meilleure que la baseline à base de règles
+- Si un modèle est nécessaire : meilleur que la baseline
 - Démarre hors ligne : tous les poids et paquets dans l'image
 - Aucune connexion sortante (test inclus)
 - README : démarrage, mise à jour, limites du modèle

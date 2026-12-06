@@ -16,6 +16,11 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Teil 7: P-04 (XML-Tags senken das Risiko, sind keine Sicherheitsgrenze), P-28, Entscheidungstabelle (Batch senkt Kosten, verlängert aber die Wartezeit; Fast Mode umgekehrt), Titel des Prompts in Kapitel 20.
 - Englisch und Französisch: 20 kleine Bedeutungsabweichungen an die deutsche Fassung angeglichen (u. a. „should“ statt „must“ bei der MCP-Anzeige von Tool-Eingaben, „Laut Doku“ nicht mehr als Faustregel).
 
+### Nachgeprüft (Doku abgerufen am 2026-12-06)
+- Bestätigt: `AGENTS.md` wird gelesen, wenn keine `CLAUDE.md` vorhanden ist (code.claude.com, Memory); `allow`-Regeln der Projektdatei gelten erst nach Workspace Trust, `deny` und `ask` sofort (Permissions); `Bash(npm run test *)` erfasst auch den Befehl ohne Argumente (Permissions); Task Budgets sind ein Richtwert, durchgesetzt wird `max_tokens` je Anfrage (Task budgets); 39 % Leistungsgewinn von Memory Tool plus Context Editing in Anthropics interner Auswertung zu agentischer Suche.
+- Korrigiert: Der Branch eines mit `--worktree <name>` angelegten Worktrees heißt `worktree-<name>` und liegt unter `.claude/worktrees/<name>/`; die Aufräumbefehle in Kapitel 14 passen jetzt zum Startbefehl. Der Python-Import im MCP-Beispiel folgt der Schnellstart-Anleitung (`from mcp.server import MCPServer`). Skill-Pfade in Vorlagen lauten `.claude/skills/…`.
+- Kleinere Präzisierungen aus der Logikprüfung: Abnahmekriterium beim lokalen Modell, `ultrathink` als Schlüsselwort erklärt, Begriffe „adaptives Denken“, „Effort“ und „Managed Settings“ bei der ersten Nennung erläutert, Zeile „Aufgabe zu groß“ der Entscheidungstabelle bereinigt.
+
 ### Behoben
 - Markdown-Fassungen (`site/{lang}/*.md`): Einrückung in Codeblöcken bleibt erhalten; YAML, Python und JSON waren dort zuvor nicht gültig (`scripts/site_meta.py`).
 

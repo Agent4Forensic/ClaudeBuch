@@ -38,7 +38,7 @@ Supprime automatiquement les anciens résultats d'outils (remplacés par un text
 
 Memory Tool
 
-Mémoire à base de fichiers sur votre propre infrastructure. Combinée au context editing, +39 % par rapport à la baseline dans le test d'Anthropic.
+Mémoire à base de fichiers sur votre propre infrastructure. Combinée au context editing, 39 % de performance en plus par rapport à la baseline dans l'évaluation interne d'Anthropic sur la recherche agentique.
 
 Sources : [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -177,7 +177,7 @@ Si un modèle refuse une requête, un modèle de repli peut prendre le relais. U
 
 CE QUI SE PERD LORS DU TRANSFERT
 
-- Arrière-plan : les commandes shell, les sous-agents en arrière-plan et les tâches /loop suivent. Claude doit y redémarrer les workflows dynamiques, les moniteurs s'arrêtent.
+- Arrière-plan : les commandes shell, les sous-agents en arrière-plan et les tâches /loop suivent. Claude doit y redémarrer les workflows dynamiques, les moniteurs prennent fin.
 
 - Teleport : ce qui a déjà été compacté dans le cloud n'arrive que sous forme de résumé. Le terminal travaille sur sa propre copie.
 
@@ -211,7 +211,7 @@ Claude écrit un script JavaScript qui orchestre de nombreux sous-agents. Le run
 
 - Observer : /workflows (pause p, arrêt x, enregistrer s dans .claude/workflows/ dans le projet ou ~/.claude/workflows/ pour vous seul).
 
-- Limites : par défaut jusqu'à 16 agents simultanés (moins avec peu de CPU), 1 000 appels agent() par exécution, pas de questions en cours d'exécution. L'avertissement « Large workflow » apparaît au-delà de 25 agents ou de 1,5 million de tokens estimés (pas avec ultracode actif) ; il ne freine pas l'exécution.
+- Limites : par défaut jusqu'à 16 agents simultanés (moins avec peu de CPU), 1 000 appels agent() par exécution, pas de questions en cours d'exécution. L'avertissement « Large workflow » apparaît au-delà de 25 agents au total ou de 1,5 million de tokens estimés (pas avec ultracode actif) ; il ne freine pas l'exécution.
 
 Recommandation : tester d'abord sur un petit extrait (un dossier au lieu du dépôt entier). Enregistrer les bonnes exécutions – l'orchestration devient alors lisible, versionnable et répétable. Désactiver : "disableWorkflows": true.
 

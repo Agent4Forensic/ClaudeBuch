@@ -70,7 +70,7 @@ COÛT / BÉNÉFICE
 
 - Rentable pour les tâches larges et parallélisables, rarement pour les tâches très imbriquées.
 
-- Un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés.
+- Appréciation du manuel : un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés.
 
 Fig. 9.1 · Une bonne sous-tâche – ce que chaque worker doit recevoir
 
@@ -481,7 +481,7 @@ Adoption par vous, versionnement dans Git
 ```
 À la fin de la tâche : qu'ai-je dû corriger
 ou demander ? Propose pour cela des modifications minimales
-de skills/x/SKILL.md sous forme de diff. Ne l'applique
+de .claude/skills/x/SKILL.md sous forme de diff. Ne l'applique
 qu'après ma validation, puis lance evals/.
 ```
 

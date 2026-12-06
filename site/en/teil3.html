@@ -149,7 +149,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 </div>
 <div class="card" style="padding: 0; overflow: hidden">
 <div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">server.py · minimal MCP server</span><span class="mono" style="font-size: 12px; color: #E8A285">Python SDK</span></div>
-<pre style="padding: 22px">from mcp.server.mcpserver import MCPServer
+<pre style="padding: 22px">from mcp.server import MCPServer
 import sqlite3
 
 mcp = MCPServer("sqlite-tools")
@@ -276,7 +276,7 @@ Integration: as an MCP server with tool [name(params)].
 
 &lt;acceptance_criteria&gt;
 - Metric [e.g. F1 ≥ 0.9] on data/eval/ (not in training)
-- Better than the rule-based baseline
+- If a model is needed: better than the baseline
 - Starts offline: all weights and packages in the image
 - No outgoing connections (test included)
 - README: start, update, limits of the model

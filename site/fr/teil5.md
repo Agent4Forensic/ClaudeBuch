@@ -674,7 +674,7 @@ Un « examine un peu » illimité lit beaucoup de fichiers. → Délimiter le p�
 
 6 · Formules d'insistance au lieu de réglages
 
-« think harder », « sois minutieux », « ne sois pas paresseux » sont du texte normal, n'augmentent pas la profondeur de réflexion et peuvent provoquer du sur-travail. → /effort, pour un seul tour ultrathink; au lieu de « continue », une vérification.
+« think harder », « sois minutieux », « ne sois pas paresseux » sont du texte normal, n'augmentent pas la profondeur de réflexion et peuvent provoquer du sur-travail. → /effort, pour un seul tour ultrathink (un mot-clé que Claude Code reconnaît) ; au lieu de « continue », une vérification.
 
 7 · Appliquer chaque constat de revue
 
@@ -722,7 +722,7 @@ Périmètre : [minimal | complet, cas limites compris]
   Nomme l'incertitude au lieu de deviner.
 ```
 
-Recommandation : dans Claude Code, imposer l'étape « Plan » avec le mode plan au lieu de simplement la demander. Avec Claude Opus 5 (pas automatiquement 5.5), le paragraphe d'auto-vérification peut être omis – selon le guide de prompting, Opus 5 vérifie bien son travail même sans instruction explicite, et des instructions de vérification reprises telles quelles peuvent y conduire à une sur-vérification. Pour les autres modèles, le guide ne mentionne pas cette exception.
+Recommandation : dans Claude Code, imposer l'étape « Plan » avec le mode plan au lieu de simplement la demander. Avec Claude Opus 5 (pas automatiquement 5.5), la section « vérification » peut être plus courte (continuer d'exiger des preuves) – selon le guide de prompting, Opus 5 vérifie bien son travail même sans instruction explicite, et des instructions de vérification reprises telles quelles peuvent y conduire à une sur-vérification. Pour les autres modèles, le guide ne mentionne pas cette exception.
 
 Le modèle est une compilation du manuel. Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -929,7 +929,7 @@ revient-elle ? Le chemin dépend-il de résultats intermédiaires ?
 Code : fichiers, tests avec cas limites, validation des entrées, usage dans le README.
 Sous-agent : .claude/agents/[nom].md avec name, description, tools, model ;
   rôle, objectif, limites, format de retour.
-Skill : skills/[nom]/SKILL.md (description : quoi + quand), procédure en
+Skill : .claude/skills/[nom]/SKILL.md (description : quoi + quand), procédure en
   liste de contrôle, scripts/ pour les étapes fixes, evals/ avec 3 tâches de test.
 </livrables>
 
@@ -1245,10 +1245,10 @@ BASH · nettoyer après la release
 
 ```
 git worktree list
-git worktree remove ../projet-feature-a
+git worktree remove .claude/worktrees/feature-auth
 git fetch --prune
 git branch --merged main
-git branch -d feature-auth
+git branch -d worktree-feature-auth
 ```
 
 Checklist de release (recommandation)

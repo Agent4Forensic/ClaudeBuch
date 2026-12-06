@@ -165,7 +165,7 @@ One clear verb, one clear result. For several steps: number them.
 
 ### Boundaries
 
-What applies, what doesn't? Phrase positively: “Write in flowing prose” instead of “no lists”.
+What applies, what doesn't? Prefer positive phrasing: “Write in flowing prose” instead of “no lists”.
 
 05
 
@@ -240,7 +240,7 @@ T-05 · THINKING
 
 ### Room to think
 
-For complex tasks, use adaptive thinking or a higher effort or ask Claude to “think first, then answer”.
+For complex tasks, use adaptive thinking (Claude decides itself how long to reason before answering) or a higher effort (the setting for thoroughness, see Part 7) or ask Claude to “think first, then answer”.
 
 T-06 · ORDER
 

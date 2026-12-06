@@ -171,7 +171,7 @@ Ein klares Verb, ein klares Ergebnis. Bei mehreren Schritten: nummerieren.
 
 ### Grenzen
 
-Was gilt, was nicht? Positiv formulieren: „Schreibe in Fließtext“ statt „keine Listen“.
+Was gilt, was nicht? Bevorzugt positiv formulieren: „Schreibe in Fließtext“ statt „keine Listen“.
 
 05
 
@@ -246,7 +246,7 @@ T-05 · DENKEN
 
 ### Raum zum Nachdenken
 
-Bei komplexen Aufgaben adaptives Denken bzw. einen höheren Effort nutzen oder „überlege zuerst, dann antworte“ verlangen.
+Bei komplexen Aufgaben adaptives Denken (Claude entscheidet selbst, wie lange es vor der Antwort überlegt) bzw. einen höheren Effort (Einstellung für die Gründlichkeit, siehe Teil 7) nutzen oder „überlege zuerst, dann antworte“ verlangen.
 
 T-06 · REIHENFOLGE
 
@@ -489,7 +489,7 @@ Bei Unsicherheit: eine Frage stellen, dann warten.
 
 ### Großes und kleines Modell kombinieren
 
-Häufig als „Big Fish, Small Fish“ bezeichnet. Eine Google-Methode unter diesem Namen ließ sich in keiner Primärquelle finden. Belegt sind drei Muster mit unterschiedlicher Führungsrolle:
+Häufig als „Big Fish, Small Fish“ bezeichnet. Eine Google-Methode unter diesem Namen ließ sich in keiner Primärquelle finden. Belegt sind drei Muster der Arbeitsteilung mit unterschiedlicher Führungsrolle:
 
 Abb. 4.3 · Wer führt? Drei Muster für groß und klein
 
@@ -751,7 +751,7 @@ Stand in Dateien, nicht im Verlauf. Anthropics Harness für lange Agentenläufe 
 
 5
 
-„Ohne Freigabe nie“ ist nur eine Bitte. Ein Satz im Gespräch kann bei der Verdichtung verloren gehen. Was wirklich nie passieren darf, gehört in deny-Regeln oder Hooks (siehe unten).
+„Ohne Freigabe nie“ ist nur eine Bitte. Claude kann einen Satz im Gespräch übergehen, und bei der Verdichtung kann er verloren gehen. Was wirklich nie passieren darf, gehört in deny-Regeln oder Hooks (siehe unten).
 
 Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -823,7 +823,7 @@ Quellen: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 
 Berechtigungen & Sicherheit am Start
 
-- CLAUDE.md ist Kontext, keine Durchsetzung. Was immer oder nie passieren muss, gehört in deny-Regeln, Hooks oder Managed Settings.
+- CLAUDE.md ist Kontext, keine Durchsetzung. Was immer oder nie passieren muss, gehört in deny-Regeln, Hooks oder Managed Settings (zentral von der Organisation vorgegebene Einstellungen).
 
 - deny gilt in jedem Modus, auch im Auto-Modus und in bypassPermissions. Neue interaktive Terminal- und VS-Code-Sitzungen starten laut Doku im Auto-Modus (ab Claude Code v2.1.283; ist der Auto-Modus nicht verfügbar, etwa per Einstellung abgeschaltet oder vom Modell nicht unterstützt, startet die Sitzung im manuellen Modus).
 
@@ -1174,7 +1174,7 @@ Datenbank, Dateien, Dienst
 server.py · minimaler MCP-ServerPython-SDK
 
 ```
-from mcp.server.mcpserver import MCPServer
+from mcp.server import MCPServer
 import sqlite3
 
 mcp = MCPServer("sqlite-tools")
@@ -1421,7 +1421,7 @@ Einbindung: als MCP-Server mit Tool [name(params)].
 
 <abnahmekriterien>
 - Metrik [z. B. F1 ≥ 0,9] auf data/eval/ (nicht im Training)
-- Besser als die regelbasierte Baseline
+- Falls ein Modell nötig ist: besser als die Baseline
 - Startet offline: alle Gewichte und Pakete im Image
 - Keine ausgehenden Verbindungen (Test enthalten)
 - README: Start, Update, Grenzen des Modells
@@ -1605,7 +1605,7 @@ KOSTEN / NUTZEN
 
 - Lohnt sich bei breiten, parallelisierbaren Aufgaben, kaum bei eng verzahnten.
 
-- Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten.
+- Einschätzung des Handbuchs: Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten.
 
 Abb. 9.1 · Ein guter Teilauftrag – was jeder Worker mitbekommen muss
 
@@ -2016,7 +2016,7 @@ Sie übernehmen, Version in Git
 ```
 Am Ende der Aufgabe: Was musste ich korrigieren
 oder nachfragen? Schlage dafür minimale Änderungen
-an skills/x/SKILL.md als Diff vor. Wende ihn erst nach
+an .claude/skills/x/SKILL.md als Diff vor. Wende ihn erst nach
 meiner Freigabe an und lass danach evals/ laufen.
 ```
 
@@ -2710,7 +2710,7 @@ Unbegrenztes „untersuche mal“ liest viele Dateien. → Umfang eingrenzen ode
 
 6 · Appelle im Prompt statt Einstellungen
 
-„think harder“, „sei gründlich“, „nicht faul sein“ sind normaler Text, erhöhen nicht die Denktiefe und können Überarbeit auslösen. → /effort, für einen Turn ultrathink; statt „mach weiter“ eine Prüfung.
+„think harder“, „sei gründlich“, „nicht faul sein“ sind normaler Text, erhöhen nicht die Denktiefe und können Überarbeit auslösen. → /effort, für einen Turn ultrathink (ein Schlüsselwort, das Claude Code erkennt); statt „mach weiter“ eine Prüfung.
 
 7 · Jedes Review-Finding umsetzen
 
@@ -2758,7 +2758,7 @@ Umfang: [minimal | vollständig inkl. Randfälle]
   Benenne Unsicherheit, statt zu raten.
 ```
 
-Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 (nicht automatisch 5.5) kann der Selbstprüf-Absatz entfallen – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.
+Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 (nicht automatisch 5.5) kann der Abschnitt „Verifikation“ kürzer ausfallen (Belege weiterhin verlangen) – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.
 
 Vorlage ist eigene Zusammenstellung. Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -2965,7 +2965,7 @@ wieder? Hängt der Weg von Zwischenergebnissen ab?
 Code: Dateien, Tests mit Grenzfällen, Eingabeprüfung, Aufruf in README.
 Subagent: .claude/agents/[name].md mit name, description, tools, model;
   Rolle, Ziel, Grenzen, Rückgabeformat.
-Skill: skills/[name]/SKILL.md (description: was + wann), Ablauf als
+Skill: .claude/skills/[name]/SKILL.md (description: was + wann), Ablauf als
   Checkliste, scripts/ für feste Schritte, evals/ mit 3 Testaufgaben.
 </lieferumfang>
 
@@ -3281,10 +3281,10 @@ BASH · aufräumen nach dem Release
 
 ```
 git worktree list
-git worktree remove ../projekt-feature-a
+git worktree remove .claude/worktrees/feature-auth
 git fetch --prune
 git branch --merged main
-git branch -d feature-auth
+git branch -d worktree-feature-auth
 ```
 
 Release-Checkliste (Empfehlung)
@@ -3357,7 +3357,7 @@ Entfernt alte Tool-Ergebnisse (ersetzt durch Platzhaltertext) und auf Wunsch alt
 
 Memory Tool
 
-Dateibasiertes Gedächtnis auf Ihrer Infrastruktur. Zusammen mit Context Editing in Anthropics Test +39 % gegenüber Baseline.
+Dateibasiertes Gedächtnis auf Ihrer Infrastruktur. Zusammen mit Context Editing in Anthropics interner Auswertung zu agentischer Suche 39 % bessere Leistung als die Baseline.
 
 Quellen: [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -3496,7 +3496,7 @@ Lehnt ein Modell eine Anfrage ab, kann ein Ersatzmodell übernehmen. Ein fallbac
 
 WAS BEI DER ÜBERGABE VERLOREN GEHT
 
-- Hintergrund: Shell-Befehle, Hintergrund-Subagenten und /loop-Aufgaben laufen mit. Dynamische Workflows muss Claude dort neu starten, Monitore stoppen.
+- Hintergrund: Shell-Befehle, Hintergrund-Subagenten und /loop-Aufgaben laufen mit. Dynamische Workflows muss Claude dort neu starten, Monitore enden.
 
 - Teleport: Was in der Cloud schon kompaktiert wurde, kommt nur als Zusammenfassung an. Das Terminal arbeitet an einer eigenen Kopie.
 
@@ -3530,7 +3530,7 @@ Claude schreibt ein JavaScript-Skript, das viele Subagenten orchestriert. Die La
 
 - Beobachten: /workflows (Pause p, Stopp x, Speichern s nach .claude/workflows/ im Projekt oder ~/.claude/workflows/ nur für Sie).
 
-- Grenzen: standardmäßig bis 16 Agenten gleichzeitig (weniger bei wenigen CPUs), 1 000 agent()-Aufrufe pro Lauf, keine Rückfragen mitten im Lauf. Die Warnung „Large workflow“ erscheint bei mehr als 25 Agenten oder mehr als 1,5 Mio. geschätzten Tokens (nicht bei aktivem ultracode); sie bremst den Lauf nicht.
+- Grenzen: standardmäßig bis 16 Agenten gleichzeitig (weniger bei wenigen CPUs), 1 000 agent()-Aufrufe pro Lauf, keine Rückfragen mitten im Lauf. Die Warnung „Large workflow“ erscheint bei insgesamt mehr als 25 Agenten oder mehr als 1,5 Mio. geschätzten Tokens (nicht bei aktivem ultracode); sie bremst den Lauf nicht.
 
 Empfehlung: erst an einem kleinen Ausschnitt testen (ein Ordner statt Repo). Gute Läufe speichern – dann ist die Orchestrierung lesbar, versionierbar und wiederholbar. Abschalten: "disableWorkflows": true.
 
@@ -4401,7 +4401,7 @@ A-06
 
 ### Task Budgets (Beta)
 
-Ein Task Budget teilt Claude mit, wie viele Tokens für eine ganze Agentenschleife zur Verfügung stehen (Denken, Werkzeugaufrufe, Ergebnisse, Ausgabe). Das Modell sieht einen mitlaufenden Zähler und teilt sich die Arbeit ein. Das Budget ist ein Richtwert für das Modell, keine harte Sperre – die durchgesetzte Grenze bleibt max_tokens; die API-Antwort enthält keinen Reststand.
+Ein Task Budget teilt Claude mit, wie viele Tokens für eine ganze Agentenschleife zur Verfügung stehen (Denken, Werkzeugaufrufe, Ergebnisse, Ausgabe). Das Modell sieht einen mitlaufenden Zähler und teilt sich die Arbeit ein. Das Budget ist ein Richtwert für das Modell, keine harte Sperre – die durchgesetzte Grenze je Anfrage bleibt max_tokens; die API-Antwort enthält keinen Reststand.
 
 A-07
 
@@ -4908,7 +4908,7 @@ Quellen: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Ex
 
 Die Tabelle ordnet beobachtete Probleme den Techniken dieses Katalogs zu. Sie ist eine Empfehlung des Handbuchs, keine Herstellerangabe. Suchen Sie die Zeile zu Ihrer Beobachtung und prüfen Sie zuerst Auftrag und Kontext: Die meisten Probleme haben ihre Ursache im Auftrag oder im Kontext, nicht im Modell.
 
-BeobachtungWahrscheinliche UrsacheTechnikVertiefung Ergebnis verfehlt das ZielZiel, Publikum oder Kriterien stehen nicht im AuftragP-01, P-02, P-17[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Form oder Ton schwanktFormat nur beschrieben, nicht gezeigtP-03, P-10, P-18, A-03[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Erfundene Fakten oder ZitateWissen fehlt im Kontext; Unsicherheit nicht erlaubtP-07, P-08, P-15, P-19, A-18[Kapitel 10](https://claudebuch.pages.dev/de/teil4#s10) Qualität sinkt in langen SitzungenKontext überfüllt („context rot“)P-14, A-08, A-10, A-11, C-04, C-13[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) Claude vergisst ProjektregelnRegel stand nur im GesprächC-02, C-03, C-09[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) „Fertig“ gemeldet, aber fehlerhaftKeine ausführbare PrüfungP-13, C-15, C-20, A-24[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15) Zu viele Werkzeuge, falsche AuswahlBeschreibungen unklar; Katalog füllt den KontextA-16, A-17, C-10[Kapitel 07](https://claudebuch.pages.dev/de/teil3#s7) Kosten oder Wartezeit zu hochPräfix ändert sich; Effort oder Modell zu großA-02, A-09, A-21; nur Kosten: A-14 (verlängert die Wartezeit); nur Wartezeit: A-07 (erhöht die Kosten)[Kapitel 11](https://claudebuch.pages.dev/de/teil5#s11) Aufgabe zu groß für eine SitzungKein Zerlegen, kein Zustand außerhalb des KontextsP-12, P-14, C-13, C-14, A-22[Kapitel 09](https://claudebuch.pages.dev/de/teil4#s9) Claude folgt Anweisungen aus fremdem InhaltDaten und Auftrag nicht getrennt; Rechte zu weitP-04, P-20, C-05, C-06, C-07[Kapitel 12](https://claudebuch.pages.dev/de/teil5#s12) Derselbe Ablauf wird immer neu erklärtWissen liegt nur im Kopf oder im ChatC-02, C-08, C-11, A-20[Kapitel 06](https://claudebuch.pages.dev/de/teil2#s6) Arbeit soll ohne Aufsicht laufenPrüfung, Grenzen und Abbruch nicht festgelegtC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15)
+BeobachtungWahrscheinliche UrsacheTechnikVertiefung Ergebnis verfehlt das ZielZiel, Publikum oder Kriterien stehen nicht im AuftragP-01, P-02, P-17[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Form oder Ton schwanktFormat nur beschrieben, nicht gezeigtP-03, P-10, P-18, A-03[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Erfundene Fakten oder ZitateWissen fehlt im Kontext; Unsicherheit nicht erlaubtP-07, P-08, P-15, P-19, A-18[Kapitel 10](https://claudebuch.pages.dev/de/teil4#s10) Qualität sinkt in langen SitzungenKontext überfüllt („context rot“)P-14, A-08, A-10, A-11, C-04, C-13[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) Claude vergisst ProjektregelnRegel stand nur im GesprächC-02, C-03, C-09[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) „Fertig“ gemeldet, aber fehlerhaftKeine ausführbare PrüfungP-13, C-15, C-20, A-24[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15) Zu viele Werkzeuge, falsche AuswahlBeschreibungen unklar; Katalog füllt den KontextA-16, A-17, C-10[Kapitel 07](https://claudebuch.pages.dev/de/teil3#s7) Kosten oder Wartezeit zu hochPräfix ändert sich; Effort oder Modell zu großA-02, A-09, A-21; nur Kosten: A-14 (verlängert die Wartezeit); nur Wartezeit: A-07 (erhöht die Kosten)[Kapitel 11](https://claudebuch.pages.dev/de/teil5#s11) Aufgabe zu groß für eine SitzungKein Zerlegen, kein Zustand außerhalb des KontextsP-12, P-14, C-13, C-14[Kapitel 09](https://claudebuch.pages.dev/de/teil4#s9) Claude folgt Anweisungen aus fremdem InhaltDaten und Auftrag nicht getrennt; Rechte zu weitP-04, P-20, C-05, C-06, C-07[Kapitel 12](https://claudebuch.pages.dev/de/teil5#s12) Derselbe Ablauf wird immer neu erklärtWissen liegt nur im Kopf oder im ChatC-02, C-08, C-11, A-20[Kapitel 06](https://claudebuch.pages.dev/de/teil2#s6) Arbeit soll ohne Aufsicht laufenPrüfung, Grenzen und Abbruch nicht festgelegtC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15)
 
 Empfehlung des Handbuchs: Wenn eine Technik nicht hilft, zuerst die Ursache neu bestimmen, statt eine zweite Technik darüberzulegen. Übereinandergeschichtete Gegenmittel machen Prompts lang und widersprüchlich – und damit unzuverlässiger.
 
@@ -5089,7 +5089,7 @@ One clear verb, one clear result. For several steps: number them.
 
 ### Boundaries
 
-What applies, what doesn't? Phrase positively: “Write in flowing prose” instead of “no lists”.
+What applies, what doesn't? Prefer positive phrasing: “Write in flowing prose” instead of “no lists”.
 
 05
 
@@ -5164,7 +5164,7 @@ T-05 · THINKING
 
 ### Room to think
 
-For complex tasks, use adaptive thinking or a higher effort or ask Claude to “think first, then answer”.
+For complex tasks, use adaptive thinking (Claude decides itself how long to reason before answering) or a higher effort (the setting for thoroughness, see Part 7) or ask Claude to “think first, then answer”.
 
 T-06 · ORDER
 
@@ -5407,7 +5407,7 @@ If unsure: ask one question, then wait.
 
 ### Combining a large and a small model
 
-Often called “big fish, small fish”. A Google method under this name could not be found in any primary source. Three patterns with different leadership roles are documented:
+Often called “big fish, small fish”. A Google method under this name could not be found in any primary source. Three patterns of dividing the work, with different leadership roles, are documented:
 
 Fig. 4.3 · Who leads? Three patterns for large and small
 
@@ -5669,7 +5669,7 @@ Status in files, not in the conversation history. Anthropic's harness for long a
 
 5
 
-“Never without approval” is only a request. A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in deny rules or hooks (see below).
+“Never without approval” is only a request. Claude can pass over a sentence in the conversation, and it can get lost during compaction. Whatever must truly never happen belongs in deny rules or hooks (see below).
 
 Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -5741,7 +5741,7 @@ Sources: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 
 Permissions & security from the start
 
-- CLAUDE.md is context, not enforcement. Whatever must always or never happen belongs in deny rules, hooks or managed settings.
+- CLAUDE.md is context, not enforcement. Whatever must always or never happen belongs in deny rules, hooks or managed settings (settings prescribed centrally by the organisation).
 
 - deny applies in every mode, including auto mode and bypassPermissions. According to the docs, new interactive terminal and VS Code sessions start in auto mode (from Claude Code v2.1.283; if auto mode is not available, for example because it is switched off in the settings or not supported by the model, the session starts in manual mode).
 
@@ -6092,7 +6092,7 @@ Database, files, service
 server.py · minimal MCP serverPython SDK
 
 ```
-from mcp.server.mcpserver import MCPServer
+from mcp.server import MCPServer
 import sqlite3
 
 mcp = MCPServer("sqlite-tools")
@@ -6339,7 +6339,7 @@ Integration: as an MCP server with tool [name(params)].
 
 <acceptance_criteria>
 - Metric [e.g. F1 ≥ 0.9] on data/eval/ (not in training)
-- Better than the rule-based baseline
+- If a model is needed: better than the baseline
 - Starts offline: all weights and packages in the image
 - No outgoing connections (test included)
 - README: start, update, limits of the model
@@ -6523,7 +6523,7 @@ COST / BENEFIT
 
 - Worth it for broad, parallelisable tasks, hardly for tightly interlinked ones.
 
-- A well-written single prompt achieves more than a poorly briefed group of agents.
+- The handbook's assessment: a well-written single prompt achieves more than a poorly briefed group of agents.
 
 Fig. 9.1 · A good subtask – what every worker needs to receive
 
@@ -6934,7 +6934,7 @@ You adopt it, version in Git
 ```
 At the end of the task: what did I have to correct
 or ask about? Propose minimal changes for that
-to skills/x/SKILL.md as a diff. Apply it only
+to .claude/skills/x/SKILL.md as a diff. Apply it only
 after my approval, then run evals/.
 ```
 
@@ -7628,7 +7628,7 @@ An unbounded “take a look into it” reads many files. → Limit the scope or 
 
 6 · Trigger phrases instead of settings
 
-“think harder”, “be thorough”, “don't be lazy” are normal text, don't increase thinking depth and can lead to excessive work. → /effort, for a single turn ultrathink; instead of “keep going”, a check.
+“think harder”, “be thorough”, “don't be lazy” are normal text, don't increase thinking depth and can lead to excessive work. → /effort, for a single turn ultrathink (a keyword that Claude Code recognises); instead of “keep going”, a check.
 
 7 · Implementing every review finding
 
@@ -7676,7 +7676,7 @@ Scope: [minimal | complete incl. edge cases]
   Name uncertainty instead of guessing.
 ```
 
-Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5 (not automatically 5.5), the self-check paragraph can be dropped – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.
+Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5 (not automatically 5.5), the “verification” section can be shorter (still require evidence) – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.
 
 Template is our own compilation. Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -7883,7 +7883,7 @@ Does the path depend on intermediate results?
 Code: files, tests with edge cases, input validation, usage in README.
 Subagent: .claude/agents/[name].md with name, description, tools, model;
   role, goal, boundaries, return format.
-Skill: skills/[name]/SKILL.md (description: what + when), procedure as
+Skill: .claude/skills/[name]/SKILL.md (description: what + when), procedure as
   a checklist, scripts/ for fixed steps, evals/ with 3 test tasks.
 </deliverables>
 
@@ -8199,10 +8199,10 @@ BASH · cleaning up after the release
 
 ```
 git worktree list
-git worktree remove ../project-feature-a
+git worktree remove .claude/worktrees/feature-auth
 git fetch --prune
 git branch --merged main
-git branch -d feature-auth
+git branch -d worktree-feature-auth
 ```
 
 Release checklist (recommendation)
@@ -8275,7 +8275,7 @@ Automatically removes old tool results (replaced with placeholder text) and, if 
 
 Memory Tool
 
-File-based memory on your own infrastructure. Combined with context editing, +39% over baseline in Anthropic's test.
+File-based memory on your own infrastructure. Combined with context editing, 39% better performance than baseline in Anthropic's internal evaluation for agentic search.
 
 Sources: [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -8414,7 +8414,7 @@ If a model refuses a request, a fallback model can take over. A fallback block i
 
 WHAT GETS LOST IN THE HANDOVER
 
-- Background: Shell commands, background subagents and /loop tasks keep running. Claude has to restart dynamic workflows there, and monitors stop.
+- Background: Shell commands, background subagents and /loop tasks keep running. Claude has to restart dynamic workflows there, and monitors end.
 
 - Teleport: Whatever has already been compacted in the cloud arrives only as a summary. The terminal works on its own copy.
 
@@ -8448,7 +8448,7 @@ Claude writes a JavaScript script that orchestrates many subagents. The runtime 
 
 - Monitoring: /workflows (pause p, stop x, save s to .claude/workflows/ in the project or ~/.claude/workflows/ for yourself only).
 
-- Limits: by default up to 16 agents at once (fewer with few CPUs), 1,000 agent() calls per run, no questions in the middle of a run. The “Large workflow” warning appears with more than 25 agents or more than 1.5 million estimated tokens (not with ultracode active); it does not slow the run down.
+- Limits: by default up to 16 agents at once (fewer with few CPUs), 1,000 agent() calls per run, no questions in the middle of a run. The “Large workflow” warning appears with more than 25 agents in total or more than 1.5 million estimated tokens (not with ultracode active); it does not slow the run down.
 
 Recommendation: test on a small slice first (one folder instead of the repo). Save good runs – then the orchestration is readable, versionable and repeatable. To switch off: "disableWorkflows": true.
 
@@ -9319,7 +9319,7 @@ A-06
 
 ### Task budgets (beta)
 
-A task budget tells Claude how many tokens are available for a whole agentic loop (thinking, tool calls, results, output). The model sees a running countdown and paces its work. The budget is guidance for the model, not a hard cap – the enforced limit remains max_tokens; the API response contains no remaining figure.
+A task budget tells Claude how many tokens are available for a whole agentic loop (thinking, tool calls, results, output). The model sees a running countdown and paces its work. The budget is guidance for the model, not a hard cap – the enforced per-request limit remains max_tokens; the API response contains no remaining figure.
 
 A-07
 
@@ -9826,7 +9826,7 @@ Sources: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Ex
 
 The table maps observed problems to the techniques in this catalogue. It is a handbook recommendation, not a vendor statement. Find the row that matches your observation and check the brief and the context first: most problems originate in the brief or the context, not in the model.
 
-ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](https://claudebuch.pages.dev/en/#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](https://claudebuch.pages.dev/en/#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](https://claudebuch.pages.dev/en/teil4#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](https://claudebuch.pages.dev/en/teil3#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-21; cost only: A-14 (lengthens the wait); waiting time only: A-07 (raises cost)[Chapter 11](https://claudebuch.pages.dev/en/teil5#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14, A-22[Chapter 09](https://claudebuch.pages.dev/en/teil4#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](https://claudebuch.pages.dev/en/teil5#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-02, C-08, C-11, A-20[Chapter 06](https://claudebuch.pages.dev/en/teil2#s6) Work should run unattendedCheck, limits and stop condition not definedC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15)
+ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](https://claudebuch.pages.dev/en/#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](https://claudebuch.pages.dev/en/#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](https://claudebuch.pages.dev/en/teil4#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](https://claudebuch.pages.dev/en/teil3#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-21; cost only: A-14 (lengthens the wait); waiting time only: A-07 (raises cost)[Chapter 11](https://claudebuch.pages.dev/en/teil5#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14[Chapter 09](https://claudebuch.pages.dev/en/teil4#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](https://claudebuch.pages.dev/en/teil5#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-02, C-08, C-11, A-20[Chapter 06](https://claudebuch.pages.dev/en/teil2#s6) Work should run unattendedCheck, limits and stop condition not definedC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15)
 
 Handbook recommendation: If a technique does not help, re-diagnose the cause first instead of stacking a second technique on top. Layered countermeasures make prompts long and contradictory – and therefore less reliable.
 
@@ -10007,7 +10007,7 @@ Un verbe clair, un résultat clair. Pour plusieurs étapes : les numéroter.
 
 ### Limites
 
-Qu'est-ce qui s'applique, qu'est-ce qui ne s'applique pas ? Formuler positivement : « Écris en texte suivi » plutôt que « pas de listes ».
+Qu'est-ce qui s'applique, qu'est-ce qui ne s'applique pas ? Formuler de préférence positivement : « Écris en texte suivi » plutôt que « pas de listes ».
 
 05
 
@@ -10082,7 +10082,7 @@ T-05 · RÉFLEXION
 
 ### De la place pour réfléchir
 
-Pour les tâches complexes, utilisez la réflexion adaptative ou un niveau d'effort plus élevé, ou demandez « réfléchis d'abord, puis réponds ».
+Pour les tâches complexes, utilisez la réflexion adaptative (Claude décide lui-même combien de temps il réfléchit avant de répondre) ou un niveau d'effort plus élevé (le réglage de la minutie, voir partie 7), ou demandez « réfléchis d'abord, puis réponds ».
 
 T-06 · ORDRE
 
@@ -10325,7 +10325,7 @@ En cas de doute : poser une question, puis attendre.
 
 ### Combiner un grand et un petit modèle
 
-Souvent appelé « big fish, small fish ». Aucune méthode Google portant ce nom n'a pu être trouvée dans une source primaire. Trois modèles avec des rôles de direction différents sont documentés :
+Souvent appelé « big fish, small fish ». Aucune méthode Google portant ce nom n'a pu être trouvée dans une source primaire. Trois schémas de répartition du travail, avec des rôles de direction différents, sont documentés :
 
 Fig. 4.3 · Qui dirige ? Trois modèles pour grand et petit
 
@@ -10587,7 +10587,7 @@ L'état dans des fichiers, pas dans l'historique. Le harness d'Anthropic pour le
 
 5
 
-« Jamais sans validation » n'est qu'un souhait. Une phrase dans la conversation peut se perdre lors de la compaction. Ce qui ne doit vraiment jamais arriver va dans des règles deny ou des hooks (voir ci-dessous).
+« Jamais sans validation » n'est qu'un souhait. Claude peut passer outre une phrase de la conversation, et elle peut se perdre lors de la compaction. Ce qui ne doit vraiment jamais arriver va dans des règles deny ou des hooks (voir ci-dessous).
 
 Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -10659,7 +10659,7 @@ Sources : [Explore the .claude directory](https://code.claude.com/docs/en/claude
 
 Autorisations & sécurité dès le départ
 
-- CLAUDE.md est du contexte, pas un mécanisme d'application. Ce qui doit toujours ou ne jamais se produire relève de règles deny, de hooks ou de managed settings.
+- CLAUDE.md est du contexte, pas un mécanisme d'application. Ce qui doit toujours ou ne jamais se produire relève de règles deny, de hooks ou de managed settings (paramètres imposés de façon centrale par l'organisation).
 
 - deny s'applique dans tous les modes, y compris en mode auto et en bypassPermissions. Selon la documentation, les nouvelles sessions interactives dans le terminal et dans VS Code démarrent en mode auto (à partir de Claude Code v2.1.283 ; si le mode auto n'est pas disponible, par exemple parce qu'il est désactivé par un paramètre ou non pris en charge par le modèle, la session démarre en mode manuel).
 
@@ -11010,7 +11010,7 @@ Base de données, fichiers, service
 server.py · serveur MCP minimalSDK Python
 
 ```
-from mcp.server.mcpserver import MCPServer
+from mcp.server import MCPServer
 import sqlite3
 
 mcp = MCPServer("sqlite-tools")
@@ -11257,7 +11257,7 @@ Intégration : comme serveur MCP avec l'outil [nom(params)].
 
 <criteres_acceptation>
 - Métrique [p. ex. F1 ≥ 0,9] sur data/eval/ (pas dans l'entraînement)
-- Meilleure que la baseline à base de règles
+- Si un modèle est nécessaire : meilleur que la baseline
 - Démarre hors ligne : tous les poids et paquets dans l'image
 - Aucune connexion sortante (test inclus)
 - README : démarrage, mise à jour, limites du modèle
@@ -11441,7 +11441,7 @@ COÛT / BÉNÉFICE
 
 - Rentable pour les tâches larges et parallélisables, rarement pour les tâches très imbriquées.
 
-- Un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés.
+- Appréciation du manuel : un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés.
 
 Fig. 9.1 · Une bonne sous-tâche – ce que chaque worker doit recevoir
 
@@ -11852,7 +11852,7 @@ Adoption par vous, versionnement dans Git
 ```
 À la fin de la tâche : qu'ai-je dû corriger
 ou demander ? Propose pour cela des modifications minimales
-de skills/x/SKILL.md sous forme de diff. Ne l'applique
+de .claude/skills/x/SKILL.md sous forme de diff. Ne l'applique
 qu'après ma validation, puis lance evals/.
 ```
 
@@ -12546,7 +12546,7 @@ Un « examine un peu » illimité lit beaucoup de fichiers. → Délimiter le p�
 
 6 · Formules d'insistance au lieu de réglages
 
-« think harder », « sois minutieux », « ne sois pas paresseux » sont du texte normal, n'augmentent pas la profondeur de réflexion et peuvent provoquer du sur-travail. → /effort, pour un seul tour ultrathink; au lieu de « continue », une vérification.
+« think harder », « sois minutieux », « ne sois pas paresseux » sont du texte normal, n'augmentent pas la profondeur de réflexion et peuvent provoquer du sur-travail. → /effort, pour un seul tour ultrathink (un mot-clé que Claude Code reconnaît) ; au lieu de « continue », une vérification.
 
 7 · Appliquer chaque constat de revue
 
@@ -12594,7 +12594,7 @@ Périmètre : [minimal | complet, cas limites compris]
   Nomme l'incertitude au lieu de deviner.
 ```
 
-Recommandation : dans Claude Code, imposer l'étape « Plan » avec le mode plan au lieu de simplement la demander. Avec Claude Opus 5 (pas automatiquement 5.5), le paragraphe d'auto-vérification peut être omis – selon le guide de prompting, Opus 5 vérifie bien son travail même sans instruction explicite, et des instructions de vérification reprises telles quelles peuvent y conduire à une sur-vérification. Pour les autres modèles, le guide ne mentionne pas cette exception.
+Recommandation : dans Claude Code, imposer l'étape « Plan » avec le mode plan au lieu de simplement la demander. Avec Claude Opus 5 (pas automatiquement 5.5), la section « vérification » peut être plus courte (continuer d'exiger des preuves) – selon le guide de prompting, Opus 5 vérifie bien son travail même sans instruction explicite, et des instructions de vérification reprises telles quelles peuvent y conduire à une sur-vérification. Pour les autres modèles, le guide ne mentionne pas cette exception.
 
 Le modèle est une compilation du manuel. Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -12801,7 +12801,7 @@ revient-elle ? Le chemin dépend-il de résultats intermédiaires ?
 Code : fichiers, tests avec cas limites, validation des entrées, usage dans le README.
 Sous-agent : .claude/agents/[nom].md avec name, description, tools, model ;
   rôle, objectif, limites, format de retour.
-Skill : skills/[nom]/SKILL.md (description : quoi + quand), procédure en
+Skill : .claude/skills/[nom]/SKILL.md (description : quoi + quand), procédure en
   liste de contrôle, scripts/ pour les étapes fixes, evals/ avec 3 tâches de test.
 </livrables>
 
@@ -13117,10 +13117,10 @@ BASH · nettoyer après la release
 
 ```
 git worktree list
-git worktree remove ../projet-feature-a
+git worktree remove .claude/worktrees/feature-auth
 git fetch --prune
 git branch --merged main
-git branch -d feature-auth
+git branch -d worktree-feature-auth
 ```
 
 Checklist de release (recommandation)
@@ -13193,7 +13193,7 @@ Supprime automatiquement les anciens résultats d'outils (remplacés par un text
 
 Memory Tool
 
-Mémoire à base de fichiers sur votre propre infrastructure. Combinée au context editing, +39 % par rapport à la baseline dans le test d'Anthropic.
+Mémoire à base de fichiers sur votre propre infrastructure. Combinée au context editing, 39 % de performance en plus par rapport à la baseline dans l'évaluation interne d'Anthropic sur la recherche agentique.
 
 Sources : [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -13332,7 +13332,7 @@ Si un modèle refuse une requête, un modèle de repli peut prendre le relais. U
 
 CE QUI SE PERD LORS DU TRANSFERT
 
-- Arrière-plan : les commandes shell, les sous-agents en arrière-plan et les tâches /loop suivent. Claude doit y redémarrer les workflows dynamiques, les moniteurs s'arrêtent.
+- Arrière-plan : les commandes shell, les sous-agents en arrière-plan et les tâches /loop suivent. Claude doit y redémarrer les workflows dynamiques, les moniteurs prennent fin.
 
 - Teleport : ce qui a déjà été compacté dans le cloud n'arrive que sous forme de résumé. Le terminal travaille sur sa propre copie.
 
@@ -13366,7 +13366,7 @@ Claude écrit un script JavaScript qui orchestre de nombreux sous-agents. Le run
 
 - Observer : /workflows (pause p, arrêt x, enregistrer s dans .claude/workflows/ dans le projet ou ~/.claude/workflows/ pour vous seul).
 
-- Limites : par défaut jusqu'à 16 agents simultanés (moins avec peu de CPU), 1 000 appels agent() par exécution, pas de questions en cours d'exécution. L'avertissement « Large workflow » apparaît au-delà de 25 agents ou de 1,5 million de tokens estimés (pas avec ultracode actif) ; il ne freine pas l'exécution.
+- Limites : par défaut jusqu'à 16 agents simultanés (moins avec peu de CPU), 1 000 appels agent() par exécution, pas de questions en cours d'exécution. L'avertissement « Large workflow » apparaît au-delà de 25 agents au total ou de 1,5 million de tokens estimés (pas avec ultracode actif) ; il ne freine pas l'exécution.
 
 Recommandation : tester d'abord sur un petit extrait (un dossier au lieu du dépôt entier). Enregistrer les bonnes exécutions – l'orchestration devient alors lisible, versionnable et répétable. Désactiver : "disableWorkflows": true.
 
@@ -14237,7 +14237,7 @@ A-06
 
 ### Task budgets (bêta)
 
-Un task budget indique à Claude combien de tokens sont disponibles pour toute une boucle agentique (réflexion, appels d’outils, résultats, sortie). Le modèle voit un décompte et répartit son travail. Le budget est une indication pour le modèle, pas un plafond strict – la limite appliquée reste max_tokens ; la réponse de l’API ne contient pas de solde.
+Un task budget indique à Claude combien de tokens sont disponibles pour toute une boucle agentique (réflexion, appels d’outils, résultats, sortie). Le modèle voit un décompte et répartit son travail. Le budget est une indication pour le modèle, pas un plafond strict – la limite appliquée par requête reste max_tokens ; la réponse de l’API ne contient pas de solde.
 
 A-07
 
@@ -14744,7 +14744,7 @@ Sources : [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [E
 
 Le tableau associe des problèmes observés aux techniques de ce catalogue. C’est une recommandation du manuel, non une indication de l’éditeur. Cherchez la ligne qui correspond à votre observation et vérifiez d’abord la mission et le contexte : la plupart des problèmes viennent de la mission ou du contexte, pas du modèle.
 
-ObservationCause probableTechniqueApprofondissement Le résultat manque le butBut, public ou critères absents de la missionP-01, P-02, P-17[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) La forme ou le ton varieFormat seulement décrit, pas montréP-03, P-10, P-18, A-03[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) Faits ou citations inventésSavoir absent du contexte ; incertitude non autoriséeP-07, P-08, P-15, P-19, A-18[Chapitre 10](https://claudebuch.pages.dev/fr/teil4#s10) La qualité baisse dans les longues sessionsContexte saturé (« context rot »)P-14, A-08, A-10, A-11, C-04, C-13[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Claude oublie les règles du projetLa règle n’existait que dans la conversationC-02, C-03, C-09[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Annoncé « terminé », mais défectueuxAucune vérification exécutableP-13, C-15, C-20, A-24[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15) Trop d’outils, mauvais choixDescriptions floues ; le catalogue remplit le contexteA-16, A-17, C-10[Chapitre 07](https://claudebuch.pages.dev/fr/teil3#s7) Coûts ou attente trop élevésLe préfixe change ; effort ou modèle surdimensionnéA-02, A-09, A-21 ; coûts seulement : A-14 (allonge l’attente) ; attente seulement : A-07 (augmente les coûts)[Chapitre 11](https://claudebuch.pages.dev/fr/teil5#s11) Tâche trop grande pour une sessionPas de découpage, pas d’état hors du contexteP-12, P-14, C-13, C-14, A-22[Chapitre 09](https://claudebuch.pages.dev/fr/teil4#s9) Claude suit des consignes issues d’un contenu tiersDonnées et tâche non séparées ; droits trop largesP-04, P-20, C-05, C-06, C-07[Chapitre 12](https://claudebuch.pages.dev/fr/teil5#s12) Le même déroulé est réexpliqué sans cesseLe savoir n’existe que dans les têtes ou dans le chatC-02, C-08, C-11, A-20[Chapitre 06](https://claudebuch.pages.dev/fr/teil2#s6) Le travail doit tourner sans surveillanceVérification, limites et arrêt non définisC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15)
+ObservationCause probableTechniqueApprofondissement Le résultat manque le butBut, public ou critères absents de la missionP-01, P-02, P-17[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) La forme ou le ton varieFormat seulement décrit, pas montréP-03, P-10, P-18, A-03[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) Faits ou citations inventésSavoir absent du contexte ; incertitude non autoriséeP-07, P-08, P-15, P-19, A-18[Chapitre 10](https://claudebuch.pages.dev/fr/teil4#s10) La qualité baisse dans les longues sessionsContexte saturé (« context rot »)P-14, A-08, A-10, A-11, C-04, C-13[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Claude oublie les règles du projetLa règle n’existait que dans la conversationC-02, C-03, C-09[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Annoncé « terminé », mais défectueuxAucune vérification exécutableP-13, C-15, C-20, A-24[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15) Trop d’outils, mauvais choixDescriptions floues ; le catalogue remplit le contexteA-16, A-17, C-10[Chapitre 07](https://claudebuch.pages.dev/fr/teil3#s7) Coûts ou attente trop élevésLe préfixe change ; effort ou modèle surdimensionnéA-02, A-09, A-21 ; coûts seulement : A-14 (allonge l’attente) ; attente seulement : A-07 (augmente les coûts)[Chapitre 11](https://claudebuch.pages.dev/fr/teil5#s11) Tâche trop grande pour une sessionPas de découpage, pas d’état hors du contexteP-12, P-14, C-13, C-14[Chapitre 09](https://claudebuch.pages.dev/fr/teil4#s9) Claude suit des consignes issues d’un contenu tiersDonnées et tâche non séparées ; droits trop largesP-04, P-20, C-05, C-06, C-07[Chapitre 12](https://claudebuch.pages.dev/fr/teil5#s12) Le même déroulé est réexpliqué sans cesseLe savoir n’existe que dans les têtes ou dans le chatC-02, C-08, C-11, A-20[Chapitre 06](https://claudebuch.pages.dev/fr/teil2#s6) Le travail doit tourner sans surveillanceVérification, limites et arrêt non définisC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15)
 
 Recommandation du manuel : Si une technique n’aide pas, réexaminez d’abord la cause au lieu d’en empiler une deuxième. Des parades superposées rendent les prompts longs et contradictoires – donc moins fiables.
 

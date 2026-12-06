@@ -183,7 +183,7 @@ En cas de doute : poser une question, puis attendre.
 
 ### Combiner un grand et un petit modèle
 
-Souvent appelé « big fish, small fish ». Aucune méthode Google portant ce nom n'a pu être trouvée dans une source primaire. Trois modèles avec des rôles de direction différents sont documentés :
+Souvent appelé « big fish, small fish ». Aucune méthode Google portant ce nom n'a pu être trouvée dans une source primaire. Trois schémas de répartition du travail, avec des rôles de direction différents, sont documentés :
 
 Fig. 4.3 · Qui dirige ? Trois modèles pour grand et petit
 
@@ -445,7 +445,7 @@ L'état dans des fichiers, pas dans l'historique. Le harness d'Anthropic pour le
 
 5
 
-« Jamais sans validation » n'est qu'un souhait. Une phrase dans la conversation peut se perdre lors de la compaction. Ce qui ne doit vraiment jamais arriver va dans des règles deny ou des hooks (voir ci-dessous).
+« Jamais sans validation » n'est qu'un souhait. Claude peut passer outre une phrase de la conversation, et elle peut se perdre lors de la compaction. Ce qui ne doit vraiment jamais arriver va dans des règles deny ou des hooks (voir ci-dessous).
 
 Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -517,7 +517,7 @@ Sources : [Explore the .claude directory](https://code.claude.com/docs/en/claude
 
 Autorisations & sécurité dès le départ
 
-- CLAUDE.md est du contexte, pas un mécanisme d'application. Ce qui doit toujours ou ne jamais se produire relève de règles deny, de hooks ou de managed settings.
+- CLAUDE.md est du contexte, pas un mécanisme d'application. Ce qui doit toujours ou ne jamais se produire relève de règles deny, de hooks ou de managed settings (paramètres imposés de façon centrale par l'organisation).
 
 - deny s'applique dans tous les modes, y compris en mode auto et en bypassPermissions. Selon la documentation, les nouvelles sessions interactives dans le terminal et dans VS Code démarrent en mode auto (à partir de Claude Code v2.1.283 ; si le mode auto n'est pas disponible, par exemple parce qu'il est désactivé par un paramètre ou non pris en charge par le modèle, la session démarre en mode manuel).
 

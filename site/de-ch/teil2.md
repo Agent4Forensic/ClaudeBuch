@@ -183,7 +183,7 @@ Bei Unsicherheit: eine Frage stellen, dann warten.
 
 ### Grosses und kleines Modell kombinieren
 
-Häufig als „Big Fish, Small Fish“ bezeichnet. Eine Google-Methode unter diesem Namen liess sich in keiner Primärquelle finden. Belegt sind drei Muster mit unterschiedlicher Führungsrolle:
+Häufig als „Big Fish, Small Fish“ bezeichnet. Eine Google-Methode unter diesem Namen liess sich in keiner Primärquelle finden. Belegt sind drei Muster der Arbeitsteilung mit unterschiedlicher Führungsrolle:
 
 Abb. 4.3 · Wer führt? Drei Muster für gross und klein
 
@@ -445,7 +445,7 @@ Stand in Dateien, nicht im Verlauf. Anthropics Harness für lange Agentenläufe 
 
 5
 
-„Ohne Freigabe nie“ ist nur eine Bitte. Ein Satz im Gespräch kann bei der Verdichtung verloren gehen. Was wirklich nie passieren darf, gehört in deny-Regeln oder Hooks (siehe unten).
+„Ohne Freigabe nie“ ist nur eine Bitte. Claude kann einen Satz im Gespräch übergehen, und bei der Verdichtung kann er verloren gehen. Was wirklich nie passieren darf, gehört in deny-Regeln oder Hooks (siehe unten).
 
 Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -517,7 +517,7 @@ Quellen: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 
 Berechtigungen & Sicherheit am Start
 
-- CLAUDE.md ist Kontext, keine Durchsetzung. Was immer oder nie passieren muss, gehört in deny-Regeln, Hooks oder Managed Settings.
+- CLAUDE.md ist Kontext, keine Durchsetzung. Was immer oder nie passieren muss, gehört in deny-Regeln, Hooks oder Managed Settings (zentral von der Organisation vorgegebene Einstellungen).
 
 - deny gilt in jedem Modus, auch im Auto-Modus und in bypassPermissions. Neue interaktive Terminal- und VS-Code-Sitzungen starten laut Doku im Auto-Modus (ab Claude Code v2.1.283; ist der Auto-Modus nicht verfügbar, etwa per Einstellung abgeschaltet oder vom Modell nicht unterstützt, startet die Sitzung im manuellen Modus).
 

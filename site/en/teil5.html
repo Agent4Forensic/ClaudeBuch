@@ -520,7 +520,7 @@ Ask me questions first if anything essential is missing.</pre>
 <div><p style="font-size: 15px; font-weight: 600">3 · “Done” without a check</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Plausible code that misses edge cases. The bare statement “all tests green” without the command and its output is not evidence. → Provide a check, require the output as evidence.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">4 · Bloated CLAUDE.md, ALL CAPS</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Long files let rules get lost; emphasis tends to lead to over-application. → Trim, hard limits as a deny rule, checks as a hook.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">5 · Endless exploration</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">An unbounded “take a look into it” reads many files. → Limit the scope or use a subagent.</p></div>
-<div><p style="font-size: 15px; font-weight: 600">6 · Trigger phrases instead of settings</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">“think harder”, “be thorough”, “don't be lazy” are normal text, don't increase thinking depth and can lead to excessive work. → <span class="mono" style="font-size: 12px">/effort</span>, for a single turn <span class="mono" style="font-size: 12px">ultrathink</span>; instead of “keep going”, a check.</p></div>
+<div><p style="font-size: 15px; font-weight: 600">6 · Trigger phrases instead of settings</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">“think harder”, “be thorough”, “don't be lazy” are normal text, don't increase thinking depth and can lead to excessive work. → <span class="mono" style="font-size: 12px">/effort</span>, for a single turn <span class="mono" style="font-size: 12px">ultrathink</span> (a keyword that Claude Code recognises); instead of “keep going”, a check.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">7 · Implementing every review finding</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">A reviewer always finds something – result: unnecessary abstractions. → Have it check against the specification, “skip style”.</p></div>
 <div><p style="font-size: 15px; font-weight: 600">8 · Vague skill description, too many options</p><p style="font-size: 14px; line-height: 1.5; margin-top: 3px">Skill doesn't trigger or triggers wrongly; Claude has to guess between variants. → Concrete keywords, one default variant.</p></div>
 </div>
@@ -560,7 +560,7 @@ Scope: [minimal | complete incl. edge cases]
 - If a criterion can't be met or a test
   seems wrong: say so instead of working around it.
   Name uncertainty instead of guessing.</pre>
-<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5 (not automatically 5.5), the self-check paragraph can be dropped – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.</p></div>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5 (not automatically 5.5), the “verification” section can be shorter (still require evidence) – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.</p></div>
 <p style="font-size: 12px; line-height: 1.6; margin: 0; padding: 12px 22px; color: #55524A; border-top: 1.5px solid #1B1B19">Template is our own compilation. Sources: <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> · <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/permission-modes">Permission modes</a></p>
 </div>
 
@@ -650,7 +650,7 @@ Does the path depend on intermediate results?
 Code: files, tests with edge cases, input validation, usage in README.
 Subagent: .claude/agents/[name].md with name, description, tools, model;
   role, goal, boundaries, return format.
-Skill: skills/[name]/SKILL.md (description: what + when), procedure as
+Skill: .claude/skills/[name]/SKILL.md (description: what + when), procedure as
   a checklist, scripts/ for fixed steps, evals/ with 3 test tasks.
 &lt;/deliverables&gt;
 
@@ -882,10 +882,10 @@ never on main; then stop and report.</pre></div>
 <li><b>Branches (recommendation):</b> delete them after merging. <span class="mono" style="font-size: 12px">git branch -d</span> only deletes fully merged branches; <span class="mono" style="font-size: 12px">git fetch --prune</span> removes references to deleted remote branches. Delete remote branches only once no open PR depends on them.</li>
 </ul>
 <div style="margin-top: 18px; border: 1.5px solid #1B1B19; overflow: hidden"><div style="padding: 10px 16px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 12px; font-weight: 600">BASH · cleaning up after the release</span></div><pre style="padding: 16px; font-size: 12px">git worktree list
-git worktree remove ../project-feature-a
+git worktree remove .claude/worktrees/feature-auth
 git fetch --prune
 git branch --merged main
-git branch -d feature-auth</pre></div>
+git branch -d worktree-feature-auth</pre></div>
 </div>
 </div>
 

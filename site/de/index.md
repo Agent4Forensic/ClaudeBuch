@@ -165,7 +165,7 @@ Ein klares Verb, ein klares Ergebnis. Bei mehreren Schritten: nummerieren.
 
 ### Grenzen
 
-Was gilt, was nicht? Positiv formulieren: „Schreibe in Fließtext“ statt „keine Listen“.
+Was gilt, was nicht? Bevorzugt positiv formulieren: „Schreibe in Fließtext“ statt „keine Listen“.
 
 05
 
@@ -240,7 +240,7 @@ T-05 · DENKEN
 
 ### Raum zum Nachdenken
 
-Bei komplexen Aufgaben adaptives Denken bzw. einen höheren Effort nutzen oder „überlege zuerst, dann antworte“ verlangen.
+Bei komplexen Aufgaben adaptives Denken (Claude entscheidet selbst, wie lange es vor der Antwort überlegt) bzw. einen höheren Effort (Einstellung für die Gründlichkeit, siehe Teil 7) nutzen oder „überlege zuerst, dann antworte“ verlangen.
 
 T-06 · REIHENFOLGE
 

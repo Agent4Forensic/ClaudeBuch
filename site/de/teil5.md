@@ -674,7 +674,7 @@ Unbegrenztes „untersuche mal“ liest viele Dateien. → Umfang eingrenzen ode
 
 6 · Appelle im Prompt statt Einstellungen
 
-„think harder“, „sei gründlich“, „nicht faul sein“ sind normaler Text, erhöhen nicht die Denktiefe und können Überarbeit auslösen. → /effort, für einen Turn ultrathink; statt „mach weiter“ eine Prüfung.
+„think harder“, „sei gründlich“, „nicht faul sein“ sind normaler Text, erhöhen nicht die Denktiefe und können Überarbeit auslösen. → /effort, für einen Turn ultrathink (ein Schlüsselwort, das Claude Code erkennt); statt „mach weiter“ eine Prüfung.
 
 7 · Jedes Review-Finding umsetzen
 
@@ -722,7 +722,7 @@ Umfang: [minimal | vollständig inkl. Randfälle]
   Benenne Unsicherheit, statt zu raten.
 ```
 
-Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 (nicht automatisch 5.5) kann der Selbstprüf-Absatz entfallen – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.
+Empfehlung: In Claude Code den Schritt „Plan“ mit dem Plan-Modus erzwingen statt nur erbitten. Bei Claude Opus 5 (nicht automatisch 5.5) kann der Abschnitt „Verifikation“ kürzer ausfallen (Belege weiterhin verlangen) – laut Prompting-Guide prüft Opus 5 seine Arbeit auch ohne ausdrückliche Anweisung gut, und übernommene Prüfanweisungen können dort zu Über-Verifikation führen. Für andere Modelle nennt der Guide diese Ausnahme nicht.
 
 Vorlage ist eigene Zusammenstellung. Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -929,7 +929,7 @@ wieder? Hängt der Weg von Zwischenergebnissen ab?
 Code: Dateien, Tests mit Grenzfällen, Eingabeprüfung, Aufruf in README.
 Subagent: .claude/agents/[name].md mit name, description, tools, model;
   Rolle, Ziel, Grenzen, Rückgabeformat.
-Skill: skills/[name]/SKILL.md (description: was + wann), Ablauf als
+Skill: .claude/skills/[name]/SKILL.md (description: was + wann), Ablauf als
   Checkliste, scripts/ für feste Schritte, evals/ mit 3 Testaufgaben.
 </lieferumfang>
 
@@ -1245,10 +1245,10 @@ BASH · aufräumen nach dem Release
 
 ```
 git worktree list
-git worktree remove ../projekt-feature-a
+git worktree remove .claude/worktrees/feature-auth
 git fetch --prune
 git branch --merged main
-git branch -d feature-auth
+git branch -d worktree-feature-auth
 ```
 
 Release-Checkliste (Empfehlung)

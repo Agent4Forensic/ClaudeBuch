@@ -165,7 +165,7 @@ Un verbe clair, un résultat clair. Pour plusieurs étapes : les numéroter.
 
 ### Limites
 
-Qu'est-ce qui s'applique, qu'est-ce qui ne s'applique pas ? Formuler positivement : « Écris en texte suivi » plutôt que « pas de listes ».
+Qu'est-ce qui s'applique, qu'est-ce qui ne s'applique pas ? Formuler de préférence positivement : « Écris en texte suivi » plutôt que « pas de listes ».
 
 05
 
@@ -240,7 +240,7 @@ T-05 · RÉFLEXION
 
 ### De la place pour réfléchir
 
-Pour les tâches complexes, utilisez la réflexion adaptative ou un niveau d'effort plus élevé, ou demandez « réfléchis d'abord, puis réponds ».
+Pour les tâches complexes, utilisez la réflexion adaptative (Claude décide lui-même combien de temps il réfléchit avant de répondre) ou un niveau d'effort plus élevé (le réglage de la minutie, voir partie 7), ou demandez « réfléchis d'abord, puis réponds ».
 
 T-06 · ORDRE
 

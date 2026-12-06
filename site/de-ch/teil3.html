@@ -149,7 +149,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 </div>
 <div class="card" style="padding: 0; overflow: hidden">
 <div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">server.py · minimaler MCP-Server</span><span class="mono" style="font-size: 12px; color: #E8A285">Python-SDK</span></div>
-<pre style="padding: 22px">from mcp.server.mcpserver import MCPServer
+<pre style="padding: 22px">from mcp.server import MCPServer
 import sqlite3
 
 mcp = MCPServer("sqlite-tools")
@@ -276,7 +276,7 @@ Einbindung: als MCP-Server mit Tool [name(params)].
 
 &lt;abnahmekriterien&gt;
 - Metrik [z. B. F1 ≥ 0,9] auf data/eval/ (nicht im Training)
-- Besser als die regelbasierte Baseline
+- Falls ein Modell nötig ist: besser als die Baseline
 - Startet offline: alle Gewichte und Pakete im Image
 - Keine ausgehenden Verbindungen (Test enthalten)
 - README: Start, Update, Grenzen des Modells

@@ -247,7 +247,7 @@ If unsure: ask one question, then wait.
 </div>
 
 <h3 style="margin-top: 56px; font-size: 22px">Combining a large and a small model</h3>
-<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Often called “big fish, small fish”. A Google method under this name could not be found in any primary source. Three patterns with different leadership roles are documented:</p>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Often called “big fish, small fish”. A Google method under this name could not be found in any primary source. Three patterns of dividing the work, with different leadership roles, are documented:</p>
 <div class="card" style="margin-top: 20px; padding: 28px">
 <span class="lbl">Fig. 4.3 · Who leads? Three patterns for large and small</span>
 <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 20px">
@@ -378,7 +378,7 @@ PROGRESS.md up to date, open items listed.
 <div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #A8481F; width: 22px">2</span><p style="font-size: 14px; line-height: 1.5"><b>Plan before code.</b> In plan mode, Claude reads files, explores and writes a plan, but does not change any source code. Ways in: <span class="mono">Shift+Tab</span>, a single prompt with <span class="mono">/plan</span> or <span class="mono">claude --permission-mode plan</span>.</p></div>
 <div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #A8481F; width: 22px">3</span><p style="font-size: 14px; line-height: 1.5"><b>Provide a check.</b> Without something Claude can run, it stops when the work “looks done”. According to the docs, you then become the test suite yourself. Require evidence: the command that was run and its output.</p></div>
 <div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #A8481F; width: 22px">4</span><p style="font-size: 14px; line-height: 1.5"><b>Status in files, not in the conversation history.</b> Anthropic's harness for long agent runs uses a progress file (“a log of what agents have done”, source: Anthropic Engineering) plus the Git log, which every new session reads first. PROGRESS.md is the lightweight version of this (recommendation).</p></div>
-<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #A8481F; width: 22px">5</span><p style="font-size: 14px; line-height: 1.5"><b>“Never without approval” is only a request.</b> A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in <span class="mono">deny</span> rules or hooks (see below).</p></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #A8481F; width: 22px">5</span><p style="font-size: 14px; line-height: 1.5"><b>“Never without approval” is only a request.</b> Claude can pass over a sentence in the conversation, and it can get lost during compaction. Whatever must truly never happen belongs in <span class="mono">deny</span> rules or hooks (see below).</p></div>
 </div>
 <p style="font-size: 12px; line-height: 2.1; margin-top: 14px; color: #55524A">Sources: <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/permission-modes">Permission modes</a> · <a rel="noopener" href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></p>
 </div>
@@ -446,7 +446,7 @@ PROGRESS.md up to date, open items listed.
 <div class="card" style="padding: 28px">
 <span class="lbl">Permissions &amp; security from the start</span>
 <ul class="l" style="margin-top: 14px; font-size: 14px">
-<li><b>CLAUDE.md is context, not enforcement.</b> Whatever must always or never happen belongs in <span class="mono">deny</span> rules, hooks or managed settings.</li>
+<li><b>CLAUDE.md is context, not enforcement.</b> Whatever must always or never happen belongs in <span class="mono">deny</span> rules, hooks or managed settings (settings prescribed centrally by the organisation).</li>
 <li><b><span class="mono">deny</span> applies in every mode</b>, including auto mode and <span class="mono">bypassPermissions</span>. According to the docs, new interactive terminal and VS Code sessions start in auto mode (from Claude Code v2.1.283; if auto mode is not available, for example because it is switched off in the settings or not supported by the model, the session starts in manual mode).</li>
 <li><b>Know the limits:</b> A <span class="mono">Read</span> rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (<span class="mono">/sandbox</span>) and, per the docs, turn off the unsandboxed retry.</li>
 <li><b>Team vs. you:</b> <span class="mono">deny</span> and <span class="mono">ask</span> from the committed file take effect immediately, <span class="mono">allow</span> rules only once the person trusts the folder.</li>

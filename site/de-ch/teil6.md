@@ -38,7 +38,7 @@ Entfernt alte Tool-Ergebnisse (ersetzt durch Platzhaltertext) und auf Wunsch alt
 
 Memory Tool
 
-Dateibasiertes Gedächtnis auf Ihrer Infrastruktur. Zusammen mit Context Editing in Anthropics Test +39 % gegenüber Baseline.
+Dateibasiertes Gedächtnis auf Ihrer Infrastruktur. Zusammen mit Context Editing in Anthropics interner Auswertung zu agentischer Suche 39 % bessere Leistung als die Baseline.
 
 Quellen: [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -177,7 +177,7 @@ Lehnt ein Modell eine Anfrage ab, kann ein Ersatzmodell übernehmen. Ein fallbac
 
 WAS BEI DER ÜBERGABE VERLOREN GEHT
 
-- Hintergrund: Shell-Befehle, Hintergrund-Subagenten und /loop-Aufgaben laufen mit. Dynamische Workflows muss Claude dort neu starten, Monitore stoppen.
+- Hintergrund: Shell-Befehle, Hintergrund-Subagenten und /loop-Aufgaben laufen mit. Dynamische Workflows muss Claude dort neu starten, Monitore enden.
 
 - Teleport: Was in der Cloud schon kompaktiert wurde, kommt nur als Zusammenfassung an. Das Terminal arbeitet an einer eigenen Kopie.
 
@@ -211,7 +211,7 @@ Claude schreibt ein JavaScript-Skript, das viele Subagenten orchestriert. Die La
 
 - Beobachten: /workflows (Pause p, Stopp x, Speichern s nach .claude/workflows/ im Projekt oder ~/.claude/workflows/ nur für Sie).
 
-- Grenzen: standardmässig bis 16 Agenten gleichzeitig (weniger bei wenigen CPUs), 1 000 agent()-Aufrufe pro Lauf, keine Rückfragen mitten im Lauf. Die Warnung „Large workflow“ erscheint bei mehr als 25 Agenten oder mehr als 1,5 Mio. geschätzten Tokens (nicht bei aktivem ultracode); sie bremst den Lauf nicht.
+- Grenzen: standardmässig bis 16 Agenten gleichzeitig (weniger bei wenigen CPUs), 1 000 agent()-Aufrufe pro Lauf, keine Rückfragen mitten im Lauf. Die Warnung „Large workflow“ erscheint bei insgesamt mehr als 25 Agenten oder mehr als 1,5 Mio. geschätzten Tokens (nicht bei aktivem ultracode); sie bremst den Lauf nicht.
 
 Empfehlung: erst an einem kleinen Ausschnitt testen (ein Ordner statt Repo). Gute Läufe speichern – dann ist die Orchestrierung lesbar, versionierbar und wiederholbar. Abschalten: "disableWorkflows": true.
 

@@ -70,7 +70,7 @@ KOSTEN / NUTZEN
 
 - Lohnt sich bei breiten, parallelisierbaren Aufgaben, kaum bei eng verzahnten.
 
-- Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten.
+- Einschätzung des Handbuchs: Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten.
 
 Abb. 9.1 · Ein guter Teilauftrag – was jeder Worker mitbekommen muss
 
@@ -481,7 +481,7 @@ Sie übernehmen, Version in Git
 ```
 Am Ende der Aufgabe: Was musste ich korrigieren
 oder nachfragen? Schlage dafür minimale Änderungen
-an skills/x/SKILL.md als Diff vor. Wende ihn erst nach
+an .claude/skills/x/SKILL.md als Diff vor. Wende ihn erst nach
 meiner Freigabe an und lass danach evals/ laufen.
 ```
 

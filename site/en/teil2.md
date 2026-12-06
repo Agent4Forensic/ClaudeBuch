@@ -183,7 +183,7 @@ If unsure: ask one question, then wait.
 
 ### Combining a large and a small model
 
-Often called “big fish, small fish”. A Google method under this name could not be found in any primary source. Three patterns with different leadership roles are documented:
+Often called “big fish, small fish”. A Google method under this name could not be found in any primary source. Three patterns of dividing the work, with different leadership roles, are documented:
 
 Fig. 4.3 · Who leads? Three patterns for large and small
 
@@ -445,7 +445,7 @@ Status in files, not in the conversation history. Anthropic's harness for long a
 
 5
 
-“Never without approval” is only a request. A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in deny rules or hooks (see below).
+“Never without approval” is only a request. Claude can pass over a sentence in the conversation, and it can get lost during compaction. Whatever must truly never happen belongs in deny rules or hooks (see below).
 
 Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -517,7 +517,7 @@ Sources: [Explore the .claude directory](https://code.claude.com/docs/en/claude-
 
 Permissions & security from the start
 
-- CLAUDE.md is context, not enforcement. Whatever must always or never happen belongs in deny rules, hooks or managed settings.
+- CLAUDE.md is context, not enforcement. Whatever must always or never happen belongs in deny rules, hooks or managed settings (settings prescribed centrally by the organisation).
 
 - deny applies in every mode, including auto mode and bypassPermissions. According to the docs, new interactive terminal and VS Code sessions start in auto mode (from Claude Code v2.1.283; if auto mode is not available, for example because it is switched off in the settings or not supported by the model, the session starts in manual mode).
 

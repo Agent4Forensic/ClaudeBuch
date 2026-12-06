@@ -38,7 +38,7 @@ Automatically removes old tool results (replaced with placeholder text) and, if 
 
 Memory Tool
 
-File-based memory on your own infrastructure. Combined with context editing, +39% over baseline in Anthropic's test.
+File-based memory on your own infrastructure. Combined with context editing, 39% better performance than baseline in Anthropic's internal evaluation for agentic search.
 
 Sources: [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -177,7 +177,7 @@ If a model refuses a request, a fallback model can take over. A fallback block i
 
 WHAT GETS LOST IN THE HANDOVER
 
-- Background: Shell commands, background subagents and /loop tasks keep running. Claude has to restart dynamic workflows there, and monitors stop.
+- Background: Shell commands, background subagents and /loop tasks keep running. Claude has to restart dynamic workflows there, and monitors end.
 
 - Teleport: Whatever has already been compacted in the cloud arrives only as a summary. The terminal works on its own copy.
 
@@ -211,7 +211,7 @@ Claude writes a JavaScript script that orchestrates many subagents. The runtime 
 
 - Monitoring: /workflows (pause p, stop x, save s to .claude/workflows/ in the project or ~/.claude/workflows/ for yourself only).
 
-- Limits: by default up to 16 agents at once (fewer with few CPUs), 1,000 agent() calls per run, no questions in the middle of a run. The “Large workflow” warning appears with more than 25 agents or more than 1.5 million estimated tokens (not with ultracode active); it does not slow the run down.
+- Limits: by default up to 16 agents at once (fewer with few CPUs), 1,000 agent() calls per run, no questions in the middle of a run. The “Large workflow” warning appears with more than 25 agents in total or more than 1.5 million estimated tokens (not with ultracode active); it does not slow the run down.
 
 Recommendation: test on a small slice first (one folder instead of the repo). Save good runs – then the orchestration is readable, versionable and repeatable. To switch off: "disableWorkflows": true.
 

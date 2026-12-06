@@ -674,7 +674,7 @@ An unbounded “take a look into it” reads many files. → Limit the scope or 
 
 6 · Trigger phrases instead of settings
 
-“think harder”, “be thorough”, “don't be lazy” are normal text, don't increase thinking depth and can lead to excessive work. → /effort, for a single turn ultrathink; instead of “keep going”, a check.
+“think harder”, “be thorough”, “don't be lazy” are normal text, don't increase thinking depth and can lead to excessive work. → /effort, for a single turn ultrathink (a keyword that Claude Code recognises); instead of “keep going”, a check.
 
 7 · Implementing every review finding
 
@@ -722,7 +722,7 @@ Scope: [minimal | complete incl. edge cases]
   Name uncertainty instead of guessing.
 ```
 
-Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5 (not automatically 5.5), the self-check paragraph can be dropped – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.
+Recommendation: in Claude Code, enforce the “plan” step with plan mode instead of just asking for it. With Claude Opus 5 (not automatically 5.5), the “verification” section can be shorter (still require evidence) – according to the prompting guide, Opus 5 checks its work well even without explicit instruction, and carried-over verification instructions can lead to over-verification there. The guide does not mention this exception for other models.
 
 Template is our own compilation. Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
@@ -929,7 +929,7 @@ Does the path depend on intermediate results?
 Code: files, tests with edge cases, input validation, usage in README.
 Subagent: .claude/agents/[name].md with name, description, tools, model;
   role, goal, boundaries, return format.
-Skill: skills/[name]/SKILL.md (description: what + when), procedure as
+Skill: .claude/skills/[name]/SKILL.md (description: what + when), procedure as
   a checklist, scripts/ for fixed steps, evals/ with 3 test tasks.
 </deliverables>
 
@@ -1245,10 +1245,10 @@ BASH · cleaning up after the release
 
 ```
 git worktree list
-git worktree remove ../project-feature-a
+git worktree remove .claude/worktrees/feature-auth
 git fetch --prune
 git branch --merged main
-git branch -d feature-auth
+git branch -d worktree-feature-auth
 ```
 
 Release checklist (recommendation)
