@@ -368,6 +368,6 @@ Sources: [Harness design for long-running apps (separate evaluator)](https://www
 
 [← Part 3 · Tools & Code](https://claudbuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudbuch.pages.dev/en/teil5)
 
-MADE IN SWITZERLAND ClaudBuch · Sheet 4 of 6 [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil4#s9)
+Independent · non-commercial · primary sources ClaudBuch · Sheet 4 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil4#s9)
 
-Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Information as of December 2026.
+Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

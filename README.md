@@ -51,6 +51,8 @@ Im Ordner [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) l
 | Claude Code (Projekt) | Ordner nach `.claude/skills/claudbuch-skill-builder/` im Projekt kopieren |
 | skills CLI | `npx skills add Agent4Forensic/ClaudBuch --skill claudbuch-skill-builder -a claude-code` |
 
+Der Skill enthält zwei Python-Hilfsskripte (Validator, Packer) als lesbaren Quelltext, keine Binärdateien. Vor dem Ausführen lesen; jedes Release enthält zusätzlich eine SHA-256-Prüfsumme des ZIP.
+
 Details und Quellen: [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) sowie Kapitel 17 der Website. Start: „Hilf mir, einen Skill zu bauen“ bzw. „Help me build a skill“.
 
 ## Lokal ansehen
@@ -127,6 +129,10 @@ Idee, Konzept und inhaltliche Vorgaben: **Jan ([@Agent4Forensic](https://github.
 - **Nicht erlaubt ohne Zustimmung:** bearbeitete oder übersetzte Fassungen weitergeben, kommerzielle Nutzung.
 - Skills, die du mit dem Skill-Builder für dich erstellst, sind deine eigenen Inhalte.
 - Zitierte Fremdinhalte und verlinkte Quellen unterliegen den Rechten ihrer Inhaber.
+
+## Rechtliches
+
+Haftungshinweis, Datenschutz, KI-Einsatz, Lizenz und Marken: Seite **Rechtliches & Datenschutz** der Website ([`site/de/rechtliches.html`](site/de/rechtliches.html)).
 
 ## Hinweis
 

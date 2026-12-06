@@ -356,6 +356,6 @@ Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections
 
 [← Partie 2 · Planifier & savoir](https://claudbuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudbuch.pages.dev/fr/teil4)
 
-MADE IN SWITZERLAND ClaudBuch · Feuille 3 sur 6 [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudbuch.pages.dev/fr/teil3#s7)
+Indépendant · non commercial · sources primaires ClaudBuch · Feuille 3 sur 6 [Juridique & confidentialité](https://claudbuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudbuch.pages.dev/fr/teil3#s7)
 
-Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Informations à jour en décembre 2026.
+Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

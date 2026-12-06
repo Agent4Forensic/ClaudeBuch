@@ -178,7 +178,9 @@ def is_self_link(url: str) -> bool:
 def collect_sources() -> list[tuple[str, list[tuple[str, str]]]]:
     """Externe Links aus site/de, gruppiert nach Seite, global dedupliziert (erste Nennung zählt)."""
     folder = os.path.join(SITE, "de")
-    order = ["index.html"] + [f for f in html_files(folder) if f != "index.html"]
+    files = html_files(folder)
+    order = (["index.html"] + [f for f in files if f.startswith("teil")]
+             + [f for f in files if f != "index.html" and not f.startswith("teil")])
     seen: set[str] = set()
     groups = []
     for name in order:

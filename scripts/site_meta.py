@@ -47,11 +47,13 @@ LANGS = ["de", "de-ch", "en", "fr"]
 HREFLANG = {"de": "de", "de-ch": "de-CH", "en": "en", "fr": "fr"}
 OG_LOCALE = {"de": "de_DE", "de-ch": "de_CH", "en": "en_US", "fr": "fr_FR"}
 PAGES = ["index", "teil2", "teil3", "teil4", "teil5", "teil6"]
+ALL_PAGES = PAGES + ["rechtliches"]   # Anhang: Hinweis, Datenschutz, KI-Einsatz, Lizenz
 
 TXT = {
     "de": {
         "skip": "Zum Inhalt springen",
         "repo": "Quellcode auf GitHub",
+        "legal": "Rechtliches & Datenschutz",
         "site_desc": "Unabhängiges Lernhandbuch für die Arbeit mit Claude, Claude Code und Skills – mit Primärquellen.",
         "book": "ClaudBuch – Lernhandbuch für die Arbeit mit Claude",
         "og_alt": "ClaudBuch – isometrischer Stapel aus drei Ebenen im Stil Industrial Sketch",
@@ -62,11 +64,13 @@ TXT = {
             "teil4": "Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.",
             "teil5": "Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln und eine Schritt-für-Schritt-Anleitung.",
             "teil6": "Teil 6: Was die besten Projekte und meistgenutzten Skills anders machen, aktuelle Neuerungen, der installierbare Skill-Builder und alle Primärquellen zum Vertiefen.",
+            "rechtliches": "Rechtliche Hinweise zum ClaudBuch: Haftung, Datenschutz ohne Cookies und Tracking, Hosting bei Cloudflare, Einsatz von KI, Lizenz CC BY-NC-ND 4.0 und Marken.",
         },
     },
     "en": {
         "skip": "Skip to content",
         "repo": "Source code on GitHub",
+        "legal": "Legal & privacy",
         "site_desc": "Independent handbook for working with Claude, Claude Code and Agent Skills – backed by primary sources.",
         "book": "ClaudBuch – a handbook for working with Claude",
         "og_alt": "ClaudBuch – isometric stack of three layers in Industrial Sketch style",
@@ -77,11 +81,13 @@ TXT = {
             "teil4": "Part 4: Distribute tasks with multi-agent and orchestration patterns, secure results through reviews and keep improving answers and workflows.",
             "teil5": "Part 5: Efficient design per token, working securely locally, in containers, VMs or air-gapped, defending against manipulation, sixteen rules and a step-by-step guide.",
             "teil6": "Part 6: What the best projects and most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.",
+            "rechtliches": "Legal notes on ClaudBuch: liability, privacy without cookies or tracking, hosting on Cloudflare, use of AI, CC BY-NC-ND 4.0 licence and trademarks.",
         },
     },
     "fr": {
         "skip": "Aller au contenu",
         "repo": "Code source sur GitHub",
+        "legal": "Juridique & confidentialité",
         "site_desc": "Manuel indépendant pour travailler avec Claude, Claude Code et les Agent Skills – appuyé sur des sources primaires.",
         "book": "ClaudBuch – manuel pour travailler avec Claude",
         "og_alt": "ClaudBuch – pile isométrique de trois couches dans le style Industrial Sketch",
@@ -92,6 +98,7 @@ TXT = {
             "teil4": "Partie 4 : répartir les tâches avec des modèles multi-agents et d'orchestration, garantir les résultats par des revues et améliorer réponses et workflows.",
             "teil5": "Partie 5 : design efficace par token, travailler en sécurité en local, en conteneur, en VM ou air-gapped, contrer la manipulation, seize règles et un guide pas à pas.",
             "teil6": "Partie 6 : ce que font différemment les meilleurs projets et les skills les plus utilisés, nouveautés, le Skill-Builder installable et toutes les sources primaires.",
+            "rechtliches": "Informations juridiques sur le ClaudBuch : responsabilité, protection des données sans cookies ni suivi, hébergement chez Cloudflare, usage de l'IA, licence CC BY-NC-ND 4.0 et marques.",
         },
     },
 }
@@ -157,7 +164,11 @@ def meta_block(lang: str, page: str, doc: str) -> str:
             {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "ClaudBuch",
              "description": t["site_desc"], "inLanguage": ["de", "de-CH", "en", "fr"],
              "publisher": {"@id": AUTHOR_URL + "#person"}},
-            {"@type": "TechArticle", "@id": url(lang, page) + "#artikel", "headline": title,
+            ({"@type": "WebPage", "@id": url(lang, page) + "#seite", "name": title, "description": desc,
+              "url": url(lang, page), "inLanguage": HREFLANG[lang], "isPartOf": {"@id": BASE + "/#website"},
+              "dateModified": DATE_MODIFIED, "license": LICENSE_URL, "author": {"@id": AUTHOR_URL + "#person"}}
+             if page not in PAGES else
+             {"@type": "TechArticle", "@id": url(lang, page) + "#artikel", "headline": title,
              "description": desc, "url": url(lang, page), "inLanguage": HREFLANG[lang],
              "author": {"@id": AUTHOR_URL + "#person"}, "publisher": {"@id": AUTHOR_URL + "#person"},
              "datePublished": DATE_PUBLISHED, "dateModified": DATE_MODIFIED,
@@ -168,7 +179,7 @@ def meta_block(lang: str, page: str, doc: str) -> str:
              "articleSection": headings(doc),
              "isPartOf": {"@type": "CreativeWorkSeries", "@id": BASE + f"/{lang}/#reihe", "name": t["book"],
                           "url": url(lang, "index"), "hasPart": parts},
-             "mainEntityOfPage": url(lang, page), "sameAs": REPO},
+             "mainEntityOfPage": url(lang, page), "sameAs": REPO}),
         ],
     }
     ld_json = json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
@@ -191,7 +202,7 @@ def meta_block(lang: str, page: str, doc: str) -> str:
         f'<link rel="author" href="{AUTHOR_URL}">',
         f'<link rel="alternate" type="text/markdown" href="{page}.md" title="Markdown">',
         '<link rel="describedby" href="../llms.txt" type="text/markdown">',
-        '<meta property="og:type" content="article">',
+        f'<meta property="og:type" content="{"article" if page in PAGES else "website"}">',
         '<meta property="og:site_name" content="ClaudBuch">',
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(desc)}">',
@@ -233,7 +244,11 @@ def transform_page(lang: str, page: str, doc: str) -> str:
         doc = doc.replace("</header>\n", '</header>\n<main id="inhalt" tabindex="-1">\n', 1)
         doc = doc.replace("<footer", "</main>\n<footer", 1)
 
-    # Repo-Link im Footer
+    # Repo-Link und Link auf „Rechtliches“ im Footer
+    if 'href="rechtliches.html" class="mono"' not in doc:
+        doc = re.sub(r'(<span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch[^<]*</span>)',
+                     r'\1' + f'\n<a href="rechtliches.html" class="mono" style="font-size: 12px">{esc(t["legal"])}</a>',
+                     doc, count=1)
     if f'href="{REPO}"' not in doc:
         doc = re.sub(r'(<span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch[^<]*</span>)',
                      r'\1' + f'\n<a rel="noopener" href="{REPO}" class="mono" style="font-size: 12px">{esc(t["repo"])}</a>',
@@ -418,7 +433,7 @@ def sitemap() -> str:
     rows = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for lang in LANGS:
-        for page in PAGES:
+        for page in ALL_PAGES:
             rows.append("  <url>")
             rows.append(f"    <loc>{url(lang, page)}</loc>")
             rows.append(f"    <lastmod>{DATE_MODIFIED}</lastmod>")
@@ -467,13 +482,13 @@ def build() -> dict[str, str]:
     files: dict[str, str] = {}
     md: dict = {}
     for lang in LANGS:
-        for page in PAGES:
+        for page in ALL_PAGES:
             path = os.path.join(SITE, lang, page + ".html")
             new = transform_page(lang, page, read(path))
             files[path] = new
     # Markdown erst nach dem Umbau (Titel und Struktur stabil)
     for lang in LANGS:
-        for page in PAGES:
+        for page in ALL_PAGES:
             path = os.path.join(SITE, lang, page + ".html")
             md[(lang, page)] = to_markdown(lang, page, files[path])
             files[os.path.join(SITE, lang, page + ".md")] = md[(lang, page)]

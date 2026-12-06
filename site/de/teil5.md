@@ -853,6 +853,6 @@ Dasselbe Prinzip gibt es als fertigen Skill: grill-me (Kapitel 16).
 
 [← Teil 4 · Automatisieren & Qualität](https://claudbuch.pages.dev/de/teil4)[Weiter: Teil 6 · Cutting Edge](https://claudbuch.pages.dev/de/teil6)
 
-MADE IN SWITZERLAND ClaudBuch · Blatt 5 von 6 [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil5#s11)
+Unabhängig · nichtkommerziell · mit Primärquellen ClaudBuch · Blatt 5 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil5#s11)
 
-Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Stand der Angaben: Dezember 2026.
+Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

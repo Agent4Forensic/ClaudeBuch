@@ -8,7 +8,7 @@ Das **ClaudBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Prom
 
 ```
 site/index.html           Sprachwahl (Browsersprache)
-site/{de,de-ch,en,fr}/    je index.html (Teil 1) und teil2.html … teil6.html
+site/{de,de-ch,en,fr}/    je index.html (Teil 1), teil2.html … teil6.html und rechtliches.html (Anhang)
 site/404.html             erkennt den Basispfad (/ oder /ClaudBuch/) per Inline-Skript
 site/{lang}/*.md, site/llms.txt, site/llms-full.txt, site/sitemap.xml, site/robots.txt, site/_headers
                           ERZEUGT von scripts/site_meta.py – nicht von Hand bearbeiten
@@ -58,7 +58,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 ## Version und Datum
 
 - `CHANGELOG.md`: neuer Abschnitt `## [x.y.z] – JJJJ-MM-TT`. Patch = Korrektur/Linkfix, Minor = neue Inhalte/Kapitelteile, Major = Umbau der Struktur.
-- Bei inhaltlicher Aktualisierung „Stand der Angaben“ in **allen** Footern (24 Seiten) anpassen, ebenso das Datum in `SOURCES.md` (Kopfzeile, auch in `scripts/check_site.py` → `SOURCES_HEADER`) und in `README.md` („Datiert“, englischer Absatz).
+- Bei inhaltlicher Aktualisierung „Stand der Angaben“ in **allen** Footern (28 Seiten) anpassen, ebenso das Datum in `SOURCES.md` (Kopfzeile, auch in `scripts/check_site.py` → `SOURCES_HEADER`) und in `README.md` („Datiert“, englischer Absatz).
 - Momentaufnahmen (z. B. Skill-Installationszahlen) mit eigenem Datum im Text.
 
 ## Vor jedem Commit
