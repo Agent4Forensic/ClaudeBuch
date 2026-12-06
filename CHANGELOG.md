@@ -14,6 +14,10 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Navigation „Teil 1 bis 6“ als Burger-Menü in der Kopfzeile (`<details>`/`<summary>`, ohne Skript, CSP-konform); die Schaltfläche zeigt den aktuellen Teil.
 - Kennzeile über der Hauptüberschrift („Blatt 00 · Übersicht · Rev. 12/2026“, „Blatt 2 von 6“ usw., „Anhang“) auf allen Seiten entfernt.
 
+### Hinzugefügt
+- Startseite: interaktiver Turm in der Titelgrafik (nur CSS, ohne Skript). Beim Überfahren fächern sich die sechs Platten auf. Die Platte unter der Maus bleibt stehen, die übrigen weichen aus (Lücke per `:has()`). Platte, Führungslinie und Beschriftung werden hervorgehoben, die anderen Beschriftungen treten zurück. Jede Platte verlinkt auf ihren Teil und ist per Tastatur erreichbar; `prefers-reduced-motion` schaltet die Bewegung ab.
+- Schaltflächen (`.tab`) mit kurzem Druck-Effekt beim Klicken.
+
 ## [1.1.0] – 2026-12-06
 
 ### Hinzugefügt
