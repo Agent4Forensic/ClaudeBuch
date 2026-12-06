@@ -52,6 +52,7 @@ ALL_PAGES = PAGES + ["rechtliches"]   # Anhang: Hinweis, Datenschutz, KI-Einsatz
 TXT = {
     "de": {
         "skip": "Zum Inhalt springen",
+        "lang_footer": "Sprache wechseln",
         "repo": "Quellcode auf GitHub",
         "legal": "Rechtliches & Datenschutz",
         "site_desc": "Unabhängiges Lernhandbuch für die Arbeit mit Claude, Claude Code und Skills – mit Primärquellen.",
@@ -69,6 +70,7 @@ TXT = {
     },
     "en": {
         "skip": "Skip to content",
+        "lang_footer": "Change language",
         "repo": "Source code on GitHub",
         "legal": "Legal & privacy",
         "site_desc": "Independent handbook for working with Claude, Claude Code and Agent Skills – backed by primary sources.",
@@ -86,6 +88,7 @@ TXT = {
     },
     "fr": {
         "skip": "Aller au contenu",
+        "lang_footer": "Changer de langue",
         "repo": "Code source sur GitHub",
         "legal": "Juridique & confidentialité",
         "site_desc": "Manuel indépendant pour travailler avec Claude, Claude Code et les Agent Skills – appuyé sur des sources primaires.",
@@ -111,6 +114,7 @@ def de_ch(text: str) -> str:
 TXT["de-ch"] = json.loads(de_ch(json.dumps(TXT["de"], ensure_ascii=False)))
 
 START, END = "<!-- claudbuch:meta -->", "<!-- /claudbuch:meta -->"
+LANG_START, LANG_END = "<!-- claudbuch:lang -->", "<!-- /claudbuch:lang -->"
 CSP_PAGE = ("default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; "
             "base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
 
@@ -253,6 +257,17 @@ def transform_page(lang: str, page: str, doc: str) -> str:
         doc = re.sub(r'(<span class="mono" style="font-size: 12px; color: #55524A">ClaudeBuch[^<]*</span>)',
                      r'\1' + f'\n<a rel="noopener" href="{REPO}" class="mono" style="font-size: 12px">{esc(t["repo"])}</a>',
                      doc, count=1)
+    # Sprachumschalter zusätzlich im Footer (Kopie des Umschalters im Kopf), damit der Wechsel
+    # auch am Ende langer Seiten möglich ist. Wird bei jedem Lauf neu erzeugt.
+    doc = re.sub(r"\n?" + re.escape(LANG_START) + r".*?" + re.escape(LANG_END), "", doc, flags=re.S)
+    head_nav = re.search(r'<nav aria-label="[^"]*" style="display: flex; gap: 6px; flex-wrap: wrap">.*?</nav>', doc, re.S)
+    bar = '<div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px;'
+    if head_nav and doc.count(bar) == 1:
+        links = re.sub(r"^<nav[^>]*>|</nav>$", "", head_nav.group(0))
+        foot_nav = (f'{LANG_START}\n<nav aria-label="{esc(t["lang_footer"])}" style="margin-top: 32px; display: flex; '
+                    f'gap: 6px; flex-wrap: wrap; align-items: center"><span class="lbl" style="font-size: 11px; '
+                    f'margin-right: 4px">{esc(t["lang_footer"])}:</span>{links}</nav>\n{LANG_END}')
+        doc = doc.replace(bar, foot_nav + "\n" + bar, 1)
     return doc
 
 

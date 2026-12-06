@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <!-- claudbuch:meta -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Zg6CWlrcgs9RM6wPhQ1rbP6zKc/zh2HkcVe2esvNbwA='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qc8ItEvmqzvQ7N1ekhMHG3iQo1NUSuBeEit9gS5v7oI='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://claudebuch.pages.dev/">
 <link rel="alternate" hreflang="de" href="https://claudebuch.pages.dev/de/">
@@ -15,8 +15,18 @@
 <meta name="description" content="ClaudeBuch – unabhängiges Lernhandbuch zu Claude in Deutsch, Deutsch (Schweiz), Englisch und Französisch.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
-(function(){var l=(navigator.languages&&navigator.languages[0]||navigator.language||'de').toLowerCase();
-var t=l.indexOf('de-ch')===0?'de-ch':l.indexOf('de')===0?'de':l.indexOf('fr')===0?'fr':'en';
+(function(){
+/* Auswahl erzwingen: ?wahl, #wahl oder Aufruf von einer Seite dieser Website -> keine Weiterleitung. */
+if(/(^|[?&#])wahl\b/.test(location.search+location.hash))return;
+try{if(document.referrer&&new URL(document.referrer).origin===location.origin)return;}catch(e){}
+/* Alle bevorzugten Sprachen der Reihe nach pruefen, nicht nur die erste. */
+var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+var t='en';
+for(var i=0;i<ls.length;i++){var l=String(ls[i]).toLowerCase();
+if(l==='gsw'||l.indexOf('gsw-')===0||l.indexOf('de-ch')===0||l.indexOf('de-li')===0){t='de-ch';break;}
+if(l==='de'||l.indexOf('de-')===0){t='de';break;}
+if(l==='fr'||l.indexOf('fr-')===0){t='fr';break;}
+if(l==='en'||l.indexOf('en-')===0){t='en';break;}}
 location.replace(t+'/index.html');})();
 </script>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F3F1EA;font-family:Consolas,'Courier New',monospace;color:#1B1B19;padding:24px;box-sizing:border-box}
