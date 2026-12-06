@@ -158,7 +158,7 @@ P-23
 
 ### Vérifier la réversibilité avant d’agir
 
-Pour les agents, la documentation recommande une consigne invitant à considérer la réversibilité et l’impact avant chaque étape : les étapes locales et récupérables sans demander, mais une confirmation pour les actions destructrices, difficiles à annuler ou visibles par d’autres. Cette consigne ne remplace pas les limites techniques (C-05, C-07).
+Pour les agents, la documentation propose un exemple de consigne invitant à considérer la réversibilité et l’impact avant d’agir : les étapes locales et réversibles sans demander, mais une confirmation pour les actions destructrices, difficiles à annuler ou visibles par d’autres. Cette consigne ne remplace pas les limites techniques (C-05, C-07).
 
 P-24
 
@@ -176,7 +176,7 @@ P-26
 
 ### Noter les évals : trois méthodes
 
-La documentation distingue trois méthodes de notation : par code (la plus rapide et la plus fiable, mais sans nuance pour les questions de jugement), par des humains (souple et de grande qualité, mais lente et coûteuse) et par un modèle (extensible ; vérifier d’abord sa fiabilité, puis étendre). Complète P-17.
+La documentation distingue trois méthodes de notation : par code (la plus rapide et la plus fiable, mais sans nuance pour les questions de jugement), par des humains (souple et de grande qualité, mais lente et coûteuse) et par un modèle (passe à l’échelle ; vérifier d’abord sa fiabilité, puis généraliser). Complète P-17.
 
 P-27
 
@@ -400,7 +400,7 @@ A-29
 
 ### Fallback credit (bêta)
 
-Les caches de prompt valent par modèle. Si vous relancez vous-même sur un autre modèle après un refus, le préfixe devrait y être réécrit. Le refus contient pour cela un jeton que vous transmettez dans fallback_credit_token. Utile seulement si vous construisez la relance vous-même ; les replis côté serveur et côté client (A-05) l’appliquent d’eux-mêmes.
+Les caches de prompt valent par modèle. Si vous relancez vous-même sur un autre modèle après un refus, le préfixe devrait y être réécrit. Le refus contient pour cela un jeton que vous transmettez dans fallback_credit_token ; la relance est alors facturée comme si la conversation avait eu lieu dès le départ sur le nouveau modèle. Utile seulement si vous construisez la relance vous-même ; les replis côté serveur et côté client (A-05) l’appliquent d’eux-mêmes.
 
 A-30
 
@@ -438,19 +438,19 @@ A-35
 
 ### Authentification sans clés statiques
 
-La workload identity federation remplace les clés d’API de longue durée par des jetons OIDC de courte durée émis par votre fournisseur d’identité. App Attest permet aux applications iOS et macOS d’appeler l’API sans clé embarquée ; les jetons sont limités à votre workspace et expirent au bout d’une heure. Les deux réduisent les dégâts d’un secret divulgué (chapitre 12).
+La workload identity federation remplace les clés d’API de longue durée par des jetons OIDC de courte durée émis par votre fournisseur d’identité. App Attest permet aux applications iOS et macOS d’appeler l’API sans clé embarquée (via le paquet Swift « Claude for Foundation Models », bêta) ; les jetons sont limités à votre workspace et expirent au bout d’une heure. Les deux réduisent les dégâts d’un secret divulgué (chapitre 12).
 
 A-36
 
 ### Filigrane de texte
 
-Selon la documentation, le texte des modèles pris en charge porte un filigrane d’Anthropic. Il n’ajoute ni tokens ni caractères cachés et ne contient aucune information sur vous ou votre organisation. Si une requête fixe certains paramètres d’échantillonnage à une valeur non standard, la sortie peut ne pas porter le filigrane.
+Selon la documentation, le texte des modèles pris en charge porte un filigrane d’Anthropic. Il n’ajoute ni tokens ni caractères cachés et ne contient aucune information sur vous ou votre organisation. Si une requête fixe certains paramètres d’échantillonnage à une valeur autre que la valeur par défaut, la sortie peut ne pas porter le filigrane.
 
 A-37
 
 ### Outils pour développeurs
 
-La CLI ant donne accès à l’API Claude depuis le terminal. Un fournisseur Terraform (bêta) gère les ressources sous forme de code. Le middleware des SDK exécute votre code avant l’envoi d’une requête et après la réception de la réponse. Selon la documentation, la compatibilité avec le SDK OpenAI sert à tester et comparer et n’est pas considérée comme une solution durable ou prête pour la production.
+La CLI ant donne accès à l’API Claude depuis le terminal. Un fournisseur Terraform (bêta) gère les ressources sous forme de code. Le middleware des SDK exécute votre code avant l’envoi d’une requête et après la réception de la réponse. Selon la documentation, la compatibilité avec le SDK OpenAI sert à tester et comparer et n’est pas considérée, pour la plupart des cas d’usage, comme une solution durable ou prête pour la production.
 
 A-38
 
@@ -655,13 +655,13 @@ C-23
 
 ### Reprendre et dupliquer des sessions
 
-Une session est une conversation enregistrée, liée à un répertoire de projet. claude --continue ouvre la dernière, claude --resume un sélecteur, --from-pr la session d’une pull request. /branch copie la conversation en cours et bascule dans la copie ; l’original reste intact – utile pour tenter une seconde approche. L’application de bureau, le web et l’IDE tiennent leurs propres listes de sessions.
+Une session est une conversation enregistrée, liée à un répertoire de projet. claude --continue ouvre la dernière, claude --resume un sélecteur, --from-pr le sélecteur limité aux sessions d’une pull request. /branch copie la conversation en cours et bascule dans la copie ; l’original reste intact – utile pour tenter une seconde approche. L’application de bureau, le web et l’extension VS Code tiennent leurs propres listes de sessions.
 
 C-24
 
 ### Mode interactif : /btw, ! et file d’attente
 
-/btw pose une question annexe sur le travail en cours sans allonger l’historique ; elle n’a pas accès aux outils et ne répond qu’à partir de ce qui est déjà dans le contexte. Un ! en début de ligne exécute une commande shell directement, sans passer par Claude. Un message envoyé pendant le travail est mis en file au lieu d’interrompre le tour. /diff montre les modifications.
+/btw pose une question annexe sur le travail en cours sans allonger l’historique ; elle n’a pas accès aux outils et ne répond qu’à partir de ce qui est déjà dans le contexte. Un ! en début de ligne exécute une commande shell directement, sans passer par Claude ; sa sortie entre dans le contexte. Un message envoyé pendant le travail est mis en file au lieu d’interrompre le tour. /diff montre les modifications.
 
 C-25
 

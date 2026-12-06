@@ -14,6 +14,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 
 ### Geändert
 - A-20: MCP Tunnels als Research Preview gekennzeichnet.
+- Die 35 neuen Karten unabhängig gegengelesen (Fakten, Logik, Übersetzungen): keine Fehler; neun Stellen präzisiert (C-23, C-24, A-29, A-35, A-37, P-23 sowie drei französische Begriffe).
 
 ### Geprüft
 - Kapitel 01 bis 19 vollständig (nicht mehr nur stichprobenartig) gegen die am 2026-12-06 abgerufene Anthropic-Doku gelesen; Korrekturen siehe 1.8.1.

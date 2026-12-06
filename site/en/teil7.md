@@ -158,7 +158,7 @@ P-23
 
 ### Check reversibility before acting
 
-For agents the docs recommend an instruction to consider reversibility and impact before each step: local, recoverable steps without asking, but confirmation for destructive, hard-to-reverse or externally visible actions. The instruction does not replace technical limits (C-05, C-07).
+For agents the docs offer a sample instruction to consider reversibility and impact before acting: local, recoverable steps without asking, but confirmation for destructive, hard-to-reverse or externally visible actions. The instruction does not replace technical limits (C-05, C-07).
 
 P-24
 
@@ -400,7 +400,7 @@ A-29
 
 ### Fallback credit (beta)
 
-Prompt caches are per model. If you retry on another model yourself after a refusal, the prefix would have to be written again there. The refusal therefore carries a token that you send along as fallback_credit_token. Needed only when you build the retry yourself; the server-side and client-side fallbacks (A-05) apply it on their own.
+Prompt caches are per model. If you retry on another model yourself after a refusal, the prefix would have to be written again there. The refusal therefore carries a token that you send along as fallback_credit_token; the retry is then billed as though the conversation had been on the new model from the start. Needed only when you build the retry yourself; the server-side and client-side fallbacks (A-05) apply it on their own.
 
 A-30
 
@@ -438,7 +438,7 @@ A-35
 
 ### Authentication without static keys
 
-Workload identity federation replaces long-lived API keys with short-lived OIDC tokens from your identity provider. App Attest lets iOS and macOS apps call the API without a bundled key; the tokens are scoped to your workspace and expire after one hour. Both reduce the damage of a leaked secret (Chapter 12).
+Workload identity federation replaces long-lived API keys with short-lived OIDC tokens from your identity provider. App Attest lets iOS and macOS apps call the API without a bundled key (through the “Claude for Foundation Models” Swift package, beta); the tokens are scoped to your workspace and expire after one hour. Both reduce the damage of a leaked secret (Chapter 12).
 
 A-36
 
@@ -450,7 +450,7 @@ A-37
 
 ### Developer tooling
 
-The ant CLI gives access to the Claude API from your terminal. A Terraform provider (beta) manages resources as code. SDK middleware runs your code before a request is sent and after the response arrives. Per the docs, OpenAI SDK compatibility is meant for testing and comparing and is not considered a long-term or production-ready solution.
+The ant CLI gives access to the Claude API from your terminal. A Terraform provider (beta) manages resources as code. SDK middleware runs your code before a request is sent and after the response arrives. Per the docs, OpenAI SDK compatibility is meant for testing and comparing and is not considered a long-term or production-ready solution for most use cases.
 
 A-38
 
@@ -655,13 +655,13 @@ C-23
 
 ### Resuming and branching sessions
 
-A session is a saved conversation tied to a project directory. claude --continue opens the most recent one, claude --resume a picker, --from-pr the session for a pull request. /branch copies the conversation so far and switches into the copy, leaving the original intact – useful for trying a second approach. The desktop app, web and IDE keep their own session lists.
+A session is a saved conversation tied to a project directory. claude --continue opens the most recent one, claude --resume a picker, --from-pr the picker filtered to a pull request’s sessions. /branch copies the conversation so far and switches into the copy, leaving the original intact – useful for trying a second approach. The desktop app, web and VS Code extension keep their own session lists.
 
 C-24
 
 ### Interactive mode: /btw, ! and the queue
 
-/btw asks a side question about the current work without adding to the conversation history; it has no tool access and answers only from what is already in context. A leading ! runs a shell command directly, without going through Claude. A message sent while Claude is working is queued instead of interrupting the turn. /diff shows the changes.
+/btw asks a side question about the current work without adding to the conversation history; it has no tool access and answers only from what is already in context. A leading ! runs a shell command directly, without going through Claude; its output is added to the context. A message sent while Claude is working is queued instead of interrupting the turn. /diff shows the changes.
 
 C-25
 

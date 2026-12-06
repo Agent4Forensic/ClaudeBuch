@@ -158,7 +158,7 @@ P-23
 
 ### Umkehrbarkeit vor dem Handeln prüfen
 
-Für Agenten empfiehlt die Doku eine Anweisung, vor jedem Schritt Umkehrbarkeit und Auswirkung zu bedenken: lokale, rückholbare Schritte ohne Rückfrage, aber Bestätigung bei zerstörenden, schwer umkehrbaren oder für andere sichtbaren Aktionen. Die Anweisung ersetzt keine technischen Grenzen (C-05, C-07).
+Für Agenten nennt die Doku eine Beispielanweisung, vor dem Handeln Umkehrbarkeit und Auswirkung zu bedenken: lokale, rückholbare Schritte ohne Rückfrage, aber Bestätigung bei zerstörenden, schwer umkehrbaren oder für andere sichtbaren Aktionen. Die Anweisung ersetzt keine technischen Grenzen (C-05, C-07).
 
 P-24
 
@@ -400,7 +400,7 @@ A-29
 
 ### Fallback Credit (Beta)
 
-Prompt-Caches gelten je Modell. Wiederholen Sie nach einer Ablehnung selbst auf einem anderen Modell, müsste das Präfix dort neu geschrieben werden. Die Ablehnung enthält dafür ein Token, das Sie als fallback_credit_token mitsenden. Nötig nur bei selbst gebauter Wiederholung; die server- und clientseitigen Fallbacks (A-05) wenden es selbst an.
+Prompt-Caches gelten je Modell. Wiederholen Sie nach einer Ablehnung selbst auf einem anderen Modell, müsste das Präfix dort neu geschrieben werden. Die Ablehnung enthält dafür ein Token, das Sie als fallback_credit_token mitsenden; die Wiederholung wird dann so abgerechnet, als wäre das Gespräch von Anfang an auf dem neuen Modell gelaufen. Nötig nur bei selbst gebauter Wiederholung; die server- und clientseitigen Fallbacks (A-05) wenden es selbst an.
 
 A-30
 
@@ -438,7 +438,7 @@ A-35
 
 ### Anmeldung ohne statische Schlüssel
 
-Workload Identity Federation ersetzt langlebige API-Schlüssel durch kurzlebige OIDC-Tokens Ihres Identitätsanbieters. App Attest lässt iOS- und macOS-Apps die API ohne mitgelieferten Schlüssel aufrufen; die Tokens gelten für Ihren Workspace und laufen nach einer Stunde ab. Beides verkleinert den Schaden eines abgeflossenen Geheimnisses (Kapitel 12).
+Workload Identity Federation ersetzt langlebige API-Schlüssel durch kurzlebige OIDC-Tokens Ihres Identitätsanbieters. App Attest lässt iOS- und macOS-Apps die API ohne mitgelieferten Schlüssel aufrufen (über das Swift-Paket „Claude for Foundation Models“, Beta); die Tokens gelten für Ihren Workspace und laufen nach einer Stunde ab. Beides verkleinert den Schaden eines abgeflossenen Geheimnisses (Kapitel 12).
 
 A-36
 
@@ -450,7 +450,7 @@ A-37
 
 ### Entwicklerwerkzeuge
 
-Die ant-CLI gibt Zugriff auf die Claude API aus dem Terminal. Ein Terraform-Provider (Beta) verwaltet Ressourcen als Code. SDK-Middleware führt eigenen Code vor dem Senden einer Anfrage und nach dem Empfang der Antwort aus. Die Kompatibilität mit dem OpenAI-SDK dient laut Doku dem Testen und Vergleichen und gilt nicht als dauerhafte, produktionsreife Lösung.
+Die ant-CLI gibt Zugriff auf die Claude API aus dem Terminal. Ein Terraform-Provider (Beta) verwaltet Ressourcen als Code. SDK-Middleware führt eigenen Code vor dem Senden einer Anfrage und nach dem Empfang der Antwort aus. Die Kompatibilität mit dem OpenAI-SDK dient laut Doku dem Testen und Vergleichen und gilt für die meisten Anwendungsfälle nicht als dauerhafte oder produktionsreife Lösung.
 
 A-38
 
@@ -655,13 +655,13 @@ C-23
 
 ### Sitzungen fortsetzen und verzweigen
 
-Eine Sitzung ist ein gespeichertes Gespräch, gebunden an ein Projektverzeichnis. claude --continue öffnet die letzte, claude --resume eine Auswahl, --from-pr die Sitzung zu einem Pull Request. /branch kopiert das bisherige Gespräch und wechselt in die Kopie; das Original bleibt unverändert – nützlich, um einen zweiten Weg zu versuchen. Desktop-App, Web und IDE führen eigene Sitzungslisten.
+Eine Sitzung ist ein gespeichertes Gespräch, gebunden an ein Projektverzeichnis. claude --continue öffnet die letzte, claude --resume eine Auswahl, --from-pr die Auswahl der Sitzungen zu einem Pull Request. /branch kopiert das bisherige Gespräch und wechselt in die Kopie; das Original bleibt unverändert – nützlich, um einen zweiten Weg zu versuchen. Desktop-App, Web und VS-Code-Erweiterung führen eigene Sitzungslisten.
 
 C-24
 
 ### Interaktiver Modus: /btw, ! und Warteschlange
 
-/btw stellt eine Nebenfrage zur laufenden Arbeit, ohne den Verlauf zu verlängern; sie hat keinen Werkzeugzugriff und antwortet nur aus dem, was schon im Kontext steht. Ein ! am Zeilenanfang führt einen Shell-Befehl direkt aus, ohne Umweg über Claude. Eine Nachricht während der Arbeit wird eingereiht, statt den Turn zu unterbrechen. /diff zeigt die Änderungen.
+/btw stellt eine Nebenfrage zur laufenden Arbeit, ohne den Verlauf zu verlängern; sie hat keinen Werkzeugzugriff und antwortet nur aus dem, was schon im Kontext steht. Ein ! am Zeilenanfang führt einen Shell-Befehl direkt aus, ohne Umweg über Claude; die Ausgabe landet im Kontext. Eine Nachricht während der Arbeit wird eingereiht, statt den Turn zu unterbrechen. /diff zeigt die Änderungen.
 
 C-25
 
