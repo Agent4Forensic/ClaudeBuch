@@ -2,9 +2,9 @@
 
 # Mit Claude arbeiten – vom ersten Prompt bis zum Agenten-Team.
 
-Ein Lernhandbuch in sechs Teilen und neunzehn Kapiteln: wie Claude mit Kontext umgeht, wie du klar formulierst, Skills baust und Aufgaben auf mehrere Agenten verteilst. Mit Diagrammen, Kopiervorlagen und Primärquellen.
+Ein Lernhandbuch in sechs Teilen und neunzehn Kapiteln: wie Claude mit Kontext umgeht, wie Sie klar formulieren, Skills bauen und Aufgaben auf mehrere Agenten verteilen. Mit Diagrammen, Kopiervorlagen und Primärquellen.
 
-[Jetzt starten](https://claudebuch.pages.dev/de-ch/#grundgesetz)
+[Zum Einstieg](https://claudebuch.pages.dev/de-ch/#grundgesetz)
 
 GRUNDGESETZ
 
@@ -12,9 +12,9 @@ Claude weiss nur, was im Kontext steht. Jede gute Technik auf dieser Seite ist e
 
 01 — Das Modell verstehen
 
-## Was im Kopf von Claude passiert
+## Wie Claude Informationen verarbeitet
 
-Claude ist ein Sprachmodell mit einem begrenzten Arbeitsspeicher – dem Kontextfenster. Alles, was eine Antwort beeinflusst, muss dort hinein: Systemanweisungen, dein Prompt, Dateien, Werkzeug-Ergebnisse, bisheriger Verlauf.
+Claude ist ein Sprachmodell mit einem begrenzten Arbeitsspeicher – dem Kontextfenster. Alles, was eine Antwort beeinflusst, muss dort hinein: Systemanweisungen, Ihr Prompt, Dateien, Werkzeug-Ergebnisse, bisheriger Verlauf.
 
 Abb. 1.1 · Anatomie des Kontextfensters← begrenzt · alles konkurriert um Platz →
 
@@ -24,7 +24,7 @@ Memory · CLAUDE.md
 
 Skill-Metadaten
 
-Verlauf · deine Prompts
+Verlauf · Ihre Prompts
 
 Dateien · Tool-Ergebnisse
 
@@ -32,7 +32,7 @@ frei für Denken + Antwort
 
 FOLGE 1
 
-Was nicht im Kontext steht, existiert nicht. Claude kennt dein Projekt, deine Konventionen und dein Ziel nur, wenn du sie mitgibst.
+Was nicht im Kontext steht, existiert nicht. Claude kennt Ihr Projekt, Ihre Konventionen und Ihr Ziel nur, wenn Sie sie mitgeben.
 
 FOLGE 2
 
@@ -44,7 +44,7 @@ Jede neue Sitzung startet leer. Wiederkehrendes Wissen gehört in Memory, CLAUDE
 
 FOLGE 4
 
-Das eingebaute Wissen endet am Stichtag der Trainingsdaten. Für Gegenwart: Websuche, Connectors oder deine Dateien.
+Das eingebaute Wissen endet am Stichtag der Trainingsdaten. Für Gegenwart: Websuche, Connectors oder eigene Dateien.
 
 Stärken
 - Lange Dokumente und Codebasen lesen und verdichten
@@ -77,9 +77,9 @@ Quellen: [Effective context engineering for AI agents](https://www.anthropic.com
 
 02 — Die Werkzeugkiste
 
-## Wo du mit Claude arbeitest – und wofür
+## Arbeitsumgebungen und ihr Einsatzzweck
 
-Dasselbe Modell, drei Arbeitsplätze. Wähle nach Aufgabe, nicht nach Gewohnheit.
+Dasselbe Modell, drei Arbeitsumgebungen. Massgeblich für die Wahl ist die Aufgabe, nicht die Gewohnheit.
 
 ### Claude App
 
@@ -101,7 +101,7 @@ Für Denken, Schreiben, Recherche und fertige Ergebnisse.
 
 TERMINAL · IDE · WEB
 
-Agentisches Arbeiten direkt in deinem Repository.
+Agentisches Arbeiten direkt im eigenen Repository.
 
 - CLAUDE.md – Projektgedächtnis, wird automatisch geladen
 
@@ -121,7 +121,7 @@ EIGENE ANWENDUNGEN
 
 Claude in eigene Software und Pipelines einbauen.
 
-- Tool Use – Claude ruft deine Funktionen auf
+- Tool Use – Claude ruft Ihre Funktionen auf
 
 - Prompt Caching – lange feste Präfixe günstig
 
@@ -137,11 +137,11 @@ Quellen: [Extend Claude Code](https://code.claude.com/docs/en/features-overview)
 
 03 — Kommunikation
 
-## Wie du mit Claude sprichst, damit es präzise antwortet
+## Wie Sie Claude präzise anleiten
 
-Behandle Claude wie eine brillante neue Kollegin am ersten Tag: hochkompetent, aber ohne jedes Vorwissen über dich, dein Projekt und deine Massstäbe. Je klarer das Briefing, desto besser das Ergebnis.
+Claude verfügt über breites Fachwissen, aber über kein Vorwissen zu Ihnen, Ihrem Projekt und Ihren Massstäben – vergleichbar mit einer kompetenten Fachkraft, die neu im Team ist. Je klarer das Briefing, desto besser das Ergebnis.
 
-Abb. 3.1 · Anatomie eines starken Prompts
+Abb. 3.1 · Aufbau eines wirksamen Prompts
 
 01
 
@@ -210,17 +210,17 @@ Wenn eine Angabe fehlt, schreibe [FEHLT]
 statt zu schätzen.
 ```
 
-### Zehn Techniken, die wirklich wirken
+### Zehn bewährte Techniken
 
 T-01 · KLARHEIT
 
-### Sei explizit
+### Explizit formulieren
 
-Wer mehr will, muss mehr verlangen. „Baue ein vollständiges Dashboard mit allen sinnvollen Funktionen“ statt „ein Dashboard“.
+Umfangreiche Ergebnisse müssen ausdrücklich verlangt werden. „Baue ein vollständiges Dashboard mit allen sinnvollen Funktionen“ statt „ein Dashboard“.
 
 T-02 · MOTIVATION
 
-### Erkläre das Warum
+### Das Warum erklären
 
 „Keine Abkürzungen, weil der Text vorgelesen wird“ generalisiert besser als „keine Abkürzungen“.
 
@@ -228,13 +228,13 @@ T-03 · STRUKTUR
 
 ### XML-Tags
 
-Trenne Anweisung, Daten und Beispiele mit Tags wie <dokument>, <beispiel>. Verringert, dass Claude Anweisungen und Daten verwechselt – allein aber kein Schutz gegen Manipulation (Kapitel 12).
+Anweisung, Daten und Beispiele mit Tags wie <dokument>, <beispiel> trennen. Das verringert das Risiko, dass Claude Anweisungen und Daten verwechselt, ist allein aber kein Schutz gegen Manipulation (Kapitel 12).
 
 T-04 · BEISPIELE
 
 ### Zeigen statt beschreiben
 
-Die Doku empfiehlt 3–5 Beispiele, vielfältig genug, dass Claude keine ungewollten Muster übernimmt. Am besten in <example>-Tags.
+Die Dokumentation empfiehlt 3–5 Beispiele, vielfältig genug, dass Claude keine ungewollten Muster übernimmt. Am besten in <example>-Tags.
 
 T-05 · DENKEN
 
@@ -252,7 +252,7 @@ T-07 · ZITATE
 
 ### Erst belegen, dann folgern
 
-„Extrahiere zuerst die relevanten Stellen wörtlich in <zitate>, dann analysiere.“ Senkt bei langen Dokumenten Halluzinationen.
+„Extrahiere zuerst die relevanten Stellen wörtlich in <zitate>, dann analysiere.“ Das reduziert bei langen Dokumenten Halluzinationen.
 
 T-08 · ERLAUBNIS
 
@@ -264,19 +264,19 @@ T-09 · STIL
 
 ### Stil färbt ab
 
-Ein Prompt in Fliesstext erzeugt eher Fliesstext, Markdown-Prompts eher Markdown. Schreibe so, wie du die Antwort willst.
+Ein Prompt in Fliesstext erzeugt eher Fliesstext, Markdown-Prompts eher Markdown. Den Prompt daher im Stil der gewünschten Antwort verfassen.
 
 T-10 · ITERATION
 
 ### Gezielt korrigieren statt neu
 
-Sag konkret, was nicht passt („Abschnitt 2 zu technisch, Zielgruppe Laien“). Bei Sackgassen: neue Sitzung mit besserem Briefing.
+Konkret benennen, was nicht passt („Abschnitt 2 zu technisch, Zielgruppe Laien“). Bei Sackgassen: neue Sitzung mit besserem Briefing.
 
 So kommuniziert Claude
 
-### Was du erwarten – und einfordern – kannst
+### Was Sie erwarten und einfordern können
 
-Claude ist darauf ausgelegt, direkt und ehrlich zu antworten, Unsicherheit zu benennen und bei echter Mehrdeutigkeit nachzufragen. Du steuerst Ton, Tiefe und Form – dauerhaft über Präferenzen oder Memory, situativ im Prompt.
+Claude ist darauf ausgelegt, direkt und ehrlich zu antworten, Unsicherheit zu benennen und bei echter Mehrdeutigkeit nachzufragen. Sie steuern Ton, Tiefe und Form – dauerhaft über Präferenzen oder Memory, situativ im Prompt.
 
 - Rückfragen erlauben: „Stell mir zuerst bis zu 3 Fragen, falls etwas unklar ist.“
 

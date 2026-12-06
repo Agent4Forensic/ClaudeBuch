@@ -10,7 +10,7 @@ The current state of the art, the most-used skills in detail, your own skill bui
 
 16 — Cutting Edge
 
-## What the best projects do differently today
+## What leading projects do differently today
 
 Checked against Anthropic's documentation and engineering blog (as of December 2026). Key developments that make the difference between “works” and “works reliably and cheaply for hours”.
 
@@ -48,7 +48,7 @@ Many tools without flooding the context – three building blocks of the Claude 
 
 Tool Search
 
-Mark tools with defer_loading ; Claude only searches for them when needed. Worth it with many tools or large definitions.
+Mark tools with defer_loading ; Claude only searches for them when needed. Useful with many tools or large definitions.
 
 Programmatic Tool Calling
 
@@ -74,7 +74,7 @@ Source: [Anthropic Engineering – Code execution with MCP](https://www.anthropi
 
 Radar 4 · Harnesses for long runs
 
-Every new session starts without memory, and compaction alone is not enough – in the original: “compaction isn’t sufficient”. Anthropic's answer is a scaffold of roles and artefacts:
+Every new session starts without memory, and compaction alone is not enough – in the original: “compaction isn’t sufficient”. Anthropic's approach is a framework of roles and artefacts:
 
 INITIALISER
 
@@ -191,7 +191,7 @@ RULES OF THUMB OF THIS HANDBOOK
 
 - Long run, terminal should be freed up: /background. Machine stays on, you want to intervene from mobile: /remote-control.
 
-- Court-proof work: don't just leave the handover document in the temp folder; version it with a timestamp in the case file and check its information against the actual state before continuing work.
+- Court-proof work: do not leave the handover document only in the temp folder; version it with a timestamp in the case file and check its information against the actual state before continuing work.
 
 - With sensitive data, avoid cloud sessions (--cloud, “Continue in cloud”): by default they run on infrastructure managed by Anthropic, and the repo is cloned or uploaded there. Teleport only brings such a session back.
 
@@ -201,13 +201,13 @@ Sources: [Commands](https://code.claude.com/docs/en/commands) · [Agent view](ht
 
 Radar 8 · Dynamic Workflows
 
-Claude writes a JavaScript script that orchestrates many subagents. The runtime executes it in the background, and your session stays usable. The difference from subagents: the script holds the plan, not Claude move by move. Intermediate results live in variables instead of in the context window.
+Claude writes a JavaScript script that orchestrates many subagents. The runtime executes it in the background, and your session stays usable. The difference from subagents: the script holds the plan, not Claude step by step. Intermediate results live in variables instead of in the context window.
 
 - When: repo-wide audits, migrations across hundreds of files, research with cross-checked sources, plans from several perspectives.
 
 - Starting: ultracode: before the prompt, or “use a workflow”. /effort ultracode lets Claude decide for itself on every larger task.
 
-- Included out of the box: /deep-research <question> – cross-check sources, reconcile, report with evidence.
+- Included by default: /deep-research <question> – cross-check sources, reconcile, report with evidence.
 
 - Monitoring: /workflows (pause p, stop x, save s to .claude/workflows/ in the project or ~/.claude/workflows/ for yourself only).
 
@@ -251,7 +251,7 @@ Radar 10 · Skills: new paths and tools
 
 - Cleaning up with /skill-doctor: shows the context cost and usage of each skill. Every listed skill costs context in every turn, even when unused.
 
-- Skills in the background: With context: fork a skill runs as a subagent, by default in the background. background: false waits for the result. Since v2.1.337, a running skill can be pushed into the background afterwards in desktop, cloud and Remote Control sessions.
+- Skills in the background: With context: fork a skill runs as a subagent, by default in the background. background: false waits for the result. Since v2.1.337, a running skill can be moved to the background afterwards in desktop, cloud and Remote Control sessions.
 
 - Stacking: /skill-a /skill-b text loads up to six skills at once (only at the terminal prompt).
 
@@ -307,9 +307,9 @@ Sources: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 17 — The most-used skills, dissected
 
-## What the bestsellers do differently
+## What the most-installed skills do differently
 
-We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me were in the lead. Skillselion is a third-party ranking and therefore a secondary source. Figures that could not be checked against a primary source are marked “not verified”.
+We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me ranked highest. Skillselion is a third-party ranking and therefore a secondary source. Figures that could not be checked against a primary source are marked “not verified”.
 
 SKILL
 
@@ -409,7 +409,7 @@ Adopt: Give the agent a decision procedure with measurable criteria instead of a
 
 Stance
 
-Tiny and strong for exactly that reason: the skill reverses the direction – you don't question the AI, it questions you until you share the same understanding. It works through the decision tree branch by branch.
+Very short, and effective precisely for that reason: the skill reverses the direction – you don't question the AI, it questions you until you share the same understanding. It works through the decision tree branch by branch.
 
 - One question at a time.
 
@@ -425,13 +425,13 @@ Adopt: A skill may change behaviour rather than deliver knowledge – a few line
 
 Anti-Defaults
 
-Names the clichés that give away generated interfaces and demands deliberate, bold decisions. The version shipped with Claude works in two passes: create a plan → check it against the brief and the cliché list → only then build.
+Names the clichés that give away generated interfaces and calls for deliberate, bold decisions. The version shipped with Claude works in two passes: create a plan → check it against the brief and the cliché list → only then build.
 
 - Negative catalogue of typical default looks.
 
 - Self-critique before and after building.
 
-Adopt: Write down which default solution you do not want – this steers more strongly than any wish list.
+Adopt: Write down which default solution you do not want – this steers more effectively than a list of requirements.
 
 ### vercel-react-best-practices
 
@@ -443,15 +443,15 @@ Rule catalogue
 
 - Explicit priority: important things first.
 
-Adopt: Specialist knowledge as prioritised individual rules with before/after examples – ideal for your team's conventions.
+Adopt: Specialist knowledge as prioritised individual rules with before/after examples – well suited to your team's conventions.
 
 ### skill-creator
 
 Skills as software
 
-Guides you through interview, draft, test requests and evaluation. Measures whether the skill really improves results and optimises the description so it triggers at the right moment.
+Guides you through interview, draft, test requests and evaluation. Measures whether the skill actually improves results and optimises the description so it triggers at the right moment.
 
-- Evals instead of gut feeling.
+- Evals instead of intuition.
 
 - Trigger optimisation as a step of its own.
 
@@ -461,11 +461,11 @@ Adopt: Treat skills like code – with test cases, measurement and versions.
 
 Hard gates
 
-A whole working methodology as chained skills: brainstorming → write plan → execute plan, plus TDD and systematic debugging. The skills enforce rules that can't be argued away.
+A whole working methodology as chained skills: brainstorming → write plan → execute plan, plus TDD and systematic debugging. The skills enforce rules that cannot be rationalised away.
 
 - Gates: watch the test fail first; root cause first, then the fix; after three failed attempts, question the architecture; human approval before implementation.
 
-- Anti-excuse rule, quote from the TDD skill: “Violating the letter of the rules is violating the spirit of the rules.”
+- Rule against rationalisation, quote from the TDD skill: “Violating the letter of the rules is violating the spirit of the rules.”
 
 - Mandatory skills: an entry skill requires checking for matching skills before every answer.
 
@@ -483,13 +483,13 @@ A ban list of typical AI phrases – according to the README including filler op
 
 Adopt: For style questions, concrete examples work better than adjectives like “natural” or “concise”.
 
-### What none of the bestsellers do
+### What none of the most-installed skills do
 
 The handbook's assessment: all of them have a narrowly defined purpose and a description with concrete triggers. They rarely repeat general knowledge Claude already has. The larger ones move extensive detail into separate files instead of packing it into SKILL.md.
 
 Sources of the analysis: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion leaderboard](https://skillselion.com/leaderboard)
 
-Fig. 17.1 · Eight patterns that recur in the bestsellers
+Fig. 17.1 · Eight patterns that recur in the most-installed skills
 
 M1 · FOCUS
 
@@ -523,7 +523,7 @@ M8 · TESTED
 
 Trigger tests, evals, pressure tests with subagents.
 
-TEMPLATE · Bestseller blueprint for your own skillsall eight patterns
+TEMPLATE · Blueprint for your own skillsall eight patterns
 
 ```
 ---
@@ -562,7 +562,7 @@ evals/: 5 requests that should trigger, 5 that should not.
 
 ## Your skill, built in an interview: the Skill Builder
 
-Everything from this handbook in one installable skill: claudbuch-skill-builder guides you through a short interview and builds exactly the one skill you really need – with triggers, workflow, gates, scripts, test cases and installation instructions. Or it tells you honestly that a skill isn't the right tool at all.
+Everything from this handbook in one installable skill: claudbuch-skill-builder guides you through a short interview and builds the specific skill you need – with triggers, workflow, gates, scripts, test cases and installation instructions. Or it points out when a skill is not the right tool.
 
 Fig. 18.1 · The phases of the Skill Builder
 
@@ -580,11 +580,11 @@ Max. 3 questions per round, 2–4 answer options each, usually 3–5 rounds.
 
 3 · SKILL BRIEF · GATE
 
-Profile for confirmation. Nothing gets built without your yes.
+Profile for confirmation. Nothing is built without your confirmation.
 
 4 · GENERATE
 
-SKILL.md, references/, scripts/, evals/ following the bestseller blueprint.
+SKILL.md, references/, scripts/, evals/ following the blueprint from Chapter 17.
 
 5 · CHECK · GATE
 
@@ -639,7 +639,7 @@ Expand-Archive claudbuch-skill-builder.zip `
   -DestinationPath "$HOME\.claude\skills"
 ```
 
-Claude Code detects new skills in the running session; if it doesn't appear, /reload-skills helps. Start with /claudbuch-skill-builder or simply with a sentence like “I want to build a skill”. Personal skills don't apply in Cowork and cloud sessions.
+Claude Code detects new skills in the running session; if it does not appear, run /reload-skills. Start with /claudbuch-skill-builder or with a sentence like “I want to build a skill”. Personal skills don't apply in Cowork and cloud sessions.
 
 C · Claude Code, in the projectfor the whole team
 
@@ -671,7 +671,7 @@ Sources: [Use skills in Claude (Help Center)](https://support.claude.com/en/arti
 
 ### How to use it
 
-One sentence about the problem is enough. Ideally right after a session in which you solved the task with Claude – then the Skill Builder distills the skill from the real run (trick 04 from Chapter 06). Provide files, templates and example results right away: whatever it can look up itself, it doesn't ask about.
+One sentence about the problem is enough. Ideally right after a session in which you solved the task with Claude – then the Skill Builder distills the skill from the real run (tip 04 from Chapter 06). Provide files, templates and example results right away: whatever it can look up itself, it doesn't ask about.
 
 STARTER SENTENCES · in four languages
 
@@ -697,7 +697,7 @@ Claude Code, directly:   /claudbuch-skill-builder
 
 Result of the interview
 
-- Honest pre-check: recommendation for a prompt, preferences, CLAUDE.md, MCP server, subagent, hook or script, if that fits better.
+- Pre-check: recommendation for a prompt, preferences, CLAUDE.md, MCP server, subagent, hook or script, if that fits better.
 
 - Skill brief for confirmation: purpose, non-goals, triggers, steps with FIXED / FREE / APPROVAL, acceptance criteria, limits, assumptions.
 
@@ -718,7 +718,7 @@ claudbuch-skill-builder/
 ├── references/
 │   ├── questions.md         ← question bank A–H, DE/EN/FR
 │   ├── quality-checklist.md ← checklist before output
-│   ├── skill-template.md    ← bestseller blueprint
+│   ├── skill-template.md    ← skill blueprint
 │   └── install.md           ← installation per environment
 ├── scripts/
 │   ├── validate_skill.py    ← checks frontmatter & rules
@@ -727,7 +727,7 @@ claudbuch-skill-builder/
 └── evals.json           ← its own trigger tests
 ```
 
-Recommendation: Test the generated skill in a fresh session that doesn't know the interview (trick 08 from Chapter 06), and version it like code.
+Recommendation: Test the generated skill in a fresh session that doesn't know the interview (tip 08 from Chapter 06), and version it like code.
 
 Rules for name and description in the validation script: [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (reserved words, no XML tags)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center: 200 characters for uploads)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs: 1,024 characters)](https://claude.com/docs/skills/how-to). Interview flow, question bank and checklist are recommendations of this handbook.
 

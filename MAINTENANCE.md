@@ -66,7 +66,7 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 - [ ] Hinweise zu Schutzmechanismen bzw. Einschränkungen einzelner Modelle
 - [ ] Rollenzuordnung groß/klein-Modelle (Teil 2, Kapitel 04) noch stimmig mit der aktuellen Modellpalette
 
-**Claude Code (Teil 2–5, Spickzettel in Teil 5)**
+**Claude Code (Teil 2–5, Kurzreferenz in Teil 5)**
 - [ ] Kapitel 15 (Softwareprojekt): `/install-github-app`, `claude --worktree`, `/code-review`, `/goal`, `/verify`, `/loop`, `/schedule`, Stop-Hook-Limit, `claude --from-pr`, Workflow-Beispiel der GitHub Action (Versionen von `actions/checkout` und `claude-code-action`)
 - [ ] Slash-Befehle (z. B. `/sandbox`) existieren noch und heißen gleich
 - [ ] Syntax von `.claude/settings.json` (Permissions `allow`/`deny`, Hooks), Pfade wie `.claude/agents/`

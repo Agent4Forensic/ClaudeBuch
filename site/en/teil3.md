@@ -4,7 +4,7 @@ PART 3
 
 # Tools & Code
 
-How Claude talks to software, when code is the better tool, which model fits – and how your own offline AI comes about.
+How Claude talks to software, when code is the better tool, which model fits – and how to have your own offline AI model built.
 
 [07 Integration](https://claudebuch.pages.dev/en/teil3#s7)[08 Code · agent · model](https://claudebuch.pages.dev/en/teil3#s8)
 
@@ -105,7 +105,7 @@ TOOL-03
 
 ### Concise, meaningful returns
 
-Only relevant fields, paginated, readable IDs. Don't dump a 5 MB JSON into the context.
+Only relevant fields, paginated, readable IDs. Do not pass a 5 MB JSON response into the context.
 
 TOOL-04
 
@@ -131,7 +131,7 @@ Sources: [Docs: MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Wri
 
 ## The right tool for every step
 
-A language model is the most expensive and least deterministic tool in your box. The ground rule: Code where possible. A single model call where language understanding is needed. An agent only where steps are not predictable.
+A language model is the most expensive and least deterministic tool at your disposal. The ground rule: Code where possible. A single model call where language understanding is needed. An agent only where steps are not predictable.
 
 Fig. 8.1 · Decision tree per step
 
@@ -169,7 +169,7 @@ Agent
 
 Plans, uses tools, checks itself – within clear limits.
 
-no → re-scope the task or do it by hand · cross-question for every branch ↓
+no → re-scope the task or do it manually · cross-question for every branch ↓
 
 QUESTION 4
 
@@ -221,7 +221,7 @@ check the optimised version against the reference.
 
 ### Which Claude model for which task?
 
-Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria pays off – tested on real examples (the handbook's recommendation). Model versions as of December 2026.
+Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria is the economical choice – tested on real examples (the handbook's recommendation). Model versions as of December 2026.
 
 SMALL · FAST
 
@@ -265,7 +265,7 @@ TOP TIER
 
 Combination Haiku pre-sorts→Opus plans→Sonnet works→Opus reviews
 
-### Have your own AI built – offline, in a VM
+### Building your own AI model – offline, in a VM
 
 If data must not leave the environment or a very specific task occurs millions of times, have Claude develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS, Google Cloud or Microsoft Azure. Claude builds the solution, the local model runs it without any outside connection.
 
@@ -348,7 +348,7 @@ Human
 
 Goal, eval labels, approval for deployment.
 
-Warning sign: If you can't define the eval set, the problem isn't ready for your own model yet – back to Chapter 04.
+Warning sign: If you can't define the eval set, the problem isn't ready for your own model yet – return to Chapter 04.
 
 ### Using the Claude API directly: streaming, tokens, errors, limits
 

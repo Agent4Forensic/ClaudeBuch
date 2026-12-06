@@ -4,7 +4,7 @@ TEIL 6
 
 # Cutting Edge
 
-Der aktuelle Stand der Technik, die meistgenutzten Skills im Detail, dein eigener Skill-Builder – und die Primärquellen zum Weiterlesen.
+Der aktuelle Stand der Technik, die meistgenutzten Skills im Detail, der Skill-Builder dieses Handbuchs – und die Primärquellen zum Weiterlesen.
 
 [16 Cutting Edge](https://claudebuch.pages.dev/de-ch/teil6#s16)[17 Skills seziert](https://claudebuch.pages.dev/de-ch/teil6#s17)[18 Skill-Builder](https://claudebuch.pages.dev/de-ch/teil6#s18)[19 Quellen](https://claudebuch.pages.dev/de-ch/teil6#s19)
 
@@ -38,7 +38,7 @@ Entfernt alte Tool-Ergebnisse und Denkblöcke automatisch und ersetzt sie durch 
 
 Memory Tool
 
-Dateibasiertes Gedächtnis auf deiner Infrastruktur. Zusammen mit Context Editing in Anthropics Test +39 % gegenüber Baseline.
+Dateibasiertes Gedächtnis auf Ihrer Infrastruktur. Zusammen mit Context Editing in Anthropics Test +39 % gegenüber Baseline.
 
 Quellen: [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
@@ -68,7 +68,7 @@ direkt: 150 000 Tokens
 
 als Code: 2 000 Tokens
 
-Beispiel aus Anthropics Artikel (−98,7 %). Preis: Agenten-Code braucht eine sichere Sandbox mit Limits und Überwachung (Kapitel 12).
+Beispiel aus Anthropics Artikel (−98,7 %). Zu beachten: Agenten-Code braucht eine sichere Sandbox mit Limits und Überwachung (Kapitel 12).
 
 Quelle: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
@@ -92,7 +92,7 @@ Aus dem Folgeartikel: Ein getrennter, skeptisch eingestellter Evaluator mit konk
 
 Strukturierte Artefakte (JSON-Status, Git-Log, Notizen) tragen den Kontext in die nächste Sitzung.
 
-Weiterentwicklung: Planer → Generator → Evaluator erzeugte bei Anthropic vollständige Full-Stack-Anwendungen in mehrstündigen autonomen Läufen. Faustregel dazu: Ein Gerüst kodiert Annahmen darüber, was das Modell nicht allein kann – diese Annahmen mit jeder Modellgeneration neu testen.
+Weiterentwicklung: Planer → Generator → Evaluator erzeugte bei Anthropic vollständige Full-Stack-Anwendungen in mehrstündigen autonomen Läufen. Grundsatz dazu: Ein Gerüst kodiert Annahmen darüber, was das Modell nicht allein kann – diese Annahmen mit jeder Modellgeneration neu testen.
 
 Quellen: [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) · [Harness design for long-running application development](https://www.anthropic.com/research/harness-design-long-running-apps) · [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
 
@@ -129,7 +129,7 @@ Abgeglichen mit Claude-Code-Doku und -Changelog, Platform-Release-Notes und Engi
 
 Radar 7 · Handoff – vier Bedeutungen, ein Ziel
 
-„Handoff“ ist in Claude Code kein eingebauter Befehl – in der offiziellen Befehlsreferenz gibt es kein /handoff. Der Begriff taucht in vier belegten Bedeutungen auf. Gemeinsam ist allen: Arbeit wechselt den Ort, das Gedächtnis kommt nur so weit mit, wie du es mitgibst.
+„Handoff“ ist in Claude Code kein eingebauter Befehl – in der offiziellen Befehlsreferenz gibt es kein /handoff. Der Begriff taucht in vier belegten Bedeutungen auf. Gemeinsam ist allen: Arbeit wechselt den Ort, das Gedächtnis kommt nur so weit mit, wie Sie es mitgeben.
 
 A · SITZUNG ÜBERGEBEN
 
@@ -143,13 +143,13 @@ Dieselbe Sitzung wechselt die Oberfläche. Der Changelog nennt das Verschieben i
 
 - Terminal → Desktop: /desktop (Alias /app).
 
-- Lokal weiterlaufen, mobil steuern: /remote-control (/rc). Code und Dateien bleiben auf deinem Rechner.
+- Lokal weiterlaufen, mobil steuern: /remote-control (/rc). Code und Dateien bleiben auf Ihrem Rechner.
 
 B · ÜBERGABEDOKUMENT
 
 Ein frischer Agent übernimmt per Datei. Anthropic beschreibt das für Langläufer als „structured handoff“: Zustand und nächste Schritte in einem Artefakt (siehe Radar 4).
 
-Fertig verpackt im Skill handoff von Matt Pocock (Repo mattpocock/skills). Laut SKILL.md:
+Umgesetzt im Skill handoff von Matt Pocock (Repo mattpocock/skills). Laut SKILL.md:
 
 - schreibt in den Temp-Ordner ($TMPDIR, /tmp, %TEMP%), nicht ins Projekt,
 
@@ -163,7 +163,7 @@ Nur manuell aufrufbar (disable-model-invocation: true): /handoff Zweck der näch
 
 C · BEFUND ÜBERGEBEN
 
-Cross-Session Messaging: Claude findet deine anderen Sitzungen (ListAgents) und schickt ihnen Text (SendMessage). Die Doku nennt als Anwendungsfall „Hand over a finding“.
+Cross-Session Messaging: Claude findet Ihre anderen Sitzungen (ListAgents) und schickt ihnen Text (SendMessage). Die Doku nennt als Anwendungsfall „Hand over a finding“.
 
 - Übertragen wird nur Text, nie Verlauf oder Dateien.
 
@@ -185,11 +185,11 @@ WAS BEI DER ÜBERGABE VERLOREN GEHT
 
 - Voraussetzungen: Teleport, Cloud und Remote Control brauchen einen claude.ai-Login. Remote Control geht nicht mit API-Keys.
 
-FAUSTREGELN DIESES HANDBUCHS
+EMPFEHLUNGEN DIESES HANDBUCHS
 
-- Kontext fast voll, Aufgabe nicht fertig: Übergabedokument schreiben lassen, prüfen, dann /clear. So bestimmst du selbst, was überlebt. Bei /compact entscheidet die Zusammenfassung.
+- Kontext fast voll, Aufgabe nicht fertig: Übergabedokument schreiben lassen, prüfen, dann /clear. So bestimmen Sie selbst, was erhalten bleibt. Bei /compact entscheidet die Zusammenfassung.
 
-- Langer Lauf, Terminal soll frei werden: /background. Rechner bleibt an, du willst mobil eingreifen: /remote-control.
+- Langer Lauf, Terminal soll frei werden: /background. Rechner bleibt an, Eingriff von unterwegs gewünscht: /remote-control.
 
 - Gerichtsfeste Arbeit: Übergabedokument nicht nur im Temp-Ordner lassen, sondern mit Zeitstempel in der Fallakte versionieren und die Angaben vor dem Weiterarbeiten gegen den echten Stand prüfen.
 
@@ -201,15 +201,15 @@ Quellen: [Commands](https://code.claude.com/docs/en/commands) · [Agent view](ht
 
 Radar 8 · Dynamic Workflows
 
-Claude schreibt ein JavaScript-Skript, das viele Subagenten orchestriert. Die Laufzeit führt es im Hintergrund aus, deine Sitzung bleibt bedienbar. Der Unterschied zu Subagenten: Den Plan hält das Skript, nicht Claude Zug um Zug. Zwischenergebnisse liegen in Variablen statt im Kontextfenster.
+Claude schreibt ein JavaScript-Skript, das viele Subagenten orchestriert. Die Laufzeit führt es im Hintergrund aus, Ihre Sitzung bleibt bedienbar. Der Unterschied zu Subagenten: Den Plan hält das Skript, nicht Claude Zug um Zug. Zwischenergebnisse liegen in Variablen statt im Kontextfenster.
 
 - Wann: repoweite Audits, Migrationen über hunderte Dateien, Recherche mit gegengeprüften Quellen, Pläne aus mehreren Blickwinkeln.
 
 - Starten: ultracode: vor den Prompt oder „use a workflow“. /effort ultracode lässt Claude bei jeder grösseren Aufgabe selbst entscheiden.
 
-- Fertig dabei: /deep-research <Frage> – Quellen gegenprüfen, abstimmen, Bericht mit Belegen.
+- Mitgeliefert: /deep-research <Frage> – Quellen gegenprüfen, abstimmen, Bericht mit Belegen.
 
-- Beobachten: /workflows (Pause p, Stopp x, Speichern s nach .claude/workflows/ im Projekt oder ~/.claude/workflows/ für dich allein).
+- Beobachten: /workflows (Pause p, Stopp x, Speichern s nach .claude/workflows/ im Projekt oder ~/.claude/workflows/ nur für Sie).
 
 - Grenzen: standardmässig bis 16 Agenten gleichzeitig (weniger bei wenigen CPUs), 1 000 agent()-Aufrufe pro Lauf, keine Rückfragen mitten im Lauf. Die Warnung „Large workflow“ erscheint bei mehr als 25 Agenten oder mehr als 1,5 Mio. geschätzten Tokens (nicht bei aktivem ultracode); sie bremst den Lauf nicht.
 
@@ -227,7 +227,7 @@ Nebenaufgabe im eigenen Kontext, zurück kommt die Zusammenfassung.
 
 Agent View
 
-claude agents, claude --bg "Aufgabe". Hintergrundsitzungen laufen weiter, auch wenn du das Terminal schliesst. Vor dem ersten Edit zieht die Sitzung in einen eigenen Worktree unter .claude/worktrees/. Research Preview.
+claude agents, claude --bg "Aufgabe". Hintergrundsitzungen laufen weiter, auch wenn Sie das Terminal schliessen. Vor dem ersten Edit zieht die Sitzung in einen eigenen Worktree unter .claude/worktrees/. Research Preview.
 
 Agent Teams
 
@@ -239,9 +239,9 @@ Ein Skript hält den Plan (Radar 8).
 
 Projects
 
-Ein fortlaufendes Gespräch auf claude.ai/code oder in der Desktop-App. Claude startet je Aufgabe einen Thread, der in der Cloud läuft oder auf Wunsch per Remote Control auf deinem Rechner. Public Beta (Pro, Max, Ultra, Team, Enterprise).
+Ein fortlaufendes Gespräch auf claude.ai/code oder in der Desktop-App. Claude startet je Aufgabe einen Thread, der in der Cloud läuft oder auf Wunsch per Remote Control auf Ihrem Rechner. Public Beta (Pro, Max, Ultra, Team, Enterprise).
 
-Faustregel: Teams laut Doku mit 3–5 Teammates beginnen, am besten zuerst für Recherche und Review statt für paralleles Implementieren. Jede parallele Sitzung verbraucht eigene Tokens.
+Laut Doku: Teams mit 3–5 Teammates beginnen, am besten zuerst für Recherche und Review statt für paralleles Implementieren. Jede parallele Sitzung verbraucht eigene Tokens.
 
 Quellen: [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Agent view](https://code.claude.com/docs/en/agent-view) · [Agent teams](https://code.claude.com/docs/en/agent-teams) · [Projects](https://code.claude.com/docs/en/claude-projects)
 
@@ -301,7 +301,7 @@ MODELLE & SDKS
 
 Opus 5.5 (22.09.), Sonnet 5.5 (28.09.), Haiku 5.5 mit 1 Mio. Tokens Kontext (07.10.), Fable/Mythos 5.2 (09.11.). Am 21.10.2026 kamen API-Version 2026-10-21 und neue Major-Versionen der SDKs (z. B. Python 2.0.0, TypeScript 1.0.0).
 
-Empfehlung für Forensik- und Security-Arbeit: Laut Doku kann die Kategorie cyber auch harmlose Security-Arbeit treffen („Benign cybersecurity work can also trigger this category.“, Quelle: Refusals and fallback). Statt Ablehnungen von Hand abzufangen, einen Fallback auf ein Modell konfigurieren, das die Aufgabe bearbeitet – und im Protokoll festhalten, welches Modell jede Antwort erzeugt hat (Feld model). Vor dem Wechsel auf die neuen SDK-Majors eigene Skripte testen. In Claude Code schaltest du den Berater-Ansatz (Kapitel 04) mit /advisor fable|opus|sonnet ein, mit /advisor off wieder aus.
+Empfehlung für Forensik- und Security-Arbeit: Laut Doku kann die Kategorie cyber auch harmlose Security-Arbeit treffen („Benign cybersecurity work can also trigger this category.“, Quelle: Refusals and fallback). Statt Ablehnungen von Hand abzufangen, einen Fallback auf ein Modell konfigurieren, das die Aufgabe bearbeitet – und im Protokoll festhalten, welches Modell jede Antwort erzeugt hat (Feld model). Vor dem Wechsel auf die neuen SDK-Majors eigene Skripte testen. In Claude Code schalten Sie den Berater-Ansatz (Kapitel 04) mit /advisor fable|opus|sonnet ein, mit /advisor off wieder aus.
 
 Quellen: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Claude Code commands](https://code.claude.com/docs/en/commands)
 
@@ -335,7 +335,7 @@ grill-me
 
 Matt Pocock
 
-Befragt dich zu Plan oder Design, bis alles geklärt ist
+Befragt den Nutzer zu Plan oder Design, bis alles geklärt ist
 
 1,5 Mio. (skills.sh, Dez. 2026; nicht verifiziert)
 
@@ -389,7 +389,7 @@ Entfernt typische KI-Floskeln aus Texten
 
 Platz 1 der Kategorie Dokumentation (claudemarketplaces.com, Nov. 2026)
 
-Auffällig: Laut einer Auswertung von Skillselion (Juli 2026) stammten die zehn meistinstallierten Skills von nur drei Autoren – Matt Pocock (5), Vercel Labs (4) und Anthropic (1). Vertrauen in den Absender treibt Installationen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
+Auffällig: Laut einer Auswertung von Skillselion (Juli 2026) stammten die zehn meistinstallierten Skills von nur drei Autoren – Matt Pocock (5), Vercel Labs (4) und Anthropic (1). Vertrauen in den Absender fördert Installationen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
 
 ### Seziert: welche Technik steckt dahinter?
 
@@ -403,13 +403,13 @@ Statt zu improvisieren, leitet der Skill jede „Wie mache ich X?“-Frage durch
 
 - Mensch entscheidet vor jeder Installation.
 
-Übernimm: Gib dem Agenten ein Entscheidungsverfahren mit messbaren Kriterien statt eines vagen „wähle das Beste“.
+Übertragbar: Dem Agenten ein Entscheidungsverfahren mit messbaren Kriterien geben statt eines vagen „wähle das Beste“.
 
 ### grill-me
 
 Haltung
 
-Winzig und gerade deshalb stark: Der Skill dreht die Richtung um – nicht du befragst die KI, sie befragt dich, bis ihr dasselbe Verständnis habt. Er arbeitet den Entscheidungsbaum Ast für Ast ab.
+Sehr kurz und gerade deshalb wirksam: Der Skill kehrt die Richtung um – nicht der Nutzer befragt die KI, sondern die KI den Nutzer, bis beide dasselbe Verständnis haben. Er arbeitet den Entscheidungsbaum Ast für Ast ab.
 
 - Eine Frage auf einmal.
 
@@ -419,7 +419,7 @@ Winzig und gerade deshalb stark: Der Skill dreht die Richtung um – nicht du be
 
 Hinweis: Die aktuelle Fassung von grill-me ruft inzwischen den Skill „grilling“ desselben Autors auf; die beschriebenen Regeln stammen aus der weit verbreiteten Fassung, die viele Projekte übernommen haben.
 
-Übernimm: Ein Skill darf Verhalten ändern statt Wissen zu liefern – wenige Zeilen mit klarer Haltung reichen.
+Übertragbar: Ein Skill darf Verhalten ändern statt Wissen zu liefern – wenige Zeilen mit klarer Haltung reichen.
 
 ### frontend-design
 
@@ -431,7 +431,7 @@ Benennt konkret die Klischees, die generierte Oberflächen verraten, und verlang
 
 - Selbstkritik vor und nach dem Bauen.
 
-Übernimm: Schreib auf, welche Standardlösung du nicht willst – das steuert stärker als jede Wunschliste.
+Übertragbar: Festhalten, welche Standardlösung Sie nicht wollen – das steuert stärker als jede Wunschliste.
 
 ### vercel-react-best-practices
 
@@ -443,7 +443,7 @@ Regelkatalog
 
 - Priorität explizit: Wichtiges zuerst.
 
-Übernimm: Fachwissen als priorisierte Einzelregeln mit Vorher/Nachher-Beispiel – ideal für Konventionen in deinem Team.
+Übertragbar: Fachwissen als priorisierte Einzelregeln mit Vorher/Nachher-Beispiel – gut geeignet für Konventionen in Ihrem Team.
 
 ### skill-creator
 
@@ -455,13 +455,13 @@ Führt durch Interview, Entwurf, Testanfragen und Bewertung. Misst, ob der Skill
 
 - Trigger-Optimierung als eigener Schritt.
 
-Übernimm: Behandle Skills wie Code – mit Testfällen, Messung und Versionen.
+Übertragbar: Skills wie Code behandeln – mit Testfällen, Messung und Versionen.
 
 ### Superpowers
 
 Harte Gates
 
-Eine ganze Arbeitsmethodik als verkettete Skills: Brainstorming → Plan schreiben → Plan ausführen, dazu TDD und systematisches Debugging. Die Skills setzen Regeln durch, die sich nicht wegdiskutieren lassen.
+Eine ganze Arbeitsmethodik als verkettete Skills: Brainstorming → Plan schreiben → Plan ausführen, dazu TDD und systematisches Debugging. Die Skills setzen Regeln durch, die nicht verhandelbar sind.
 
 - Gates: Test erst scheitern sehen; erst Ursache, dann Fix; nach drei Fehlversuchen die Architektur prüfen; menschliche Freigabe vor der Umsetzung.
 
@@ -469,7 +469,7 @@ Eine ganze Arbeitsmethodik als verkettete Skills: Brainstorming → Plan schreib
 
 - Skill-Pflicht: Ein Einstiegs-Skill verlangt, vor jeder Antwort passende Skills zu prüfen.
 
-Übernimm: Wo Disziplin zählt, formuliere Gates als unverhandelbare Reihenfolge – mit Begründung.
+Übertragbar: Wo Disziplin zählt, Gates als unverhandelbare Reihenfolge formulieren – mit Begründung.
 
 ### stop-slop
 
@@ -481,7 +481,7 @@ Eine Verbotsliste typischer KI-Phrasen – laut README u. a. Floskel-Einstiege, 
 
 - Referenzdatei hält die SKILL.md schlank.
 
-Übernimm: Für Stilfragen funktionieren konkrete Beispiele besser als Adjektive wie „natürlich“ oder „prägnant“.
+Übertragbar: Für Stilfragen funktionieren konkrete Beispiele besser als Adjektive wie „natürlich“ oder „prägnant“.
 
 ### Was keiner der Bestseller tut
 
@@ -560,9 +560,9 @@ evals/: 5 Anfragen, die auslösen sollen, 5, die es nicht sollen.
 
 18 — Der ClaudeBuch Skill-Builder
 
-## Dein Skill, im Interview gebaut: der Skill-Builder
+## Ein eigener Skill, im Interview erstellt: der Skill-Builder
 
-Alles aus diesem Handbuch in einem installierbaren Skill: claudbuch-skill-builder führt dich durch ein kurzes Interview und baut genau den einen Skill, den du wirklich brauchst – mit Auslösern, Ablauf, Gates, Skripten, Testfällen und Installationsanleitung. Oder er sagt dir ehrlich, dass ein Skill gar nicht das richtige Werkzeug ist.
+Alles aus diesem Handbuch in einem installierbaren Skill: claudbuch-skill-builder führt Sie durch ein kurzes Interview und erstellt genau den Skill, den Sie benötigen – mit Auslösern, Ablauf, Gates, Skripten, Testfällen und Installationsanleitung. Oder er weist darauf hin, dass ein Skill nicht das richtige Werkzeug ist.
 
 Abb. 18.1 · Die Phasen des Skill-Builders
 
@@ -580,7 +580,7 @@ Max. 3 Fragen pro Runde, je 2–4 Antwortoptionen, meist 3–5 Runden.
 
 3 · SKILL-BRIEF · GATE
 
-Steckbrief zur Bestätigung. Ohne dein Ja wird nichts gebaut.
+Steckbrief zur Bestätigung. Ohne Ihre Zustimmung wird nichts erstellt.
 
 4 · GENERIEREN
 
@@ -592,27 +592,27 @@ Validierungsskript und Qualitäts-Checkliste müssen bestehen.
 
 6 · AUSLIEFERN
 
-Dateien, ZIP, Installationsanleitung für deine Umgebung.
+Dateien, ZIP, Installationsanleitung für Ihre Umgebung.
 
 Fragenblöcke A Problem & ZielB AuslöserC Ablauf & FreiheitsgradD Wissen & MaterialE Werkzeuge, Code, ModellF Qualität & StilG Sicherheit & GrenzenH Umgebung
 
-Jeder Schritt im erzeugten Ablauf bekommt ein Etikett: FIXED (läuft exakt so, z. B. bei Beweiswert), FREE (nur Prinzipien, Claude wählt den Weg) oder APPROVAL (anhalten und auf deine Freigabe warten). Das setzt die Faustregel aus Kapitel 04 um: Weg vorgeben, wo es fragil ist; sonst Prinzipien.
+Jeder Schritt im erzeugten Ablauf bekommt ein Etikett: FIXED (läuft exakt so, z. B. bei Beweiswert), FREE (nur Prinzipien, Claude wählt den Weg) oder APPROVAL (anhalten und auf Ihre Freigabe warten). Das setzt die Regel aus Kapitel 04 um: Weg vorgeben, wo es fragil ist; sonst Prinzipien.
 
 Vier Sprachen
 
 DE · DeutschDE-CH · Schweizer HochdeutschEN · EnglishFR · Français
 
-Der Skill erkennt deine Sprache und führt Interview und erzeugten Skill darin. Für Schweizer Hochdeutsch schreibt er durchgehend „ss“ statt „ss“. Ist die Sprache unklar, fragt er einmal nach. Die Fragen liegen in references/questions.md auf Deutsch, Englisch und Französisch vor.
+Der Skill erkennt Ihre Sprache und führt Interview und erzeugten Skill darin. Für Schweizer Hochdeutsch schreibt er durchgehend „ss“ statt „ss“. Ist die Sprache unklar, fragt er einmal nach. Die Fragen liegen in references/questions.md auf Deutsch, Englisch und Französisch vor.
 
 Herunterladen
 
 [claudbuch-skill-builder.zip herunterladen](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [Quellordner auf GitHub ansehen →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
 
-ZIP mit dem Ordner claudbuch-skill-builder/ als oberster Ebene – so, wie claude.ai es zum Hochladen erwartet. Lies SKILL.md und die beiden Python-Skripte vor der Installation; beide nutzen nur die Standardbibliothek und ändern den geprüften Ordner nicht.
+ZIP mit dem Ordner claudbuch-skill-builder/ als oberster Ebene – so, wie claude.ai es zum Hochladen erwartet. Lesen Sie SKILL.md und die beiden Python-Skripte vor der Installation; beide nutzen nur die Standardbibliothek und ändern den geprüften Ordner nicht.
 
 ### Installieren
 
-Zwischen claude.ai und der API synchronisieren eigene Skills laut Anthropic nicht. Claude Code (ab v2.1.273, angemeldet mit demselben Claude-Konto) lädt die in claude.ai eingeschalteten Skills aber automatisch nach ~/.claude/skills/synced/ herunter – nur in diese Richtung, nicht bei API-Key-Anmeldung oder Cloud-Anbietern wie Amazon Bedrock. Installiere den Skill also dort, wo du ihn nutzt.
+Zwischen claude.ai und der API synchronisieren eigene Skills laut Anthropic nicht. Claude Code (ab v2.1.273, angemeldet mit demselben Claude-Konto) lädt die in claude.ai eingeschalteten Skills aber automatisch nach ~/.claude/skills/synced/ herunter – nur in diese Richtung, nicht bei API-Key-Anmeldung oder Cloud-Anbietern wie Amazon Bedrock. Installieren Sie den Skill also dort, wo Sie ihn nutzen.
 
 A · claude.ai / Desktop-AppZIP hochladen
 
@@ -626,7 +626,7 @@ A · claude.ai / Desktop-AppZIP hochladen
 
 Pläne: Das Help Center nennt Free, Pro, Max, Ultra, Team und Enterprise; die Plattform-Doku nennt für eigene Skills Pro, Max, Ultra, Team und Enterprise. Bei Team und Enterprise können Owner eigene Skills abschalten. Für Uploads nennt das Help Center description max. 200 Zeichen, die neuere Anleitung auf claude.com/docs 1.024 Zeichen (wie die Agent-Skills-Spezifikation). Der Skill-Builder hält vorsichtshalber 200 ein.
 
-B · Claude Code, persönlichalle deine Projekte
+B · Claude Code, persönlichalle Ihre Projekte
 
 ```
 # Linux / macOS – im Ordner mit dem ZIP
@@ -644,14 +644,14 @@ Claude Code erkennt neue Skills in der laufenden Sitzung; erscheint er nicht, hi
 C · Claude Code, im Projektfürs ganze Team
 
 ```
-# im Wurzelordner deines Repositorys
+# im Wurzelordner Ihres Repositorys
 mkdir -p .claude/skills
 unzip claudbuch-skill-builder.zip -d .claude/skills/
 git add .claude/skills/claudbuch-skill-builder
 git commit -m "Skill claudbuch-skill-builder hinzugefuegt"
 ```
 
-Der Skill liegt dann unter .claude/skills/claudbuch-skill-builder/ und gilt für alle Sitzungen in diesem Repository – wer es klont, hat ihn auch.
+Der Skill liegt dann unter .claude/skills/claudbuch-skill-builder/ und gilt für alle Sitzungen in diesem Repository – wer es klont, erhält ihn ebenfalls.
 
 D · Skills-CLI direkt von GitHubnpx skills
 
@@ -669,9 +669,9 @@ Die CLI von Vercel Labs braucht Node.js, sucht Skills unter anderem in skills/<n
 
 Quellen: [Use skills in Claude (Help Center)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [How to create custom skills (Help Center)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills](https://claude.com/docs/skills/how-to) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills) · [skills CLI: Commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [skills CLI: Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [skills CLI: Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
 
-### So nutzt du ihn
+### Anwendung
 
-Ein Satz zum Problem genügt. Am besten direkt nach einer Sitzung, in der du die Aufgabe mit Claude gelöst hast – dann destilliert der Skill-Builder den Skill aus dem echten Durchlauf (Trick 04 aus Kapitel 06). Dateien, Vorlagen und Beispielergebnisse gleich mitgeben: Was er selbst nachlesen kann, fragt er nicht.
+Ein Satz zum Problem genügt. Am besten direkt nach einer Sitzung, in der Sie die Aufgabe mit Claude gelöst haben – dann destilliert der Skill-Builder den Skill aus dem echten Durchlauf (Tipp 04 aus Kapitel 06). Dateien, Vorlagen und Beispielergebnisse gleich mitgeben: Was er selbst nachlesen kann, fragt er nicht.
 
 STARTSÄTZE · in vier Sprachen
 
@@ -693,11 +693,11 @@ d'intervention selon notre modèle (ci-joint).
 Claude Code, direkt:   /claudbuch-skill-builder
 ```
 
-### Was du bekommst
+### Was der Skill-Builder liefert
 
 Ergebnis des Interviews
 
-- Ehrliche Vorprüfung: Empfehlung für Prompt, Präferenzen, CLAUDE.md, MCP-Server, Subagent, Hook oder Skript, wenn das besser passt.
+- Ergebnisoffene Vorprüfung: Empfehlung für Prompt, Präferenzen, CLAUDE.md, MCP-Server, Subagent, Hook oder Skript, wenn das besser passt.
 
 - Skill-Brief zum Bestätigen: Zweck, Nicht-Ziele, Auslöser, Schritte mit FIXED / FREE / APPROVAL, Abnahmekriterien, Grenzen, Annahmen.
 
@@ -707,7 +707,7 @@ Ergebnis des Interviews
 
 - Prüfbericht aus Validierungsskript und Qualitäts-Checkliste (M1–M8, Sicherheit, Unslop).
 
-- Installationsanleitung für deine Umgebung, bei claude.ai samt ZIP.
+- Installationsanleitung für Ihre Umgebung, bei claude.ai samt ZIP.
 
 Im Skill-Ordner enthalten
 
@@ -727,7 +727,7 @@ claudbuch-skill-builder/
 └── evals.json           ← eigene Trigger-Tests
 ```
 
-Empfehlung: Den erzeugten Skill in einer frischen Sitzung testen, die das Interview nicht kennt (Trick 08 aus Kapitel 06), und ihn wie Code versionieren.
+Empfehlung: Den erzeugten Skill in einer frischen Sitzung testen, die das Interview nicht kennt (Tipp 08 aus Kapitel 06), und ihn wie Code versionieren.
 
 Regeln für name und description im Validierungsskript: [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (reservierte Wörter, keine XML-Tags)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center: 200 Zeichen für Uploads)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs: 1.024 Zeichen)](https://claude.com/docs/skills/how-to). Interview-Ablauf, Fragenbank und Checkliste sind Empfehlungen dieses Handbuchs.
 
@@ -762,7 +762,7 @@ claudbuch-work-guide/
 
 ## Primärquellen zum Vertiefen
 
-Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktuellen Dokumentation.
+Produkte ändern sich schnell. Prüfen Sie Detailangaben vor dem Einsatz in der aktuellen Dokumentation.
 
 ### Prompting & Kontext
 

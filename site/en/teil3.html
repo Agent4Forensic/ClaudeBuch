@@ -111,7 +111,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <div style="flex: 1 1 560px; min-width: 0">
 <p class="mono" style="font-size: 16px; font-weight: 600; color: #A8481F">PART 3</p>
 <h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6vw, 80px); line-height: .98; letter-spacing: -0.03em; font-weight: 700">Tools &amp; Code</h1>
-<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">How Claude talks to software, when code is the better tool, which model fits – and how your own offline AI comes about.</p>
+<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">How Claude talks to software, when code is the better tool, which model fits – and how to have your own offline AI model built.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="#s7" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">07 Integration</a><a href="#s8" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">08 Code · agent · model</a></div>
 </div>
@@ -174,7 +174,7 @@ claude mcp add sqlite-tools -- python server.py
 <div class="auto" style="margin-top: 24px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-01</p><h3 style="margin-top: 8px; font-size: 17px">Description = prompt</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Name, description (docstring) and the typed parameter schema are all Claude sees of the tool. Explain when, what for and within which limits – as for a new colleague.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-02</p><h3 style="margin-top: 8px; font-size: 17px">Few, strong tools</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Prefer <span class="mono" style="font-size: 13px">find_messages(chat, period)</span> over ten low-level calls. Every tool definition costs context.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-03</p><h3 style="margin-top: 8px; font-size: 17px">Concise, meaningful returns</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Only relevant fields, paginated, readable IDs. Don't dump a 5 MB JSON into the context.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-03</p><h3 style="margin-top: 8px; font-size: 17px">Concise, meaningful returns</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Only relevant fields, paginated, readable IDs. Do not pass a 5 MB JSON response into the context.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-04</p><h3 style="margin-top: 8px; font-size: 17px">Helpful error messages</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“Date must be ISO 8601, e.g. 2026-12-06” instead of “Error 400”. Claude then corrects itself.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-05</p><h3 style="margin-top: 8px; font-size: 17px">Separate reading and writing</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Allow read-only tools freely, have writing tools approved individually.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-06</p><h3 style="margin-top: 8px; font-size: 17px">Name the software in the prompt</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“Use the query_db tool for queries, not Python.” Or in CLAUDE.md: commands, paths, conventions.</p></div>
@@ -185,7 +185,7 @@ claude mcp add sqlite-tools -- python server.py
 <section id="s8" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">08 — Code, agent or your own model</span><span class="dim"></span></div>
 <h2>The right tool <br>for every step</h2>
-<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">A language model is the most expensive and least deterministic tool in your box. The ground rule: <b>Code where possible. A single model call where language understanding is needed. An agent only where steps are not predictable.</b></p>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">A language model is the most expensive and least deterministic tool at your disposal. The ground rule: <b>Code where possible. A single model call where language understanding is needed. An agent only where steps are not predictable.</b></p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
 <span class="lbl">Fig. 8.1 · Decision tree per step</span>
@@ -195,7 +195,7 @@ claude mcp add sqlite-tools -- python server.py
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><div style="border: 1.5px solid #1B1B19; padding: 12px 16px; background: #FFFDF8; flex: 1 1 380px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">QUESTION 2</p><p style="font-size: 15px; margin-top: 4px">Does it need language understanding, but every case runs the same way (classify, extract, summarise)?</p></div><span class="ar">yes →</span><div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; background: #FBE9E0; flex: 0 1 300px"><p style="font-weight: 600">One model call per case</p><p style="font-size: 13px; margin-top: 4px">Small model, fixed schema, batch – embedded in code.</p></div></div>
 <p class="ar" style="padding-left: 20px">no ↓</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><div style="border: 1.5px solid #1B1B19; padding: 12px 16px; background: #FFFDF8; flex: 1 1 380px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">QUESTION 3</p><p style="font-size: 15px; margin-top: 4px">Do the next steps depend on intermediate results, with tools and judgement?</p></div><span class="ar">yes →</span><div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 12px 16px; background: #D97757; flex: 0 1 300px"><p style="font-weight: 600">Agent</p><p style="font-size: 13px; margin-top: 4px">Plans, uses tools, checks itself – within clear limits.</p></div></div>
-<p class="ar" style="padding-left: 20px">no → re-scope the task or do it by hand · cross-question for every branch ↓</p>
+<p class="ar" style="padding-left: 20px">no → re-scope the task or do it manually · cross-question for every branch ↓</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><div style="border: 1.5px dashed #1B1B19; padding: 12px 16px; background: #F3F1EA; flex: 1 1 380px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">QUESTION 4</p><p style="font-size: 15px; margin-top: 4px">Must the data not leave the environment, or is the task very narrow, very frequent and measurable?</p></div><span class="ar">yes →</span><div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; background: #FFFDF8; flex: 0 1 300px"><p style="font-weight: 600">Your own local model</p><p style="font-size: 13px; margin-top: 4px">Claude builds, tests and packages it – operation offline.</p></div></div>
 </div>
 </div>
@@ -238,7 +238,7 @@ Approach:
 </div>
 
 <h3 style="margin-top: 56px; font-size: 26px">Which Claude model for which task?</h3>
-<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 780px; color: #3A3832">Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria pays off – tested on real examples (the handbook's recommendation). Model versions as of December 2026.</p>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 780px; color: #3A3832">Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria is the economical choice – tested on real examples (the handbook's recommendation). Model versions as of December 2026.</p>
 <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">SMALL · FAST</p><h3 style="margin-top: 6px">Haiku 5.5</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Classifying, extracting, routing</li><li>High volume, batch</li><li>Simple subagent tasks</li></ul></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">BALANCED</p><h3 style="margin-top: 6px">Sonnet 5.5</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Standard tasks with an eye on cost</li><li>Workers in multi-agent setups</li><li>Good quality-to-cost ratio</li></ul></div>
@@ -250,7 +250,7 @@ Approach:
 <span class="box">Haiku pre-sorts</span><span class="ar" aria-hidden="true">→</span><span class="box" style="background: #D97757">Opus plans</span><span class="ar" aria-hidden="true">→</span><span class="box">Sonnet works</span><span class="ar" aria-hidden="true">→</span><span class="box" style="background: #FBE9E0">Opus reviews</span>
 </div>
 
-<h3 style="margin-top: 64px; font-size: 26px">Have your own AI built – offline, in a VM</h3>
+<h3 style="margin-top: 64px; font-size: 26px">Building your own AI model – offline, in a VM</h3>
 <p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">If data must not leave the environment or a very specific task occurs millions of times, have Claude develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS, Google Cloud or Microsoft Azure. Claude <b>builds</b> the solution, the local model <b>runs</b> it without any outside connection.</p>
 <div class="card" style="margin-top: 24px; padding: 28px">
 <span class="lbl">Fig. 8.2 · Pipeline from problem to integrated local model</span>
@@ -299,7 +299,7 @@ Ask before you change training data.
 <div style="display: flex; gap: 12px"><span class="box" style="background: #FBE9E0; align-self: flex-start">Local model</span><p style="font-size: 14px; line-height: 1.5">The actual task in operation – offline, reproducible, versioned.</p></div>
 <div style="display: flex; gap: 12px"><span class="box" style="background: #1B1B19; color: #F3F1EA; align-self: flex-start">Human</span><p style="font-size: 14px; line-height: 1.5">Goal, eval labels, approval for deployment.</p></div>
 </div>
-<div style="margin-top: 20px; border-top: 1.5px dashed #9C978A; padding-top: 16px"><p style="font-size: 14px; line-height: 1.55"><b>Warning sign:</b> If you can't define the eval set, the problem isn't ready for your own model yet – back to Chapter 04.</p></div>
+<div style="margin-top: 20px; border-top: 1.5px dashed #9C978A; padding-top: 16px"><p style="font-size: 14px; line-height: 1.55"><b>Warning sign:</b> If you can't define the eval set, the problem isn't ready for your own model yet – return to Chapter 04.</p></div>
 </div>
 </div>
 <h3 id="api" style="margin-top: 64px; font-size: 26px">Using the Claude API directly: streaming, tokens, errors, limits</h3>

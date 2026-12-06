@@ -12,7 +12,7 @@ Répartir des tâches entre plusieurs agents, construire des workflows répétab
 
 ## Répartir les tâches de façon ciblée : des modèles pour le travail multi-agents
 
-Orchestrer signifie : Claude décompose une grande tâche et en répartit les parties entre des passes ou des sous-agents spécialisés, chacun avec son propre contexte propre. Commence toujours par le modèle le plus simple qui fonctionne.
+Orchestrer signifie : Claude décompose une grande tâche et en répartit les parties entre des passes ou des sous-agents spécialisés, chacun avec son propre contexte. Commencez toujours par le modèle le plus simple qui fonctionne.
 
 ### A · Chaînage
 
@@ -42,7 +42,7 @@ Partie 1Partie 2Partie 3
 
 ⇉Fusionner
 
-Des parties indépendantes en même temps. Ou la même tâche plusieurs fois, puis un vote. Quand : Ampleur, rapidité, second avis.
+Des parties indépendantes en même temps. Ou la même tâche plusieurs fois, puis un vote. Quand : ampleur, rapidité, second avis.
 
 ### D · Orchestrateur–workers
 
@@ -60,7 +60,7 @@ EVALUATOR-OPTIMIZER
 
 Générateur→ brouillon →Évaluateur↺ Feedback
 
-L'un produit, l'autre évalue selon des critères clairs, jusqu'à ce que ce soit bon. Quand : des critères de qualité mesurables existent.
+L'un produit, l'autre évalue selon des critères clairs, jusqu'à ce que le résultat satisfasse ces critères. Quand : des critères de qualité mesurables existent.
 
 ### Aide à la décision
 
@@ -70,11 +70,11 @@ COÛT / BÉNÉFICE
 
 - Rentable pour les tâches larges et parallélisables, rarement pour les tâches très imbriquées.
 
-- Un bon prompt unique bat un essaim d'agents mal briefé.
+- Un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés.
 
 Fig. 9.1 · Une bonne sous-tâche – ce que chaque worker doit recevoir
 
-Les sous-agents démarrent sans ton historique de conversation. Ils ne savent que ce qui figure dans la mission. C'est pourquoi chaque sous-tâche demande le même soin que ton propre prompt.
+Les sous-agents démarrent sans votre historique de conversation. Ils ne connaissent que ce qui figure dans la mission. C'est pourquoi chaque sous-tâche demande le même soin que votre propre prompt.
 
 OBJECTIF
 
@@ -106,7 +106,7 @@ LEVIER 02
 
 ### Liste de tâches visible
 
-Une to-do list garde les longues sessions sur la bonne voie et te montre l'avancement. Selon la version et le modèle, Claude Code ne l'affiche que si tu le demandes.
+Une liste de tâches maintient les longues sessions sur la bonne voie et rend l'avancement visible. Selon la version et le modèle, Claude Code ne l'affiche que sur demande.
 
 LEVIER 03
 
@@ -162,7 +162,7 @@ N'invente pas de problèmes ; si tout va bien, dis-le.
 
 ### Du passage unique au workflow répétable
 
-Un workflow est un déroulement consigné qui fonctionne aussi bien sans nouveau briefing. Construis-le à partir d'une session réussie et définis quelles étapes relèvent du code, lesquelles du modèle et où les humains décident.
+Un workflow est un déroulement consigné qui fonctionne aussi bien sans nouveau briefing. Construisez-le à partir d'une session réussie et définissez quelles étapes relèvent du code, lesquelles du modèle et où les humains décident.
 
 Fig. 9.2 · Plan d'un workflow
 
@@ -198,7 +198,7 @@ Sources : [Building effective agents](https://www.anthropic.com/research/buildin
 
 ## Garantir de bons résultats – et les faire progresser
 
-La qualité repose sur trois piliers : des règles de style claires contre le texte d'IA générique, des grilles d'évaluation vérifiables et des boucles où réponses et workflows s'améliorent selon ces grilles. Le jugement reste le tien.
+La qualité repose sur trois piliers : des règles de style claires contre le texte d'IA générique, des grilles d'évaluation vérifiables et des boucles où réponses et workflows s'améliorent selon ces grilles. Le jugement final vous appartient.
 
 ### Unslop : éviter le texte d'IA générique
 
@@ -349,7 +349,7 @@ Faire tourner les cas de test : mieux et rien de cassé ?
 
 5 · Validation
 
-Tu adoptes, version dans Git
+Adoption par vous, versionnement dans Git
 
 ```
 À la fin de la tâche : qu'ai-je dû corriger

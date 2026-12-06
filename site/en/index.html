@@ -115,7 +115,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <h1 style="margin: 0; font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif; font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700">Working with Claude – from your first prompt to a team of <span style="white-space: nowrap">agents.</span></h1>
 <p style="font-size: 17px; line-height: 1.65; color: #3A3832">A handbook in six parts and nineteen chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates and primary sources.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#grundgesetz" class="card mono tab" style="padding: 12px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Get started</a>
+<a href="#grundgesetz" class="card mono tab" style="padding: 12px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Start with Part 1</a>
 </div>
 </div>
 <div style="min-width: 0; display: flex; justify-content: center">
@@ -129,9 +129,9 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 
 <!-- Grundgesetz -->
 <section id="grundgesetz" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 0; scroll-margin-top: 24px; box-sizing: border-box">
-<div class="card" style="padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757">
-<span class="mono" style="font-size: 12px; letter-spacing: .14em; color: #E8A285">GROUND RULE</span>
-<p style="flex: 1 1 520px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(18px, 1.9vw, 23px); line-height: 1.4">Claude only knows what is in its context. Every good technique on this page is a variation of this: <span style="color: #E8A285">the right context, at the right time, in the right amount</span> – provide it.</p>
+<div style="padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; border-left: 3px solid #D97757; background: #FFFDF8">
+<span class="mono" style="font-size: 11px; letter-spacing: .14em; color: #B4532F">GROUND RULE</span>
+<p style="flex: 1 1 520px; font-size: 16px; line-height: 1.55; color: #3A3832">Claude only knows what is in its context. Every good technique on this page is a variation of this: <span style="color: #1B1B19; font-weight: 600">the right context, at the right time, in the right amount</span> – provide it.</p>
 </div>
 </section>
 
@@ -161,8 +161,8 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 
 <div class="auto" style="margin-top: 32px">
 <div class="card" style="padding: 24px"><span class="lbl">Strengths</span><ul class="l" style="margin-top: 12px"><li>Reading and condensing long documents and codebases</li><li>Writing, restructuring and translating in a structured way</li><li>Planning, writing, debugging and refactoring code</li><li>Working through multi-step tasks with tools independently</li></ul></div>
-<div class="card" style="padding: 24px"><span class="lbl">Know the weaknesses (the handbook's assessment)</span><ul class="l" style="margin-top: 12px"><li>Can sound confident and still be wrong</li><li>Exact mental arithmetic – better to have code run it</li><li>Unclear requests get filled in plausibly but wrongly</li><li>Very long sessions: early details fade</li></ul></div>
-<div class="card" style="padding: 24px"><span class="lbl">What follows</span><ul class="l" style="margin-top: 12px"><li>Always state the goal and success criterion explicitly</li><li>Demand evidence and sources</li><li>Delegate calculations and checks to tools</li><li>A fresh, clean context per task</li></ul></div>
+<div class="card" style="padding: 24px"><span class="lbl">Know the weaknesses (the handbook's assessment)</span><ul class="l" style="margin-top: 12px"><li>Can sound confident and still be wrong</li><li>Exact arithmetic without tools – delegate it to code</li><li>Unclear requests get filled in plausibly but wrongly</li><li>Very long sessions: early details fade</li></ul></div>
+<div class="card" style="padding: 24px"><span class="lbl">What follows</span><ul class="l" style="margin-top: 12px"><li>Always state the goal and success criterion explicitly</li><li>Require evidence and sources</li><li>Delegate calculations and checks to tools</li><li>A fresh, clean context per task</li></ul></div>
 </div>
 <p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/about-claude/models/overview">Models overview</a></p>
 </section>
@@ -206,7 +206,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <section id="s3" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">03 — Communication</span><span class="dim"></span></div>
 <h2>How to talk to Claude <br>so it answers precisely</h2>
-<p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Treat Claude like a brilliant new colleague on their first day: highly competent, but with no prior knowledge of you, your project or your standards. The clearer the briefing, the better the result.</p>
+<p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Brief Claude as you would brief a highly qualified new colleague: competent, but without prior knowledge of you, your project or your standards. The clearer the briefing, the better the result.</p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
 <span class="lbl">Fig. 3.1 · Anatomy of a strong prompt</span>
@@ -245,7 +245,7 @@ instead of estimating.</pre>
 </div>
 </div>
 
-<h3 style="margin-top: 64px; font-size: 26px">Ten techniques that really work</h3>
+<h3 style="margin-top: 64px; font-size: 26px">Ten proven techniques</h3>
 <div class="auto tech" style="margin-top: 24px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">T-01 · CLARITY</p><h3 style="margin-top: 8px; font-size: 17px">Be explicit</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">If you want more, ask for more. “Build a complete dashboard with all sensible features” instead of “a dashboard”.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">T-02 · MOTIVATION</p><h3 style="margin-top: 8px; font-size: 17px">Explain the why</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“No abbreviations, because the text will be read aloud” generalises better than “no abbreviations”.</p></div>
@@ -255,13 +255,13 @@ instead of estimating.</pre>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">T-06 · ORDER</p><h3 style="margin-top: 8px; font-size: 17px">Data on top, question at the bottom</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Long documents first, the actual task at the end. According to Anthropic's docs, up to 30% better responses in tests (as of December 2026), especially with multiple documents.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">T-07 · QUOTES</p><h3 style="margin-top: 8px; font-size: 17px">Evidence first, then conclusions</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“First extract the relevant passages verbatim into &lt;quotes&gt;, then analyse.” Reduces hallucinations with long documents.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">T-08 · PERMISSION</p><h3 style="margin-top: 8px; font-size: 17px">Allow “I don't know”</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Say it explicitly: naming uncertainty is better than guessing. According to Anthropic's docs this reduces hallucinations.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">T-09 · STYLE</p><h3 style="margin-top: 8px; font-size: 17px">Style rubs off</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">A prompt in prose tends to produce prose, Markdown prompts tend to produce Markdown. Write the way you want the answer.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">T-10 · ITERATION</p><h3 style="margin-top: 8px; font-size: 17px">Correct precisely instead of restarting</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Say concretely what doesn't fit (“Section 2 too technical, audience is lay people”). If stuck: a new session with a better briefing.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">T-09 · STYLE</p><h3 style="margin-top: 8px; font-size: 17px">Style carries over</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">A prompt in prose tends to produce prose, Markdown prompts tend to produce Markdown. Write the way you want the answer.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">T-10 · ITERATION</p><h3 style="margin-top: 8px; font-size: 17px">Correct precisely instead of restarting</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Say concretely what doesn't fit (“Section 2 too technical, audience is lay people”). If that does not help: a new session with a better briefing.</p></div>
 </div>
 
 <div class="card" style="margin-top: 40px; padding: 28px; display: flex; flex-wrap: wrap; gap: 32px">
-<div style="flex: 1 1 340px; min-width: 0"><span class="lbl">How Claude communicates</span><h3 style="margin-top: 10px; font-size: 22px">What you can expect – and demand</h3><p style="font-size: 15px; line-height: 1.6; margin-top: 12px; color: #3A3832">Claude is designed to answer directly and honestly, to name uncertainty and to ask when something is genuinely ambiguous. You control tone, depth and form – permanently via preferences or memory, situationally in the prompt.</p></div>
-<div style="flex: 1 1 340px; min-width: 0"><ul class="l"><li><b>Allow follow-up questions:</b> “Ask me up to 3 questions first if anything is unclear.”</li><li><b>Allow disagreement:</b> “Tell me if my approach has weaknesses.”</li><li><b>Finding vs. assumption:</b> “Mark confirmed statements and assumptions separately.”</li><li><b>Control length:</b> “Answer in 3 sentences” is clearer than “be brief”.</li><li><b>Set it permanently:</b> Style wishes in preferences / project instructions.</li></ul></div>
+<div style="flex: 1 1 340px; min-width: 0"><span class="lbl">How Claude communicates</span><h3 style="margin-top: 10px; font-size: 22px">What you can expect and request</h3><p style="font-size: 15px; line-height: 1.6; margin-top: 12px; color: #3A3832">Claude is designed to answer directly and honestly, to name uncertainty and to ask when something is genuinely ambiguous. You control tone, depth and form – permanently via preferences or memory, situationally in the prompt.</p></div>
+<div style="flex: 1 1 340px; min-width: 0"><ul class="l"><li><b>Allow follow-up questions:</b> “Ask me up to 3 questions first if anything is unclear.”</li><li><b>Allow disagreement:</b> “Tell me if my approach has weaknesses.”</li><li><b>Finding vs. assumption:</b> “Mark confirmed statements and assumptions separately.”</li><li><b>Control length:</b> “Answer in 3 sentences” is clearer than “be brief”.</li><li><b>Set it permanently:</b> Style requirements in preferences / project instructions.</li></ul></div>
 </div>
 <p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Reduce hallucinations</a> · <a rel="noopener" href="https://www.anthropic.com/constitution">Claude's constitution</a></p>
 </section>

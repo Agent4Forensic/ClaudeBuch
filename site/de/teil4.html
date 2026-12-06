@@ -120,7 +120,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <section id="s9" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">09 — Orchestrierung &amp; Workflows</span><span class="dim"></span></div>
 <h2>Aufgaben gezielt verteilen: <br>Muster für Multi-Agenten-Arbeit</h2>
-<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Orchestrierung heißt: Claude zerlegt eine große Aufgabe und verteilt Teile auf spezialisierte Durchläufe oder Subagenten mit jeweils eigenem, sauberem Kontext. Fang immer mit dem einfachsten Muster an, das funktioniert.</p>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Orchestrierung heißt: Claude zerlegt eine große Aufgabe und verteilt Teile auf spezialisierte Durchläufe oder Subagenten mit jeweils eigenem, sauberem Kontext. Beginnen Sie stets mit dem einfachsten Muster, das funktioniert.</p>
 
 <div class="auto2" style="margin-top: 40px">
 <div class="card" style="padding: 24px">
@@ -136,7 +136,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <div class="card" style="padding: 24px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>C · Parallelisierung</h3><span class="mono" style="font-size: 11px; color: #55524A">FAN-OUT / FAN-IN</span></div>
 <div style="margin: 22px 0; display: flex; align-items: center; gap: 12px"><span class="box">Aufgabe</span><span class="ar" aria-hidden="true">⇉</span><div style="display: flex; flex-direction: column; gap: 6px"><span class="box">Teil 1</span><span class="box">Teil 2</span><span class="box">Teil 3</span></div><span class="ar" aria-hidden="true">⇉</span><span class="box" style="background: #FBE9E0">Zusammenführen</span></div>
-<p style="font-size: 14px; line-height: 1.55">Unabhängige Teile gleichzeitig. Oder dieselbe Aufgabe mehrfach und abstimmen lassen. <b>Wann:</b> Breite, Tempo, Zweitmeinung.</p>
+<p style="font-size: 14px; line-height: 1.55">Unabhängige Teile gleichzeitig. Alternativ dieselbe Aufgabe mehrfach bearbeiten und abstimmen lassen. <b>Wann:</b> Breite, Tempo, Zweitmeinung.</p>
 </div>
 <div class="card" style="padding: 24px; box-shadow: 5px 5px 0 #D97757">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>D · Orchestrator–Worker</h3><span class="mono" style="font-size: 11px; color: #55524A">DYNAMISCH</span></div>
@@ -146,29 +146,29 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <div class="card" style="padding: 24px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>E · Erzeuger–Prüfer</h3><span class="mono" style="font-size: 11px; color: #55524A">EVALUATOR-OPTIMIZER</span></div>
 <div style="margin: 22px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span class="box">Erzeuger</span><span class="ar">→ Entwurf →</span><span class="box" style="background: #FBE9E0">Prüfer</span><span class="ar">↺ Feedback</span></div>
-<p style="font-size: 14px; line-height: 1.55">Einer erstellt, ein anderer bewertet gegen klare Kriterien, bis es passt. <b>Wann:</b> messbare Qualitätskriterien existieren.</p>
+<p style="font-size: 14px; line-height: 1.55">Ein Agent erstellt, ein anderer bewertet gegen klare Kriterien, bis das Ergebnis sie erfüllt. <b>Wann:</b> messbare Qualitätskriterien existieren.</p>
 </div>
 <div class="card" style="padding: 24px; background: #EDE9DF">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>Entscheidungshilfe</h3><span class="mono" style="font-size: 11px; color: #55524A">KOSTEN / NUTZEN</span></div>
-<ul class="l" style="margin-top: 16px; font-size: 14px"><li>Jeder Agent kostet eigene Tokens: Laut Anthropic verbrauchen Agenten etwa 4-mal, Multi-Agenten-Systeme etwa 15-mal so viele Tokens wie ein Chat (Messung in Anthropics eigenem Research-System, Juni 2025).</li><li>Lohnt sich bei <b>breiten</b>, parallelisierbaren Aufgaben, kaum bei eng verzahnten.</li><li>Ein guter Einzelprompt schlägt einen schlecht gebrieften Agentenschwarm.</li></ul>
+<ul class="l" style="margin-top: 16px; font-size: 14px"><li>Jeder Agent kostet eigene Tokens: Laut Anthropic verbrauchen Agenten etwa 4-mal, Multi-Agenten-Systeme etwa 15-mal so viele Tokens wie ein Chat (Messung in Anthropics eigenem Research-System, Juni 2025).</li><li>Lohnt sich bei <b>breiten</b>, parallelisierbaren Aufgaben, kaum bei eng verzahnten.</li><li>Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten.</li></ul>
 </div>
 </div>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
 <span class="lbl">Abb. 9.1 · Ein guter Teilauftrag – was jeder Worker mitbekommen muss</span>
-<p style="font-size: 15px; line-height: 1.6; margin-top: 12px; max-width: 820px; color: #3A3832">Subagenten starten <b>ohne</b> deinen Gesprächsverlauf. Sie wissen nur, was im Auftrag steht. Darum braucht jeder Teilauftrag die gleiche Sorgfalt wie dein eigener Prompt.</p>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 12px; max-width: 820px; color: #3A3832">Subagenten starten <b>ohne</b> Ihren Gesprächsverlauf. Sie wissen nur, was im Auftrag steht. Darum braucht jeder Teilauftrag die gleiche Sorgfalt wie Ihr eigener Prompt.</p>
 <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px">
 <div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">ZIEL</p><p style="font-size: 14px; margin-top: 6px; line-height: 1.5">Was genau soll herauskommen?</p></div>
 <div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">KONTEXT</p><p style="font-size: 14px; margin-top: 6px; line-height: 1.5">Pfade, Quellen, Vorwissen, Zweck.</p></div>
-<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">GRENZEN</p><p style="font-size: 14px; margin-top: 6px; line-height: 1.5">Was nicht anfassen? Wo aufhören?</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">GRENZEN</p><p style="font-size: 14px; margin-top: 6px; line-height: 1.5">Was bleibt unberührt? Wo endet die Aufgabe?</p></div>
 <div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">WERKZEUGE</p><p style="font-size: 14px; margin-top: 6px; line-height: 1.5">Nur die nötigen Rechte.</p></div>
 <div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FBE9E0"><p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">RÜCKGABE</p><p style="font-size: 14px; margin-top: 6px; line-height: 1.5">Festes Format: Befund, Belege, offene Punkte.</p></div>
 </div>
 </div>
 
 <div class="auto" style="margin-top: 32px">
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">HEBEL 01</p><h3 style="margin-top: 8px; font-size: 17px">Plan zuerst</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Plan-Modus oder „erst planen, dann auf Freigabe warten“. Fehler im Plan sind billig, Fehler im Code teuer.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">HEBEL 02</p><h3 style="margin-top: 8px; font-size: 17px">Aufgabenliste sichtbar</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Eine Todo-Liste hält lange Läufe auf Kurs und zeigt dir den Fortschritt. Je nach Version und Modell zeigt Claude Code sie erst, wenn du darum bittest.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">HEBEL 01</p><h3 style="margin-top: 8px; font-size: 17px">Plan zuerst</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Plan-Modus oder „erst planen, dann auf Freigabe warten“. Fehler im Plan kosten wenig, Fehler im Code viel.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">HEBEL 02</p><h3 style="margin-top: 8px; font-size: 17px">Aufgabenliste sichtbar</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Eine Todo-Liste hält lange Läufe auf Kurs und zeigt Ihnen den Fortschritt. Je nach Version und Modell zeigt Claude Code sie erst auf Anfrage.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">HEBEL 03</p><h3 style="margin-top: 8px; font-size: 17px">Hooks als Leitplanken</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Formatter nach jeder Änderung, Blockade gefährlicher Befehle – bei Befehls-Hooks deterministisch statt per Prompt (Hook-Typen: Kapitel 16).</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">HEBEL 04</p><h3 style="margin-top: 8px; font-size: 17px">Headless &amp; geplant</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px"><span class="mono" style="font-size: 13px">claude -p "…"</span> in Skripten/CI oder geplante Aufgaben für wiederkehrende Läufe.</p></div>
 </div>
@@ -213,12 +213,12 @@ Erfinde keine Probleme; wenn alles passt, sag es.</pre>
 
 
 <h3 style="margin-top: 64px; font-size: 26px">Vom Einzellauf zum wiederholbaren Workflow</h3>
-<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Ein Workflow ist ein festgehaltener Ablauf, der ohne neues Briefing gleich gut läuft. Baue ihn aus einer erfolgreichen Sitzung heraus und lege fest, welche Schritte Code, welche Modell und wo Menschen entscheiden.</p>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Ein Workflow ist ein festgehaltener Ablauf, der ohne neues Briefing gleich gut läuft. Leiten Sie ihn aus einer erfolgreichen Sitzung ab und legen Sie fest, welche Schritte Code übernimmt, welche das Modell und wo Menschen entscheiden.</p>
 <div class="card" style="margin-top: 24px; padding: 28px">
 <span class="lbl">Abb. 9.2 · Bauplan eines Workflows</span>
 <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px">
 <div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">AUSLÖSER</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Befehl, Zeitplan, Datei-Eingang, Hook</p></div>
-<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">EINGABE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Was genau kommt rein, validiert</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">EINGABE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Genau definiert und validiert</p></div>
 <div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #1B1B19; color: #F3F1EA"><p class="mono" style="font-size: 11px; color: #E8A285; font-weight: 600">CODE-SCHRITTE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Parsen, Filtern, Rechnen – deterministisch</p></div>
 <div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FBE9E0"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">MODELL-SCHRITTE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Verstehen, Bewerten, Formulieren</p></div>
 <div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">TORE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Prüfungen und menschliche Freigaben</p></div>
@@ -235,7 +235,7 @@ Erfinde keine Probleme; wenn alles passt, sag es.</pre>
 <section id="s10" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">10 — Qualität: Unslop, Review, Selbstverbesserung</span><span class="dim"></span></div>
 <h2>Gute Ergebnisse sichern – <br>und besser werden lassen</h2>
-<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Qualität entsteht aus drei Bausteinen: klare Stilvorgaben gegen generischen KI-Text, prüfbare Bewertungsraster und Schleifen, in denen Antworten und Workflows sich anhand dieser Raster verbessern. Das Urteil bleibt bei dir.</p>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Qualität entsteht aus drei Bausteinen: klare Stilvorgaben gegen generischen KI-Text, prüfbare Bewertungsraster und Schleifen, in denen Antworten und Workflows sich anhand dieser Raster verbessern. Das Urteil bleibt bei Ihnen.</p>
 
 <h3 style="margin-top: 48px; font-size: 26px">Unslop: generischen KI-Text vermeiden</h3>
 <div class="auto2" style="margin-top: 24px">
@@ -271,7 +271,7 @@ Informationsverlust entfallen kann.
 <div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
 <div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px 18px; background: #FFFDF8; flex: 1 1 150px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">1 · ERZEUGEN</p><p style="font-size: 14px; margin-top: 4px">Ergebnis mit Belegen</p></div>
 <span class="ar" aria-hidden="true">→</span>
-<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px 18px; background: #FFFDF8; flex: 1 1 150px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">2 · AUSFÜHREN</p><p style="font-size: 14px; margin-top: 4px">Tests, Code, Rechnung laufen lassen</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px 18px; background: #FFFDF8; flex: 1 1 150px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">2 · AUSFÜHREN</p><p style="font-size: 14px; margin-top: 4px">Tests, Code und Berechnungen ausführen</p></div>
 <span class="ar" aria-hidden="true">→</span>
 <div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 14px 18px; background: #FBE9E0; flex: 1 1 150px"><p class="mono" style="font-size: 11px; color: #A8481F; font-weight: 600">3 · GEGENPRÜFEN</p><p style="font-size: 14px; margin-top: 4px">frische Instanz nach Raster</p></div>
 <span class="ar" aria-hidden="true">→</span>
@@ -326,8 +326,8 @@ Gib die finale Fassung und die letzte Bewertung aus.</pre>
 <div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px">1 · Lauf</span><p style="font-size: 13px; line-height: 1.45">Workflow/Skill normal ausführen</p></div>
 <div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px">2 · Protokoll</span><p style="font-size: 13px; line-height: 1.45">Korrekturen, Rückfragen, Fehler notieren</p></div>
 <div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px; background: #FBE9E0">3 · Vorschlag</span><p style="font-size: 13px; line-height: 1.45">Claude schlägt Änderung an SKILL.md / CLAUDE.md als Diff vor</p></div>
-<div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px">4 · Eval</span><p style="font-size: 13px; line-height: 1.45">Testfälle laufen lassen: besser und nichts kaputt?</p></div>
-<div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px; background: #1B1B19; color: #F3F1EA">5 · Freigabe</span><p style="font-size: 13px; line-height: 1.45">Du übernimmst, Version im Git</p></div>
+<div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px">4 · Eval</span><p style="font-size: 13px; line-height: 1.45">Testfälle ausführen: besser und ohne Regressionen?</p></div>
+<div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px; background: #1B1B19; color: #F3F1EA">5 · Freigabe</span><p style="font-size: 13px; line-height: 1.45">Sie übernehmen, Version in Git</p></div>
 </div>
 <pre style="margin-top: 20px; font-size: 13px; border-top: 1.5px dashed #9C978A; padding-top: 16px">Am Ende der Aufgabe: Was musste ich korrigieren
 oder nachfragen? Schlage dafür minimale Änderungen
@@ -337,7 +337,7 @@ ohne meine Freigabe. Lass danach evals/ laufen.</pre>
 </div>
 <div class="card" style="margin-top: 28px; padding: 22px 26px; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
 <span class="mono" style="font-size: 12px; letter-spacing: .14em; color: #E8A285">LEITPLANKEN</span>
-<p style="flex: 1 1 600px; font-size: 15px; line-height: 1.55">Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger, oder es schleichen sich Fehler ein.</p>
+<p style="flex: 1 1 600px; font-size: 15px; line-height: 1.55">Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei Elemente optimiert das System auf das falsche Ziel, wird immer umfangreicher, oder es schleichen sich Fehler ein.</p>
 </div>
 <p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Quellen: <a rel="noopener" href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running apps (getrennter Evaluator)</a> · <a rel="noopener" href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> · <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a></p>
 </section>

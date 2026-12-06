@@ -4,7 +4,7 @@ TEIL 3
 
 # Werkzeuge & Code
 
-Wie Claude mit Software spricht, wann Code das bessere Werkzeug ist, welches Modell passt – und wie eine eigene, offline laufende KI entsteht.
+Wie Claude mit Software interagiert, wann Code das bessere Werkzeug ist, welches Modell passt – und wie eine eigene, offline laufende KI entsteht.
 
 [07 Anbindung](https://claudebuch.pages.dev/de/teil3#s7)[08 Code · Agent · Modell](https://claudebuch.pages.dev/de/teil3#s8)
 
@@ -12,9 +12,9 @@ Wie Claude mit Software spricht, wann Code das bessere Werkzeug ist, welches Mod
 
 ## Claude mit Software arbeiten lassen
 
-Claude handelt über Werkzeuge. Je strukturierter die Schnittstelle, desto schneller, günstiger und verlässlicher die Arbeit. Empfehlung des Handbuchs: Wähle die oberste Stufe der Leiter (① ist die oberste), die die Software anbietet.
+Claude handelt über Werkzeuge. Je strukturierter die Schnittstelle, desto schneller, günstiger und verlässlicher die Arbeit. Empfehlung des Handbuchs: die oberste Stufe der Leiter wählen (① ist die oberste), die die Software anbietet.
 
-Abb. 7.1 · Die Schnittstellen-Leiter – von verlässlich zu notfalls
+Abb. 7.1 · Die Schnittstellen-Leiter – von verlässlich bis Notlösung
 
 ① MCP-Server / APItypisiert · schnell
 
@@ -58,7 +58,7 @@ Datenbank, Dateien, Dienst
 
 - Prompts: vordefinierte Prompt-Vorlagen, ebenfalls vom Server.
 
-- Lokal per stdio (Prozess auf deinem Rechner) oder entfernt per HTTP.
+- Lokal per stdio (Prozess auf dem eigenen Rechner) oder entfernt per HTTP.
 
 server.py · minimaler MCP-ServerPython-SDK
 
@@ -93,7 +93,7 @@ TOOL-01
 
 ### Beschreibung = Prompt
 
-Name, Beschreibung (Docstring) und Parameterschema mit Typen sind alles, was Claude vom Tool sieht. Erkläre wann, wozu und mit welchen Grenzen – wie für eine neue Kollegin.
+Name, Beschreibung (Docstring) und Parameterschema mit Typen sind alles, was Claude vom Tool sieht. Sie sollte erklären, wann, wozu und mit welchen Grenzen das Tool einzusetzen ist – so ausführlich wie für neue Teammitglieder.
 
 TOOL-02
 
@@ -105,7 +105,7 @@ TOOL-03
 
 ### Knappe, sinnvolle Rückgaben
 
-Nur relevante Felder, paginiert, lesbare IDs. Kein 5-MB-JSON in den Kontext kippen.
+Nur relevante Felder, paginiert, lesbare IDs. Keine 5-MB-JSON-Antworten in den Kontext laden.
 
 TOOL-04
 
@@ -131,7 +131,7 @@ Quellen: [Doku MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writ
 
 ## Das richtige Werkzeug für jeden Arbeitsschritt
 
-Ein Sprachmodell ist das teuerste und am wenigsten deterministische Werkzeug in deinem Kasten. Die Grundregel: Code, wo es geht. Ein einzelner Modellaufruf, wo Sprachverständnis nötig ist. Ein Agent nur, wo Schritte nicht vorhersehbar sind.
+Ein Sprachmodell ist das teuerste und am wenigsten deterministische der verfügbaren Werkzeuge. Die Grundregel: Code, wo es geht. Ein einzelner Modellaufruf, wo Sprachverständnis nötig ist. Ein Agent nur, wo Schritte nicht vorhersehbar sind.
 
 Abb. 8.1 · Entscheidungsbaum pro Arbeitsschritt
 
@@ -267,7 +267,7 @@ Kombination Haiku sortiert vor→Opus plant→Sonnet arbeitet→Opus prüft
 
 ### Eine eigene KI bauen lassen – offline, in einer VM
 
-Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, lässt du Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS, Google Cloud oder Microsoft Azure. Claude baut die Lösung, das lokale Modell betreibt sie ohne Verbindung nach außen.
+Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, kann Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS, Google Cloud oder Microsoft Azure. Claude baut die Lösung, das lokale Modell betreibt sie ohne Verbindung nach außen.
 
 Abb. 8.2 · Pipeline vom Problem zum eingebundenen lokalen Modell
 
@@ -348,7 +348,7 @@ Mensch
 
 Ziel, Eval-Labels, Freigabe für den Einsatz.
 
-Warnsignal: Wenn du das Eval-Set nicht definieren kannst, ist das Problem noch nicht reif für ein eigenes Modell – zurück zu Kapitel 04.
+Warnsignal: Lässt sich das Eval-Set nicht definieren, ist das Problem noch nicht reif für ein eigenes Modell – zurück zu Kapitel 04.
 
 ### Die Claude API direkt nutzen: Streaming, Tokens, Fehler, Limits
 

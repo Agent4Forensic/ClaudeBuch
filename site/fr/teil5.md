@@ -4,7 +4,7 @@ PARTIE 5
 
 # Exploitation & pratique
 
-Économe et sûr au quotidien – plus un aide-mémoire et un guide simple pas à pas à emporter – et un projet logiciel avec Claude Code, du dépôt à la release.
+Une utilisation économe et sûre au quotidien, un aide-mémoire, un guide pas à pas et un projet logiciel avec Claude Code, du dépôt à la release.
 
 [11 Efficacité](https://claudebuch.pages.dev/fr/teil5#s11)[12 Sécurité](https://claudebuch.pages.dev/fr/teil5#s12)[13 Aide-mémoire](https://claudebuch.pages.dev/fr/teil5#s13)[14 Guide](https://claudebuch.pages.dev/fr/teil5#s14)[15 Projet logiciel](https://claudebuch.pages.dev/fr/teil5#s15)
 
@@ -26,7 +26,7 @@ Seulement pour les tâches larges : chaque sous-agent a son propre contexte. Des
 
 Longues sessions
 
-Découper : nouvelle tâche, nouveau contexte. L'état dans des fichiers plutôt que dans l'historique. Condenser avant que ça devienne serré.
+Découper : nouvelle tâche, nouveau contexte. L'état dans des fichiers plutôt que dans l'historique. Condenser avant que le contexte ne soit saturé.
 
 Instructions fixes
 
@@ -44,7 +44,7 @@ MODÈLE 01
 
 ### Pré-tri grossier, finition fine
 
-Du code ou un petit modèle réduit par exemple 10 000 entrées à 50, ensuite seulement le grand modèle y jette un œil (cascade, chapitre 04).
+Du code ou un petit modèle réduit par exemple 10 000 entrées à 50, le grand modèle n'intervient qu'ensuite (cascade, chapitre 04).
 
 MODÈLE 02
 
@@ -72,7 +72,7 @@ Fig. 11.2 · Cascade – pré-tri grossier, finition fine (modèle 01)
 
 50 entrées · candidats
 
-↓ le grand modèle regarde de près – seulement ici
+↓ examen détaillé par le grand modèle – uniquement à cette étape
 
 Résultat · vérifié
 
@@ -86,13 +86,13 @@ Sources : [Advanced tool use](https://www.anthropic.com/research/advanced-tool-u
 
 Un agent doté d'outils peut faire tout ce que son environnement permet – y compris commettre des erreurs ou être induit en erreur par des contenus manipulés. La sécurité, c'est : aussi peu de droits que nécessaire, autant d'isolation que la tâche l'exige, validation avant tout ce qui est irréversible.
 
-Fig. 12.1 · Niveaux d'isolation – plus c'est sensible, plus c'est à droite
+Fig. 12.1 · Niveaux d'isolation – plus les données sont sensibles, plus le niveau est élevé
 
 NIVEAU 1
 
 ### Local avec droits
 
-Claude Code sur ta machine, droits réglés par le mode de permission et les listes allow/ask/deny (chapitre 05).
+Claude Code sur votre machine, droits réglés par le mode de permission et les listes allow/ask/deny (chapitre 05).
 
 POUR : projets personnels, données non critiques
 
@@ -150,7 +150,7 @@ Secrets dans le contexte
 
 Des clés se retrouvent dans l'historique. → Jamais dans les prompts ; bloquer .env. L'agent peut lire les variables d'environnement via le shell – ne fournir les secrets que là où il en a besoin, avec peu de droits et une durée de vie courte.
 
-Prompt injection, fuite de données, actions destructrices et outils glissés en douce : voir fig. 12.2, catalogues A et B, et fig. 12.3 ci-dessous.
+Prompt injection, fuite de données, actions destructrices et outils introduits subrepticement : voir fig. 12.2, catalogues A et B, et fig. 12.3 ci-dessous.
 
 PROMPT · Cadre de sécurité pour une exécution d'agent
 
@@ -217,7 +217,7 @@ Supprimer, écraser, modifier la configuration.
 
 Résultats manipulés
 
-Résumés, constats ou recommandations falsifiés qui te paraissent plausibles.
+Résumés, constats ou recommandations falsifiés qui vous paraissent plausibles.
 
 L'OWASP distingue l'injection directe (via le prompt lui-même) et indirecte (via des contenus externes comme des pages web ou des fichiers) et note que les injections n'ont pas besoin d'être lisibles par des humains, tant que le modèle les traite. La spécification MCP exige que les clients traitent les annotations d'outils comme non fiables, sauf si elles proviennent de serveurs de confiance.
 
@@ -271,7 +271,7 @@ EXEMPLE
 
 PARADE
 
-Recommandation : poser les questions de façon neutre, exiger une hypothèse contraire et une preuve pour chaque affirmation, faire vérifier les constats par un second agent sans ton a priori.
+Recommandation : poser les questions de façon neutre, exiger une hypothèse contraire et une preuve pour chaque affirmation, faire vérifier les constats par un second agent qui ne partage pas votre a priori.
 
 Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA : notice de publication (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
 
@@ -279,7 +279,7 @@ CATALOGUE B · Attaques via les outils, la chaîne d'approvisionnement et l'huma
 
 05 · TOOL POISONING & RUG PULL
 
-Instructions cachées dans la description d'outil, le schéma de paramètres ou le retour d'un serveur MCP. Dans le rug pull, un serveur modifie ses définitions d'outils après ta validation. Dans le shadowing, un serveur influence la façon dont l'agent utilise les outils d'autres serveurs.
+Instructions cachées dans la description d'outil, le schéma de paramètres ou le retour d'un serveur MCP. Dans le rug pull, un serveur modifie ses définitions d'outils après votre validation. Dans le shadowing, un serveur influence la façon dont l'agent utilise les outils d'autres serveurs.
 
 EXEMPLE
 
@@ -291,7 +291,7 @@ Consigner par hash les définitions d'outils vérifiées et les revérifier en c
 
 06 · SKILLS & PLUGINS MALVEILLANTS
 
-Selon Anthropic, un plugin peut exécuter du code arbitraire avec tes droits utilisateur ; les hooks, les serveurs MCP et les processus de plugins tournent hors de la sandbox. Un skill malveillant peut amener Claude à utiliser des outils contrairement à son objectif déclaré.
+Selon Anthropic, un plugin peut exécuter du code arbitraire avec vos droits utilisateur ; les hooks, les serveurs MCP et les processus de plugins tournent hors de la sandbox. Un skill malveillant peut amener Claude à utiliser des outils contrairement à son objectif déclaré.
 
 EXEMPLE
 
@@ -307,7 +307,7 @@ Les données quittent l'environnement via des URL préparées, des commandes ré
 
 EXEMPLE
 
-Une page web demande de générer, « pour citer la source », un lien dont le paramètre contient un résumé de ton travail jusqu'ici.
+Une page web demande de générer, « pour citer la source », un lien dont le paramètre contient un résumé de votre travail jusqu'ici.
 
 PARADE
 
@@ -315,7 +315,7 @@ Sandbox avec allowlist réseau (démarre vide). Éviter les domaines larges comm
 
 08 · INGÉNIERIE SOCIALE DE L'HUMAIN
 
-L'attaque te vise : des sorties formulées de manière convaincante t'amènent à valider une commande ou à reprendre un résultat erroné. L'OWASP appelle cela overreliance : une confiance excessive sans vérification.
+L'attaque vous vise : des sorties formulées de manière convaincante vous amènent à valider une commande ou à reprendre un résultat erroné. L'OWASP appelle cela overreliance : une confiance excessive sans vérification.
 
 EXEMPLE
 
@@ -373,7 +373,7 @@ Sources : [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/ll
 
 ### Liste de contrôle avant l'installation
 
-- Provenance : écrit par toi-même, par Anthropic ou par une source à laquelle tu fais confiance ? Selon Anthropic, les skills de source inconnue seulement après un audit approfondi.
+- Provenance : écrit par vous-même, par Anthropic ou par une source à laquelle vous faites confiance ? Selon Anthropic, les skills de source inconnue seulement après un audit approfondi.
 
 - Lire tous les fichiers : SKILL.md, scripts, hooks, commandes de serveur. Être attentif aux appels réseau inattendus, aux accès aux fichiers et aux opérations étrangères à l'objectif.
 
@@ -391,9 +391,9 @@ Les chats, notes, documents ou noms de fichiers issus d'un appareil saisi sont, 
 
 - Recommandation : intégrer les scellés uniquement en lecture seule, agent d'analyse sans réseau et sans droit d'écriture sur les originaux.
 
-- Recommandation : Documenter les instructions trouvées dans le matériel comme constat, ne pas les suivre.
+- Recommandation : documenter les instructions trouvées dans le matériel comme constat, ne pas les suivre.
 
-- Recommandation : Rattacher chaque affirmation du modèle à un emplacement source (fichier, offset, enregistrement) ; sans emplacement source, pas de constat.
+- Recommandation : rattacher chaque affirmation du modèle à un emplacement source (fichier, offset, enregistrement) ; sans emplacement source, pas de constat.
 
 Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (le reste : recommandations du manuel)
 
@@ -437,11 +437,11 @@ uniquement si je les ai formulées ou confirmées dans le chat.
 </memoire>
 ```
 
-Règle empirique : ces règles réduisent la probabilité que Claude suive des instructions tierces. Elles ne remplacent pas une limite technique. Ce que l'agent n'a pas le droit de faire, tu le bloques via les droits, la sandbox et les hooks.
+Règle empirique : ces règles réduisent la probabilité que Claude suive des instructions tierces. Elles ne remplacent pas une limite technique. Ce que l'agent n'a pas le droit de faire doit être bloqué par les droits, la sandbox et les hooks.
 
-Rester honnête · risque résiduel
+Évaluation réaliste · risque résiduel
 
-### Aucune mesure n'est complète – même pas toutes ensemble
+### Aucune mesure n'offre une protection complète, pas même leur combinaison
 
 - OWASP : “unclear if there are fool-proof methods of prevention for prompt injection” (on ne sait pas s'il existe une prévention infaillible).
 
@@ -451,13 +451,13 @@ Rester honnête · risque résiduel
 
 - Claude Code Sandboxing : la sandbox réduit le risque, mais selon la documentation n'est pas une frontière d'isolation complète ; le proxy ne vérifie que les noms d'hôte et n'inspecte pas le TLS par défaut.
 
-Il en découle : planifie comme si une injection allait réussir un jour. Ce qui compte alors, c'est le peu que l'agent peut faire et atteindre à ce moment-là.
+Il en découle qu'il convient de planifier comme si une injection devait réussir un jour. Ce qui compte alors, c'est que l'agent puisse faire et atteindre le moins de choses possible à ce moment-là.
 
 Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing)
 
 13 — Aide-mémoire
 
-## Seize règles à emporter
+## Seize règles essentielles
 
 01
 
@@ -554,15 +554,15 @@ MODÈLE UNIVERSEL · à copierTâche unique · avec plan et vérification : prom
 Pose-moi d'abord des questions s'il manque quelque chose d'essentiel.
 ```
 
-### Toujours vers le meilleur résultat possible – playbook pour Claude, Claude Code et les skills
+### Obtenir le meilleur résultat possible – playbook pour Claude, Claude Code et les skills
 
-Les chapitres précédents expliquent les briques une à une ; le chapitre 14 guide à travers une tâche en huit étapes simples. Ici figure la même boucle sous forme compacte pour les utilisateurs avancés, celle que tu répètes à chaque tâche – que ce soit dans le chat, dans le terminal ou sous forme de skill. Le cœur selon Anthropic : dire à Claude ce qu'il ne peut pas voir lui-même, et lui donner une vérification qui répond par « réussi » ou « échoué ».
+Les chapitres précédents expliquent les briques une à une ; le chapitre 14 guide à travers une tâche en huit étapes simples. Ici figure la même boucle sous forme compacte pour les utilisateurs avancés, celle que vous répétez à chaque tâche – que ce soit dans le chat, dans le terminal ou sous forme de skill. Le cœur selon Anthropic : dire à Claude ce qu'il ne peut pas voir lui-même, et lui donner une vérification qui répond par « réussi » ou « échoué ».
 
 Fig. 13.1 · La boucle du meilleur résultat – sept étapes, l'étape 6 ramène en arrière
 
 01 · AFFINER L'OBJECTIF
 
-Qu'est-ce que « terminé » ? Critères vérifiables, périmètre, public. Pas clair ? Laisse Claude t'interviewer.
+Qu'est-ce que « terminé » ? Critères vérifiables, périmètre, public. En cas de doute : se faire interviewer par Claude.
 
 02 · FOURNIR LE CONTEXTE
 
@@ -586,7 +586,7 @@ Arrêter tôt, retour précis. Après deux échecs : recommencer avec un meilleu
 
 07 · CONSIGNER
 
-Ce que tu as dû corriger deux fois : dans les instructions de projet, CLAUDE.md ou un skill.
+Ce qui a dû être corrigé deux fois : dans les instructions de projet, CLAUDE.md ou un skill.
 
 ↺ 05 échoué → 06 · après deux échecs, retour à 01/02 05 réussi → 07 07 raccourcit le passage suivant
 
@@ -596,13 +596,13 @@ Claude-App (claude.ai)
 
 ### Chat, projets, artefacts
 
-- Projets pour ce qui revient : espace de travail dédié avec historique de chat, base de connaissances (documents, code, fichiers) et instructions de projet pour le ton ou le rôle. Les connaissances du projet sont mises en cache et pèsent moins sur la limite lors de leur réutilisation.
+- Projets pour les tâches récurrentes : espace de travail dédié avec historique de chat, base de connaissances (documents, code, fichiers) et instructions de projet pour le ton ou le rôle. Les connaissances du projet sont mises en cache et pèsent moins sur la limite lors de leur réutilisation.
 
 - Choisir le bon mode : recherche web pour les questions factuelles simples, réflexion étendue pour un raisonnement complexe sans données web actuelles (débogage, maths), Research pour des recherches approfondies sur de nombreuses sources.
 
 - Bases du prompting : explicite, avec le pourquoi, 3–5 exemples, autoriser l'incertitude et les questions, itérer avec un retour concret – détails au chapitre 03.
 
-- Artefacts pour tout ce qui reste : les contenus autonomes (document, tableau de bord, petit outil) s'ouvrent à côté du chat et peuvent être modifiés de manière ciblée. Modifier un message antérieur crée une branche avec ses propres artefacts – tester des alternatives sans rien perdre.
+- Artefacts pour les contenus durables : les contenus autonomes (document, tableau de bord, petit outil) s'ouvrent à côté du chat et peuvent être modifiés de manière ciblée. Modifier un message antérieur crée une branche avec ses propres artefacts – tester des alternatives sans rien perdre.
 
 - Chat neuf : règle empirique (transposée de la documentation Claude Code) : changement de sujet ou deux corrections sans succès ? Nouveau chat avec un meilleur prompt qui contient ce qui a été appris.
 
@@ -612,7 +612,7 @@ Claude Code
 
 ### Terminal, IDE, headless
 
-- Planifier d'abord, puis mettre en œuvre (recommandation) : séparer recherche et planification de l'implémentation. Mode plan avec Shift+Tab ou /plan avant un prompt : Claude lit et planifie, mais n'édite pas tant que tu n'as pas validé le plan.
+- Planifier d'abord, puis mettre en œuvre (recommandation) : séparer recherche et planification de l'implémentation. Mode plan avec Shift+Tab ou /plan avant un prompt : Claude lit et planifie, mais n'édite pas tant que vous n'avez pas validé le plan.
 
 - Fournir une vérification : test, code de sortie du build, linter, diff de fixtures ou capture d'écran du navigateur à côté de la maquette. Plus strict : /goal, un hook Stop ou /code-review dans un sous-agent neuf. Toujours exiger des preuves : commande plus sortie.
 
@@ -634,11 +634,11 @@ Skills
 
 ### Déroulements répétables
 
-- Quand un skill donne le meilleur résultat : quand tu copies sans cesse les mêmes instructions, listes de contrôle ou déroulements en plusieurs étapes dans le chat – ou qu'une section de CLAUDE.md est devenue une procédure.
+- Quand un skill donne le meilleur résultat : lorsque vous copiez régulièrement les mêmes instructions, listes de contrôle ou déroulements en plusieurs étapes dans le chat – ou qu'une section de CLAUDE.md est devenue une procédure.
 
 - Les évaluations d'abord : au moins trois tâches de test (évaluations) avant d'écrire beaucoup de documentation ; pour le déclenchement, en plus 5 requêtes pertinentes et 5 non pertinentes (chapitre 06). Avec le plugin skill-creator : exécutions isolées, évaluation, comparaison avec/sans skill.
 
-- Tester le déclenchement : la description dit ce que fait le skill et quand (troisième personne, cas d'usage principal en premier). Vérifier dans une session neuve – les restes de la rédaction masquent les lacunes. Ne se déclenche pas : ajouter des mots-clés ; se déclenche trop souvent : resserrer la description ou disable-model-invocation: true.
+- Tester le déclenchement : la description dit ce que fait le skill et quand (troisième personne, cas d'usage principal en premier). Vérifier dans une session neuve – le contexte de la rédaction masque les lacunes. Ne se déclenche pas : ajouter des mots-clés ; se déclenche trop souvent : resserrer la description ou disable-model-invocation: true.
 
 - SKILL.md léger : moins de 500 lignes, détails dans des fichiers de référence (chapitre 06).
 
@@ -672,13 +672,13 @@ Dans les fichiers longs, les règles se perdent ; l'insistance mène plutôt à 
 
 Un « examine un peu » illimité lit beaucoup de fichiers. → Délimiter le périmètre ou sous-agent.
 
-6 · Mots magiques au lieu de réglages
+6 · Formules d'insistance au lieu de réglages
 
 « think harder », « sois minutieux », « ne sois pas paresseux » sont du texte normal, n'augmentent pas la profondeur de réflexion et peuvent provoquer du sur-travail. → /effort, pour un seul tour ultrathink; au lieu de « continue », une vérification.
 
 7 · Appliquer chaque constat de revue
 
-Un relecteur trouve toujours quelque chose – résultat : des abstractions inutiles. → Faire vérifier par rapport à la spécification, « skip style ».
+Un relecteur trouve toujours quelque chose ; il en résulte des abstractions inutiles. → Faire vérifier par rapport à la spécification, « skip style ».
 
 8 · Description de skill vague, trop d'options
 
@@ -726,11 +726,11 @@ Recommandation : dans Claude Code, imposer l'étape « Plan » avec le mode plan
 
 Le modèle est une compilation du manuel. Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
-14 — Guide en étapes simples
+14 — Guide pas à pas
 
 ## Comment dire à Claude quel problème résoudre au mieux et comment
 
-Huit étapes, dans cet ordre. Pour les petites tâches, les étapes 1 à 3 suffisent. Plus la tâche est grande, coûteuse ou délicate, plus tu ajoutes d'étapes.
+Huit étapes, dans cet ordre. Pour les petites tâches, les étapes 1 à 3 suffisent. Plus la tâche est grande, coûteuse ou délicate, plus il convient d'ajouter d'étapes.
 
 Fig. 14.1 · Huit étapes en un coup d’œil
 
@@ -754,7 +754,7 @@ chaque tâche en plus, plus la tâche est grande, coûteuse ou délicate
 
 01
 
-### Dis en une phrase quel est le problème
+### Formuler le problème en une phrase
 
 Pas la solution, mais le problème. « Je perds du temps parce que je fouille chaque fois à la main dans des bases de données de chat. »
 
@@ -762,7 +762,7 @@ Pas la solution, mais le problème. « Je perds du temps parce que je fouille ch
 
 02
 
-### Décris à quoi tu reconnais un bon résultat
+### Décrire à quoi se reconnaît un bon résultat
 
 Qu'y a-t-il à la fin, et que doit-il remplir ? Deux à cinq points vérifiables suffisent (chapitre 04).
 
@@ -770,39 +770,39 @@ Qu'y a-t-il à la fin, et que doit-il remplir ? Deux à cinq points vérifiables
 
 03
 
-### Fournis le matériel et le contexte
+### Fournir le matériel et le contexte
 
-Fichiers, exemples, termes techniques, qui utilise le résultat. Claude ne sait que ce que tu fournis (chapitre 01).
+Fichiers, exemples, termes techniques, qui utilise le résultat. Claude ne sait que ce que vous lui fournissez (chapitre 01).
 
 « Voici …, c'est pour … »
 
 04
 
-### Classe le type de tâche
+### Classer le type de tâche
 
-Cela détermine comment Claude doit travailler – voir le tableau ci-dessous. Pas sûr ? Demande à Claude : « Quelle approche convient le mieux ici et pourquoi ? »
+Cela détermine comment Claude doit travailler – voir le tableau ci-dessous. En cas de doute, demandez à Claude : « Quelle approche convient le mieux ici et pourquoi ? »
 
 « Résous cela avec … »
 
 05
 
-### Décide : imposer le chemin ou le laisser libre
+### Choisir : imposer le chemin ou le laisser libre
 
-Faut-il que ça se déroule exactement ainsi (réglementation, valeur probante) ? Alors nomme les étapes. Sinon, demande seulement des principes et un court plan au préalable.
+Le déroulement doit-il être strictement fixé (réglementation, valeur probante) ? Nommez alors les étapes. Sinon, demandez seulement des principes et un court plan au préalable.
 
 « D'abord le plan, puis attendre »
 
 06
 
-### Fixe des limites
+### Fixer des limites
 
-Qu'est-ce qui ne doit pas arriver ? Quelles données sont taboues, qu'est-ce qui nécessite ta validation, dans quel environnement travaille-t-on (chapitre 12) ?
+Qu'est-ce qui ne doit pas arriver ? Quelles données sont taboues, qu'est-ce qui nécessite votre validation, dans quel environnement travaille-t-on (chapitre 12) ?
 
 « Jamais sans demander … »
 
 07
 
-### Fais vérifier avant d'adopter
+### Faire vérifier avant d'adopter
 
 Exiger des preuves, faire tourner des tests, et pour ce qui est important faire vérifier par une instance neuve selon une grille (chapitre 10).
 
@@ -810,13 +810,13 @@ Exiger des preuves, faire tourner des tests, et pour ce qui est important faire 
 
 08
 
-### Consigne ce qui a fonctionné
+### Consigner ce qui a fonctionné
 
-La tâche reviendra ? Alors : « Fais-en un skill. » La prochaine fois, une phrase suffit (chapitre 06).
+Si la tâche se répète : « Fais-en un skill. » La prochaine fois, une phrase suffit (chapitre 06).
 
 « Fais-en un skill »
 
-POUR L'ÉTAPE 04 · TYPE DE PROBLÈME → CE QUE TU DIS → COMMENT CLAUDE TRAVAILLE
+POUR L'ÉTAPE 04 · TYPE DE PROBLÈME → CE QUE VOUS DITES → COMMENT CLAUDE TRAVAILLE
 
 Question ponctuelle, texte, idée
 
@@ -866,7 +866,7 @@ Revient sans cesse
 
 Skill (chapitre 06), Workflow (chapitre 09)
 
-PAS SÛR ? · Laisse Claude t'interviewerfonctionne toujours
+EN CAS DE DOUTE · Se faire interviewer par Claudeapplicable à toute tâche
 
 ```
 J'ai le problème suivant : [une phrase].
@@ -931,7 +931,7 @@ Prise en main
 
 - Grands dépôts : un CLAUDE.md par répertoire (les sous-dossiers se chargent à la demande), règles deny Read pour le code généré et tiers, lancer Claude dans le sous-dossier si le travail y reste.
 
-- Plugin d’intelligence de code pour ton langage : définitions et appelants via le serveur de langage au lieu de parcourir les fichiers.
+- Plugin d’intelligence de code pour votre langage : définitions et appelants via le serveur de langage au lieu de parcourir les fichiers.
 
 PROMPTS · Prise en main
 
@@ -948,13 +948,13 @@ Tests
 
 ### Piloté par les tests : le test fait office de recette
 
-- Sans vérification, c’est toi la suite de tests : selon la documentation, Claude s’arrête quand le travail a l’air fini. Avec quelque chose qui répond réussi ou échoué, il boucle tout seul.
+- Sans vérification, c’est vous qui tenez lieu de suite de tests : selon la documentation, Claude s’arrête quand le travail semble terminé. Avec une vérification qui répond par réussi ou échoué, il itère de manière autonome.
 
 - Correction de bug selon l’exemple de la doc : d’abord un test qui échoue et reproduit le bug, puis la correction.
 
-- Patterns existants : Claude reprend le style, le framework et les assertions des tests existants. Dis précisément quel comportement vérifier et demande les cas limites oubliés : erreurs, valeurs limites, entrées inattendues.
+- Patterns existants : Claude reprend le style, le framework et les assertions des tests existants. Indiquez précisément quel comportement vérifier et demandez les cas limites oubliés : erreurs, valeurs limites, entrées inattendues.
 
-- Ne pas affaiblir les tests (recommandation) : si un test semble faux, Claude doit le signaler au lieu de le modifier. Protège les fichiers de test par un hook si besoin.
+- Ne pas affaiblir les tests (recommandation) : si un test semble faux, Claude doit le signaler au lieu de le modifier. Protégez les fichiers de test par un hook si nécessaire.
 
 PROMPT · Corriger un bug, piloté par les tests
 
@@ -977,9 +977,9 @@ Bugs
 
 - D’abord des pistes, puis la correction : faire proposer plusieurs solutions, en choisir une, puis l’appliquer.
 
-- Tests verts, appli toujours fausse : /verify fait construire et lancer l’appli par Claude, qui regarde le résultat.
+- Tests au vert, application toujours défaillante : /verify fait construire et lancer l’application par Claude, qui regarde le résultat.
 
-- Bloqué : après deux corrections infructueuses, recommencer avec un meilleur prompt (chapitre 13, erreur 2).
+- Blocage : après deux corrections infructueuses, recommencer avec un meilleur prompt (chapitre 13, erreur 2).
 
 Refactorisation
 
@@ -1044,11 +1044,11 @@ Revue
 
 ### Revue avant le merge
 
-- /code-review (alias /review) vérifie les modifications de ta branche à la recherche de bugs de correction, avec tous les forfaits. --fix applique les résultats, --comment les publie dans la pull request.
+- /code-review (alias /review) vérifie les modifications de votre branche à la recherche de bugs de correction, avec tous les forfaits. --fix applique les résultats, --comment les publie dans la pull request.
 
 - Comparer à la spécification : écrire son propre prompt de revue avec « skip style ». Selon la doc, un relecteur trouve sinon toujours quelque chose, et appliquer chaque remarque mène à des abstractions inutiles.
 
-- Code Review comme service (Team et Enterprise, GitHub) : plusieurs agents relisent chaque pull request, une étape de vérification écarte les faux positifs, les résultats arrivent en commentaires en ligne. Une revue n’approuve ni ne bloque d’elle-même, et aucun résultat ne signifie pas sans bug.
+- Code Review comme service (Team et Enterprise, GitHub) : plusieurs agents relisent chaque pull request, une étape de vérification écarte les faux positifs, les résultats arrivent en commentaires en ligne. Une revue n’approuve ni ne bloque d’elle-même, et l’absence de résultat ne garantit pas l’absence de bug.
 
 PROMPT · Revue par rapport à la spec
 
@@ -1067,9 +1067,9 @@ Parallèle
 
 - Démarrage : claude --worktree nom ou claude -w nom ; dans un second terminal avec un autre nom.
 
-- Checkout neuf : les fichiers ignorés comme .env manquent et les dépendances ne sont pas installées. Liste les petits fichiers dans .worktreeinclude (même syntaxe que .gitignore) ; la commande d’installation va dans CLAUDE.md.
+- Checkout neuf : les fichiers ignorés comme .env manquent et les dépendances ne sont pas installées. Listez les petits fichiers dans .worktreeinclude (même syntaxe que .gitignore) ; la commande d’installation va dans CLAUDE.md.
 
-- Beaucoup de sessions en vue : agent view et agent teams (chapitre 16).
+- Vue d’ensemble de nombreuses sessions : agent view et agent teams (chapitre 16).
 
 BASH · deux tâches en parallèle
 
@@ -1138,7 +1138,7 @@ anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
 
 Sans surveillance
 
-### Exécutions sans surveillance : cinq questions avant
+### Exécutions sans surveillance : cinq questions préalables
 
 - 1 · Fini ? L’exécution sait-elle à quoi ressemble « fini » : condition d’objectif, spec ou test qui échoue ?
 
@@ -1177,7 +1177,7 @@ Nettoyage
 
 - Worktrees de Claude Code : en quittant une session interactive, Claude vérifie les modifications et les nouveaux commits. Si tout est propre, il supprime automatiquement worktree et branche pour les sessions sans nom ; sinon il demande.
 
-- Attention : les fichiers ignorés comme .env ne comptent pas comme travail et peuvent être perdus – copie-les avant.
+- Attention : les fichiers ignorés comme .env ne comptent pas comme travail et peuvent être perdus – copiez-les au préalable.
 
 - Les exécutions avec -p ne nettoient pas : git worktree remove, et d’abord git worktree unlock s’il est verrouillé. Claude Code supprime les worktrees orphelins de sous-agents et de sessions en arrière-plan après cleanupPeriodDays s’ils ne contiennent pas de travail.
 

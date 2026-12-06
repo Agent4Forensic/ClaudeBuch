@@ -60,7 +60,7 @@ EVALUATOR-OPTIMIZER
 
 Generator→ draft →Evaluator↺ Feedback
 
-One creates, another evaluates against clear criteria until it fits. When: measurable quality criteria exist.
+One creates, another evaluates against clear criteria until the criteria are met. When: measurable quality criteria exist.
 
 ### Decision aid
 
@@ -70,7 +70,7 @@ COST / BENEFIT
 
 - Worth it for broad, parallelisable tasks, hardly for tightly interlinked ones.
 
-- A good single prompt beats a poorly briefed swarm of agents.
+- A well-written single prompt achieves more than a poorly briefed group of agents.
 
 Fig. 9.1 · A good subtask – what every worker needs to receive
 
@@ -120,7 +120,7 @@ LEVER 04
 
 claude -p "…" in scripts/CI or scheduled tasks for recurring runs.
 
-PROMPT · Kick off orchestration
+PROMPT · Start an orchestration
 
 ```
 Goal: check the codebase for security risks.
@@ -196,7 +196,7 @@ Sources: [Building effective agents](https://www.anthropic.com/research/building
 
 10 — Quality: unslop, review, self-improvement
 
-## Secure good results – and let them get better
+## Ensure good results – and improve them systematically
 
 Quality comes from three building blocks: clear style rules against generic AI text, testable rubrics and loops in which answers and workflows improve against these rubrics. The judgement stays with you.
 
@@ -286,9 +286,9 @@ Output as JSON per criterion:
 Don't invent defects. Score 5 only with evidence.
 ```
 
-### Demand sources
+### Require sources
 
-A file, page or URL for every statement. Whatever can't be backed up stands out.
+A file, page or URL for every statement. Unsupported statements become visible.
 
 ### Finding ≠ interpretation
 
@@ -296,7 +296,7 @@ Separate sections for confirmed facts, assumptions and open questions.
 
 ### Reviewer without prior knowledge
 
-A new instance with brief, criteria, style guide and result – without the previous history. Otherwise the work grades itself.
+A new instance with brief, criteria, style guide and result – without the previous history. Otherwise the work is assessing itself.
 
 ### Calculate instead of estimating
 
@@ -360,7 +360,7 @@ without my approval. Then run evals/.
 
 GUARDRAILS
 
-Self-improvement needs a fixed eval set, a round limit and human approval. Without these three, the system optimises for the wrong goal, keeps getting longer or lets errors creep in.
+Self-improvement needs a fixed eval set, a round limit and human approval. Without these three, the system optimises for the wrong goal, keeps getting longer or accumulates unnoticed errors.
 
 Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 

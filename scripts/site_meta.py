@@ -58,7 +58,7 @@ TXT = {
         "book": "ClaudeBuch – Lernhandbuch für die Arbeit mit Claude",
         "og_alt": "ClaudeBuch – isometrischer Stapel aus drei Ebenen im Stil Industrial Sketch",
         "desc": {
-            "index": "Teil 1: Was in Claude passiert, wo du mit Claude arbeitest und wie du so mit Claude sprichst, dass es präzise antwortet – Grundlagen mit Primärquellen.",
+            "index": "Teil 1: Was in Claude passiert, wo Sie mit Claude arbeiten und wie Sie Aufträge so formulieren, dass Claude präzise antwortet – Grundlagen mit Primärquellen.",
             "teil2": "Teil 2: Ziel und Lösungsweg getrennt vorgeben, Rollenmodelle und Projektstart, Wissen an der richtigen Stelle ablegen und Skills schreiben, die Claude bei Bedarf lädt.",
             "teil3": "Teil 3: Claude mit Software arbeiten lassen – Werkzeuge, MCP und Computer Use – und für jeden Arbeitsschritt das passende Werkzeug wählen, Code statt Agent wo möglich.",
             "teil4": "Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.",
@@ -80,7 +80,7 @@ TXT = {
             "teil3": "Part 3: Let Claude work with software – tools, MCP and computer use – and pick the right tool for every step, preferring code over agents where possible.",
             "teil4": "Part 4: Distribute tasks with multi-agent and orchestration patterns, secure results through reviews and keep improving answers and workflows.",
             "teil5": "Part 5: Efficient design per token, working securely locally, in containers, VMs or air-gapped, defending against manipulation, sixteen rules, a step-by-step guide and a software project with Claude Code from repo to release.",
-            "teil6": "Part 6: What the best projects and most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.",
+            "teil6": "Part 6: What leading projects and the most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.",
             "rechtliches": "Legal notes on ClaudeBuch: liability, privacy without cookies or tracking, hosting on Cloudflare, use of AI, CC BY-NC-ND 4.0 licence and trademarks.",
         },
     },

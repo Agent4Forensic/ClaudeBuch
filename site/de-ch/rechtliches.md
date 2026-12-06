@@ -4,7 +4,7 @@ RECHTLICHES
 
 # Rechtliches & Datenschutz
 
-Was du über Haftung, Datenschutz, KI-Einsatz, Lizenz und Marken dieses Handbuchs wissen solltest.
+Hinweise zu Haftung, Datenschutz, KI-Einsatz, Lizenz und Marken dieses Handbuchs.
 
 ## Hinweis und Haftung
 
@@ -14,7 +14,7 @@ Das ClaudeBuch ist ein unentgeltliches, privates und nichtkommerzielles Lernproj
 
 ### Befehle, Skripte und Konfigurationen
 
-Lies Befehle, Skripte und Konfigurationen vor der Ausführung und probiere sie zuerst in einer Testumgebung aus, etwa in einer VM oder einem Container. Das gilt auch für den Skill-Builder zum Herunterladen.
+Befehle, Skripte und Konfigurationen sollten vor der Ausführung gelesen und zuerst in einer Testumgebung erprobt werden, etwa in einer VM oder einem Container. Das gilt auch für den Skill-Builder zum Herunterladen.
 
 ### Verlinkte Seiten
 
@@ -32,7 +32,7 @@ Die Website wird über Cloudflare Pages ausgeliefert. Dabei verarbeitet Cloudfla
 
 ### Rechtsgrundlage und Rechte
 
-Für Besucher aus der EU ist Rechtsgrundlage das berechtigte Interesse an einer sicheren, kostenfreien Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO); für Besucher aus der Schweiz gilt das schweizerische Datenschutzgesetz (DSG), das für diese Bearbeitung keine Rechtsgrundlage verlangt. Du hast die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 21 DSGVO) sowie ein Beschwerderecht bei einer Aufsichtsbehörde, in der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB). Wer das Repository auf GitHub besucht, für den gilt die [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Für Besucher aus der EU ist Rechtsgrundlage das berechtigte Interesse an einer sicheren, kostenfreien Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO); für Besucher aus der Schweiz gilt das schweizerische Datenschutzgesetz (DSG), das für diese Bearbeitung keine Rechtsgrundlage verlangt. Sie haben die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 21 DSGVO) sowie ein Beschwerderecht bei einer Aufsichtsbehörde, in der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB). Wer das Repository auf GitHub besucht, für den gilt die [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Einsatz von KI
 
@@ -44,7 +44,7 @@ Die Texte dieses Handbuchs sind mit Unterstützung von Claude (Anthropic) entsta
 
 ### Lizenz
 
-Texte, Grafiken und Gestaltung stehen unter [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): © 2026 Jan (Agent4Forensic). Unveränderte Weitergabe mit Namensnennung („ClaudeBuch, Jan (Agent4Forensic)“ samt Link) für nichtkommerzielle Zwecke erlaubt; die Weitergabe bearbeiteter Fassungen und kommerzielle Nutzung nur mit Zustimmung. Das gilt auch für den Skill-Builder. Skills, die du damit für dich erstellst, sind deine eigenen Inhalte. Die Schriften Space Grotesk, Inter und JetBrains Mono stehen unter der SIL Open Font License 1.1 (Lizenztexte im Ordner fonts, z. B. [OFL-inter.txt](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
+Texte, Grafiken und Gestaltung stehen unter [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): © 2026 Jan (Agent4Forensic). Unveränderte Weitergabe mit Namensnennung („ClaudeBuch, Jan (Agent4Forensic)“ samt Link) für nichtkommerzielle Zwecke erlaubt; die Weitergabe bearbeiteter Fassungen und kommerzielle Nutzung nur mit Zustimmung. Das gilt auch für den Skill-Builder. Skills, die Sie damit für sich erstellen, sind Ihre eigenen Inhalte. Die Schriften Space Grotesk, Inter und JetBrains Mono stehen unter der SIL Open Font License 1.1 (Lizenztexte im Ordner fonts, z. B. [OFL-inter.txt](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
 
 ### Marken
 

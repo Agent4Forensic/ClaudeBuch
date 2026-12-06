@@ -4,7 +4,7 @@ PARTIE 3
 
 # Outils & code
 
-Comment Claude dialogue avec les logiciels, quand le code est le meilleur outil, quel modèle convient – et comment naît ta propre IA hors ligne.
+Comment Claude dialogue avec les logiciels, quand le code est le meilleur outil, quel modèle convient – et comment créer votre propre IA hors ligne.
 
 [07 Intégration](https://claudebuch.pages.dev/fr/teil3#s7)[08 Code · agent · modèle](https://claudebuch.pages.dev/fr/teil3#s8)
 
@@ -12,13 +12,13 @@ Comment Claude dialogue avec les logiciels, quand le code est le meilleur outil,
 
 ## Faire travailler Claude avec des logiciels
 
-Claude agit à travers des outils. Plus l'interface est structurée, plus le travail est rapide, économique et fiable. Recommandation du manuel : choisis l'échelon le plus haut de l'échelle (① est le plus haut) que propose le logiciel.
+Claude agit à travers des outils. Plus l'interface est structurée, plus le travail est rapide, économique et fiable. Recommandation du manuel : choisir l'échelon le plus haut de l'échelle (① est le plus haut) que propose le logiciel.
 
 Fig. 7.1 · L'échelle des interfaces – du fiable au dernier recours
 
 ① Serveur MCP / APItypé · rapide
 
-Tes propres fonctions avec des paramètres clairs. Premier choix pour les bases de données, applications métier, services internes.
+Vos propres fonctions avec des paramètres clairs. Premier choix pour les bases de données, applications métier, services internes.
 
 ② Ligne de commande / scriptsflexible
 
@@ -58,7 +58,7 @@ Base de données, fichiers, service
 
 - Prompts : modèles de prompts prédéfinis, également fournis par le serveur.
 
-- En local via stdio (processus sur ta machine) ou à distance via HTTP.
+- En local via stdio (processus sur votre machine) ou à distance via HTTP.
 
 server.py · serveur MCP minimalSDK Python
 
@@ -93,7 +93,7 @@ OUTIL-01
 
 ### Description = prompt
 
-Le nom, la description (docstring) et le schéma typé des paramètres sont tout ce que Claude voit de l'outil. Explique quand, pour quoi et dans quelles limites – comme pour une nouvelle collègue.
+Le nom, la description (docstring) et le schéma typé des paramètres sont tout ce que Claude voit de l'outil. Expliquez quand, dans quel but et dans quelles limites – comme pour une nouvelle collègue.
 
 OUTIL-02
 
@@ -105,7 +105,7 @@ OUTIL-03
 
 ### Retours concis et utiles
 
-Seulement les champs pertinents, paginés, des ID lisibles. Ne pas déverser un JSON de 5 Mo dans le contexte.
+Seulement les champs pertinents, paginés, des ID lisibles. Ne pas charger un JSON de 5 Mo dans le contexte.
 
 OUTIL-04
 
@@ -131,7 +131,7 @@ Sources : [Doc MCP dans Claude Code](https://code.claude.com/docs/en/mcp) · [Wr
 
 ## Le bon outil pour chaque étape
 
-Un modèle de langage est l'outil le plus cher et le moins déterministe de ta boîte. La règle de base : Du code là où c'est possible. Un seul appel au modèle là où il faut comprendre la langue. Un agent seulement là où les étapes ne sont pas prévisibles.
+Un modèle de langage est l'outil le plus cher et le moins déterministe de votre boîte à outils. La règle de base : Du code là où c'est possible. Un seul appel au modèle là où il faut comprendre la langue. Un agent seulement là où les étapes ne sont pas prévisibles.
 
 Fig. 8.1 · Arbre de décision par étape
 
@@ -267,7 +267,7 @@ Combinaison Haiku pré-trie→Opus planifie→Sonnet travaille→Opus vérifie
 
 ### Faire construire sa propre IA – hors ligne, dans une VM
 
-Si les données ne doivent pas quitter l'environnement ou si une tâche très spécifique revient des millions de fois, fais développer par Claude ton propre modèle tournant en local. Important : Claude lui-même ne tourne pas en local, il a besoin d'une connexion au cloud – vers Anthropic ou un fournisseur cloud comme AWS, Google Cloud ou Microsoft Azure. Claude construit la solution, le modèle local l'exploite sans aucune connexion vers l'extérieur.
+Si les données ne doivent pas quitter l'environnement ou si une tâche très spécifique revient des millions de fois, vous pouvez faire développer par Claude votre propre modèle exécuté en local. Important : Claude lui-même ne tourne pas en local, il a besoin d'une connexion au cloud – vers Anthropic ou un fournisseur cloud comme AWS, Google Cloud ou Microsoft Azure. Claude construit la solution, le modèle local l'exploite sans aucune connexion vers l'extérieur.
 
 Fig. 8.2 · Pipeline du problème au modèle local intégré
 
@@ -348,11 +348,11 @@ Humain
 
 Objectif, étiquettes d'évaluation, validation pour la mise en service.
 
-Signal d'alarme : Si tu ne peux pas définir le jeu d'évaluation, le problème n'est pas encore mûr pour un modèle maison – retour au chapitre 04.
+Signal d'alarme : Si vous ne pouvez pas définir le jeu d'évaluation, le problème n'est pas encore mûr pour un modèle maison – retour au chapitre 04.
 
 ### Utiliser directement l’API Claude : streaming, tokens, erreurs, limites
 
-Pour intégrer Claude à ton propre logiciel, tu passes par l’API Claude, une interface REST sur api.anthropic.com. Le point de terminaison central est POST /v1/messages ; il existe aussi notamment Message Batches, Token Counting, Models et Files. Les SDK officiels gèrent l’authentification, anthropic-version et content-type, et intègrent nouvelles tentatives, délais d’attente et streaming (état décembre 2026).
+Pour intégrer Claude à votre propre logiciel, vous passez par l’API Claude, une interface REST sur api.anthropic.com. Le point de terminaison central est POST /v1/messages ; il existe aussi notamment Message Batches, Token Counting, Models et Files. Les SDK officiels gèrent l’authentification, anthropic-version et content-type, et intègrent nouvelles tentatives, délais d’attente et streaming (état décembre 2026).
 
 API-01
 
@@ -390,7 +390,7 @@ API-06
 
 Pour des documents (texte, PDF, contenu personnalisé), Claude peut renvoyer les passages justificatifs : char_location, page_location ou content_block_location avec cited_text, qui ne compte pas comme tokens de sortie. Incompatible avec les structured outputs (erreur 400).
 
-Plateformes cloud : Claude est aussi disponible via Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (géré par Google ou par Anthropic) et Microsoft Foundry – avec la facturation et la gestion des droits du fournisseur cloud, ses propres identifiants et des fonctionnalités qui varient selon la plateforme. Vérifie la page de la plateforme avant de compter sur une fonction.
+Plateformes cloud : Claude est aussi disponible via Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (géré par Google ou par Anthropic) et Microsoft Foundry – avec la facturation et la gestion des droits du fournisseur cloud, ses propres identifiants et des fonctionnalités qui varient selon la plateforme. Vérifiez la page de la plateforme avant de compter sur une fonction.
 
 PROMPT · Construire une intégration API robustepour Claude Code
 

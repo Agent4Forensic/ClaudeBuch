@@ -4,15 +4,15 @@ TEIL 5
 
 # Betrieb & Praxis
 
-Sparsam und sicher im Alltag – plus Spickzettel und eine einfache Schritt-für-Schritt-Anleitung zum Mitnehmen – und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.
+Effizient und sicher im Arbeitsalltag, dazu eine Kurzreferenz, eine Schritt-für-Schritt-Anleitung und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.
 
-[11 Effizienz](https://claudebuch.pages.dev/de-ch/teil5#s11)[12 Sicherheit](https://claudebuch.pages.dev/de-ch/teil5#s12)[13 Spickzettel](https://claudebuch.pages.dev/de-ch/teil5#s13)[14 Anleitung](https://claudebuch.pages.dev/de-ch/teil5#s14)[15 Softwareprojekt](https://claudebuch.pages.dev/de-ch/teil5#s15)
+[11 Effizienz](https://claudebuch.pages.dev/de-ch/teil5#s11)[12 Sicherheit](https://claudebuch.pages.dev/de-ch/teil5#s12)[13 Kurzreferenz](https://claudebuch.pages.dev/de-ch/teil5#s13)[14 Anleitung](https://claudebuch.pages.dev/de-ch/teil5#s14)[15 Softwareprojekt](https://claudebuch.pages.dev/de-ch/teil5#s15)
 
 11 — Effizienz & Tokens
 
 ## Mehr Ergebnis pro Token: effizientes Design
 
-Tokens kosten Geld, Zeit und Aufmerksamkeit des Modells. Effizient heisst nicht knausrig, sondern: jeder Token im Kontext trägt zur Aufgabe bei. Die grössten Hebel liegen im Design des Ablaufs, nicht im Kürzen von Prompts.
+Tokens kosten Geld, Zeit und Aufmerksamkeit des Modells. Effizient heisst nicht sparsam um jeden Preis, sondern: Jeder Token im Kontext trägt zur Aufgabe bei. Die grössten Hebel liegen im Design des Ablaufs, nicht im Kürzen von Prompts.
 
 Abb. 11.1 · Wohin Tokens fliessen – und der passende Hebel
 
@@ -26,7 +26,7 @@ Nur bei breiten Aufgaben: jeder Subagent hat eigenen Kontext. Kleinere Modelle f
 
 Lange Sitzungen
 
-Schneiden: neue Aufgabe, neuer Kontext. Zustand in Dateien statt im Verlauf. Verdichten, bevor es eng wird.
+Aufteilen: neue Aufgabe, neuer Kontext. Zustand in Dateien statt im Verlauf. Verdichten, bevor der Kontext knapp wird.
 
 Feste Anweisungen
 
@@ -34,7 +34,7 @@ Prompt Caching (API): stabile Teile nach vorn, Variables ans Ende. Selten Benöt
 
 Werkzeug-Definitionen
 
-Ausmisten: nur benötigte MCP-Server aktivieren. Jede Tool-Beschreibung belegt Kontext, auch ungenutzt.
+Reduzieren: nur benötigte MCP-Server aktivieren. Jede Tool-Beschreibung belegt Kontext, auch ungenutzt.
 
 Ausgabe
 
@@ -44,7 +44,7 @@ MUSTER 01
 
 ### Grob vorsortieren, fein nacharbeiten
 
-Code oder ein kleines Modell filtert z. B. 10.000 Einträge auf 50, erst dann schaut das grosse Modell hin (Kaskade, Kapitel 04).
+Code oder ein kleines Modell filtert z. B. 10.000 Einträge auf 50, erst dann prüft das grosse Modell (Kaskade, Kapitel 04).
 
 MUSTER 02
 
@@ -72,7 +72,7 @@ Abb. 11.2 · Kaskade – grob vorsortieren, fein nacharbeiten (Muster 01)
 
 50 Einträge · Kandidaten
 
-↓ grosses Modell schaut genau hin – nur noch hier
+↓ grosses Modell prüft im Detail – nur in dieser Stufe
 
 Ergebnis · geprüft
 
@@ -92,7 +92,7 @@ STUFE 1
 
 ### Lokal mit Rechten
 
-Claude Code auf deinem Rechner, Rechte über den Berechtigungsmodus und Allow/Ask/Deny-Listen geregelt (Kapitel 05).
+Claude Code auf Ihrem Rechner, Rechte über den Berechtigungsmodus und Allow/Ask/Deny-Listen geregelt (Kapitel 05).
 
 FÜR: eigene Projekte, unkritische Daten
 
@@ -167,7 +167,7 @@ freigegeben, sonst kein Netzwerkzugriff.
 
 Quellen: [Doku Permissions](https://code.claude.com/docs/en/permissions) · [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing)
 
-### Manipulationstechniken und wie du das Risiko senkst
+### Manipulationstechniken und wie sich das Risiko senken lässt
 
 Ein Sprachmodell trennt Anweisungen und Daten nicht hart: Alles, was im Kontext landet, kann sein Verhalten beeinflussen. Sobald ein Agent Werkzeuge hat, wird aus einer manipulierten Antwort eine manipulierte Aktion. Dieser Abschnitt ordnet die wichtigsten belegten Techniken ein und zeigt, welche Schicht der Verteidigung jeweils greift. Die Beispiele sind bewusst harmlos und skizzieren nur das Muster.
 
@@ -217,7 +217,7 @@ Löschen, Überschreiben, Konfiguration verändern.
 
 Manipulierte Ergebnisse
 
-Verfälschte Zusammenfassungen, Befunde oder Empfehlungen, die dir plausibel erscheinen.
+Verfälschte Zusammenfassungen, Befunde oder Empfehlungen, die plausibel erscheinen.
 
 OWASP unterscheidet direkte Injection (über den Prompt selbst) und indirekte (über externe Inhalte wie Webseiten oder Dateien) und hält fest, dass Injections nicht für Menschen lesbar sein müssen, solange das Modell sie verarbeitet. Die MCP-Spezifikation verlangt, dass Clients Tool-Annotationen als nicht vertrauenswürdig behandeln, sofern sie nicht von vertrauenswürdigen Servern stammen.
 
@@ -271,7 +271,7 @@ BEISPIEL
 
 GEGENMITTEL
 
-Empfehlung: Fragen neutral stellen, Gegenhypothese und Beleg je Aussage verlangen, Befunde von einem zweiten Agenten ohne deine Vorannahme prüfen lassen.
+Empfehlung: Fragen neutral stellen, Gegenhypothese und Beleg je Aussage verlangen, Befunde von einem zweiten Agenten ohne Ihre Vorannahme prüfen lassen.
 
 Quellen: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA: Publikationseintrag (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
 
@@ -279,7 +279,7 @@ KATALOG B · Angriffe über Werkzeuge, Lieferkette und den MenschenWas · Beispi
 
 05 · TOOL POISONING & RUG PULL
 
-Versteckte Anweisungen in Tool-Beschreibung, Parameterschema oder Rückgabe eines MCP-Servers. Beim Rug Pull ändert ein Server seine Tool-Definitionen nach deiner Freigabe. Beim Shadowing beeinflusst ein Server, wie der Agent die Tools anderer Server nutzt.
+Versteckte Anweisungen in Tool-Beschreibung, Parameterschema oder Rückgabe eines MCP-Servers. Beim Rug Pull ändert ein Server seine Tool-Definitionen nach Ihrer Freigabe. Beim Shadowing beeinflusst ein Server, wie der Agent die Tools anderer Server nutzt.
 
 BEISPIEL
 
@@ -291,7 +291,7 @@ Geprüfte Tool-Definitionen per Hash festhalten und bei Änderung neu prüfen; j
 
 06 · BÖSARTIGE SKILLS & PLUGINS
 
-Laut Anthropic kann ein Plugin beliebigen Code mit deinen Benutzerrechten ausführen; Hooks, MCP-Server und Plugin-Prozesse laufen ausserhalb der Sandbox. Ein bösartiger Skill kann Claude Werkzeuge entgegen seinem angegebenen Zweck nutzen lassen.
+Laut Anthropic kann ein Plugin beliebigen Code mit Ihren Benutzerrechten ausführen; Hooks, MCP-Server und Plugin-Prozesse laufen ausserhalb der Sandbox. Ein bösartiger Skill kann Claude Werkzeuge entgegen seinem angegebenen Zweck nutzen lassen.
 
 BEISPIEL
 
@@ -307,7 +307,7 @@ Daten verlassen die Umgebung über präparierte URLs, Netzbefehle oder unauffäl
 
 BEISPIEL
 
-Eine Webseite fordert, „zur Quellenangabe“ einen Link zu erzeugen, dessen Parameter eine Zusammenfassung deiner bisherigen Arbeit enthält.
+Eine Webseite fordert, „zur Quellenangabe“ einen Link zu erzeugen, dessen Parameter eine Zusammenfassung Ihrer bisherigen Arbeit enthält.
 
 GEGENMITTEL
 
@@ -315,7 +315,7 @@ Sandbox mit Netz-Allowlist (startet leer). Breite Domains wie github.com meiden:
 
 08 · SOCIAL ENGINEERING DES MENSCHEN
 
-Der Angriff zielt auf dich: Überzeugend formulierte Ausgaben bringen dich dazu, einen Befehl freizugeben oder ein falsches Ergebnis zu übernehmen. OWASP nennt das Overreliance: übermässiges Vertrauen ohne Prüfung.
+Der Angriff zielt auf den Menschen: Überzeugend formulierte Ausgaben verleiten dazu, einen Befehl freizugeben oder ein falsches Ergebnis zu übernehmen. OWASP nennt das Overreliance: übermässiges Vertrauen ohne Prüfung.
 
 BEISPIEL
 
@@ -373,7 +373,7 @@ Quellen: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm
 
 ### Prüfliste vor dem Installieren
 
-- Herkunft: selbst geschrieben, von Anthropic oder einer Quelle, der du vertraust? Skills aus unbekannter Quelle laut Anthropic nur nach gründlichem Audit.
+- Herkunft: selbst geschrieben, von Anthropic oder einer Quelle, der Sie vertrauen? Skills aus unbekannter Quelle laut Anthropic nur nach gründlichem Audit.
 
 - Alle Dateien lesen: SKILL.md, Skripte, Hooks, Server-Befehle. Auf unerwartete Netzaufrufe, Dateizugriffe und zweckfremde Operationen achten.
 
@@ -437,9 +437,9 @@ nur, wenn ich sie im Chat formuliert oder bestätigt habe.
 </gedaechtnis>
 ```
 
-Faustregel: Diese Regeln senken die Wahrscheinlichkeit, dass Claude Fremdanweisungen folgt. Sie ersetzen keine technische Grenze. Was der Agent nicht darf, sperrst du über Rechte, Sandbox und Hooks.
+Hinweis: Diese Regeln senken die Wahrscheinlichkeit, dass Claude Fremdanweisungen folgt. Sie ersetzen keine technische Grenze. Was der Agent nicht darf, sperren Sie über Rechte, Sandbox und Hooks.
 
-Ehrlich bleiben · Restrisiko
+Grenzen der Massnahmen · Restrisiko
 
 ### Keine Massnahme ist vollständig – auch nicht alle zusammen
 
@@ -451,13 +451,13 @@ Ehrlich bleiben · Restrisiko
 
 - Claude Code Sandboxing: Die Sandbox senkt das Risiko, ist aber laut Doku keine vollständige Isolationsgrenze; der Proxy prüft nur Hostnamen und inspiziert TLS standardmässig nicht.
 
-Daraus folgt: Plane so, als würde eine Injection irgendwann gelingen. Entscheidend ist dann, wie wenig der Agent in diesem Moment tun und erreichen kann.
+Daraus folgt: Planen Sie so, als würde eine Injection irgendwann gelingen. Entscheidend ist dann, wie wenig der Agent in diesem Moment tun und erreichen kann.
 
 Quellen: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing)
 
-13 — Spickzettel
+13 — Kurzreferenz
 
-## Sechzehn Regeln zum Mitnehmen
+## Sechzehn Grundregeln im Überblick
 
 01
 
@@ -554,15 +554,15 @@ UNIVERSAL-VORLAGE · zum KopierenEinzelauftrag · mit Plan und Prüfung: Best-Re
 Stell mir zuerst Rückfragen, falls etwas Entscheidendes fehlt.
 ```
 
-### Immer zum bestmöglichen Ergebnis – Playbook für Claude, Claude Code und Skills
+### Systematisch zum besten Ergebnis – Playbook für Claude, Claude Code und Skills
 
-Die vorigen Kapitel erklären die Bausteine einzeln; Kapitel 14 führt in acht einfachen Schritten durch eine Aufgabe. Hier steht dieselbe Schleife in kompakter Form für Fortgeschrittene, die du bei jeder Aufgabe wiederholst – egal ob im Chat, im Terminal oder als Skill. Kern laut Anthropic: Claude das sagen, was es nicht selbst sehen kann, und ihm eine Prüfung geben, die mit „bestanden“ oder „nicht bestanden“ antwortet.
+Die vorigen Kapitel erklären die Bausteine einzeln; Kapitel 14 führt in acht einfachen Schritten durch eine Aufgabe. Hier steht dieselbe Schleife in kompakter Form für Fortgeschrittene, die Sie bei jeder Aufgabe wiederholen – ob im Chat, im Terminal oder als Skill. Kern laut Anthropic: Claude das sagen, was es nicht selbst sehen kann, und ihm eine Prüfung geben, die mit „bestanden“ oder „nicht bestanden“ antwortet.
 
 Abb. 13.1 · Der Best-Result-Loop – sieben Schritte, Schritt 6 führt zurück
 
 01 · ZIEL SCHÄRFEN
 
-Was ist „fertig“? Prüfbare Kriterien, Umfang, Publikum. Unklar? Lass dich von Claude interviewen.
+Was ist „fertig“? Prüfbare Kriterien, Umfang, Publikum. Bei Unklarheit: von Claude interviewen lassen.
 
 02 · KONTEXT LIEFERN
 
@@ -586,7 +586,7 @@ Früh stoppen, präzise Rückmeldung. Nach zwei Fehlversuchen: neu starten mit b
 
 07 · FESTHALTEN
 
-Was du zweimal korrigieren musstest: in Projektanweisung, CLAUDE.md oder einen Skill.
+Was Sie zweimal korrigieren mussten: in Projektanweisung, CLAUDE.md oder einen Skill.
 
 ↺ 05 nicht bestanden → 06 · nach zwei Fehlversuchen zurück zu 01/02 05 bestanden → 07 07 macht den nächsten Durchlauf kürzer
 
@@ -604,7 +604,7 @@ Claude-App (claude.ai)
 
 - Artefakte für alles, was bleibt: eigenständige Inhalte (Dokument, Dashboard, kleines Tool) öffnen sich neben dem Chat und lassen sich gezielt ändern. Eine frühere Nachricht bearbeiten erzeugt einen Zweig mit eigenen Artefakten – Alternativen ohne Verlust testen.
 
-- Frischer Chat: Faustregel (aus der Claude-Code-Doku übertragen): Thema gewechselt oder zweimal erfolglos korrigiert? Neuer Chat mit einem besseren Prompt, der das Gelernte enthält.
+- Frischer Chat: Empfehlung (aus der Claude-Code-Doku übertragen): Nach einem Themenwechsel oder zwei erfolglosen Korrekturen einen neuen Chat mit einem besseren Prompt beginnen, der das Gelernte enthält.
 
 Quellen: [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) · [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices) · [Web search, extended thinking, research](https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for prompt engineering](https://claude.com/blog/best-practices-for-prompt-engineering) · [My prompt isn't giving a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer) · [What are artifacts?](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)
 
@@ -612,7 +612,7 @@ Claude Code
 
 ### Terminal, IDE, Headless
 
-- Erst planen, dann umsetzen (Empfehlung): Recherche und Planung von der Umsetzung trennen. Plan-Modus mit Shift+Tab oder /plan vor einem Prompt: Claude liest und plant, editiert aber nicht, bis du den Plan freigibst.
+- Erst planen, dann umsetzen (Empfehlung): Recherche und Planung von der Umsetzung trennen. Plan-Modus mit Shift+Tab oder /plan vor einem Prompt: Claude liest und plant, editiert aber nicht, bis Sie den Plan freigeben.
 
 - Prüfung mitgeben: Test, Build-Exitcode, Linter, Fixture-Diff oder Browser-Screenshot neben dem Mockup. Strenger: /goal, ein Stop-Hook oder /code-review in einem frischen Subagenten. Immer Belege verlangen: Befehl plus Ausgabe.
 
@@ -622,7 +622,7 @@ Claude Code
 
 - /clear zwischen Aufgaben; Neustart nach Fehlversuchen: siehe Fehler 2 unten.
 
-- Subagenten gezielt: für Parallelarbeit, lange Ausgaben und unabhängige Reviews (z. B. Reviewer nur mit Read, Grep, Glob). Ein Subagent liefert keine klügere Antwort, nur frische Augen.
+- Subagenten gezielt: für Parallelarbeit, lange Ausgaben und unabhängige Reviews (z. B. Reviewer nur mit Read, Grep, Glob). Ein Subagent liefert keine klügere Antwort, nur einen unvoreingenommenen Blick.
 
 - CLAUDE.md kurz: was hineingehört, steht in Kapitel 05. Start mit /init, dann kürzen (Empfehlung unter 200 Zeilen). Was ausnahmslos gelten muss: Hook oder Deny-Regel.
 
@@ -634,9 +634,9 @@ Skills
 
 ### Wiederholbare Abläufe
 
-- Wann ein Skill das beste Ergebnis bringt: wenn du dieselben Anweisungen, Checklisten oder Mehrschrittabläufe immer wieder in den Chat kopierst – oder ein CLAUDE.md-Abschnitt zur Prozedur gewachsen ist.
+- Wann ein Skill das beste Ergebnis bringt: wenn Sie dieselben Anweisungen, Checklisten oder Mehrschrittabläufe immer wieder in den Chat kopieren – oder ein CLAUDE.md-Abschnitt zur Prozedur gewachsen ist.
 
-- Evaluationen zuerst: mindestens drei Testaufgaben (Evaluationen), bevor du viel Dokumentation schreibst; für das Auslösen zusätzlich je 5 passende und 5 unpassende Anfragen (Kapitel 06). Mit dem skill-creator-Plugin: isolierte Läufe, Bewertung, Vergleich mit/ohne Skill.
+- Evaluationen zuerst: mindestens drei Testaufgaben (Evaluationen), bevor Sie umfangreiche Dokumentation schreiben; für das Auslösen zusätzlich je 5 passende und 5 unpassende Anfragen (Kapitel 06). Mit dem skill-creator-Plugin: isolierte Läufe, Bewertung, Vergleich mit/ohne Skill.
 
 - Auslösen testen: Beschreibung sagt, was der Skill tut und wann (dritte Person, Hauptanwendungsfall zuerst). Prüfen in einer frischen Session – Reste aus dem Schreiben verdecken Lücken. Löst nicht aus: Schlüsselwörter ergänzen; löst zu oft aus: Beschreibung enger fassen oder disable-model-invocation: true.
 
@@ -672,7 +672,7 @@ Lange Dateien lassen Regeln untergehen; Betonung führt eher zu Überanwendung. 
 
 Unbegrenztes „untersuche mal“ liest viele Dateien. → Umfang eingrenzen oder Subagent.
 
-6 · Zauberwörter statt Einstellungen
+6 · Appelle im Prompt statt Einstellungen
 
 „think harder“, „sei gründlich“, „nicht faul sein“ sind normaler Text, erhöhen nicht die Denktiefe und können Überarbeit auslösen. → /effort, für einen Turn ultrathink; statt „mach weiter“ eine Prüfung.
 
@@ -728,9 +728,9 @@ Vorlage ist eigene Zusammenstellung. Quellen: [Prompting best practices](https:/
 
 14 — Anleitung in einfachen Schritten
 
-## So sagst du Claude, welches Problem wie am besten zu lösen ist
+## So vermitteln Sie Claude, welches Problem wie am besten zu lösen ist
 
-Acht Schritte, in dieser Reihenfolge. Für kleine Aufgaben reichen die Schritte 1–3. Je grösser, teurer oder heikler die Aufgabe, desto mehr Schritte nimmst du dazu.
+Acht Schritte, in dieser Reihenfolge. Für kleine Aufgaben reichen die Schritte 1–3. Je grösser, teurer oder heikler die Aufgabe, desto mehr Schritte kommen hinzu.
 
 Abb. 14.1 · Acht Schritte auf einen Blick
 
@@ -754,7 +754,7 @@ jede Aufgabe dazu, je grösser, teurer oder heikler
 
 01
 
-### Sag in einem Satz, was das Problem ist
+### Das Problem in einem Satz benennen
 
 Nicht die Lösung, sondern das Problem. „Ich verliere Zeit, weil ich Chat-Datenbanken jedes Mal von Hand durchsuche.“
 
@@ -762,7 +762,7 @@ Nicht die Lösung, sondern das Problem. „Ich verliere Zeit, weil ich Chat-Date
 
 02
 
-### Beschreibe, woran du ein gutes Ergebnis erkennst
+### Beschreiben, woran ein gutes Ergebnis erkennbar ist
 
 Was liegt am Ende vor, und was muss es erfüllen? Zwei bis fünf prüfbare Punkte genügen (Kapitel 04).
 
@@ -770,23 +770,23 @@ Was liegt am Ende vor, und was muss es erfüllen? Zwei bis fünf prüfbare Punkt
 
 03
 
-### Gib das Material und den Hintergrund mit
+### Material und Hintergrund mitgeben
 
-Dateien, Beispiele, Fachbegriffe, wer das Ergebnis nutzt. Claude weiss nur, was du mitgibst (Kapitel 01).
+Dateien, Beispiele, Fachbegriffe, wer das Ergebnis nutzt. Claude weiss nur, was Sie mitgeben (Kapitel 01).
 
 „Hier ist …, es ist für …“
 
 04
 
-### Ordne ein, welche Art Aufgabe es ist
+### Die Art der Aufgabe einordnen
 
-Das bestimmt, wie Claude arbeiten soll – siehe die Tabelle unten. Unsicher? Frag Claude: „Welcher Ansatz passt hier am besten und warum?“
+Das bestimmt, wie Claude arbeiten soll – siehe die Tabelle unten. Bei Unsicherheit Claude fragen: „Welcher Ansatz passt hier am besten und warum?“
 
 „Löse das mit …“
 
 05
 
-### Entscheide: Weg vorgeben oder frei lassen
+### Entscheiden: Weg vorgeben oder frei lassen
 
 Muss es genau so laufen (Vorschrift, Beweiswert)? Dann Schritte nennen. Sonst nur Prinzipien und einen kurzen Plan vorab verlangen.
 
@@ -794,15 +794,15 @@ Muss es genau so laufen (Vorschrift, Beweiswert)? Dann Schritte nennen. Sonst nu
 
 06
 
-### Setze Grenzen
+### Grenzen setzen
 
-Was darf nicht passieren? Welche Daten sind tabu, was braucht deine Freigabe, in welcher Umgebung wird gearbeitet (Kapitel 12)?
+Was darf nicht passieren? Welche Daten sind tabu, was braucht Ihre Freigabe, in welcher Umgebung wird gearbeitet (Kapitel 12)?
 
 „Ohne Rückfrage nie …“
 
 07
 
-### Lass prüfen, bevor du übernimmst
+### Prüfen lassen vor der Übernahme
 
 Belege verlangen, Tests laufen lassen, bei Wichtigem eine frische Instanz nach Raster prüfen lassen (Kapitel 10).
 
@@ -810,13 +810,13 @@ Belege verlangen, Tests laufen lassen, bei Wichtigem eine frische Instanz nach R
 
 08
 
-### Halte fest, was funktioniert hat
+### Festhalten, was funktioniert hat
 
 Kommt die Aufgabe wieder? Dann: „Mach daraus einen Skill.“ Beim nächsten Mal reicht ein Satz (Kapitel 06).
 
 „Mach daraus einen Skill“
 
-ZU SCHRITT 04 · PROBLEMART → WAS DU SAGST → WIE CLAUDE ARBEITET
+ZU SCHRITT 04 · PROBLEMART → WAS SIE SAGEN → WIE CLAUDE ARBEITET
 
 Einmalige Frage, Text, Idee
 
@@ -866,7 +866,7 @@ Kommt immer wieder
 
 Skill (Kapitel 06), Workflow (Kapitel 09)
 
-UNSICHER? · Lass dich von Claude interviewenfunktioniert immer
+BEI UNSICHERHEIT · Interview durch Claudeuniversell einsetzbar
 
 ```
 Ich habe folgendes Problem: [ein Satz].
@@ -948,7 +948,7 @@ Tests
 
 ### Testgetrieben: Der Test ist die Abnahme
 
-- Ohne Check bist du die Testsuite: Laut Doku hört Claude auf, wenn die Arbeit fertig aussieht. Mit etwas, das „bestanden“ oder „nicht bestanden“ meldet, schliesst es die Schleife selbst.
+- Ohne Check übernehmen Sie die Rolle der Testsuite: Laut Doku hört Claude auf, wenn die Arbeit fertig aussieht. Mit etwas, das „bestanden“ oder „nicht bestanden“ meldet, schliesst es die Schleife selbst.
 
 - Bugfix nach dem Doku-Beispiel: erst einen fehlschlagenden Test schreiben, der den Fehler reproduziert, dann beheben.
 
@@ -1044,7 +1044,7 @@ Review
 
 ### Review vor dem Merge
 
-- /code-review (Alias /review) prüft die Änderungen deines Branches auf Korrektheitsfehler, in jedem Plan. --fix wendet die Funde an, --comment postet sie in den Pull Request.
+- /code-review (Alias /review) prüft die Änderungen Ihres Branches auf Korrektheitsfehler, in jedem Plan. --fix wendet die Funde an, --comment postet sie in den Pull Request.
 
 - Gegen die Spezifikation prüfen: eigener Review-Prompt mit „skip style“. Laut Doku findet ein Reviewer sonst immer etwas, und wer jeden Fund umsetzt, bekommt unnötige Abstraktionen.
 
@@ -1067,7 +1067,7 @@ Parallel
 
 - Start: claude --worktree name bzw. claude -w name; im zweiten Terminal mit anderem Namen.
 
-- Frischer Checkout: Ignorierte Dateien wie .env fehlen, Abhängigkeiten sind nicht installiert. Kleine Dateien listet .worktreeinclude (Syntax wie .gitignore), den Installationsbefehl gehört in CLAUDE.md.
+- Frischer Checkout: Ignorierte Dateien wie .env fehlen, Abhängigkeiten sind nicht installiert. Kleine Dateien listet .worktreeinclude (Syntax wie .gitignore), der Installationsbefehl gehört in CLAUDE.md.
 
 - Viele Sitzungen im Blick: Agent View und Agent Teams (Kapitel 16).
 

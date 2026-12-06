@@ -12,6 +12,16 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - `site/llms-full.txt` enthält jetzt auch die französische Fassung (Deutsch, Englisch, Französisch).
 - CI und Release validieren und vergleichen beide Skill-ZIPs; das Release hängt beide ZIPs mit SHA-256-Prüfsummen an.
 - READMEs, `CLAUDE.md`, `MAINTENANCE.md` und `SECURITY.md` nennen den zweiten Skill und den API-Abschnitt.
+- Neue Texte (API-Abschnitt, Arbeitsleitfaden, READMEs) folgen der Tonfall-Regel aus 1.5.1 (Sie/vous).
+
+## [1.5.1] – 2026-12-06
+
+### Behoben
+- `scripts/start.sh` brach mit „OSError: [Errno 48] Address already in use“ ab, wenn Port 8080 schon belegt war (z. B. weil das ClaudeBuch bereits lief). Das Skript prüft den Port jetzt vorab und weicht auf den nächsten freien Port aus (bis zu 20 weiter), mit Hinweis; READMEs angepasst.
+
+### Geändert
+- Tonfall auf allen Seiten professioneller: Leseransprache „Sie“ (fr: „vous“), saloppe und reißerische Wendungen sachlich formuliert, Überschriften im Infinitiv- bzw. Nominalstil. Prompts und Vorlagen an Claude, Zitate und Quellen unverändert. Kapitel 13 heißt „Kurzreferenz“ (en: „Quick reference“), Kapitel 14 en „Step-by-step guide“, fr „Guide pas à pas“; Karten „Trick“ → „Tipp“/„Tip“. Neue Tonfall-Regel in `CLAUDE.md`.
+- Startseite: Kasten „Grundgesetz“ kleiner und ruhiger (heller Hintergrund mit Akzentlinie statt schwarzer Karte, Fließtextgröße), alle Sprachen.
 
 ## [1.5.0] – 2026-12-06
 

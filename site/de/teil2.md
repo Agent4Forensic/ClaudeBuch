@@ -4,7 +4,7 @@ TEIL 2
 
 # Planen & Wissen
 
-Bevor Claude loslegt: ein klares Ziel, der richtige Kontext und Skills, die wiederkehrendes Wissen bündeln.
+Vor Arbeitsbeginn: ein klares Ziel, der richtige Kontext und Skills, die wiederkehrendes Wissen bündeln.
 
 [04 Ziele](https://claudebuch.pages.dev/de/teil2#s4)[05 Kontext](https://claudebuch.pages.dev/de/teil2#s5)[06 Skills](https://claudebuch.pages.dev/de/teil2#s6)
 
@@ -12,7 +12,7 @@ Bevor Claude loslegt: ein klares Ziel, der richtige Kontext und Skills, die wied
 
 ## Das Was und das Wie getrennt vorgeben
 
-Die meisten schwachen Ergebnisse entstehen nicht durch schlechte Formulierung, sondern durch ein unscharfes Ziel. Beschreibe zuerst, woran man ein fertiges Ergebnis erkennt – und entscheide dann bewusst, wie viel vom Lösungsweg du vorgibst.
+Die meisten schwachen Ergebnisse entstehen nicht durch schlechte Formulierung, sondern durch ein unscharfes Ziel. Beschreiben Sie zuerst, woran man ein fertiges Ergebnis erkennt – und entscheiden Sie dann bewusst, wie viel vom Lösungsweg Sie vorgeben.
 
 Abb. 4.1 · Ziel × Weg – vier Arbeitsmodi
 
@@ -109,9 +109,9 @@ Begründe deinen Ansatz in 3 Sätzen, bevor du startest.
 
 Faustregel fragil · reguliert · gerichtsfest → Weg vorgeben· kreativ · explorativ → Prinzipien vorgeben· Kriterien immer vorgeben
 
-### Rollen- und Führungsmodelle: Wie du delegierst
+### Rollen- und Führungsmodelle für die Delegation
 
-Zwei Fragen bestimmen, wie gut Delegation an Claude funktioniert: Welche Rolle gibst du Claude – und welche Rolle nimmst du selbst ein? Je mehr Verantwortung Claude übernimmt, desto weniger Schrittvorgaben brauchst du, aber desto wichtiger werden Ziel, Abnahmekriterien und Kontrollpunkte.
+Zwei Fragen bestimmen, wie gut Delegation an Claude funktioniert: Welche Rolle geben Sie Claude – und welche Rolle nehmen Sie selbst ein? Je mehr Verantwortung Claude übernimmt, desto weniger Schrittvorgaben sind nötig, aber desto wichtiger werden Ziel, Abnahmekriterien und Kontrollpunkte.
 
 Abb. 4.2 · Die Delegationstreppe – vom Werkzeug bis zum CEO-Modus (Modell dieses Handbuchs)
 
@@ -119,7 +119,7 @@ STUFE 1
 
 ### Werkzeug
 
-Du gibst exakte Anweisung, Claude führt aus.
+Sie geben exakte Anweisungen, Claude führt aus.
 
 STUFE 2
 
@@ -143,13 +143,13 @@ STUFE 5
 
 ### CEO-Modus
 
-Du setzt Vision, Budget, Leitplanken und Abnahme. Claude plant und steuert ein Agententeam über längere Zeit.
+Sie setzen Vision, Budget, Leitplanken und Abnahme. Claude plant und steuert ein Agententeam über längere Zeit.
 
-← mehr Schrittvorgaben von dirmehr Autonomie, mehr Abnahmekriterien, mehr Isolation →
+← mehr Schrittvorgaben von Ihnenmehr Autonomie, mehr Abnahmekriterien, mehr Isolation →
 
-### Claude eine Rolle geben – was es bringt und was nicht
+### Rollen für Claude – Nutzen und Grenzen
 
-- Anthropic: Eine Rolle im System-Prompt richtet Verhalten und Ton auf deinen Anwendungsfall aus; schon ein einziger Satz macht einen Unterschied.
+- Anthropic: Eine Rolle im System-Prompt richtet Verhalten und Ton auf Ihren Anwendungsfall aus; schon ein einziger Satz macht einen Unterschied.
 
 - Forschung: Eine Studie mit 162 Rollen und 2 410 Faktenfragen (EMNLP 2024) fand, dass Personas im System-Prompt die Genauigkeit bei objektiven Fragen im Mittel nicht verbessern; der Effekt einzelner Rollen war weitgehend zufällig.
 
@@ -192,19 +192,19 @@ großes Modell↓ ↓ ↓
 
 kleinkleinklein
 
-Das große Modell zerlegt und verteilt, weitere (oft kleinere) Modelle arbeiten zu. Am besten: breite Aufgaben mit vorab unklaren Teilschritten.
+Das große Modell zerlegt und verteilt, weitere (oft kleinere) Modelle arbeiten zu. Geeignet für: breite Aufgaben mit vorab unklaren Teilschritten.
 
 ADVISOR · KLEIN FÜHRT
 
 kleines Modell⇅ bei schweren Entscheidungengroßes Modell berät
 
-Das kleine Modell erledigt die Aufgabe selbst und holt nur bei schwierigen Entscheidungen Rat. Laut Anthropic nahe an der Intelligenz des großen Modells bei Kosten nahe dem kleinen (Stand April 2026). Am besten: lange Agentenläufe mit wenigen harten Stellen.
+Das kleine Modell erledigt die Aufgabe selbst und holt nur bei schwierigen Entscheidungen Rat. Laut Anthropic nahe an der Intelligenz des großen Modells bei Kosten nahe dem kleinen (Stand April 2026). Geeignet für: lange Agentenläufe mit wenigen schwierigen Stellen.
 
 KASKADE · KLEIN ZUERST
 
 kleines Modell↓ nur schwere Fällegroßes Modell
 
-Das kleine Modell beantwortet leichte Fälle, eine Regel leitet schwere an das große weiter – erforscht u. a. von Google Research. Am besten: hohe Stückzahl, meist einfache Fälle.
+Das kleine Modell beantwortet leichte Fälle, eine Regel leitet schwere an das große weiter – erforscht u. a. von Google Research. Geeignet für: hohe Stückzahl, meist einfache Fälle.
 
 Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [The advisor strategy](https://claude.com/resources/articles/the-advisor-strategy) · [Google Research: Speculative cascades](https://research.google/blog/speculative-cascades-a-hybrid-approach-for-smarter-faster-llm-inference/)
 
@@ -220,11 +220,11 @@ Werkzeug / Junior
 
 der Weg feststeht, Vorschriften gelten oder Beweiswert zählt
 
-du den besten Weg selbst nicht kennst
+Sie den besten Weg selbst nicht kennen
 
 Senior / Fachexperte
 
-das Ziel klar, der Weg offen ist und du Gegenargumente willst
+das Ziel klar, der Weg offen ist und Gegenargumente erwünscht sind
 
 keine prüfbaren Kriterien existieren
 
@@ -250,7 +250,7 @@ Groß + klein
 
 Kosten zählen und die Schwierigkeit stark schwankt
 
-jede Entscheidung schwer ist – dann gleich das große Modell
+jede Entscheidung schwer ist – dann direkt das große Modell
 
 Rollenbasierte „Firmen“ aus Agenten mit CEO, CTO, Programmierer und Tester wurden in der Forschung untersucht (ChatDev, MetaGPT). MetaGPT verbesserte die Kohärenz vor allem durch festgelegte Arbeitsabläufe (SOPs) zwischen den Rollen – die Titel allein sind nicht der Hebel, sondern klare Übergaben und Prüfungen.
 
@@ -272,7 +272,7 @@ BEISPIEL
 
 Präferenzen / Memory
 
-Wer du bist, wie du Antworten willst
+Wer Sie sind, wie Sie Antworten wünschen
 
 jede Sitzung
 
@@ -322,7 +322,7 @@ Ziel, Daten, Format dieser Anfrage
 
 Nur, was in fast jeder Sitzung gebraucht wird. Details in eigene Dateien auslagern und verlinken.
 
-### Sitzungen sauber schneiden
+### Sitzungen klar trennen
 
 Neue Aufgabe → neuer Chat bzw. /clear. Lange Läufe mit /compact verdichten.
 
@@ -332,9 +332,9 @@ Bei langen Projekten Fortschritt in einer Notizdatei festhalten lassen – die n
 
 Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
-### Projektstart: Was du Claude zu Beginn sagst, was du anlegst und wie du strukturierst
+### Projektstart: erste Anweisungen, Anlage und Struktur
 
-Die erste Stunde eines Projekts entscheidet, wie oft du später dasselbe erklären musst. Ziel des Starts: Claude kennt Ziel und Abnahmekriterien, hat einen festen Ort für dauerhaftes Wissen (Projektanweisungen bzw. CLAUDE.md), klare Grenzen durch Rechte und einen Check, an dem es seine Arbeit messen kann. Das gilt für Projekte in der Claude-App genauso wie für Repos mit Claude Code.
+Die erste Stunde eines Projekts entscheidet, wie oft Sie später dasselbe erklären müssen. Ziel des Starts: Claude kennt Ziel und Abnahmekriterien, hat einen festen Ort für dauerhaftes Wissen (Projektanweisungen bzw. CLAUDE.md), klare Grenzen durch Rechte und einen Check, an dem es seine Arbeit messen kann. Das gilt für Projekte in der Claude-App genauso wie für Repos mit Claude Code.
 
 Abb. · Projektstart in sechs Schritten (Empfehlung)
 
@@ -378,7 +378,7 @@ Zweimal korrigiert → CLAUDE.md. Abläufe → Skills.
 
 Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
-### Was du zu Beginn sagst
+### Erste Anweisungen
 
 VORLAGE · Kickoff-Prompterste Nachricht
 
@@ -435,7 +435,7 @@ Plan vor Code. Im Plan-Modus liest Claude Dateien, erkundet und schreibt einen P
 
 3
 
-Einen Check mitgeben. Ohne etwas, das Claude ausführen kann, stoppt es, wenn die Arbeit „fertig aussieht“. Laut Doku bist du dann selbst die Testsuite. Verlange Belege: ausgeführter Befehl und Ausgabe.
+Einen Check mitgeben. Ohne etwas, das Claude ausführen kann, stoppt es, wenn die Arbeit „fertig aussieht“. Laut Dokumentation übernehmen Sie dann selbst die Rolle der Testsuite. Deshalb Belege einfordern: ausgeführter Befehl und Ausgabe.
 
 4
 
@@ -443,11 +443,11 @@ Stand in Dateien, nicht im Verlauf. Anthropics Harness für lange Agentenläufe 
 
 5
 
-„Ohne Freigabe nie“ ist nur ein Wunsch. Ein Satz im Gespräch kann bei der Verdichtung verloren gehen. Was wirklich nie passieren darf, gehört in deny-Regeln oder Hooks (siehe unten).
+„Ohne Freigabe nie“ ist nur eine Bitte. Ein Satz im Gespräch kann bei der Verdichtung verloren gehen. Was wirklich nie passieren darf, gehört in deny-Regeln oder Hooks (siehe unten).
 
 Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
-### Was du anlegst
+### Projekt anlegen
 
 CLAUDE-APP · PROJEKTE
 
@@ -455,7 +455,7 @@ CLAUDE-APP · PROJEKTE
 
 Projekte sind laut Anthropic eigenständige Arbeitsbereiche mit eigenen Chatverläufen und Wissensbasen.
 
-- Anlegen: „Projects“ → „+ New Project“. Name und Beschreibung sieht Claude nicht, sie sind nur für dich.
+- Anlegen: „Projects“ → „+ New Project“. Name und Beschreibung sieht Claude nicht, sie dienen nur Ihrer eigenen Orientierung.
 
 - „Set project instructions“: dauerhafte Regeln für jeden Chat im Projekt, z. B. Rolle, Ton, Ausgabeformat, Belegpflicht.
 
@@ -469,7 +469,7 @@ Faustregel: In die Anweisungen gehört, was für jede Frage gilt (kurz). In das 
 
 Quellen: [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) · [How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
 
-CLAUDE CODE · Repo-Gerüstnur was du brauchst
+CLAUDE CODE · Repo-Gerüstnur das Nötige
 
 ```
 mein-projekt/
@@ -495,7 +495,7 @@ mein-projekt/
 
 - Laut Doku bearbeiten die meisten nur CLAUDE.md und settings.json. Skills, Rules und Subagenten sind optional und kommen bei Bedarf dazu.
 
-- settings.local.json schreibt Claude Code selbst, wenn du „Yes, and don't ask again“ wählst, und hält sie aus Git heraus.
+- settings.local.json schreibt Claude Code selbst, wenn Sie „Yes, and don't ask again“ wählen, und hält sie aus Git heraus.
 
 Quellen: [Explore the .claude directory](https://code.claude.com/docs/en/claude-directory) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Best practices](https://code.claude.com/docs/en/best-practices) · [Settings files and precedence](https://code.claude.com/docs/en/settings)
 
@@ -521,13 +521,13 @@ Berechtigungen & Sicherheit am Start
 
 - Grenzen kennen: Eine Read-Regel greift nicht, wenn ein Skript die Datei öffnet. Für eine Grenze auf Betriebssystemebene zusätzlich die Sandbox (/sandbox) einschalten.
 
-- Team vs. du: deny und ask aus der committeten Datei wirken sofort, allow-Regeln erst, wenn die Person dem Ordner vertraut.
+- Team und Einzelperson: deny und ask aus der committeten Datei wirken sofort, allow-Regeln erst, wenn die Person dem Ordner vertraut.
 
 - Klein halten: Anthropic rät, die durchgesetzten Regeln knapp zu halten. Vierzig Regeln sind meist Vorlieben, die Claude selbst abwägen könnte.
 
 Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Settings files and precedence](https://code.claude.com/docs/en/settings) · [How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
-### Wie du strukturierst
+### Wissen strukturieren
 
 VORLAGE · CLAUDE.mdZiel: unter 200 Zeilen
 
@@ -563,7 +563,7 @@ Regeln für den Inhalt
 
 - Test vor jeder Zeile: Könnte Claude das durch Lesen des Codes finden, und würde es nachsehen? Wenn beides ja: weglassen.
 
-- Rein gehört: exakte Test-, Typecheck- und Lint-Befehle, irreführende Stellen im Code, Entscheidungen, die nicht im Repo stehen, und alles, was du schon zweimal korrigiert hast.
+- Hinein gehören: exakte Test-, Typecheck- und Lint-Befehle, irreführende Stellen im Code, Entscheidungen, die nicht im Repo stehen, und alles, was Sie bereits zweimal korrigiert haben.
 
 - Konkret statt vage: „Run npm test before committing“ statt „Test your changes“ (Beispiele aus der Doku).
 
@@ -583,13 +583,13 @@ Von IT verteilte CLAUDE.md, z. B. /etc/claude-code/CLAUDE.md (Linux). Firmenweit
 
 Benutzer (alle Projekte)
 
-~/.claude/CLAUDE.md: deine Vorlieben überall, z. B. Antwortstil, Commit-Format.
+~/.claude/CLAUDE.md: Ihre Vorlieben für alle Projekte, z. B. Antwortstil, Commit-Format.
 
 Projekt (Team, Git)
 
 ./CLAUDE.md oder ./.claude/CLAUDE.md, dazu .claude/rules/ (optional mit paths:, lädt dann nur bei passenden Dateien).
 
-Lokal (nur du, hier)
+Lokal (nur Sie, hier)
 
 ./CLAUDE.local.md, in .gitignore: Sandbox-URLs, eigene Testdaten.
 
@@ -599,7 +599,7 @@ Auto-Memory (Claude schreibt)
 
 Aufgabe (vergänglich)
 
-SPEC.md, PROGRESS.md, Prompt im Chat. Nach Abschluss archivieren, nicht in CLAUDE.md kippen (Empfehlung).
+SPEC.md, PROGRESS.md, Prompt im Chat. Nach Abschluss archivieren, nicht in CLAUDE.md übernehmen (Empfehlung).
 
 Die Dateien überschreiben sich nicht, sie werden aneinandergehängt, vom Dateisystem-Root bis zum Arbeitsverzeichnis. Was näher am Startordner liegt, liest Claude zuletzt. Mehrstufige Abläufe oder Wissen für nur einen Teil des Codes gehören laut Doku in einen Skill oder eine pfadbezogene Regel statt in CLAUDE.md. Gibt es im Repo nur eine AGENTS.md und keine CLAUDE.md, liest Claude Code diese stattdessen.
 
@@ -633,7 +633,7 @@ Checkliste: eigene Zusammenstellung auf Basis von [Best practices for Claude Cod
 
 ## Skills: Fachwissen, das Claude bei Bedarf selbst nachlädt
 
-Ein Skill ist ein Ordner mit einer SKILL.md – Anweisungen, optional ergänzt um Skripte, Referenzen und Vorlagen. Statt jedes Mal dasselbe zu erklären, schreibst du es einmal. Claude erkennt selbst, wann der Skill passt.
+Ein Skill ist ein Ordner mit einer SKILL.md – Anweisungen, optional ergänzt um Skripte, Referenzen und Vorlagen. Statt dasselbe jedes Mal neu zu erklären, wird es einmal festgehalten. Claude erkennt selbst, wann der Skill passt.
 
 Abb. 6.1 · Progressive Disclosure – drei Ladeebenen
 
@@ -711,7 +711,7 @@ Max. 64 Zeichen: Kleinbuchstaben, Ziffern, Bindestriche; ohne „claude“/„an
 
 ② DESCRIPTION = AUSLÖSER
 
-Das wichtigste Feld. Was der Skill tut und wann er greifen soll – mit den Wörtern, die Nutzer tatsächlich verwenden. In der dritten Person. Max. 1024 Zeichen laut Standard; der Hilfeartikel zu claude.ai nennt für hochgeladene Skills 200. Mit höchstens 200 Zeichen bist du überall auf der sicheren Seite.
+Das wichtigste Feld. Was der Skill tut und wann er greifen soll – mit den Wörtern, die Nutzer tatsächlich verwenden. In der dritten Person. Max. 1024 Zeichen laut Standard; der Hilfeartikel zu claude.ai nennt für hochgeladene Skills 200. Mit höchstens 200 Zeichen sind Sie überall auf der sicheren Seite.
 
 ③ CHECKLISTE
 
@@ -725,61 +725,61 @@ Alles, was immer gleich laufen muss, gehört in Code – nicht in Prosa.
 
 Kurz begründen – dann wendet Claude die Regel auch in Grenzfällen sinnvoll an.
 
-### Tipps & Tricks beim Skill-Schreiben
+### Praxistipps für das Schreiben von Skills
 
-TRICK 01
+TIPP 01
 
 ### Description etwas „drängend“ schreiben
 
 Skills werden eher zu selten als zu oft ausgelöst. Konkrete Trigger nennen: Dateitypen, Begriffe, Situationen.
 
-TRICK 02
+TIPP 02
 
 ### Nur schreiben, was Claude nicht weiß
 
-Kein Lehrbuch zu SQLite. Nur deine Konventionen, Fallstricke, internen Formate und Qualitätsmaßstäbe.
+Kein Lehrbuch zu SQLite. Nur eigene Konventionen, Fallstricke, internen Formate und Qualitätsmaßstäbe.
 
-TRICK 03
+TIPP 03
 
 ### Freiheitsgrad bewusst wählen
 
 Fragile Abläufe: exakte Befehle. Kreative Aufgaben: Prinzipien (Faustregel aus Kapitel 04). Schmale Brücke – Geländer; offenes Feld – Richtung.
 
-TRICK 04
+TIPP 04
 
 ### Aus echter Arbeit destillieren
 
-Erst eine Aufgabe mit Claude lösen, dann: „Mach daraus einen Skill.“ Was du wiederholt erklären musstest, gehört hinein.
+Erst eine Aufgabe mit Claude lösen, dann: „Mach daraus einen Skill.“ Was wiederholt erklärt werden musste, gehört hinein.
 
-TRICK 05
+TIPP 05
 
 ### Feedback-Schleifen einbauen
 
 „Validierungsskript ausführen → Fehler beheben → erneut prüfen.“ Selbstprüfung macht Ergebnisse stabil.
 
-TRICK 06
+TIPP 06
 
 ### Ein Skill, ein Zweck
 
 Lieber mehrere fokussierte Skills als einen Alleskönner – Claude kann mehrere kombinieren.
 
-TRICK 07
+TIPP 07
 
 ### Testfälle für das Auslösen
 
 Je 5 Anfragen, die greifen sollen, und 5, die nicht greifen sollen. Description schärfen, bis beides stimmt.
 
-TRICK 08
+TIPP 08
 
 ### Mit frischer Instanz testen
 
-Eine Sitzung schreibt den Skill, eine neue nutzt ihn. Nur so siehst du, was ohne dein Vorwissen fehlt.
+Eine Sitzung schreibt den Skill, eine neue nutzt ihn. Nur so zeigt sich, was ohne Ihr Vorwissen fehlt.
 
-TRICK 09
+TIPP 09
 
 ### Konsistente Begriffe
 
-Ein Wort pro Konzept. Wechselst du zwischen „Extraktion“, „Image“ und „Sicherung“, rätselt Claude mit.
+Ein Wort pro Konzept. Wer zwischen „Extraktion“, „Image“ und „Sicherung“ wechselt, zwingt Claude zum Raten.
 
 ANTI-PATTERNS
 

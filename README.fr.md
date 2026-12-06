@@ -33,7 +33,7 @@ Le ClaudeBuch comprend six parties et 19 chapitres, chacun en allemand, allemand
 | 2 · Planifier & savoir | 04 Objectifs & démarches (y c. modèles de rôles et de conduite) · 05 Contexte & mémoire (y c. démarrage de projet) · 06 Skills |
 | 3 · Outils & code | 07 Intégration : MCP & logiciels · 08 Code, agent ou modèle maison (y c. utiliser l’API Claude) |
 | 4 · Automatiser & qualité | 09 Orchestration & workflows · 10 Qualité : unslop, revue, auto-amélioration |
-| 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide en étapes simples · 15 Projet logiciel avec Claude Code : du dépôt à la release |
+| 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide pas à pas · 15 Projet logiciel avec Claude Code : du dépôt à la release |
 | 6 · Cutting edge | 16 Cutting edge · 17 Les skills les plus utilisés, disséqués · 18 Le Skill-Builder ClaudeBuch · 19 Sources & lectures complémentaires |
 
 ### Exigences de qualité
@@ -69,7 +69,7 @@ Le navigateur ouvre automatiquement **http://127.0.0.1:8080**. Sinon, saisir l�
 
 **3. Arrêter** – appuyer sur **Ctrl+C** dans la fenêtre du serveur ou fermer la fenêtre.
 
-**Autre port**, si 8080 est occupé : `scripts\start.bat 9000` ou `sh scripts/start.sh 9000`, puis ouvrir http://127.0.0.1:9000.
+**Port occupé :** `start.sh` passe automatiquement au port libre suivant et l’indique. Port fixe : `scripts\start.bat 9000` ou `sh scripts/start.sh 9000`, puis ouvrir http://127.0.0.1:9000.
 
 **Sans serveur :** double-cliquer sur `site/index.html` (ou `site/fr/index.html`). Contenus, graphiques et polices fonctionnent aussi ainsi.
 

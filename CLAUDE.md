@@ -40,6 +40,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 - Empfehlungen des Handbuchs als solche formulieren, nicht als Herstellerangabe.
 - Jede Seite hat den Footer-Hinweis „nicht von Anthropic erstellt oder geprüft“ samt „Stand der Angaben: <Monat Jahr>“.
 - `de-ch` = `de` mit „ß“ → „ss“, sonst identisch (außer `lang` und aktivem Sprachumschalter). Gilt auch für `README.de-CH.md`.
+- Tonfall: sachlich und professionell wie ein Fachbuch. Leseransprache „Sie“ (fr: „vous“, en: neutrales „you“); keine saloppen, reißerischen oder umgangssprachlichen Wendungen. Prompts und Vorlagen, die sich an Claude richten, dürfen Claude duzen.
 - Keine Preise nennen (ändern sich zu oft); auf die offizielle Preisseite verweisen.
 - Hosting-Anbieter nur auf der Seite „Rechtliches & Datenschutz“ nennen (Datenschutzhinweis), nicht in README, Doku oder Code-Kommentaren. Ausnahmen, weil technisch nötig: die Domain in canonical/hreflang/og:url/Sitemap (`site_meta.py`), `url` in `CITATION.cff` und die Selbst-Domain in `check_site.py`.
 
