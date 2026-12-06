@@ -851,6 +851,6 @@ The same principle is available as a ready-made skill: grill-me (Chapter 16).
 
 [← Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 5 of 6 [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 5 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil5#s11)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

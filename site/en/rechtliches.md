@@ -52,6 +52,6 @@ Claude is a trademark of Anthropic. ClaudeBuch is not created, reviewed or endor
 
 [← Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)[Back to the start](https://claudebuch.pages.dev/en/)
 
-MADE IN SWITZERLAND ClaudeBuch · Appendix [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the top of this page](https://claudebuch.pages.dev/en/rechtliches#rechtliches)
+MADE IN SWITZERLAND ClaudeBuch · Appendix [↑ Back to the top of this page](https://claudebuch.pages.dev/en/rechtliches#rechtliches)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

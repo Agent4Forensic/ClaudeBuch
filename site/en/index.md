@@ -290,6 +290,6 @@ Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-wi
 
 [Next: Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 1 of 6 [Legal & privacy](https://claudebuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudebuch.pages.dev/en/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 1 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/#s1)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

@@ -53,7 +53,6 @@ TXT = {
     "de": {
         "skip": "Zum Inhalt springen",
         "lang_footer": "Sprache wechseln",
-        "repo": "Quellcode auf GitHub",
         "legal": "Rechtliches & Datenschutz",
         "site_desc": "Unabhängiges Lernhandbuch für die Arbeit mit Claude, Claude Code und Skills – mit Primärquellen.",
         "book": "ClaudeBuch – Lernhandbuch für die Arbeit mit Claude",
@@ -71,7 +70,6 @@ TXT = {
     "en": {
         "skip": "Skip to content",
         "lang_footer": "Change language",
-        "repo": "Source code on GitHub",
         "legal": "Legal & privacy",
         "site_desc": "Independent handbook for working with Claude, Claude Code and Agent Skills – backed by primary sources.",
         "book": "ClaudeBuch – a handbook for working with Claude",
@@ -89,7 +87,6 @@ TXT = {
     "fr": {
         "skip": "Aller au contenu",
         "lang_footer": "Changer de langue",
-        "repo": "Code source sur GitHub",
         "legal": "Juridique & confidentialité",
         "site_desc": "Manuel indépendant pour travailler avec Claude, Claude Code et les Agent Skills – appuyé sur des sources primaires.",
         "book": "ClaudeBuch – manuel pour travailler avec Claude",
@@ -248,15 +245,16 @@ def transform_page(lang: str, page: str, doc: str) -> str:
         doc = doc.replace("</header>\n", '</header>\n<main id="inhalt" tabindex="-1">\n', 1)
         doc = doc.replace("<footer", "</main>\n<footer", 1)
 
-    # Repo-Link und Link auf „Rechtliches“ im Footer
-    if 'href="rechtliches.html" class="mono"' not in doc:
-        doc = re.sub(r'(<span class="mono" style="font-size: 12px; color: #55524A">ClaudeBuch[^<]*</span>)',
-                     r'\1' + f'\n<a href="rechtliches.html" class="mono" style="font-size: 12px">{esc(t["legal"])}</a>',
-                     doc, count=1)
-    if f'href="{REPO}"' not in doc:
-        doc = re.sub(r'(<span class="mono" style="font-size: 12px; color: #55524A">ClaudeBuch[^<]*</span>)',
-                     r'\1' + f'\n<a rel="noopener" href="{REPO}" class="mono" style="font-size: 12px">{esc(t["repo"])}</a>',
-                     doc, count=1)
+    # Footer ohne Links auf „Rechtliches“ und das Repository (frühere Fassungen entfernen).
+    doc = re.sub(r'\n<a href="rechtliches\.html" class="mono" style="font-size: 12px">[^<]*</a>', "", doc)
+    doc = re.sub(r'\n<a rel="noopener" href="' + re.escape(REPO) + r'" class="mono" style="font-size: 12px">[^<]*</a>', "", doc)
+    # „Rechtliches & Datenschutz“ als letzter Eintrag im Burger-Menü (muss leicht erreichbar bleiben).
+    doc = re.sub(r'\n<a class="legal-link"[^>]*>[^<]*</a>', "", doc)
+    cur = ' aria-current="page"' if page == "rechtliches" else ""
+    legal = (f'\n<a class="legal-link" href="rechtliches.html"{cur} style="font-size: 13px; color: #55524A; '
+             f'margin-top: 6px; padding: 8px 2px 0; border-top: 1.5px dashed #9C978A">{esc(t["legal"])}</a>')
+    doc = re.sub(r'(<details class="burger">.*?<nav aria-label="[^"]*">.*?)(\n</nav>)',
+                 lambda m: m.group(1) + legal + m.group(2), doc, count=1, flags=re.S)
     # Sprachumschalter zusätzlich im Footer (Kopie des Umschalters im Kopf), damit der Wechsel
     # auch am Ende langer Seiten möglich ist. Wird bei jedem Lauf neu erzeugt.
     doc = re.sub(r"\n?" + re.escape(LANG_START) + r".*?" + re.escape(LANG_END), "", doc, flags=re.S)
