@@ -620,7 +620,7 @@ A · claude.ai / application de bureauTéléverser le ZIP
 
 - Étape 1 : télécharger le ZIP ci-dessus (ne pas le décompresser).
 
-- Étape 2 : Customize > Skills ouvrir, cliquer sur +, choisir Create skill puis Upload a skill, sélectionner le ZIP.
+- Étape 2 : ouvrir Customize > Skills, cliquer sur +, choisir Create skill puis Upload a skill, sélectionner le ZIP.
 
 - Étape 3 : activer le skill dans la liste et le tester avec une phrase de départ ci-dessous.
 

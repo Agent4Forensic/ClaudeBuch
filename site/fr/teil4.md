@@ -12,7 +12,7 @@ Répartir des tâches entre plusieurs agents, construire des workflows répétab
 
 ## Répartir les tâches de façon ciblée : des modèles pour le travail multi-agents
 
-Orchestrer signifie : Claude décompose une grande tâche et en répartit les parties entre des passes ou des sous-agents spécialisés, chacun avec son propre contexte. Commencez toujours par le modèle le plus simple qui fonctionne.
+Orchestrer signifie : Claude décompose une grande tâche et en répartit les parties entre des passes ou des sous-agents spécialisés, chacun avec son propre contexte, vierge. Commencez toujours par le modèle le plus simple qui fonctionne.
 
 ### A · Chaînage
 
@@ -257,7 +257,7 @@ description: Crée le rapport trimestriel à partir de l'export CSV et
         (tous les chiffres contre donnees.json)
 
 ## Embranchements
-- Tickets manquants : créer seulement la partie A, signaler la lacune.
+- Tickets manquants : créer seulement la partie A, signaler la lacune dans le rapport.
 - Plus de 5 équipes : un sous-agent par équipe,
   retour : indicateurs | preuves | points ouverts.
 

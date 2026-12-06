@@ -697,7 +697,7 @@ Claude Code, directly:   /claudbuch-skill-builder
 
 Result of the interview
 
-- Pre-check: recommendation for a prompt, preferences, CLAUDE.md, MCP server, subagent, hook or script, if that fits better.
+- Open-ended pre-check: recommendation for a prompt, preferences, CLAUDE.md, MCP server, subagent, hook or script, if that fits better.
 
 - Skill brief for confirmation: purpose, non-goals, triggers, steps with FIXED / FREE / APPROVAL, acceptance criteria, limits, assumptions.
 

@@ -7397,7 +7397,7 @@ CLAUDE.md · Security rules against manipulationready to copy, adapt
 
 Note: these rules lower the probability that Claude follows third-party instructions. They do not replace a technical boundary. What the agent must not do, you lock down via permissions, sandbox and hooks.
 
-Staying honest · residual risk
+Limits of the measures · residual risk
 
 ### No measure is complete – not even all of them together
 
@@ -8938,7 +8938,7 @@ Claude Code, directly:   /claudbuch-skill-builder
 
 Result of the interview
 
-- Pre-check: recommendation for a prompt, preferences, CLAUDE.md, MCP server, subagent, hook or script, if that fits better.
+- Open-ended pre-check: recommendation for a prompt, preferences, CLAUDE.md, MCP server, subagent, hook or script, if that fits better.
 
 - Skill brief for confirmation: purpose, non-goals, triggers, steps with FIXED / FREE / APPROVAL, acceptance criteria, limits, assumptions.
 
@@ -11389,7 +11389,7 @@ Répartir des tâches entre plusieurs agents, construire des workflows répétab
 
 ## Répartir les tâches de façon ciblée : des modèles pour le travail multi-agents
 
-Orchestrer signifie : Claude décompose une grande tâche et en répartit les parties entre des passes ou des sous-agents spécialisés, chacun avec son propre contexte. Commencez toujours par le modèle le plus simple qui fonctionne.
+Orchestrer signifie : Claude décompose une grande tâche et en répartit les parties entre des passes ou des sous-agents spécialisés, chacun avec son propre contexte, vierge. Commencez toujours par le modèle le plus simple qui fonctionne.
 
 ### A · Chaînage
 
@@ -11634,7 +11634,7 @@ description: Crée le rapport trimestriel à partir de l'export CSV et
         (tous les chiffres contre donnees.json)
 
 ## Embranchements
-- Tickets manquants : créer seulement la partie A, signaler la lacune.
+- Tickets manquants : créer seulement la partie A, signaler la lacune dans le rapport.
 - Plus de 5 équipes : un sous-agent par équipe,
   retour : indicateurs | preuves | points ouverts.
 
@@ -12410,9 +12410,9 @@ MODÈLE UNIVERSEL · à copierTâche unique · avec plan et vérification : prom
 [Contexte, but, pourquoi c'est important]
 </contexte>
 
-<materiel>
+<materiau>
 [Documents, données, code]
-</materiel>
+</materiau>
 
 <tache>
 [Un verbe clair + résultat ; étapes numérotées]
@@ -13781,7 +13781,7 @@ A · claude.ai / application de bureauTéléverser le ZIP
 
 - Étape 1 : télécharger le ZIP ci-dessus (ne pas le décompresser).
 
-- Étape 2 : Customize > Skills ouvrir, cliquer sur +, choisir Create skill puis Upload a skill, sélectionner le ZIP.
+- Étape 2 : ouvrir Customize > Skills, cliquer sur +, choisir Create skill puis Upload a skill, sélectionner le ZIP.
 
 - Étape 3 : activer le skill dans la liste et le tester avec une phrase de départ ci-dessous.
 
@@ -14538,7 +14538,7 @@ C-07
 
 ### Bac à sable et checkpoints
 
-Le bac à sable Bash est une limite imposée par le système d’exploitation aux commandes shell : vous définissez les fichiers et destinations réseau accessibles. Il ne couvre que les commandes shell ; les outils de fichiers, les serveurs MCP et les hooks s’exécutent en dehors. Les checkpoints sauvegardent, à chaque prompt, les fichiers que Claude modifie ; /rewind ou deux fois Échap restaure le code, la conversation ou les deux. Les modifications faites par des commandes Bash ne sont pas annulées si Claude n’avait pas déjà modifié ce fichier avec ses outils de fichiers.
+Le bac à sable Bash est une limite imposée par le système d’exploitation aux commandes shell : vous définissez les fichiers et destinations réseau accessibles. Il ne couvre que les commandes shell ; les outils de fichiers, les serveurs MCP et les hooks s’exécutent en dehors. Les checkpoints sauvegardent, à chaque prompt, les fichiers que Claude modifie ; /rewind ou deux fois Esc restaure le code, la conversation ou les deux. Les modifications faites par des commandes Bash ne sont pas annulées si Claude n’avait pas déjà modifié ce fichier avec ses outils de fichiers.
 
 Étendre
 

@@ -549,7 +549,7 @@ C-07
 
 ### Bac à sable et checkpoints
 
-Le bac à sable Bash est une limite imposée par le système d’exploitation aux commandes shell : vous définissez les fichiers et destinations réseau accessibles. Il ne couvre que les commandes shell ; les outils de fichiers, les serveurs MCP et les hooks s’exécutent en dehors. Les checkpoints sauvegardent, à chaque prompt, les fichiers que Claude modifie ; /rewind ou deux fois Échap restaure le code, la conversation ou les deux. Les modifications faites par des commandes Bash ne sont pas annulées si Claude n’avait pas déjà modifié ce fichier avec ses outils de fichiers.
+Le bac à sable Bash est une limite imposée par le système d’exploitation aux commandes shell : vous définissez les fichiers et destinations réseau accessibles. Il ne couvre que les commandes shell ; les outils de fichiers, les serveurs MCP et les hooks s’exécutent en dehors. Les checkpoints sauvegardent, à chaque prompt, les fichiers que Claude modifie ; /rewind ou deux fois Esc restaure le code, la conversation ou les deux. Les modifications faites par des commandes Bash ne sont pas annulées si Claude n’avait pas déjà modifié ce fichier avec ses outils de fichiers.
 
 Étendre
 

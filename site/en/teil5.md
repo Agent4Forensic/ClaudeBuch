@@ -439,7 +439,7 @@ CLAUDE.md · Security rules against manipulationready to copy, adapt
 
 Note: these rules lower the probability that Claude follows third-party instructions. They do not replace a technical boundary. What the agent must not do, you lock down via permissions, sandbox and hooks.
 
-Staying honest · residual risk
+Limits of the measures · residual risk
 
 ### No measure is complete – not even all of them together
 

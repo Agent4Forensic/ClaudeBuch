@@ -25,6 +25,8 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 
 - Abschlussprüfung (drei unabhängige Durchgänge über alle Teile, 238 geänderte Zeilen je Sprache verglichen): sechs Rest-Unstimmigkeiten behoben – Abb. 10.3 (Freigabe vor Eval), Kickoff-Vorlage schreibt Arbeitsweise und Abnahme mit nach `SPEC.md`, Rollentabelle zum lokalen Modell berücksichtigt vertrauliche Daten, Hook für geschützte Dateien als Ergänzung zur Deny-Regel beschrieben, grill-me ohne unbelegten Kausalschluss, Skill-Builder liefert mindestens 3 Testaufgaben (Skill-Version 1.0.4, ZIP neu erstellt).
 
+- Bestätigung des Endstands: Deutsch (jede Zeile, zwei Durchgänge) sowie Englisch und Französisch vollständig gegen Deutsch gelesen (je 4 956 Zeilen), Zahlen und Code maschinell abgeglichen – ohne Befund. Danach nur noch sieben Formulierungen in Französisch und Englisch näher an die deutsche Fassung gebracht (u. a. einheitlich „Esc“, Tag `<materiau>`, Zwischentitel „Limits of the measures“).
+
 ### Behoben
 - Markdown-Fassungen (`site/{lang}/*.md`): Einrückung in Codeblöcken bleibt erhalten; YAML, Python und JSON waren dort zuvor nicht gültig (`scripts/site_meta.py`).
 

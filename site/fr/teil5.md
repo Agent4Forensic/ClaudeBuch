@@ -532,9 +532,9 @@ MODÈLE UNIVERSEL · à copierTâche unique · avec plan et vérification : prom
 [Contexte, but, pourquoi c'est important]
 </contexte>
 
-<materiel>
+<materiau>
 [Documents, données, code]
-</materiel>
+</materiau>
 
 <tache>
 [Un verbe clair + résultat ; étapes numérotées]
