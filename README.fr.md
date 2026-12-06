@@ -119,7 +119,6 @@ SOURCES.md                toutes les sources (générées depuis site/de)
 CHANGELOG.md              historique des modifications
 CLAUDE.md                 instructions de travail pour Claude Code
 MAINTENANCE.md            guide de maintenance et vérification de l’actualité
-DEPLOY.md                 liste de contrôle pour la publication
 CITATION.cff, LICENSE     métadonnées de citation, texte de licence
 ```
 
@@ -131,7 +130,6 @@ Le ClaudeBuch est conçu pour être tenu à jour conjointement par des personnes
 - [MAINTENANCE.md](MAINTENANCE.md) – guide de maintenance avec prompt mensuel de vérification, liste des informations sensibles au temps et procédure de correction.
 - Après une modification du contenu : `python3 scripts/check_site.py --sync-de-ch`, `python3 scripts/site_meta.py`, puis `python3 scripts/check_site.py` (structure, liens, sources, pied de page, règles de sécurité).
 - Un [workflow hebdomadaire](.github/workflows/maintenance.yml) contrôle le site et tous les liens externes et signale les problèmes dans l’issue « Wöchentlicher Wartungsbericht ».
-- Publication : [DEPLOY.md](DEPLOY.md).
 
 ## Auteur
 

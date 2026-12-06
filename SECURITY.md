@@ -39,7 +39,7 @@ Bitte halte dich bei Tests an die Regeln für verantwortungsvolles Vorgehen: kei
 
 - **Umgehung der Ländersperre per VPN oder Proxy.** Die Sperre ist eine Zugangshürde, kein Schutz vertraulicher Daten. Das ist dokumentiert und gewollt.
 - Inhaltliche Fehler oder veraltete Angaben: bitte über die [Korrekturvorlage](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md) melden.
-- Schwachstellen bei Drittanbietern (GitHub, Hosting-Anbieter, Browser), die nicht durch dieses Repository verursacht werden
+- Schwachstellen bei Drittanbietern (z. B. GitHub, Browser), die nicht durch dieses Repository verursacht werden
 - Fehlende Header oder Einstellungen ohne nachweisbare Auswirkung, Ergebnisse automatischer Scanner ohne Nachweis
 
 ### Umgesetzte Schutzmaßnahmen

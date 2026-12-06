@@ -12,7 +12,7 @@ site/{de,de-ch,en,fr}/    je index.html (Teil 1), teil2.html … teil6.html und 
 site/404.html             erkennt den Basispfad (/ oder /ClaudeBuch/) per Inline-Skript
 site/{lang}/*.md, site/llms.txt, site/llms-full.txt, site/sitemap.xml, site/robots.txt, site/_headers
                           ERZEUGT von scripts/site_meta.py – nicht von Hand bearbeiten
-functions/_middleware.js  Ländersperre auf Cloudflare Pages (EU, CH, US, CA), Test: scripts/test_middleware.mjs
+functions/_middleware.js  Ländersperre (EU, CH, US, CA), Test: scripts/test_middleware.mjs
 site/downloads/           Downloads, z. B. claudbuch-skill-builder.zip (falls vorhanden)
 skills/claudbuch-skill-builder/   Quellordner des Skills (falls vorhanden)
 scripts/check_site.py     Konsistenzprüfung (vor jedem Commit)
@@ -20,12 +20,11 @@ scripts/site_meta.py      Metadaten im <head> (zwischen <!-- claudbuch:meta -->-
                           Link „Rechtliches“ im Burger-Menü, Sprachumschalter im Footer, Markdown-Fassungen, llms.txt, Sitemap, robots.txt, _headers
 SOURCES.md                alle externen Quellen, aus site/de erzeugt
 README.md                 Deutsch (Hauptfassung); README.de-CH.md wird mit --sync-de-ch daraus erzeugt,
-                          README.en.md und README.fr.md werden von Hand gleich übersetzt (ohne Hosting-Details, ohne Online-Link)
+                          README.en.md und README.fr.md werden von Hand gleich übersetzt (ohne Angaben zum Hosting, ohne Online-Link)
 SECURITY.md               Sicherheitsrichtlinie (Meldeweg, Geltungsbereich, Schutzmaßnahmen)
 CHANGELOG.md              Änderungshistorie (Keep a Changelog)
 MAINTENANCE.md            Pflegeanleitung, Aktualitätsprüfung, Checkliste
 .github/workflows/        ci.yml (Prüfungen), maintenance.yml (wöchentlich), release.yml, pages.yml (nur manuell)
-Hosting                   Cloudflare Pages, Git-Integration, Ausgabe `site`, Auto-Deploy bei Push auf main
 ```
 
 Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleiche Abschnitte (`<section>`), gleiche Überschriften (`h2`/`h3`), gleiche Anzahl Links (`<a>`) und Codeblöcke (`<pre>`). Nur der Text unterscheidet sich.
@@ -41,6 +40,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 - Jede Seite hat den Footer-Hinweis „nicht von Anthropic erstellt oder geprüft“ samt „Stand der Angaben: <Monat Jahr>“.
 - `de-ch` = `de` mit „ß“ → „ss“, sonst identisch (außer `lang` und aktivem Sprachumschalter). Gilt auch für `README.de-CH.md`.
 - Keine Preise nennen (ändern sich zu oft); auf die offizielle Preisseite verweisen.
+- Hosting-Anbieter nur auf der Seite „Rechtliches & Datenschutz“ nennen (Datenschutzhinweis), nicht in README, Doku oder Code-Kommentaren.
 
 ## Inhalte ändern
 

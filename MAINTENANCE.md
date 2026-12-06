@@ -120,11 +120,9 @@ Mit Claude Code genügt: „Bearbeite Issue #<Nummer> nach MAINTENANCE.md, Absch
    oder auf GitHub unter **Actions → Release → Run workflow** die Version (ohne `v`) eintragen.
 3. Der Workflow prüft Seite und Skill, legt Tag und Release an und hängt `claudbuch-skill-builder.zip` an.
 
-## Veröffentlichung (Cloudflare Pages)
+## Veröffentlichung
 
-- Jeder Push auf `main` löst über die Git-Integration automatisch ein neues Deployment aus; Build-Befehl leer, Ausgabe `site`, `functions/` an der Repository-Wurzel.
+- Jeder Push auf `main` wird automatisch veröffentlicht; Ausgabeverzeichnis `site`, `functions/` an der Repository-Wurzel.
 - Vor dem Push: `python3 scripts/site_meta.py`, `python3 scripts/check_site.py`, `node scripts/test_middleware.mjs`.
-- Nach dem Deployment stichprobenartig prüfen: Startseite, eine Teil-Seite je Sprache, `llms.txt`, `sitemap.xml`, Sicherheitsheader (Browser-Entwicklertools → Netzwerk), 404-Seite.
+- Nach der Veröffentlichung stichprobenartig prüfen: Startseite, eine Teil-Seite je Sprache, `llms.txt`, `sitemap.xml`, Sicherheitsheader (Browser-Entwicklertools → Netzwerk), 404-Seite.
 - Ländersperre ändern: nur die Liste `ALLOWED` in `functions/_middleware.js` und den Test anpassen.
-- Kostenrahmen: Free-Plan. Die Ländersperre läuft als Function bei jeder Anfrage und zählt damit zum täglichen Kontingent für Functions-Anfragen; Stand und Grenzen auf der offiziellen Cloudflare-Seite prüfen.
-

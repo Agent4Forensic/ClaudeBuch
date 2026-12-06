@@ -1,4 +1,4 @@
-// Test der Ländersperre (functions/_middleware.js) ohne Cloudflare: node scripts/test_middleware.mjs
+// Test der Ländersperre (functions/_middleware.js) lokal: node scripts/test_middleware.mjs
 import { onRequest } from "../functions/_middleware.js";
 
 const next = async () => new Response("ok", { status: 200 });

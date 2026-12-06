@@ -1,5 +1,5 @@
 # ClaudeBuch – Suchmaschinen und KI-Assistenten (Suche, Nutzeranfragen, Training) sind willkommen.
-# robots.txt wirkt nur im Wurzelverzeichnis des Hosts (RFC 9309), hier also unter Cloudflare Pages.
+# robots.txt wirkt nur im Wurzelverzeichnis des Hosts (RFC 9309).
 User-agent: *
 Allow: /
 

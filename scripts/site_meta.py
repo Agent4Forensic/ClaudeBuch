@@ -10,7 +10,7 @@ Idempotent; kann beliebig oft laufen. Schritte:
      - Leerzeichen vor <br> in Überschriften (sonst verschmelzen Wörter im Textinhalt).
   2. site/index.html und site/404.html: CSP mit SHA-256-Hash des Inline-Skripts, hreflang bzw. noindex.
   3. Maschinenlesbar: site/{lang}/{seite}.md, site/llms.txt, site/llms-full.txt (Deutsch und Englisch),
-     site/sitemap.xml (mit hreflang), site/robots.txt, site/_headers (HTTP-Header für Cloudflare Pages).
+     site/sitemap.xml (mit hreflang), site/robots.txt, site/_headers (HTTP-Header).
 
 Aufruf:
   python3 scripts/site_meta.py           schreiben
@@ -31,9 +31,9 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 
-# Öffentliche Adresse (Cloudflare Pages). Bei anderem Projektnamen oder eigener Domain nur BASE ändern.
+# Öffentliche Adresse. Bei anderem Projektnamen oder eigener Domain nur BASE ändern.
 BASE = "https://claudebuch.pages.dev"
-# Cloudflare Pages leitet /seite.html auf /seite und /ordner/index.html auf /ordner/ um;
+# Der Webserver leitet /seite.html auf /seite und /ordner/index.html auf /ordner/ um;
 # kanonische URLs deshalb ohne Endung (bei GitHub Pages: False).
 PRETTY_URLS = True
 REPO = "https://github.com/Agent4Forensic/ClaudeBuch"
@@ -114,7 +114,7 @@ START, END = "<!-- claudbuch:meta -->", "<!-- /claudbuch:meta -->"
 LANG_START, LANG_END = "<!-- claudbuch:lang -->", "<!-- /claudbuch:lang -->"
 # Kein upgrade-insecure-requests im Meta-Tag: Es schreibt auch Links auf derselben Website auf https um,
 # lokal (http://127.0.0.1, scripts/start.sh) schlägt dann jeder Seitenwechsel fehl. HTTPS erzwingen
-# auf Cloudflare _headers (CSP-Header mit upgrade-insecure-requests und HSTS).
+# über _headers (CSP-Header mit upgrade-insecure-requests und HSTS).
 CSP_PAGE = ("default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; "
             "base-uri 'none'; form-action 'none'")
 
@@ -467,7 +467,7 @@ def headers(root_doc: str, nf_doc: str) -> str:
            "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; "
            "form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
     return (
-        "# ClaudeBuch – HTTP-Header für Cloudflare Pages. Erzeugt von scripts/site_meta.py, nicht von Hand ändern.\n"
+        "# ClaudeBuch – HTTP-Header. Erzeugt von scripts/site_meta.py, nicht von Hand ändern.\n"
         "# Die Datei selbst wird nicht ausgeliefert. Seiten tragen zusätzlich eine CSP als Meta-Tag;\n"
         "# frame-ancestors und HSTS wirken nur als HTTP-Header.\n"
         "/*\n"
@@ -487,7 +487,7 @@ def headers(root_doc: str, nf_doc: str) -> str:
 def robots() -> str:
     return (
         "# ClaudeBuch – Suchmaschinen und KI-Assistenten (Suche, Nutzeranfragen, Training) sind willkommen.\n"
-        "# robots.txt wirkt nur im Wurzelverzeichnis des Hosts (RFC 9309), hier also unter Cloudflare Pages.\n"
+        "# robots.txt wirkt nur im Wurzelverzeichnis des Hosts (RFC 9309).\n"
         "User-agent: *\nAllow: /\n\n"
         f"Sitemap: {BASE}/sitemap.xml\n"
     )
