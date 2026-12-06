@@ -1,11 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Hauptauftritt ist Cloudflare Pages (mit Ländersperre über functions/_middleware.js).
+# GitHub Pages hätte keine Ländersperre; deshalb nur noch manuell startbar.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "site/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:

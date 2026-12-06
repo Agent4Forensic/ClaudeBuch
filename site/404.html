@@ -1,5 +1,11 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="de"><head><meta charset="utf-8">
+<!-- claudbuch:meta -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jipYbnhUAnXd2fPfgSqXtkrZyQ+rc55hDNyNh+JSbSM='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<!-- /claudbuch:meta -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 · ClaudBuch</title>
 <meta name="description" content="ClaudBuch – unabhängiges Lernhandbuch zu Claude in Deutsch, Deutsch (Schweiz), Englisch und Französisch.">
 <link rel="icon" href="/ClaudBuch/favicon.svg" type="image/svg+xml">
@@ -12,4 +18,4 @@ a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}</style>
 <nav aria-label="Sprache / Language / Langue">
 <a href="/ClaudBuch/de/index.html" lang="de">Deutsch</a><a href="/ClaudBuch/de-ch/index.html" lang="de-CH">Deutsch (Schweiz)</a><a href="/ClaudBuch/en/index.html" lang="en">English</a><a href="/ClaudBuch/fr/index.html" lang="fr">Français</a>
 </nav></main>
-<script>(function(){var b="/"+location.pathname.split("/")[1]+"/";document.querySelectorAll("nav a").forEach(function(a){a.setAttribute("href",b+a.getAttribute("href").replace("/ClaudBuch/",""));});})();</script></body></html>
+<script>(function(){var b=location.pathname.indexOf("/ClaudBuch/")===0?"/ClaudBuch/":"/";document.querySelectorAll("nav a").forEach(function(a){a.setAttribute("href",b+a.getAttribute("href").replace("/ClaudBuch/",""));});var i=document.querySelector("link[rel=icon]");if(i){i.setAttribute("href",b+"favicon.svg");}})();</script></body></html>

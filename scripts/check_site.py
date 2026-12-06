@@ -10,6 +10,9 @@ Prüft:
       (Warnung, wenn die Zahl der Quellenzeilen zwischen den Sprachen abweicht)
   (f) de-ch enthält kein "ß" (Warnung, wenn de-ch nicht der aus de erzeugten Fassung entspricht)
   (g) SOURCES.md enthält jeden externen https-Link aus site/de
+  (i) Metadaten, Markdown-Fassungen, llms.txt, Sitemap aktuell (scripts/site_meta.py --check)
+  (h) keine extern geladenen Ressourcen (src=, url(), @import, <link rel=stylesheet|icon|…> mit http/https) –
+      Datenschutz: z. B. keine Google Fonts; nur <a>-Links dürfen nach außen zeigen
 
 Aufruf:
   python3 scripts/check_site.py                 Prüfen (Exit-Code 1 bei Fehlern)
@@ -22,6 +25,7 @@ import argparse
 import html
 import os
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 from urllib.parse import urlparse
@@ -121,8 +125,13 @@ A_TAG_RE = re.compile(r"<a\b[^>]*>")
 STYLE_RE = re.compile(r'style="[^"]*"')
 
 
+META_BLOCK_RE = re.compile(r"<!-- claudbuch:meta -->.*?<!-- /claudbuch:meta -->\n?", re.S)
+
+
 def make_de_ch(de_html: str) -> str:
     """Erzeugt die de-ch-Fassung aus de: ß -> ss, lang="de-CH", Sprachumschalter auf DE-CH aktiv."""
+    # Der Metadatenblock ist sprachspezifisch und wird von scripts/site_meta.py erzeugt.
+    de_html = META_BLOCK_RE.sub("", de_html)
     out = de_html.replace(SHARP_S, "ss").replace('<html lang="de">', '<html lang="de-CH">', 1)
 
     def fix_nav(m: re.Match) -> str:
@@ -324,7 +333,7 @@ def main() -> int:
     if os.path.isdir(dech):
         for f in html_files(os.path.join(SITE, "de")):
             target = os.path.join(dech, f)
-            if os.path.exists(target) and read(target) != make_de_ch(read(os.path.join(SITE, "de", f))):
+            if os.path.exists(target) and META_BLOCK_RE.sub("", read(target)) != make_de_ch(read(os.path.join(SITE, "de", f))):
                 warns.append(f"site/de-ch/{f} weicht von site/de (mit ß -> ss) ab "
                              "(gewollt? sonst: python3 scripts/check_site.py --sync-de-ch)")
     check("f: de-ch ohne ß", errs, warns)
@@ -345,6 +354,33 @@ def main() -> int:
         if errs:
             errs.append("Behebung: python3 scripts/check_site.py --fix-sources")
     check("g: SOURCES.md vollständig", errs, warns)
+
+    # (h) keine extern geladenen Ressourcen
+    errs = []
+    # geladene Ressourcen: src=, url(), @import und <link> mit rel stylesheet/icon/preload/manifest …
+    # (canonical, alternate, license, author sind nur Verweise und laden nichts)
+    ext_res = re.compile(r'(?:\bsrc\s*=\s*["\']|url\(\s*["\']?|@import\s+["\']?)(?:https?:)?//', re.I)
+    link_re = re.compile(r"<link\b[^>]*>", re.I)
+    ref_only = {"canonical", "alternate", "license", "author"}
+    for dirpath, _, files in os.walk(SITE):
+        for f in files:
+            if os.path.splitext(f)[1].lower() not in (".html", ".css", ".svg"):
+                continue
+            path = os.path.join(dirpath, f)
+            text = read(path)
+            for m in ext_res.finditer(text):
+                errs.append(f"{rel(path)}: externe Ressource bei Zeichen {m.start()}")
+            for m in link_re.finditer(text):
+                tag = m.group(0)
+                rels = set((re.search(r'rel\s*=\s*["\']([^"\']*)', tag, re.I) or ["", ""])[1].lower().split())
+                if re.search(r'href\s*=\s*["\'](?:https?:)?//', tag, re.I) and not rels <= ref_only:
+                    errs.append(f"{rel(path)}: externe Ressource {tag[:80]}")
+    check("h: keine externen Ressourcen", errs)
+
+    # (i) site_meta aktuell
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "site_meta.py"), "--check"],
+                       capture_output=True, text=True)
+    check("i: Metadaten aktuell", [] if r.returncode == 0 else [l for l in r.stdout.splitlines() if l.startswith("nicht aktuell")] or [r.stdout.strip() or r.stderr.strip()])
 
     # Bericht
     print("ClaudBuch – Seitenprüfung")

@@ -9,14 +9,20 @@ Das **ClaudBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Prom
 ```
 site/index.html           Sprachwahl (Browsersprache)
 site/{de,de-ch,en,fr}/    je index.html (Teil 1) und teil2.html … teil6.html
-site/404.html             nutzt absolute Pfade /ClaudBuch/…
+site/404.html             erkennt den Basispfad (/ oder /ClaudBuch/) per Inline-Skript
+site/{lang}/*.md, site/llms.txt, site/llms-full.txt, site/sitemap.xml, site/robots.txt, site/_headers
+                          ERZEUGT von scripts/site_meta.py – nicht von Hand bearbeiten
+functions/_middleware.js  Ländersperre auf Cloudflare Pages (EU, CH, US, CA), Test: scripts/test_middleware.mjs
 site/downloads/           Downloads, z. B. claudbuch-skill-builder.zip (falls vorhanden)
 skills/claudbuch-skill-builder/   Quellordner des Skills (falls vorhanden)
 scripts/check_site.py     Konsistenzprüfung (vor jedem Commit)
+scripts/site_meta.py      Metadaten im <head> (zwischen <!-- claudbuch:meta -->-Markern), Sprunglink, <main>,
+                          Repo-Link im Footer, Markdown-Fassungen, llms.txt, Sitemap, robots.txt, _headers
 SOURCES.md                alle externen Quellen, aus site/de erzeugt
 CHANGELOG.md              Änderungshistorie (Keep a Changelog)
 MAINTENANCE.md            Pflegeanleitung, Aktualitätsprüfung, Checkliste
-.github/workflows/        pages.yml (Deploy), maintenance.yml (wöchentliche Prüfung)
+.github/workflows/        ci.yml (Prüfungen), maintenance.yml (wöchentlich), release.yml, pages.yml (nur manuell)
+Hosting                   Cloudflare Pages, Git-Integration, Ausgabe `site`, Auto-Deploy bei Push auf main
 ```
 
 Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleiche Abschnitte (`<section>`), gleiche Überschriften (`h2`/`h3`), gleiche Anzahl Links (`<a>`) und Codeblöcke (`<pre>`). Nur der Text unterscheidet sich.
@@ -39,8 +45,8 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 2. Dann spiegeln:
    - `site/de-ch/…`: `python3 scripts/check_site.py --sync-de-ch` erzeugt alle de-ch-Seiten aus de (ß → ss, `lang="de-CH"`, Sprachumschalter auf DE-CH aktiv). Nicht von Hand kopieren.
    - `site/en/…` und `site/fr/…`: inhaltlich gleich übersetzen, **gleiche Elemente** (gleiche Anzahl `a`, `pre`, `section`, `h2`, `h3`), gleiche IDs/Anker, gleiche Links.
-3. Interne Links relativ halten (`teil4.html`, `../favicon.svg`).
-4. `python3 scripts/check_site.py` ausführen, bis alles OK ist.
+3. Interne Links relativ halten (`teil4.html`, `../favicon.svg`). Ausnahme: canonical, hreflang, og:url und Sitemap sind absolut – sie erzeugt `site_meta.py`.
+4. `python3 scripts/site_meta.py` ausführen (nach `--sync-de-ch`), danach `python3 scripts/check_site.py`, bis alles OK ist. Neue Seitenbeschreibungen in `site_meta.py` → `TXT` pflegen.
 5. `CHANGELOG.md` ergänzen.
 
 ## Quelle hinzufügen
@@ -80,6 +86,7 @@ Exit-Code muss 0 sein. Fehler nicht durch Anpassen des Skripts verstecken, sonde
 ## Sicherheit
 
 - Niemals Secrets, Tokens, `.env`, persönliche Zugangsdaten oder `.claude/settings.local.json` committen.
-- Keine Tracking- oder externen Skripte; einzige externe Ressource ist Google Fonts (mit Systemschrift-Fallback), die Seite muss offline funktionieren.
+- Keine Tracking- oder externen Skripte und keine extern geladenen Ressourcen (auch keine Google Fonts: Datenschutz). Schriften liegen selbst gehostet in `site/fonts/` (OFL-Lizenztexte daneben); die Seite muss offline funktionieren. `build/export_site.py` bzw. `check_site.py` dürfen keine Links auf fonts.googleapis.com/fonts.gstatic.com zulassen.
 - Externe Links mit `rel="noopener"`.
-- Nur Inline-Skripte (Sprachwahl in `site/index.html`, `site/404.html`); keine Skripte von Drittanbietern einbinden.
+- Nur Inline-Skripte (Sprachwahl in `site/index.html`, `site/404.html`); keine Skripte von Drittanbietern einbinden. Ihre SHA-256-Hashes stehen in der CSP (Meta-Tag und `_headers`) und werden von `site_meta.py` neu berechnet.
+- Inhaltsseiten haben keine Skripte; die CSP verbietet sie (`default-src 'none'`). Keine Inline-Event-Handler, keine iframes, keine Formulare.

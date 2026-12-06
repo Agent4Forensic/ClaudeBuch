@@ -2,12 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- claudbuch:meta -->
+<meta name="description" content="Part 6: What the best projects and most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.">
+<meta name="author" content="Jan (Agent4Forensic)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="canonical" href="https://claudbuch.pages.dev/en/teil6">
+<link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/teil6">
+<link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/teil6">
+<link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/teil6">
+<link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/teil6">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="author" href="https://github.com/Agent4Forensic">
+<link rel="alternate" type="text/markdown" href="teil6.md" title="Markdown">
+<link rel="describedby" href="../llms.txt" type="text/markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ClaudBuch">
+<meta property="og:title" content="ClaudBuch – Part 6: Cutting Edge">
+<meta property="og:description" content="Part 6: What the best projects and most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.">
+<meta property="og:url" content="https://claudbuch.pages.dev/en/teil6">
+<meta property="og:image" content="https://claudbuch.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClaudBuch – isometric stack of three layers in Industrial Sketch style">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="de_CH">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/Agent4Forensic#person","name":"Jan","alternateName":"Agent4Forensic","url":"https://github.com/Agent4Forensic"},{"@type":"WebSite","@id":"https://claudbuch.pages.dev/#website","url":"https://claudbuch.pages.dev/","name":"ClaudBuch","description":"Independent handbook for working with Claude, Claude Code and Agent Skills – backed by primary sources.","inLanguage":["de","de-CH","en","fr"],"publisher":{"@id":"https://github.com/Agent4Forensic#person"}},{"@type":"TechArticle","@id":"https://claudbuch.pages.dev/en/teil6#artikel","headline":"ClaudBuch – Part 6: Cutting Edge","description":"Part 6: What the best projects and most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.","url":"https://claudbuch.pages.dev/en/teil6","inLanguage":"en","author":{"@id":"https://github.com/Agent4Forensic#person"},"publisher":{"@id":"https://github.com/Agent4Forensic#person"},"datePublished":"2026-12-06","dateModified":"2026-12-06","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"image":"https://claudbuch.pages.dev/og.png","about":[{"@type":"SoftwareApplication","name":"Claude","applicationCategory":"AI assistant","creator":{"@type":"Organization","name":"Anthropic"}}],"keywords":"Claude, Claude Code, Agent Skills, Prompt Engineering, MCP, Context Engineering, Multi-Agent, KI-Sicherheit","articleSection":["What the best projects do differently today","What the bestsellers do differently","Your skill, built in an interview: the Skill Builder","Primary sources for going deeper"],"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://claudbuch.pages.dev/en/#reihe","name":"ClaudBuch – a handbook for working with Claude","url":"https://claudbuch.pages.dev/en/","hasPart":[{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/#seite","url":"https://claudbuch.pages.dev/en/","name":"ClaudBuch – Part 1: Foundations"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil2#seite","url":"https://claudbuch.pages.dev/en/teil2","name":"ClaudBuch – Part 2: Planning & Knowledge"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil3#seite","url":"https://claudbuch.pages.dev/en/teil3","name":"ClaudBuch – Part 3: Tools & Code"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil4#seite","url":"https://claudbuch.pages.dev/en/teil4","name":"ClaudBuch – Part 4: Automation & Quality"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil5#seite","url":"https://claudbuch.pages.dev/en/teil5","name":"ClaudBuch – Part 5: Operations & Practice"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil6#seite","url":"https://claudbuch.pages.dev/en/teil6","name":"ClaudBuch – Part 6: Cutting Edge"}]},"mainEntityOfPage":"https://claudbuch.pages.dev/en/teil6","sameAs":"https://github.com/Agent4Forensic/ClaudBuch"}]}</script>
+<!-- /claudbuch:meta -->
 <title>ClaudBuch – Part 6: Cutting Edge</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ClaudBuch – an independent handbook on working with Claude: prompting, context, skills, MCP, orchestration, quality and security, with sources.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
+
 <style>
 body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
 a{color:#A8481F}a:hover{color:#7A3313}
@@ -35,8 +67,10 @@ a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
 ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#1B1B19;color:#F3F1EA;padding:10px 14px;font-family:'JetBrains Mono',Consolas,monospace;font-size:14px}.skip:focus{left:8px}</style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Skip to content</a>
 <div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
 
 <header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
@@ -64,6 +98,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <a href="#s18" class="mono" style="font-size: 13px; color: #1B1B19">18 Sources</a>
 </nav>
 </header>
+<main id="inhalt" tabindex="-1">
 
 <!-- INTRO -->
 <section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
@@ -80,7 +115,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <!-- 15 CUTTING EDGE -->
 <section id="s15" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">15 — Cutting Edge</span><span class="dim"></span></div>
-<h2>What the best projects<br>do differently today</h2>
+<h2>What the best projects <br>do differently today</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Checked against Anthropic's documentation and engineering blog (as of December 2026). Key developments that make the difference between “works” and “works reliably and cheaply for hours”.</p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
@@ -299,7 +334,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <!-- 16 SKILLS SEZIERT -->
 <section id="s16" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">16 — The most-used skills, dissected</span><span class="dim"></span></div>
-<h2>What the bestsellers<br>do differently</h2>
+<h2>What the bestsellers <br>do differently</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 800px; margin-top: 18px; color: #3A3832">We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me were in the lead.</p>
 
 <div class="card" style="margin-top: 40px; padding: 0; overflow-x: auto">
@@ -421,7 +456,7 @@ evals/: 5 requests that should trigger, 5 that should not.</pre>
 <!-- 17 SKILL-BUILDER -->
 <section id="s17" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">Chapter 17 — The ClaudBuch Skill Builder</span><span class="dim"></span></div>
-<h2>Your skill, built<br>in an interview: the Skill Builder</h2>
+<h2>Your skill, built <br>in an interview: the Skill Builder</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 800px; margin-top: 18px; color: #3A3832">Everything from this handbook in one installable skill: <span class="mono" style="font-size: 15px">claudbuch-skill-builder</span> guides you through a short interview and builds exactly the one skill you really need – with triggers, workflow, gates, scripts, test cases and installation instructions. Or it tells you honestly that a skill isn't the right tool at all.</p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
@@ -578,11 +613,13 @@ Claude Code, directly:   /claudbuch-skill-builder</pre>
 </div>
 </section>
 
+</main>
 <footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><a href="teil5.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; text-decoration: none; color: #1B1B19">← Part 5 · Operations &amp; Practice</a><a href="index.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Back to the start</a></div>
 <div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
 <span style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px 6px 6px; box-shadow: 3px 3px 0 #1B1B19"><svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Swiss flag"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg><span class="mono" style="font-size: 12px; font-weight: 600; letter-spacing: .1em">MADE IN SWITZERLAND</span></span>
 <span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Sheet 6 of 6</span>
+<a rel="noopener" href="https://github.com/Agent4Forensic/ClaudBuch" class="mono" style="font-size: 12px">Source code on GitHub</a>
 <a href="#s15" class="mono" style="font-size: 12px">↑ Back to the start of this part</a>
 </div>
 <p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Information as of December 2026.</p>

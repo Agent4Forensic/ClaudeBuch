@@ -2,12 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- claudbuch:meta -->
+<meta name="description" content="Part 3: Let Claude work with software – tools, MCP and computer use – and pick the right tool for every step, preferring code over agents where possible.">
+<meta name="author" content="Jan (Agent4Forensic)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="canonical" href="https://claudbuch.pages.dev/en/teil3">
+<link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/teil3">
+<link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/teil3">
+<link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/teil3">
+<link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/teil3">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="author" href="https://github.com/Agent4Forensic">
+<link rel="alternate" type="text/markdown" href="teil3.md" title="Markdown">
+<link rel="describedby" href="../llms.txt" type="text/markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ClaudBuch">
+<meta property="og:title" content="ClaudBuch – Part 3: Tools &amp; Code">
+<meta property="og:description" content="Part 3: Let Claude work with software – tools, MCP and computer use – and pick the right tool for every step, preferring code over agents where possible.">
+<meta property="og:url" content="https://claudbuch.pages.dev/en/teil3">
+<meta property="og:image" content="https://claudbuch.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClaudBuch – isometric stack of three layers in Industrial Sketch style">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="de_CH">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/Agent4Forensic#person","name":"Jan","alternateName":"Agent4Forensic","url":"https://github.com/Agent4Forensic"},{"@type":"WebSite","@id":"https://claudbuch.pages.dev/#website","url":"https://claudbuch.pages.dev/","name":"ClaudBuch","description":"Independent handbook for working with Claude, Claude Code and Agent Skills – backed by primary sources.","inLanguage":["de","de-CH","en","fr"],"publisher":{"@id":"https://github.com/Agent4Forensic#person"}},{"@type":"TechArticle","@id":"https://claudbuch.pages.dev/en/teil3#artikel","headline":"ClaudBuch – Part 3: Tools & Code","description":"Part 3: Let Claude work with software – tools, MCP and computer use – and pick the right tool for every step, preferring code over agents where possible.","url":"https://claudbuch.pages.dev/en/teil3","inLanguage":"en","author":{"@id":"https://github.com/Agent4Forensic#person"},"publisher":{"@id":"https://github.com/Agent4Forensic#person"},"datePublished":"2026-12-06","dateModified":"2026-12-06","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"image":"https://claudbuch.pages.dev/og.png","about":[{"@type":"SoftwareApplication","name":"Claude","applicationCategory":"AI assistant","creator":{"@type":"Organization","name":"Anthropic"}}],"keywords":"Claude, Claude Code, Agent Skills, Prompt Engineering, MCP, Context Engineering, Multi-Agent, KI-Sicherheit","articleSection":["Let Claude work with software","The right tool for every step"],"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://claudbuch.pages.dev/en/#reihe","name":"ClaudBuch – a handbook for working with Claude","url":"https://claudbuch.pages.dev/en/","hasPart":[{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/#seite","url":"https://claudbuch.pages.dev/en/","name":"ClaudBuch – Part 1: Foundations"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil2#seite","url":"https://claudbuch.pages.dev/en/teil2","name":"ClaudBuch – Part 2: Planning & Knowledge"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil3#seite","url":"https://claudbuch.pages.dev/en/teil3","name":"ClaudBuch – Part 3: Tools & Code"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil4#seite","url":"https://claudbuch.pages.dev/en/teil4","name":"ClaudBuch – Part 4: Automation & Quality"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil5#seite","url":"https://claudbuch.pages.dev/en/teil5","name":"ClaudBuch – Part 5: Operations & Practice"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/en/teil6#seite","url":"https://claudbuch.pages.dev/en/teil6","name":"ClaudBuch – Part 6: Cutting Edge"}]},"mainEntityOfPage":"https://claudbuch.pages.dev/en/teil3","sameAs":"https://github.com/Agent4Forensic/ClaudBuch"}]}</script>
+<!-- /claudbuch:meta -->
 <title>ClaudBuch – Part 3: Tools & Code</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ClaudBuch – an independent handbook on working with Claude: prompting, context, skills, MCP, orchestration, quality and security, with sources.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
+
 <style>
 body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
 a{color:#A8481F}a:hover{color:#7A3313}
@@ -35,8 +67,10 @@ a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
 ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#1B1B19;color:#F3F1EA;padding:10px 14px;font-family:'JetBrains Mono',Consolas,monospace;font-size:14px}.skip:focus{left:8px}</style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Skip to content</a>
 <div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
 
 <header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
@@ -62,6 +96,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <a href="#s8" class="mono" style="font-size: 13px; color: #1B1B19">08 Code · agent · model</a>
 </nav>
 </header>
+<main id="inhalt" tabindex="-1">
 
 <!-- INTRO -->
 <section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
@@ -78,7 +113,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <!-- 07 ANBINDUNG -->
 <section id="s7" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">07 — Integration: MCP &amp; software</span><span class="dim"></span></div>
-<h2>Let Claude work<br>with software</h2>
+<h2>Let Claude work <br>with software</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Claude acts through tools. The more structured the interface, the faster, cheaper and more reliable the work. Always choose the highest rung of the ladder that the software offers.</p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
@@ -143,7 +178,7 @@ claude mcp add sqlite-tools -- python server.py
 <!-- 08 CODE AGENT MODELL -->
 <section id="s8" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">08 — Code, agent or your own model</span><span class="dim"></span></div>
-<h2>The right tool<br>for every step</h2>
+<h2>The right tool <br>for every step</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">A language model is the most expensive and least deterministic tool in your box. The ground rule: <b>Code where possible. A single model call where language understanding is needed. An agent only where steps are not predictable.</b></p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
@@ -264,11 +299,13 @@ Ask before you change training data.
 <p style="font-size: 12px; line-height: 1.6; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://www.anthropic.com/news/claude-fable-and-mythos-5-2">Claude Fable 5.2 &amp; Mythos 5.2 (model recommendation, safeguards)</a></p>
 </section>
 
+</main>
 <footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><a href="teil2.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; text-decoration: none; color: #1B1B19">← Part 2 · Planning &amp; Knowledge</a><a href="teil4.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Next: Part 4 · Automation &amp; Quality</a></div>
 <div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
 <span style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px 6px 6px; box-shadow: 3px 3px 0 #1B1B19"><svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Swiss flag"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg><span class="mono" style="font-size: 12px; font-weight: 600; letter-spacing: .1em">MADE IN SWITZERLAND</span></span>
 <span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Sheet 3 of 6</span>
+<a rel="noopener" href="https://github.com/Agent4Forensic/ClaudBuch" class="mono" style="font-size: 12px">Source code on GitHub</a>
 <a href="#s7" class="mono" style="font-size: 12px">↑ Back to the start of this part</a>
 </div>
 <p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Information as of December 2026.</p>

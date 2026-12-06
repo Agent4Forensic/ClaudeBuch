@@ -1,0 +1,799 @@
+<!-- Quelle: https://claudbuch.pages.dev/en/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+Sheet 6 of 6
+
+PART 6
+
+# Cutting Edge
+
+The current state of the art, the most-used skills in detail, your own skill builder – and the primary sources for further reading.
+
+[15 Cutting Edge](https://claudbuch.pages.dev/en/teil6#s15)[16 Skills dissected](https://claudbuch.pages.dev/en/teil6#s16)[17 Skill Builder](https://claudbuch.pages.dev/en/teil6#s17)[18 Sources](https://claudbuch.pages.dev/en/teil6#s18)
+
+15 — Cutting Edge
+
+## What the best projects do differently today
+
+Checked against Anthropic's documentation and engineering blog (as of December 2026). Key developments that make the difference between “works” and “works reliably and cheaply for hours”.
+
+Radar 1 · Context engineering, not just prompting
+
+Anthropic describes context as a finite “attention budget”: as the token count grows, the ability to recall information precisely declines (Context Rot). The goal is the smallest set of highly relevant tokens – not the biggest window.
+
+- Just-in-time: keep paths and queries in context, load content via tools only when needed.
+
+- Structured notes: Progress in files (to-do list, PROGRESS.md – Chapter 05) outside the window.
+
+- Subagents: search and detailed work in isolation, only the condensed result comes back.
+
+Source: [Anthropic Engineering – Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
+API BUILDING BLOCKS
+
+Server-side compaction
+
+Summarises long histories – per the docs, the primary strategy for long conversations.
+
+Context Editing
+
+Automatically removes old tool results and thinking blocks and replaces them with placeholders.
+
+Memory Tool
+
+File-based memory on your own infrastructure. Combined with context editing, +39% over baseline in Anthropic's test.
+
+Source: [Anthropic – Managing context; docs: context editing](https://www.anthropic.com/news/context-management)
+
+Radar 2 · Advanced Tool Use
+
+Many tools without flooding the context – three building blocks of the Claude API:
+
+Tool Search
+
+Mark tools with defer_loading ; Claude only searches for them when needed. Worth it with many tools or large definitions.
+
+Programmatic Tool Calling
+
+Claude writes code that calls tools in a container and processes intermediate results there – fewer round trips and tokens.
+
+Tool Use Examples
+
+Example calls attached directly to the tool definition show correct parameters.
+
+Source: [Anthropic Engineering – Introducing advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+
+Radar 3 · Code execution with MCP
+
+MCP servers are presented to the agent as a code API instead of direct tool calls. It loads only the definitions it needs and filters data in the execution environment.
+
+direct: 150,000 tokens
+
+as code: 2,000 tokens
+
+Example from Anthropic's article (−98.7%). The price: agent code needs a secure sandbox with limits and monitoring (chapter 12).
+
+Source: [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+
+Radar 4 · Harnesses for long runs
+
+Every new session starts without memory, and compaction alone is not enough – in the original: “compaction isn’t sufficient”. Anthropic's answer is a scaffold of roles and artefacts:
+
+INITIALISER
+
+First session only: creates init.sh, the progress file claude-progress.txt, a feature list as JSON (everything initially “failing”) and an initial Git commit.
+
+WORKER
+
+Reads the Git log and progress, picks the most important open feature – always just one –, tests end to end and finishes with a commit and a progress note.
+
+EVALUATOR
+
+From the follow-up article: a separate evaluator tuned to be sceptical, with concrete criteria, is easier to calibrate than a self-critical generator.
+
+HANDOFF
+
+Structured artefacts (JSON status, Git log, notes) carry the context into the next session.
+
+Further development: planner → generator → evaluator produced complete full-stack applications at Anthropic in autonomous runs lasting several hours. Rule of thumb: a scaffold encodes assumptions about what the model can't do on its own – re-test those assumptions with every model generation.
+
+Sources: [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) · [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
+
+Radar 5 · Autonomy with a sandbox
+
+Claude Code includes a built-in Bash sandbox with file and network isolation at operating-system level: Seatbelt on macOS, bubblewrap (+ socat) on Linux and WSL2. Command: /sandbox.
+
+- By default, writes only in the working directory, new domains only after approval.
+
+- According to Anthropic, around 84% fewer permission prompts in internal use.
+
+- Only both together protect: without network isolation, data exfiltration; without file isolation, escape.
+
+- Claude Code enforces permissions, not the model – instructions in CLAUDE.md don't grant any permissions.
+
+Sources: [Docs: sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/news/claude-code-sandboxing) · [Docs: permissions](https://code.claude.com/docs/en/permissions)
+
+Radar 6 · Sharing and standardising
+- Agent Skills as an open standard (agentskills.io): the same format works across tools.
+
+- Plugins bundle skills, subagents, hooks, MCP and LSP servers; install via marketplaces with /plugin. Read the source first – plugins bring executable code.
+
+- Hooks are no longer just shell commands: also HTTP endpoints, MCP tool calls, LLM prompts or subagents.
+
+- Subagents can be equipped with their own prompts, tool restrictions, permission modes, hooks and skills.
+
+- Model-specific prompting guides: every model generation has its own guidance (e.g. effort calibration) – read it before new projects.
+
+Sources: [Agent Skills Specification](https://agentskills.io/specification) · [Docs: plugins](https://code.claude.com/docs/en/plugins-reference) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Docs: subagents](https://code.claude.com/docs/en/subagents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+
+### New since autumn 2026
+
+Checked against the Claude Code docs and changelog, the Platform release notes and the engineering blog (as of 6 December 2026). Many of these features are research preview, beta or experimental – check the linked docs before use.
+
+Radar 7 · Handoff – four meanings, one goal
+
+In Claude Code, “handoff” is not a built-in command – the official command reference has no /handoff. The term appears with four documented meanings. What they all have in common: work changes location, and memory only comes along as far as you pass it on.
+
+A · HANDING OVER A SESSION
+
+The same session changes surface. The changelog explicitly calls moving it to the background a “hand-off”.
+
+- Terminal → background: ← on an empty prompt or /background (/bg); /fork copies into a new background session. Overview: claude agents.
+
+- Cloud → terminal: claude --teleport or /teleport (/tp), from a checkout of the same repo.
+
+- Terminal → cloud: only as a new session with claude --cloud "task". According to the docs, the handover in the CLI is “one-way”. In the desktop app: session menu “Continue in cloud”.
+
+- Terminal → desktop: /desktop (alias /app).
+
+- Keep running locally, control from mobile: /remote-control (/rc). Code and files stay on your machine.
+
+B · HANDOVER DOCUMENT
+
+A fresh agent takes over via a file. Anthropic describes this for long runs as a “structured handoff”: state and next steps in one artefact (see Radar 4).
+
+Ready-packaged in the skill handoff by Matt Pocock (repo mattpocock/skills). According to SKILL.md, it:
+
+- writes to the temp folder ($TMPDIR, /tmp, %TEMP%), not into the project,
+
+- starts with date and time and warns that information may be outdated,
+
+- suggests skills for the next session, refers to specs, issues and commits instead of copying them,
+
+- redacts keys, passwords and personal data.
+
+Can only be invoked manually (disable-model-invocation: true): /handoff purpose of the next session. We have not checked whether the command carries a plugin prefix after a plugin installation.
+
+C · HANDING OVER A FINDING
+
+Cross-session messaging: Claude finds your other sessions (ListAgents) and sends them text (SendMessage). The docs name “Hand over a finding” as a use case.
+
+- Only text is transferred, never history or files.
+
+- An incoming message cannot approve anything; commands in it do not run.
+
+- Check with /list-agents; from v2.1.224 (macOS/Linux) or v2.1.234 (Windows).
+
+D · MODEL HANDS OVER (API)
+
+If a model refuses a request, a fallback model can take over. A fallback block in the response marks, according to the docs, “the handoff”; the field model names the model that answered. Details in Radar 12.
+
+WHAT GETS LOST IN THE HANDOVER
+
+- Background: Shell commands, background subagents and /loop tasks keep running. Claude has to restart dynamic workflows there, and monitors stop.
+
+- Teleport: Whatever has already been compacted in the cloud arrives only as a summary. The terminal works on its own copy.
+
+- Continue in cloud: The conversation comes along as a summary. The dialog shows whether the files move as well.
+
+- Prerequisites: Teleport, cloud and Remote Control require a claude.ai login. Remote Control does not work with API keys.
+
+RULES OF THUMB OF THIS HANDBOOK
+
+- Context almost full, task not finished: have a handover document written, check it, then /clear. That way you decide for yourself what survives. With /compact the summary decides.
+
+- Long run, terminal should be freed up: /background. Machine stays on, you want to intervene from mobile: /remote-control.
+
+- Court-proof work: don't just leave the handover document in the temp folder; version it with a timestamp in the case file and check its information against the actual state before continuing work.
+
+- With sensitive data, avoid cloud sessions (--cloud, “Continue in cloud”): by default they run on infrastructure managed by Anthropic, and the repo is cloned or uploaded there. Teleport only brings such a session back.
+
+claude plugin install mattpocock-skills@claude-plugins-official # or via the Skills CLI: npx skills@latest add mattpocock/skills
+
+Sources: [Commands](https://code.claude.com/docs/en/commands) · [Agent view](https://code.claude.com/docs/en/agent-view) · [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) · [Desktop application](https://code.claude.com/docs/en/desktop) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Claude Code CHANGELOG](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps) · [mattpocock/skills: handoff](https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/handoff/SKILL.md) · [mattpocock/skills README](https://raw.githubusercontent.com/mattpocock/skills/main/README.md) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback)
+
+Radar 8 · Dynamic Workflows
+
+Claude writes a JavaScript script that orchestrates many subagents. The runtime executes it in the background, and your session stays usable. The difference from subagents: the script holds the plan, not Claude move by move. Intermediate results live in variables instead of in the context window.
+
+- When: repo-wide audits, migrations across hundreds of files, research with cross-checked sources, plans from several perspectives.
+
+- Starting: ultracode: before the prompt, or “use a workflow”. /effort ultracode lets Claude decide for itself on every larger task.
+
+- Included out of the box: /deep-research <question> – cross-check sources, reconcile, report with evidence.
+
+- Monitoring: /workflows (pause p, stop x, save s to .claude/workflows/ in the project or ~/.claude/workflows/ for yourself only).
+
+- Limits: by default up to 16 agents at once (fewer with few CPUs), 1,000 agent() calls per run, no questions in the middle of a run. The “Large workflow” warning appears with more than 25 agents or more than 1.5 million estimated tokens (not with ultracode active); it does not slow the run down.
+
+Recommendation: test on a small slice first (one folder instead of the repo). Save good runs – then the orchestration is readable, versionable and repeatable. To switch off: "disableWorkflows": true.
+
+Sources: [Dynamic workflows](https://code.claude.com/docs/en/workflows) · [Commands](https://code.claude.com/docs/en/commands)
+
+Radar 9 · Working in parallel in Claude Code
+
+The patterns from Chapter 09 now have concrete tools. The docs name five ways to work on several tasks at the same time:
+
+Subagents
+
+Side task in its own context; a summary comes back.
+
+Agent View
+
+claude agents, claude --bg "task". Background sessions keep running even if you close the terminal. Before the first edit, the session moves into its own worktree under .claude/worktrees/. Research preview.
+
+Agent Teams
+
+A lead with teammates, a shared task list and direct messages. Experimental, enable with CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1. No worktree isolation – split up the files.
+
+Workflows
+
+A script holds the plan (Radar 8).
+
+Projects
+
+An ongoing conversation on claude.ai/code or in the desktop app. Claude starts a thread per task, which runs in the cloud or, if you wish, on your machine via Remote Control. Public beta (Pro, Max, Ultra, Team, Enterprise).
+
+Rule of thumb: according to the docs, start teams with 3–5 teammates, ideally first for research and review rather than parallel implementation. Every parallel session consumes its own tokens.
+
+Sources: [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Agent view](https://code.claude.com/docs/en/agent-view) · [Agent teams](https://code.claude.com/docs/en/agent-teams) · [Projects](https://code.claude.com/docs/en/claude-projects)
+
+Radar 10 · Skills: new paths and tools
+
+- Skills via MCP (beta since 24 November 2026): MCP servers ship their own skills. In Claude and in Claude Code from v2.1.331. On by default for Pro, Max and Ultra; for Team and Enterprise only after approval by an owner. Fields such as allowed-tools, hooks or paths are ignored by Claude Code here; ! commands do not run.
+
+- Cleaning up with /skill-doctor: shows the context cost and usage of each skill. Every listed skill costs context in every turn, even when unused.
+
+- Skills in the background: With context: fork a skill runs as a subagent, by default in the background. background: false waits for the result. Since v2.1.337, a running skill can be pushed into the background afterwards in desktop, cloud and Remote Control sessions.
+
+- Stacking: /skill-a /skill-b text loads up to six skills at once (only at the terminal prompt).
+
+- API: Agent Skills and Skills API (/v1/skills) have been usable without a beta header since 19 August 2026.
+
+Recommendation: treat skills from third-party MCP servers like plugins – read them before the first approval. In auto mode, a classifier decides without reading the skill. In manual and acceptEdits mode, Claude Code asks; “Allow this version” applies until the server changes the skill's files. If you want to be asked every time, set an ask rule such as Skill(mcp__docs__*).
+
+Sources: [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
+
+Radar 11 · Layered memory, dreaming
+
+An Anthropic article from 6 November 2026 arranges agent memory between sessions into four layers:
+
+Injected context – small, loads into every session
+
+Representations – structured, e.g. a linked wiki
+
+Notes – what Claude records during the work
+
+Transcripts – searchable log of all steps
+
+- Dreaming: Claude reflects on the logs in the background, checks notes against the original transcripts, corrects errors and can reorganise notes or promote them to the injected layer. In Claude Managed Agents as a research preview since May 2026.
+
+- According to the article: tell current models what the memory is for, not how. With the fixed rule “only record failures”, Opus 5 and Opus 4.7 lost a large part of the advantage that memory gave them.
+
+- According to the article, the injected layer must stay small: it costs tokens, and a wrong note travels into every session.
+
+Applied to Claude Code (recommendation): CLAUDE.md and MEMORY.md are the injected layer. Regularly check them with /memory against the actual state (see Chapter 12).
+
+Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) · [New in Claude Managed Agents](https://claude.com/blog/new-in-claude-managed-agents)
+
+Radar 12 · Claude API & Platform: what has changed for your own pipelines
+
+FALLBACK ON REFUSAL
+
+If a model stops with stop_reason: "refusal" (categories include cyber, bio), a fallback model answers. Server-side (beta): fallbacks="default" or a list of up to three models, header server-side-fallback-2026-07-01. Client-side via SDK middleware. Not in the Batch API, no server-side fallback for Haiku 5.5.
+
+COMPACTION ON DEMAND
+
+Since 14 September 2026, server-side summarisation can be triggered on purpose (compaction parameter, beta header compact-2026-09-04). Complements Radar 1.
+
+OUT OF BETA
+
+On 19 August 2026: Files API, Agent Skills and Skills API, computer use tool. Newly added: a browser use tool (browser_toolset_20260801).
+
+MODELS & SDKS
+
+Opus 5.5 (22 Sep), Sonnet 5.5 (28 Sep), Haiku 5.5 with 1 million tokens of context (7 Oct), Fable/Mythos 5.2 (9 Nov). On 21 October 2026 came API version 2026-10-21 and new major versions of the SDKs (e.g. Python 2.0.0, TypeScript 1.0.0).
+
+Recommendation for forensics and security work: according to the docs, the category cyber can also hit harmless security work (“Benign cybersecurity work can also trigger this category.”, source: Refusals and fallback). Instead of catching refusals by hand, configure a fallback to a model that handles the task – and record in the log which model produced each response (field model). Test your own scripts before switching to the new SDK majors. In Claude Code you turn on the advisor approach (Chapter 04) with /advisor fable|opus|sonnet , and turn it off again with /advisor off .
+
+Sources: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Claude Code commands](https://code.claude.com/docs/en/commands)
+
+16 — The most-used skills, dissected
+
+## What the bestsellers do differently
+
+We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me were in the lead.
+
+SKILL
+
+BY
+
+PURPOSE
+
+INSTALLS
+
+•
+
+find-skills
+
+Vercel Labs
+
+Finds, vets and installs other skills
+
+2,438,642 (Skillselion, July 2026)
+
+•
+
+grill-me
+
+Matt Pocock
+
+Questions you about a plan or design until everything is clear
+
+1.5 M (skills.sh, Dec. 2026)
+
+•
+
+frontend-design
+
+Anthropic
+
+Distinctive UI design instead of the generic AI look
+
+649,620 (Skillselion, July 2026)
+
+•
+
+vercel-react-best-practices
+
+Vercel
+
+Prioritised rule set for React and Next.js
+
+approx. 625,000 (Medium article, 2026)
+
+•
+
+skill-creator
+
+Anthropic
+
+Design, test and improve skills
+
+309,452 (Skillselion, July 2026)
+
+•
+
+Superpowers
+
+Jesse Vincent (obra)
+
+Plugin with methodology skills: TDD, debugging, brainstorming, plans
+
+1,009,371 plugin installs (claude.com, Dec. 2026)
+
+•
+
+stop-slop
+
+Hardik Pandya
+
+Removes typical AI filler phrases from texts
+
+No. 1 in the documentation category (claudemarketplaces.com, Nov. 2026)
+
+Notable: according to an analysis by Skillselion (July 2026), the ten most-installed skills came from just three authors – Matt Pocock (5), Vercel Labs (4) and Anthropic (1). Trust in the publisher drives installs. Popularity is still no substitute for review: read the SKILL.md and scripts before installing.
+
+### Dissected: which technique is behind it?
+
+### find-skills
+
+Meta-Skill
+
+Instead of improvising, the skill routes every “how do I do X?” question through a fixed procedure: clarify the need → check the leaderboard → search via CLI → check quality → present options → install only after approval.
+
+- Explicit thresholds: install count, official publishers, GitHub stars.
+
+- A human decides before every install.
+
+Adopt: Give the agent a decision procedure with measurable criteria instead of a vague “pick the best”.
+
+### grill-me
+
+Stance
+
+Tiny and strong for exactly that reason: the skill reverses the direction – you don't question the AI, it questions you until you share the same understanding. It works through the decision tree branch by branch.
+
+- One question at a time.
+
+- Look it up first: if a question can be answered from the code, the agent reads the code instead of asking.
+
+- Memorable trigger: “grill me”.
+
+Note: the current version of grill-me now calls the “grilling” skill by the same author; the rules described come from the widely used version that many projects have adopted.
+
+Adopt: A skill may change behaviour rather than deliver knowledge – a few lines with a clear stance are enough.
+
+### frontend-design
+
+Anti-Defaults
+
+Names the clichés that give away generated interfaces and demands deliberate, bold decisions. The version shipped with Claude works in two passes: create a plan → check it against the brief and the cliché list → only then build.
+
+- Negative catalogue of typical default looks.
+
+- Self-critique before and after building.
+
+Adopt: Write down which default solution you do not want – this steers more strongly than any wish list.
+
+### vercel-react-best-practices
+
+Rule catalogue
+
+Over 40 rules in eight categories, sorted by impact from CRITICAL to LOW, with prefixes such as async- or bundle-. Each rule lives in its own file with an incorrect and a correct code example.
+
+- SKILL.md as an index, details only when needed.
+
+- Explicit priority: important things first.
+
+Adopt: Specialist knowledge as prioritised individual rules with before/after examples – ideal for your team's conventions.
+
+### skill-creator
+
+Skills as software
+
+Guides you through interview, draft, test requests and evaluation. Measures whether the skill really improves results and optimises the description so it triggers at the right moment.
+
+- Evals instead of gut feeling.
+
+- Trigger optimisation as a step of its own.
+
+Adopt: Treat skills like code – with test cases, measurement and versions.
+
+### Superpowers
+
+Hard gates
+
+A whole working methodology as chained skills: brainstorming → write plan → execute plan, plus TDD and systematic debugging. The skills enforce rules that can't be argued away.
+
+- Gates: watch the test fail first; root cause first, then the fix; after three failed attempts, question the architecture; human approval before implementation.
+
+- Anti-excuse rule, quote from the TDD skill: “Violating the letter of the rules is violating the spirit of the rules.”
+
+- Mandatory skills: an entry skill requires checking for matching skills before every answer.
+
+Adopt: Where discipline matters, phrase gates as a non-negotiable order – with reasons.
+
+### stop-slop
+
+Ban list
+
+A ban list of typical AI phrases – according to the README including filler openers, emphasis crutches, business jargon, vague declaratives and meta-commentary – moved out into references/phrases.md.
+
+- Concrete, not abstract: real phrases, no style description.
+
+- Reference file keeps the SKILL.md lean.
+
+Adopt: For style questions, concrete examples work better than adjectives like “natural” or “concise”.
+
+### What none of the bestsellers do
+
+None of them violates the anti-patterns from Chapter 06: no general knowledge, no jack-of-all-trades, no vague description, no huge SKILL.md.
+
+Sources of the analysis: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion leaderboard](https://skillselion.com/leaderboard)
+
+Fig. 16.1 · Eight patterns that recur in the bestsellers
+
+M1 · FOCUS
+
+One task, one unmistakable name.
+
+M2 · TRIGGER
+
+“Use when …” with phrases users actually say.
+
+M3 · STANCE
+
+Change behaviour instead of supplying a lexicon.
+
+M4 · GATES
+
+Fixed order, stop conditions, approvals.
+
+M5 · NEGATIVE CATALOGUE
+
+Name concretely what should be avoided.
+
+M6 · INDEX + DETAILS
+
+Lean SKILL.md, knowledge in rule and reference files.
+
+M7 · COMPOSITION
+
+Skills chain together or find other skills.
+
+M8 · TESTED
+
+Trigger tests, evals, pressure tests with subagents.
+
+TEMPLATE · Bestseller blueprint for your own skillsall eight patterns
+
+```
+---
+name: [activity-in-two-words]
+description: [What the skill does, one sentence]. Use when
+[real user phrases, file types, situations]. Not for
+[boundary].
+---
+
+# [Name]
+
+## Stance
+[2–3 sentences: how Claude behaves here and why.]
+
+## Workflow (order is mandatory)
+1. [Step] – gate: [condition without which it doesn't continue]
+2. [Step] – if unclear: one question, then wait
+3. [Check step, e.g. run scripts/validate.py]
+Stop after 3 failed attempts: report the cause, don't keep guessing.
+
+## Avoid
+See references/anti-patterns.md (concrete examples).
+
+## Rules by priority
+CRITICAL: references/rules/critical-*.md
+HIGH:     references/rules/high-*.md
+
+## Related skills
+Usually next: [other-skill]
+
+## Tests
+evals/: 5 requests that should trigger, 5 that should not.
+```
+
+Chapter 17 — The ClaudBuch Skill Builder
+
+## Your skill, built in an interview: the Skill Builder
+
+Everything from this handbook in one installable skill: claudbuch-skill-builder guides you through a short interview and builds exactly the one skill you really need – with triggers, workflow, gates, scripts, test cases and installation instructions. Or it tells you honestly that a skill isn't the right tool at all.
+
+Fig. 17.1 · The phases of the Skill Builder
+
+0 · IS A SKILL THE RIGHT FIT?
+
+Or rather a prompt, preferences, CLAUDE.md, MCP server, subagent, hook, script?
+
+1 · EXPLORE
+
+First read files, code, history and existing skills, then ask.
+
+2 · INTERVIEW
+
+Max. 3 questions per round, 2–4 answer options each, usually 3–5 rounds.
+
+3 · SKILL BRIEF · GATE
+
+Profile for confirmation. Nothing gets built without your yes.
+
+4 · GENERATE
+
+SKILL.md, references/, scripts/, evals/ following the bestseller blueprint.
+
+5 · CHECK · GATE
+
+Validation script and quality checklist must pass.
+
+6 · DELIVER
+
+Files, ZIP, installation instructions for your environment.
+
+Question blocks A Problem & goalB TriggersC Workflow & degree of freedomD Knowledge & materialE Tools, code, modelF Quality & styleG Security & limitsH Environment
+
+Every step in the generated workflow gets a label: FIXED (runs exactly like this, e.g. where evidential value is at stake), FREE (principles only, Claude chooses the path) or APPROVAL (stop and wait for your approval). This implements the rule of thumb from Chapter 04: prescribe the path where it is fragile; otherwise principles.
+
+Four languages
+
+DE · GermanDE-CH · Swiss Standard GermanEN · EnglishFR · Français
+
+The skill detects your language and uses it for the interview and the generated skill. For Swiss Standard German it consistently writes “ss” instead of “ß”. If the language is unclear, it asks once. The questions are available in references/questions.md in German, English and French.
+
+Download
+
+[Download claudbuch-skill-builder.zip](https://claudbuch.pages.dev/downloads/claudbuch-skill-builder.zip) [View source folder on GitHub →](https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder)
+
+ZIP with the folder claudbuch-skill-builder/ as the top level – the way claude.ai expects it for upload. Read SKILL.md and the two Python scripts before installing; both use only the standard library and don't modify the folder they check.
+
+### Install
+
+According to Anthropic, your own skills do not sync between claude.ai and the API. Claude Code (from v2.1.273, signed in with the same Claude account) does, however, automatically download the skills enabled in claude.ai to ~/.claude/skills/synced/ – only in this direction, not with API key sign-in or cloud providers such as Amazon Bedrock. So install the skill where you use it.
+
+A · claude.ai / desktop appUpload ZIP
+
+- Prerequisite: code execution enabled. On individual plans under Settings > Capabilities (“Create and edit files”); on by default for Team, for Enterprise an owner must enable both code execution and file creation as well as skills in the organisation settings.
+
+- Step 1: Download the ZIP above (don't unzip it).
+
+- Step 2: Customize > Skills : open it, click + , choose Create skill and then Upload a skill , select the ZIP.
+
+- Step 3: Enable the skill in the list and test it with a starter sentence from below.
+
+Plans: the Help Center names Free, Pro, Max, Ultra, Team and Enterprise; the platform docs name Pro, Max, Ultra, Team and Enterprise for custom skills. For Team and Enterprise, owners can switch off custom skills. For uploads the Help Center gives a description max. of 200 characters, the newer guide on claude.com/docs 1,024 characters (like the Agent Skills specification). The skill builder sticks to 200 to be safe.
+
+B · Claude Code, personalall your projects
+
+```
+# Linux / macOS – in the folder containing the ZIP
+mkdir -p ~/.claude/skills
+unzip claudbuch-skill-builder.zip -d ~/.claude/skills/
+# Result: ~/.claude/skills/claudbuch-skill-builder/SKILL.md
+
+# Windows (PowerShell)
+Expand-Archive claudbuch-skill-builder.zip `
+  -DestinationPath "$HOME\.claude\skills"
+```
+
+Claude Code detects new skills in the running session; if it doesn't appear, /reload-skills helps. Start with /claudbuch-skill-builder or simply with a sentence like “I want to build a skill”. Personal skills don't apply in Cowork and cloud sessions.
+
+C · Claude Code, in the projectfor the whole team
+
+```
+# in the root folder of your repository
+mkdir -p .claude/skills
+unzip claudbuch-skill-builder.zip -d .claude/skills/
+git add .claude/skills/claudbuch-skill-builder
+git commit -m "Add skill claudbuch-skill-builder"
+```
+
+The skill then lives under .claude/skills/claudbuch-skill-builder/ and applies to all sessions in this repository – anyone who clones it gets it too.
+
+D · Skills CLI directly from GitHubnpx skills
+
+```
+# into the current project (.claude/skills/)
+npx skills add Agent4Forensic/ClaudBuch \
+  --skill claudbuch-skill-builder -a claude-code
+
+# global (~/.claude/skills/): add -g
+# alternatively, specify the subfolder directly:
+npx skills add https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder
+```
+
+The Vercel Labs CLI requires Node.js, looks for skills in places including skills/<name>/SKILL.md and knows Claude Code as a target. It is third-party software, not from Anthropic – check it beforehand like any installation source.
+
+Sources: [Use skills in Claude (Help Center)](https://support.claude.com/en/articles/12512180-using-skills-in-claude) · [How to create custom skills (Help Center)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills](https://claude.com/docs/skills/how-to) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [Claude Code: Extend Claude with skills](https://code.claude.com/docs/en/skills) · [skills CLI: Commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [skills CLI: Supported agents](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) · [skills CLI: Creating skills](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
+
+### How to use it
+
+One sentence about the problem is enough. Ideally right after a session in which you solved the task with Claude – then the Skill Builder distills the skill from the real run (trick 04 from Chapter 06). Provide files, templates and example results right away: whatever it can look up itself, it doesn't ask about.
+
+STARTER SENTENCES · in four languages
+
+```
+DE     Ich will einen Skill bauen, der meine SQLite-Auswertungen
+aus App-Extraktionen immer im gleichen Berichtsformat
+dokumentiert. Vorlage und Beispielbericht hängen an.
+
+DE-CH  Ich möchte einen Skill erstellen, der unsere Pendenzenliste
+jeden Montag zusammenfasst. Bitte in Schweizer Hochdeutsch,
+also mit ss statt scharfem s.
+
+EN     Help me build a skill for our code review checklist.
+Here is the checklist and two reviews I liked.
+
+FR     Aide-moi à créer un skill qui rédige nos rapports
+d'intervention selon notre modèle (ci-joint).
+
+Claude Code, directly:   /claudbuch-skill-builder
+```
+
+### What you get
+
+Result of the interview
+
+- Honest pre-check: recommendation for a prompt, preferences, CLAUDE.md, MCP server, subagent, hook or script, if that fits better.
+
+- Skill brief for confirmation: purpose, non-goals, triggers, steps with FIXED / FREE / APPROVAL, acceptance criteria, limits, assumptions.
+
+- Finished skill folder: SKILL.md with compliant frontmatter, references/, scripts/ for deterministic steps.
+
+- evals/evals.json: 5 requests that should trigger, 5 near misses that shouldn't, and at least 3 test tasks.
+
+- Check report from the validation script and quality checklist (M1–M8, security, Unslop).
+
+- Installation instructions for your environment, for claude.ai including the ZIP.
+
+Included in the skill folder
+
+```
+claudbuch-skill-builder/
+├── SKILL.md                 ← stance, workflow, gates
+├── references/
+│   ├── questions.md         ← question bank A–H, DE/EN/FR
+│   ├── quality-checklist.md ← checklist before output
+│   ├── skill-template.md    ← bestseller blueprint
+│   └── install.md           ← installation per environment
+├── scripts/
+│   ├── validate_skill.py    ← checks frontmatter & rules
+│   └── package_skill.py     ← builds the upload ZIP
+└── evals/
+└── evals.json           ← its own trigger tests
+```
+
+Recommendation: Test the generated skill in a fresh session that doesn't know the interview (trick 08 from Chapter 06), and version it like code.
+
+Rules for name and description in the validation script: [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (reserved words, no XML tags)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center: 200 characters for uploads)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs: 1,024 characters)](https://claude.com/docs/skills/how-to). Interview flow, question bank and checklist are recommendations of this handbook.
+
+18 — Sources & further reading
+
+## Primary sources for going deeper
+
+Products change quickly. Check details in the current documentation before using them.
+
+### Prompting & context
+
+- [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+
+- [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
+- [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
+
+### Skills & tools
+
+- [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+
+- [Agent Skills Specification](https://agentskills.io/specification)
+
+- [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use)
+
+- [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
+
+### Agents & Claude Code
+
+- [Harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
+
+- [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+
+- [Subagents](https://code.claude.com/docs/en/subagents) · [Hooks](https://code.claude.com/docs/en/hooks)
+
+- [Sandboxing](https://code.claude.com/docs/en/sandboxing)
+
+### Patterns, models & tools
+
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents) (orchestration patterns)
+
+- [Long-context tips](https://platform.claude.com/docs/build-with-claude/prompt-engineering/long-context-tips)
+
+- [Claude Fable 5.2 & Mythos 5.2](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
+
+- [Docs: MCP in Claude Code](https://code.claude.com/docs/en/mcp)
+
+- [Docs: permissions](https://code.claude.com/docs/en/permissions)
+
+- [Claude Code plugins](https://claude.com/blog/claude-code-plugins)
+
+### Skill ecosystem
+
+- [skills.sh – registry & leaderboard](https://skills.sh)
+
+- [anthropics/skills](https://github.com/anthropics/skills)
+
+- [obra/superpowers](https://github.com/obra/superpowers)
+
+- [mattpocock/skills](https://github.com/mattpocock/skills)
+
+- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
+
+[← Part 5 · Operations & Practice](https://claudbuch.pages.dev/en/teil5)[Back to the start](https://claudbuch.pages.dev/en/)
+
+MADE IN SWITZERLAND ClaudBuch · Sheet 6 of 6 [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil6#s15)
+
+Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Information as of December 2026.

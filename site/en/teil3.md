@@ -1,0 +1,361 @@
+<!-- Quelle: https://claudbuch.pages.dev/en/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+Sheet 3 of 6
+
+PART 3
+
+# Tools & Code
+
+How Claude talks to software, when code is the better tool, which model fits – and how your own offline AI comes about.
+
+[07 Integration](https://claudbuch.pages.dev/en/teil3#s7)[08 Code · agent · model](https://claudbuch.pages.dev/en/teil3#s8)
+
+07 — Integration: MCP & software
+
+## Let Claude work with software
+
+Claude acts through tools. The more structured the interface, the faster, cheaper and more reliable the work. Always choose the highest rung of the ladder that the software offers.
+
+Fig. 7.1 · The interface ladder – from reliable to last resort
+
+① MCP server / APItyped · fast
+
+Your own functions with clear parameters. First choice for databases, specialist applications, internal services.
+
+② Command line / scriptsflexible
+
+Claude Code runs shell commands. Any tool with a CLI is usable immediately – document commands in CLAUDE.md.
+
+③ Browser automationfor web interfaces
+
+Read and operate pages, e.g. via Playwright or a browser tool. For web apps without an API.
+
+④ Computer Useslow · last option
+
+Screenshots, clicks, keyboard. For desktop programs without any interface.
+
+Fig. 7.2 · How MCP works
+
+HOST
+
+Claude App / Code
+
+⇄
+
+stdio · HTTP
+
+⇄
+
+MCP SERVER
+
+Tools · resources · prompts
+
+→
+
+Database, files, service
+
+- Tools: functions that Claude calls (e.g. query_db).
+
+- Resources: readable data provided by the server.
+
+- Prompts: predefined prompt templates, also from the server.
+
+- Locally via stdio (process on your machine) or remotely via HTTP.
+
+server.py · minimal MCP serverPython SDK
+
+```
+from mcp.server.fastmcp import FastMCP
+import sqlite3
+
+mcp = FastMCP("sqlite-tools")
+
+@mcp.tool()
+def list_tables(db_path: str) -> list[str]:
+"""Lists all tables of a SQLite file.
+Opens the file read-only."""
+con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+rows = con.execute(
+"SELECT name FROM sqlite_master WHERE type='table'")
+return [r[0] for r in rows]
+
+if __name__ == "__main__":
+mcp.run()   # stdio
+```
+
+```
+# register in Claude Code
+claude mcp add sqlite-tools -- python server.py
+# for the team: --scope project (writes .mcp.json into the repo)
+```
+
+### Build tools so that Claude uses them correctly
+
+TOOL-01
+
+### Description = prompt
+
+The docstring and parameter names are all Claude sees. Explain when, what for and within which limits – as for a new colleague.
+
+TOOL-02
+
+### Few, strong tools
+
+Prefer find_messages(chat, period) over ten low-level calls. Every tool definition costs context.
+
+TOOL-03
+
+### Concise, meaningful returns
+
+Only relevant fields, paginated, readable IDs. Don't dump a 5 MB JSON into the context.
+
+TOOL-04
+
+### Helpful error messages
+
+“Date must be ISO 8601, e.g. 2026-12-06” instead of “Error 400”. Claude then corrects itself.
+
+TOOL-05
+
+### Separate reading and writing
+
+Allow read-only tools freely, have writing tools approved individually.
+
+TOOL-06
+
+### Name the software in the prompt
+
+“Use the query_db tool for queries, not Python.” Or in CLAUDE.md: commands, paths, conventions.
+
+Sources: [Docs: MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents)
+
+08 — Code, agent or your own model
+
+## The right tool for every step
+
+A language model is the most expensive and least deterministic tool in your box. The ground rule: Code where possible. A single model call where language understanding is needed. An agent only where steps are not predictable.
+
+Fig. 8.1 · Decision tree per step
+
+QUESTION 1
+
+Can the rule be stated exactly (parsing, filtering, calculating, converting)?
+
+yes →
+
+Code / algorithm
+
+Claude writes it once, it runs as often as you like.
+
+no ↓
+
+QUESTION 2
+
+Does it need language understanding, but every case runs the same way (classify, extract, summarise)?
+
+yes →
+
+One model call per case
+
+Small model, fixed schema, batch – embedded in code.
+
+no ↓
+
+QUESTION 3
+
+Do the next steps depend on intermediate results, with tools and judgement?
+
+yes →
+
+Agent
+
+Plans, uses tools, checks itself – within clear limits.
+
+additionally ↓
+
+QUESTION 4
+
+Must the data not leave the environment, or is the task very narrow, very frequent and measurable?
+
+yes →
+
+Your own local model
+
+Claude builds, tests and packages it – operation offline.
+
+CLAUDE.md · working rule “code first”permanent
+
+```
+## Working with data
+- Process data with code (Python, DuckDB, jq),
+not by reading it into the context. Read only
+samples to understand the structure.
+- Repeatable steps become scripts in
+scripts/ – with tests and short docs.
+- An LLM call only for steps that need
+language understanding. Then: fixed
+JSON schema, smallest suitable model.
+- An agent/subagent only if the steps
+can't be fixed in advance. Briefly justify it.
+- Numbers, periods, sums: always calculate,
+never estimate.
+```
+
+PROMPT · Have an algorithm developedwith safeguards
+
+```
+Develop an algorithm for [problem].
+
+Input: [format, size, edge cases]
+Output: [format, guarantees]
+Requirements: [runtime e.g. O(n log n),
+memory, deterministic, no network access]
+
+Approach:
+1. Sketch two approaches, compare complexity,
+choose one with reasons.
+2. Write a simple reference implementation.
+3. Tests: edge cases + randomised tests that
+check the optimised version against the reference.
+4. Optimise, benchmark on [data size].
+5. Document assumptions and limits.
+```
+
+### Which Claude model for which task?
+
+Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria pays off – tested on real examples.
+
+SMALL · FAST
+
+### Haiku
+
+- Classifying, extracting, routing
+
+- High volume, batch
+
+- Simple subagent tasks
+
+BALANCED
+
+### Sonnet
+
+- Standard tasks with an eye on cost
+
+- Workers in multi-agent setups
+
+- Good quality-to-cost ratio
+
+STARTING POINT PER ANTHROPIC
+
+### Opus 5.5
+
+- Most coding and knowledge tasks
+
+- Long, autonomous agent runs
+
+- Orchestrator, planning, review
+
+TOP TIER
+
+### Fable
+
+- The hardest problems
+
+- Also as advisor or orchestrator for smaller models
+
+- Safeguards block most cybersecurity and many biology tasks
+
+Combination Haiku pre-sorts→Opus plans→Sonnet works→Opus reviews
+
+### Have your own AI built – offline, in a VM
+
+If data must not leave the environment or a very specific task occurs millions of times, have Claude develop your own locally running model. Important: Claude itself doesn't run locally but needs a connection to the cloud – to Anthropic or a cloud provider such as AWS or Google Cloud. Claude builds the solution, the local model runs it without any outside connection.
+
+Fig. 8.2 · Pipeline from problem to integrated local model
+
+1 · SPECIFICATION
+
+Task, input/output, target metric
+
+2 · EVAL SET
+
+Labelled examples, incl. edge cases
+
+3 · BASELINE
+
+Rules or classic ML – is that already enough?
+
+4 · MODEL
+
+Choose an open model; prompting, then fine-tuning (LoRA) if needed
+
+5 · EVALUATE
+
+Measure against baseline and metric
+
+6 · PACKAGE
+
+VM/container image with weights, server, dependencies
+
+7 · INTEGRATE
+
+Local HTTP API or MCP server in the workflow
+
+PROMPT · Build a local AI for a special taskfor Claude Code / Opus
+
+```
+<goal>
+Build a locally running AI for: [task].
+Operation: VM without internet, only [CPU / GPU, x GB VRAM].
+Integration: as an MCP server with tool [name(params)].
+</goal>
+
+<acceptance_criteria>
+- Metric [e.g. F1 ≥ 0.9] on data/eval/ (not in training)
+- Better than the rule-based baseline
+- Starts offline: all weights and packages in the image
+- No outgoing connections (test included)
+- README: start, update, limits of the model
+</acceptance_criteria>
+
+<approach>
+1. First build and measure a baseline without an LLM.
+2. Only if it isn't enough: choose the smallest open
+model, check the licence, justify the choice.
+3. Prompting before fine-tuning.
+4. Package, block the network in the image, test.
+Ask before you change training data.
+</approach>
+```
+
+Who does what?
+
+Opus / Fable
+
+Architecture, model choice, evaluation of results, error analysis.
+
+Sonnet
+
+Writing training, eval and packaging code, tests, docs.
+
+Haiku
+
+Pre-sorting data, suggesting labels (checked by humans).
+
+Local model
+
+The actual task in operation – offline, reproducible, versioned.
+
+Human
+
+Goal, eval labels, approval for deployment.
+
+Warning sign: If you can't define the eval set, the problem isn't ready for your own model yet – back to chapter 04.
+
+Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2)
+
+[← Part 2 · Planning & Knowledge](https://claudbuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudbuch.pages.dev/en/teil4)
+
+MADE IN SWITZERLAND ClaudBuch · Sheet 3 of 6 [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil3#s7)
+
+Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Information as of December 2026.

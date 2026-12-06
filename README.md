@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://agent4forensic.github.io/ClaudBuch/"><strong>Online lesen</strong></a> ·
+  <a href="https://claudbuch.pages.dev/"><strong>Online lesen</strong></a> ·
   <a href="SOURCES.md">Quellen</a> ·
   <a href="CHANGELOG.md">Änderungen</a> ·
   <a href="https://github.com/Agent4Forensic/ClaudBuch/issues/new?template=korrektur.md">Fehler melden</a>
@@ -55,7 +55,7 @@ Details und Quellen: [`references/install.md`](skills/claudbuch-skill-builder/re
 
 ## Lokal ansehen
 
-Die Seite besteht aus statischem HTML ohne Build-Schritt und ohne Abhängigkeiten. Ohne Internet greifen Systemschriften statt Google Fonts; Inhalt und Layout bleiben vollständig.
+Die Seite besteht aus statischem HTML ohne Build-Schritt und ohne Abhängigkeiten. Schriften (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) liegen selbst gehostet in `site/fonts/`; die Seite lädt keine externen Ressourcen und funktioniert vollständig offline.
 
 | System | Befehl | Voraussetzung |
 |---|---|---|
@@ -68,16 +68,25 @@ Der lokale Server ist nur auf dem eigenen Rechner erreichbar (`127.0.0.1` bzw. `
 ## Projektstruktur
 
 ```
-site/                 Veröffentlichte Website (GitHub Pages)
-├── index.html        Sprachwahl nach Browsersprache
-├── de/ de-ch/ en/ fr/  je 6 Seiten: index.html, teil2.html … teil6.html
-├── 404.html
-└── favicon.svg
-skills/               Skill-Builder (Agent Skill) inkl. Validator und Packer
-scripts/              Lokaler Webserver (start.sh, start.bat, serve.ps1), check_site.py
-.github/workflows/    pages.yml: Deployment auf GitHub Pages inkl. Prüfung interner Links
-                      maintenance.yml: wöchentliche Wartungsprüfung (Seite + externe Links)
-                      release.yml: Release mit Notizen und Skill-ZIP bei Tag v*
+site/                   Veröffentlichte Website (Cloudflare Pages, Ausgabeverzeichnis)
+├── index.html          Sprachwahl nach Browsersprache
+├── de/ de-ch/ en/ fr/  je 6 Seiten (index.html, teil2.html … teil6.html) und dieselben als .md
+├── fonts/              selbst gehostete Schriften mit OFL-Lizenztexten
+├── llms.txt            Übersicht für KI-Assistenten (Vorschlag llmstxt.org), llms-full.txt (Volltext DE/EN)
+├── sitemap.xml         alle Seiten mit hreflang-Verweisen; robots.txt
+├── _headers            HTTP-Sicherheitsheader für Cloudflare Pages (erzeugt)
+├── og.png              Vorschaubild für Links (1200 × 630)
+├── 404.html, favicon.svg
+└── downloads/          Skill-Builder als ZIP
+functions/_middleware.js  Ländersperre (Cloudflare Pages Functions)
+skills/                 Skill-Builder (Agent Skill) inkl. Validator und Packer
+scripts/                Lokaler Webserver (start.sh, start.bat, serve.ps1),
+                        check_site.py (Prüfung), site_meta.py (Metadaten, Markdown, Sitemap, Header),
+                        test_middleware.mjs (Test der Ländersperre)
+.github/workflows/      ci.yml: Prüfungen bei jedem Push und Pull Request
+                        maintenance.yml: wöchentliche Wartungsprüfung (Seite + externe Links)
+                        release.yml: Release mit Notizen und Skill-ZIP (Tag v* oder manuell)
+                        pages.yml: optionales GitHub-Pages-Deployment, nur manuell
 CITATION.cff          Zitierangaben
 SOURCES.md            Alle Quellen
 CHANGELOG.md          Änderungshistorie
@@ -96,9 +105,15 @@ Das ClaudBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam a
 
 ## Veröffentlichung
 
-Jeder Push auf `main`, der `site/` betrifft, wird automatisch über GitHub Actions auf GitHub Pages veröffentlicht. Vorher prüft der Workflow, dass alle internen Links auflösen.
+Die Website läuft auf **Cloudflare Pages** (Free-Plan) und wird bei jedem Push auf `main` automatisch neu veröffentlicht (Git-Integration). Einmalige Einrichtung im Cloudflare-Dashboard:
 
-Einmalige Einrichtung im Repository: **Settings → Pages → Build and deployment → Source: „GitHub Actions“**.
+1. **Workers & Pages → Create → Pages → Import an existing Git repository**, GitHub verbinden und nur das Repository `ClaudBuch` freigeben.
+2. Projektname `claudbuch`, Produktionszweig `main`, Framework preset **None**, Build command **leer**, Build output directory **`site`**, Root directory leer (Repository-Wurzel, damit `functions/` gefunden wird).
+3. Optional unter **Settings → Build → Branch control** Vorschau-Deployments abschalten.
+
+Zugriff ist nur aus der EU, der Schweiz, den USA und Kanada möglich (`functions/_middleware.js`, Landeserkennung durch Cloudflare). Weicht die zugewiesene Adresse von `claudbuch.pages.dev` ab, `BASE` in `scripts/site_meta.py` anpassen und das Skript ausführen.
+
+Nach Inhaltsänderungen: `python3 scripts/site_meta.py` (Metadaten, Markdown, Sitemap, Header), dann `python3 scripts/check_site.py`.
 
 ## Autor
 
@@ -121,4 +136,4 @@ Das ClaudBuch ist ein unabhängiges Lernprojekt. Es wurde nicht von Anthropic er
 
 ## English
 
-**ClaudBuch** is an independent handbook on working with Claude – prompting, context, skills, MCP, orchestration, quality assurance and security – available in German, Swiss German, English and French. Verifiable statements link to primary sources (see [SOURCES.md](SOURCES.md)); all information reflects the state of December 2026. The site is plain static HTML: open `site/index.html` or run `scripts/start.sh` / `scripts\start.bat`. © 2026 Jan (Agent4Forensic), licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): share unchanged copies non-commercially with attribution; no modified versions, no commercial use without permission. Full text: [LICENSE](LICENSE). ClaudBuch is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
+**ClaudBuch** is an independent handbook on working with Claude – prompting, context, skills, MCP, orchestration, quality assurance and security – available in German, Swiss German, English and French. Verifiable statements link to primary sources (see [SOURCES.md](SOURCES.md)); all information reflects the state of December 2026. The live site is https://claudbuch.pages.dev/ (Cloudflare Pages, access limited to the EU, Switzerland, the US and Canada). The site is plain static HTML: open `site/index.html` or run `scripts/start.sh` / `scripts\start.bat`. © 2026 Jan (Agent4Forensic), licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): share unchanged copies non-commercially with attribution; no modified versions, no commercial use without permission. Full text: [LICENSE](LICENSE). ClaudBuch is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
