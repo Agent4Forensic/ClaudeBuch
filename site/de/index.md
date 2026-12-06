@@ -2,9 +2,9 @@
 
 # Mit Claude arbeiten – vom ersten Prompt bis zum Agenten-Team.
 
-Ein Lernhandbuch in sechs Teilen und neunzehn Kapiteln: wie Claude mit Kontext umgeht, wie Sie klar formulieren, Skills bauen und Aufgaben auf mehrere Agenten verteilen. Mit Diagrammen, Kopiervorlagen und Primärquellen.
+Ein Lernhandbuch in sieben Teilen und dreiundzwanzig Kapiteln: wie Claude mit Kontext umgeht, wie Sie klar formulieren, Skills bauen und Aufgaben auf mehrere Agenten verteilen. Mit Diagrammen, Kopiervorlagen, einem Technikkatalog zum Nachschlagen und Primärquellen.
 
-[Zum Einstieg](https://claudebuch.pages.dev/de/#grundgesetz)
+[Zum Einstieg](https://claudebuch.pages.dev/de/#grundgesetz) [Technikkatalog](https://claudebuch.pages.dev/de/teil7)
 
 GRUNDGESETZ
 
@@ -292,6 +292,6 @@ Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-wi
 
 [Weiter: Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 1 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 1 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/#s1)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

@@ -116,9 +116,9 @@ Formateur après chaque modification, blocage des commandes dangereuses – avec
 
 LEVIER 04
 
-### Headless & planifié
+### Non interactif & planifié
 
-claude -p "…" dans des scripts/CI ou des tâches planifiées pour les exécutions récurrentes.
+claude -p "…" (mode non interactif, anciennement « headless ») dans des scripts/CI ou des tâches planifiées pour les exécutions récurrentes.
 
 PROMPT · Lancer une orchestration
 
@@ -490,6 +490,6 @@ Sources : [Harness design for long-running apps (évaluateur séparé)](https://
 
 [← Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)[Suite : Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 4 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 4 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil4#s9)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

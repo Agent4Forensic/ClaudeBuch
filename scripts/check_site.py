@@ -6,7 +6,7 @@ Prüft:
   (b) alle Sprachordner enthalten dieselben Dateien
   (c) gleiche Anzahl <a>, <pre>, <section>, <h2>, <h3> je Seite über alle Sprachen
   (d) interne Links (.html/.svg/.zip, relativ) lösen auf (404.html wird ignoriert)
-  (e) Footer mit Hinweis "Anthropic" auf jeder Sprachseite; Quellenzeile(n) auf teil2..teil6
+  (e) Footer mit Hinweis "Anthropic" auf jeder Sprachseite; Quellenzeile(n) auf teil2..teil7
       (Warnung, wenn die Zahl der Quellenzeilen zwischen den Sprachen abweicht)
   (f) de-ch enthält kein "ß" (Warnung, wenn de-ch bzw. README.de-CH.md nicht der aus de erzeugten Fassung entspricht)
   (g) SOURCES.md enthält jeden externen https-Link aus site/de
@@ -36,7 +36,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 SOURCES_MD = os.path.join(ROOT, "SOURCES.md")
 LANGS = ["de", "de-ch", "en", "fr"]
-PAGES_WITH_SOURCES = ["teil2.html", "teil3.html", "teil4.html", "teil5.html", "teil6.html"]
+PAGES_WITH_SOURCES = ["teil2.html", "teil3.html", "teil4.html", "teil5.html", "teil6.html", "teil7.html"]
 COUNTED_TAGS = ["a", "pre", "section", "h2", "h3"]
 PARAGRAPH_SIGN = "\u00a7"
 SHARP_S = "ß"

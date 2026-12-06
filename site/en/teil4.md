@@ -116,9 +116,9 @@ Formatter after every change, blocking of dangerous commands – with command ho
 
 LEVER 04
 
-### Headless & scheduled
+### Non-interactive & scheduled
 
-claude -p "…" in scripts/CI or scheduled tasks for recurring runs.
+claude -p "…" (non-interactive mode, formerly “headless”) in scripts/CI or scheduled tasks for recurring runs.
 
 PROMPT · Start an orchestration
 
@@ -490,6 +490,6 @@ Sources: [Harness design for long-running apps (separate evaluator)](https://www
 
 [← Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 4 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 4 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil4#s9)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

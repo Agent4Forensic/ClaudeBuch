@@ -81,6 +81,12 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 - [ ] Beide Skills (`skills/claudbuch-skill-builder/`, `skills/claudbuch-work-guide/`) halten die obigen Limits ein; ZIPs unter `site/downloads/` aktuell
 - [ ] Arbeitsleitfaden (`skills/claudbuch-work-guide/`) stimmt mit den Regeln und Kapitelnummern des Handbuchs überein (u. a. 16 Regeln in Kapitel 13, API-Abschnitt in Kapitel 08)
 
+**Technikkatalog (Teil 7, Kapitel 20–23)**
+- [ ] Kapitel 21 gegen die Funktionsübersicht (platform.claude.com/docs/en/build-with-claude/overview) abgleichen: neue, umbenannte oder entfallene Funktionen; Status Beta/Research Preview; Parameter (`thinking`, `output_config.effort`, `output_config.format`, `cache_control`), Effort-Stufen und -Standardwerte, Größe der Kontextfenster, Batch-Grenzen, Liste der `stop_reason`-Werte
+- [ ] Kapitel 22 gegen das Claude-Code-Glossar (code.claude.com/docs/en/glossary) und die Befehlsliste abgleichen: Permission-Modi, Befehle der Kurzübersicht, als experimentell oder Research Preview gekennzeichnete Funktionen
+- [ ] Kapitel 20: Aussagen zum Prefill, zur Zahl der Beispiele und zu Embeddings gegen den Prompting-Leitfaden prüfen
+- [ ] Kennungen (P-xx, A-xx, C-xx) in der Tabelle von Kapitel 23 passen zu den Karten
+
 **Zahlen und Ranglisten (Teil 6)**
 - [ ] Installationszahlen von Skills/Plugins (skills.sh, Skillselion, claude.com/plugins) neu abrufen, mit neuem Datum versehen
 - [ ] Reihenfolge der „meistgenutzten Skills“ und Herkunftsverteilung (Anbieter) noch zutreffend
@@ -89,7 +95,7 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 **Allgemein**
 - [ ] Keine Preise im Text (bewusst preisfrei; nur auf offizielle Preisseiten verweisen)
 - [ ] Umgezogene oder gelöschte Quellen (Wartungsbericht des Workflows beachten)
-- [ ] „Stand der Angaben“ in allen 28 Footern, den READMEs, SOURCES.md (auch `SOURCES_HEADER` in `scripts/check_site.py`) und `CITATION.cff` (Version, Datum) konsistent
+- [ ] „Stand der Angaben“ in allen 32 Footern, den READMEs, SOURCES.md (auch `SOURCES_HEADER` in `scripts/check_site.py`) und `CITATION.cff` (Version, Datum) konsistent
 
 ## Wöchentlicher Wartungsbericht
 

@@ -2,9 +2,9 @@
 
 # Travailler avec Claude – du premier prompt à l’équipe d’agents.
 
-Un manuel en six parties et dix-neuf chapitres : comment Claude traite le contexte, comment formuler clairement, créer des skills et répartir des tâches entre plusieurs agents. Avec des diagrammes, des modèles à copier et des sources primaires.
+Un manuel en sept parties et vingt-trois chapitres : comment Claude traite le contexte, comment formuler clairement, créer des skills et répartir des tâches entre plusieurs agents. Avec des diagrammes, des modèles à copier, un catalogue des techniques à consulter et des sources primaires.
 
-[Commencer](https://claudebuch.pages.dev/fr/#grundgesetz)
+[Commencer](https://claudebuch.pages.dev/fr/#grundgesetz) [Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
 
 RÈGLE DE BASE
 
@@ -292,6 +292,6 @@ Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-w
 
 [Suite : Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 1 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 1 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/#s1)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

@@ -818,8 +818,8 @@ Les produits évoluent rapidement. Vérifiez les détails dans la documentation 
 
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 
-[← Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)[Retour au début](https://claudebuch.pages.dev/fr/)
+[← Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)[Suite : Partie 7 · Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil6#s16)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil6#s16)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

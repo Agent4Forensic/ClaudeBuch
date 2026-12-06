@@ -416,6 +416,6 @@ Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections
 
 [← Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 3 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 3 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil3#s7)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

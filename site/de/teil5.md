@@ -626,7 +626,7 @@ Claude Code
 
 - CLAUDE.md kurz: was hineingehört, steht in Kapitel 05. Start mit /init, dann kürzen (Empfehlung unter 200 Zeilen). Was ausnahmslos gelten muss: Hook oder Deny-Regel.
 
-- Headless: claude -p für CI und Skripte, mit --allowedTools, --max-turns; erst an drei Dateien testen, dann skalieren.
+- Nicht-interaktiv (früher „Headless“): claude -p für CI und Skripte, mit --allowedTools, --max-turns; erst an drei Dateien testen, dann skalieren.
 
 Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes (Plan-Modus)](https://code.claude.com/docs/en/permission-modes)
 
@@ -1273,6 +1273,6 @@ Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-p
 
 [← Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)[Weiter: Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de/teil6)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 5 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 5 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil5#s11)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

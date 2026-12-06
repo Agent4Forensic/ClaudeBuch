@@ -8,9 +8,9 @@ Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.
 
 # Mit Claude arbeiten – vom ersten Prompt bis zum Agenten-Team.
 
-Ein Lernhandbuch in sechs Teilen und neunzehn Kapiteln: wie Claude mit Kontext umgeht, wie Sie klar formulieren, Skills bauen und Aufgaben auf mehrere Agenten verteilen. Mit Diagrammen, Kopiervorlagen und Primärquellen.
+Ein Lernhandbuch in sieben Teilen und dreiundzwanzig Kapiteln: wie Claude mit Kontext umgeht, wie Sie klar formulieren, Skills bauen und Aufgaben auf mehrere Agenten verteilen. Mit Diagrammen, Kopiervorlagen, einem Technikkatalog zum Nachschlagen und Primärquellen.
 
-[Zum Einstieg](https://claudebuch.pages.dev/de/#grundgesetz)
+[Zum Einstieg](https://claudebuch.pages.dev/de/#grundgesetz) [Technikkatalog](https://claudebuch.pages.dev/de/teil7)
 
 GRUNDGESETZ
 
@@ -298,7 +298,7 @@ Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-wi
 
 [Weiter: Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 1 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 1 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/#s1)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -1101,7 +1101,7 @@ Quellen: [Skill authoring best practices](https://platform.claude.com/docs/en/ag
 
 [← Teil 1 · Grundlagen](https://claudebuch.pages.dev/de/)[Weiter: Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 2 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 2 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil2#s4)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -1525,7 +1525,7 @@ Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](h
 
 [← Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)[Weiter: Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 3 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 3 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil3#s7)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -1649,9 +1649,9 @@ Formatter nach jeder Änderung, Blockade gefährlicher Befehle – bei Befehls-H
 
 HEBEL 04
 
-### Headless & geplant
+### Nicht-interaktiv & geplant
 
-claude -p "…" in Skripten/CI oder geplante Aufgaben für wiederkehrende Läufe.
+claude -p "…" (nicht-interaktiver Modus, früher „Headless“) in Skripten/CI oder geplante Aufgaben für wiederkehrende Läufe.
 
 PROMPT · Orchestrierung anstoßen
 
@@ -2023,7 +2023,7 @@ Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://w
 
 [← Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 4 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 4 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil4#s9)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -2657,7 +2657,7 @@ Claude Code
 
 - CLAUDE.md kurz: was hineingehört, steht in Kapitel 05. Start mit /init, dann kürzen (Empfehlung unter 200 Zeilen). Was ausnahmslos gelten muss: Hook oder Deny-Regel.
 
-- Headless: claude -p für CI und Skripte, mit --allowedTools, --max-turns; erst an drei Dateien testen, dann skalieren.
+- Nicht-interaktiv (früher „Headless“): claude -p für CI und Skripte, mit --allowedTools, --max-turns; erst an drei Dateien testen, dann skalieren.
 
 Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes (Plan-Modus)](https://code.claude.com/docs/en/permission-modes)
 
@@ -3304,7 +3304,7 @@ Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-p
 
 [← Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)[Weiter: Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de/teil6)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 5 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 5 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil5#s11)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -4130,9 +4130,569 @@ Produkte ändern sich schnell. Prüfen Sie Detailangaben vor dem Einsatz in der 
 
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 
-[← Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)[Zurück zum Anfang](https://claudebuch.pages.dev/de/)
+[← Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)[Weiter: Teil 7 · Technikkatalog](https://claudebuch.pages.dev/de/teil7)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 6 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil6#s16)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 6 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil6#s16)
+
+Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
+
+---
+
+<!-- Quelle: https://claudebuch.pages.dev/de/teil7 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+TEIL 7
+
+# Technikkatalog
+
+Alle Techniken an einem Ort: Prompting und Kontext, die Bausteine der Claude-Plattform und der API, die Funktionen von Claude Code – je mit Wirkprinzip, Einsatzzweck und Grenze. Zum Nachschlagen und als Lernpfad.
+
+[20 Prompt & Kontext](https://claudebuch.pages.dev/de/teil7#s20)[21 Plattform & API](https://claudebuch.pages.dev/de/teil7#s21)[22 Claude Code](https://claudebuch.pages.dev/de/teil7#s22)[23 Problem → Technik](https://claudebuch.pages.dev/de/teil7#s23)
+
+20 — Prompt- und Kontexttechniken
+
+## Prompt- und Kontexttechniken im Überblick
+
+Jede Karte nennt die Technik, ihr Wirkprinzip und die Grenze. Die Reihenfolge ist ein Lernpfad: erst die Grundlagen (P-01 bis P-08), dann Steuerung von Denken und Format (P-09 bis P-12), dann Agenten, Qualität und Sicherheit (P-13 bis P-21). Vertieft werden die Techniken in den Kapiteln 03 bis 14.
+
+Grundlagen
+
+P-01
+
+### Klar und direkt formulieren
+
+Schreiben Sie aus, was Sie wollen: Ziel, Umfang, Form. Claude erfüllt, was dasteht, nicht was gemeint war – was fehlt, wird geraten. Vertiefung: Kapitel 03.
+
+P-02
+
+### Kontext und Begründung mitgeben
+
+Erklären Sie, wozu eine Vorgabe dient. Aus dem Grund kann Claude auf Fälle schließen, die die Regel nicht nennt; eine nackte Regel wird nur wörtlich befolgt.
+
+P-03
+
+### Beispiele geben (Few-Shot)
+
+Beispiele steuern Format, Ton und Struktur besonders zuverlässig. Die Doku rät zu 3–5 Beispielen: nah am Anwendungsfall, unterschiedlich genug, in <example>-Tags. Grenze: Claude ahmt Beispiele eng nach – einseitige Beispiele erzeugen einseitige Ausgaben.
+
+P-04
+
+### Mit XML-Tags strukturieren
+
+Tags wie <anweisungen>, <kontext>, <daten> trennen Anweisung, Material und Eingabe. Das verhindert, dass Claude Daten als Auftrag liest. Die Namen sind frei wählbar, müssen aber einheitlich bleiben.
+
+P-05
+
+### Rolle im System-Prompt
+
+Eine Rolle im System-Prompt richtet Verhalten und Ton auf den Einsatz aus; laut Doku wirkt schon ein einzelner Satz. Eine Rolle ersetzt kein Fachwissen: Was Claude wissen muss, gehört als Material in den Kontext (Kapitel 04).
+
+P-06
+
+### Lange Daten oben, Frage unten
+
+Lange Dokumente gehören an den Anfang des Prompts, Frage und Anweisungen ans Ende; laut Doku verbessert das die Ergebnisse bei allen Modellen. Mehrere Dokumente je in eigene Tags mit Quelle setzen.
+
+P-07
+
+### Erst zitieren, dann folgern
+
+Bei langen Dokumenten zuerst wörtliche Fundstellen herausziehen lassen und nur darauf die Analyse stützen. Das bindet die Antwort an den Text; findet Claude keine Stelle, soll es das sagen.
+
+P-08
+
+### Unsicherheit erlauben
+
+Erlauben Sie ausdrücklich „Dazu fehlen mir Angaben“. Ohne diese Erlaubnis füllt ein Sprachmodell Lücken mit plausibel klingendem Text. Die Doku nennt das die erste Maßnahme gegen Halluzinationen.
+
+Denken, Format und Ablauf steuern
+
+P-09
+
+### Denken lenken statt erzwingen
+
+Aktuelle Modelle denken adaptiv: Claude entscheidet je Anfrage, ob und wie viel es nachdenkt, abhängig von Effort und Schwierigkeit (A-01, A-02). Im Prompt lenken Sie, worüber nachgedacht wird, etwa „nach jedem Werkzeugergebnis die Qualität prüfen, dann den nächsten Schritt wählen“.
+
+P-10
+
+### Ausgabeformat steuern
+
+Drei Hebel laut Doku: sagen, was Claude tun soll (statt was nicht); Format-Tags vorgeben; den Prompt im gewünschten Stil schreiben, denn der Stil des Prompts färbt auf die Antwort ab. Für garantiert gültiges JSON: Structured Outputs (A-03).
+
+P-11
+
+### Prefill: nicht mehr verfügbar
+
+Früher ließ sich der Anfang der Antwort vorgeben (Prefill). Ab den Modellen der Generation 4.6 liefert eine vorbefüllte letzte Assistant-Nachricht laut Doku den Fehler 400. Ersatz: Structured Outputs, Format-Anweisungen im System-Prompt, Format-Tags.
+
+P-12
+
+### Prompts verketten
+
+Eine Aufgabe in mehrere Aufrufe zerlegen, wenn Zwischenergebnisse geprüft, geloggt oder verzweigt werden sollen. Häufigstes Muster: Entwurf → Prüfung gegen Kriterien → Überarbeitung. Für reines Nachdenken ist Verketten seltener nötig, das leistet adaptives Denken. Vertiefung: Kapitel 09.
+
+Agenten, Qualität und Sicherheit
+
+P-13
+
+### Prüfschleife und zweite Instanz
+
+Geben Sie Claude eine Prüfung, die es selbst ausführen kann (Tests, Build, Vergleich), und lassen Sie Ergebnisse von einer frischen Instanz ohne Vorwissen bewerten. Ohne Prüfung entscheidet nur der Anschein, ob die Arbeit fertig ist. Vertiefung: Kapitel 10 und 15.
+
+P-14
+
+### Zustand in Dateien halten
+
+Für Arbeit über mehrere Kontextfenster: strukturierte Daten (z. B. Teststatus) als JSON, Fortschrittsnotizen als Freitext, git als Protokoll und Rücksetzpunkt. So startet eine neue Sitzung vom Stand der Dateien statt aus einer verlustbehafteten Zusammenfassung. Vertiefung: Kapitel 05.
+
+P-15
+
+### Erst lesen, dann behaupten
+
+Im Code-Umfeld die Regel setzen: nie über Dateien spekulieren, die nicht geöffnet wurden; genannte Dateien vor der Antwort lesen. Die Doku empfiehlt genau diese Anweisung gegen Halluzinationen beim agentischen Programmieren.
+
+P-16
+
+### Parallele Werkzeugaufrufe
+
+Aktuelle Modelle führen unabhängige Werkzeugaufrufe von sich aus parallel aus (mehrere Suchen, mehrere Dateien). Per Prompt lässt sich das verstärken oder bremsen. Voraussetzung: Die Aufrufe hängen nicht voneinander ab.
+
+P-17
+
+### Erfolgskriterien und Evals
+
+Vor dem Feilen am Prompt festlegen, woran Erfolg gemessen wird: spezifisch, messbar, erreichbar, relevant. Dann Testfälle bauen und jede Änderung daran messen. Ohne Eval ist „besser“ nur ein Eindruck. Vertiefung: Kapitel 09 und 10.
+
+P-18
+
+### Konsistenz erhöhen
+
+Gleichförmige Ausgaben entstehen durch ein exakt vorgegebenes Format, durch Beispiele und durch einen festen Wissensbestand, aus dem Claude antwortet (Retrieval). Für JSON nach Schema nennt die Doku Structured Outputs als das dafür gebaute Mittel.
+
+P-19
+
+### Retrieval (RAG) und Embeddings
+
+Passen die Unterlagen nicht in den Kontext, sucht ein vorgeschalteter Schritt die passenden Stellen und gibt nur diese mit. Anthropic bietet laut Doku kein eigenes Embedding-Modell an und verweist auf Anbieter wie Voyage AI. Gefundene Stellen als Search-Result-Blöcke übergeben, dann kann Claude sie zitieren (A-18).
+
+P-20
+
+### Fremdinhalt ist kein Auftrag
+
+Die Doku trennt zwei Bedrohungen: Jailbreak (der Nutzer selbst ist der Angreifer) und indirekte Prompt Injection (fremde Inhalte wie Webseiten, E-Mails, Werkzeugergebnisse enthalten Anweisungen). Gegenmittel sind Eingabeprüfung, klare Trennung von Daten und Auftrag sowie enge Rechte. Vertiefung: Kapitel 12.
+
+P-21
+
+### System-Prompt vertraulich halten
+
+Kein Verfahren verhindert das Auslesen eines Prompts sicher. Die Doku rät, zuerst die Ausgaben zu überwachen und zu filtern, und warnt: Abwehranweisungen im Prompt machen die Aufgabe komplexer und können die Qualität senken. Geheimnisse gehören deshalb nicht in den Prompt.
+
+PROMPT · Technik passend zur Aufgabe wählenfür Claude
+
+```
+<aufgabe>
+[Aufgabe in einem Satz]
+</aufgabe>
+
+<material>
+[Dokumente, Daten, Beispiele – oder „keines“]
+</material>
+
+Bevor du die Aufgabe löst:
+1. Nenne, was dir für ein gutes Ergebnis fehlt (Ziel, Publikum, Format, Kriterien).
+2. Schlage vor, wie das Ergebnis geprüft werden kann.
+3. Sag, wenn Angaben fehlen – rate nicht.
+Löse die Aufgabe erst, wenn ich Punkt 1 und 2 bestätigt habe.
+```
+
+Empfehlung des Handbuchs: Nicht alle Techniken auf einmal einsetzen. Mit P-01 bis P-03 beginnen, das Ergebnis messen (P-17) und nur die Technik ergänzen, die einen beobachteten Fehler behebt.
+
+Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Increase output consistency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency) · [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) · [Reduce prompt leak](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak) · [Embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings) · [Search results](https://platform.claude.com/docs/en/build-with-claude/search-results)
+
+21 — Plattform und API
+
+## Die Bausteine der Claude-Plattform und der API
+
+Wer Claude in eigene Software einbaut, kombiniert diese Bausteine. Angaben nach der offiziellen Funktionsübersicht (Stand Dezember 2026). Mit „Beta“ oder „Research Preview“ gekennzeichnete Funktionen können sich ändern; welche Modelle und Plattformen eine Funktion unterstützen, steht auf der jeweiligen Doku-Seite. Grundlagen der API: Kapitel 08.
+
+Denken und Ausgabe
+
+A-01
+
+### Adaptives Denken
+
+Mit thinking: {"type": "adaptive"} entscheidet Claude je Anfrage, ob und wie viel es vor der Antwort nachdenkt. Bei Fable 5.x und Opus 5.5 ist Denken immer an. Ein festes Denkbudget (budget_tokens) gibt es nur noch bei älteren Modellen; aktuelle lehnen es mit Fehler 400 ab. Zurück kommt nie der rohe Gedankengang, sondern je nach display eine Zusammenfassung ("summarized") oder ein leerer Block ("omitted", bei vielen Modellen Standard). Abgerechnet wird in beiden Fällen gleich.
+
+A-02
+
+### Effort
+
+output_config.effort steuert, wie viele Tokens Claude für eine Antwort aufwendet – Denken, Werkzeugaufrufe und Text. Stufen: low, medium, high, xhigh, max; nicht jedes Modell kennt alle. Standard ist high, bei Opus 5.5 und Haiku 5.5 medium. Höher ist gründlicher, aber langsamer und teurer.
+
+A-03
+
+### Structured Outputs
+
+Ein JSON-Schema in output_config.format (type: "json_schema") zwingt die Antwort in diese Form: Die Ausgabe wird schon beim Erzeugen auf das Schema beschränkt (constrained decoding) und ist deshalb immer gültig und parsebar. Es gelten Einschränkungen gegenüber dem vollen JSON Schema. Garantiert ist die Form, nicht die inhaltliche Richtigkeit. Nicht kombinierbar mit Citations.
+
+A-04
+
+### Strict Tool Use
+
+strict: true an einer Werkzeugdefinition sorgt dafür, dass die Eingaben, die Claude für das Werkzeug erzeugt, immer dem JSON-Schema des Werkzeugs entsprechen. Ihr Code muss dann keine fehlenden oder falsch typisierten Felder abfangen.
+
+A-05
+
+### Stop Reasons und Ablehnungen
+
+Jede Antwort nennt in stop_reason, warum sie endet: end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal oder model_context_window_exceeded. Immer zuerst diesen Wert prüfen, dann den Inhalt lesen. Eine Ablehnung durch Sicherheitsklassifikatoren kommt als normale Antwort, nicht als Fehler; für die Wiederholung auf einem anderen Modell gibt es server- und clientseitige Fallbacks.
+
+A-06
+
+### Task Budgets (Beta)
+
+Ein Task Budget teilt Claude mit, wie viele Tokens für eine ganze Agentenschleife zur Verfügung stehen (Denken, Werkzeugaufrufe, Ergebnisse, Ausgabe). Das Modell sieht einen mitlaufenden Zähler und teilt sich die Arbeit ein. Das Budget ist ein Richtwert für das Modell, keine harte Sperre; die API-Antwort enthält keinen Reststand.
+
+A-07
+
+### Fast Mode
+
+Dasselbe Modell mit bis zu 2,5-fach schnellerer Ausgabe, zu einem höheren Preis und nur für bestimmte Modelle und Plattformen. Sinnvoll für interaktive Arbeit, bei der Wartezeit stört; für Massenläufe ohne Zeitdruck eher Batch (A-14).
+
+Kontext und Kosten
+
+A-08
+
+### Kontextfenster
+
+Das Kontextfenster ist alles, worauf das Modell beim Antworten zugreifen kann, einschließlich der Antwort selbst: System-Prompt, Nachrichten, Werkzeugdefinitionen und -ergebnisse, Bilder, Dokumente, Denken. Die aktuellen Modelle (Fable 5.x, Opus ab 4.6, Sonnet ab 4.6, Haiku 5.5) haben 1 Mio. Tokens, andere 200.000; eine Antwort kann bis zu 128.000 Tokens lang sein. Mehr Kontext ist nicht automatisch besser: Mit der Länge sinken Genauigkeit und Erinnerung („context rot“).
+
+A-09
+
+### Prompt Caching
+
+Ein unveränderter Anfang des Prompts wird zwischengespeichert und bei der nächsten Anfrage günstiger und schneller gelesen. Der Cache deckt das Präfix in der Reihenfolge tools → system → messages ab; ändert sich darin etwas, gilt alles danach als neu. Deshalb: Stabiles nach vorn, Veränderliches ans Ende. Lebensdauer 5 Minuten (verlängert sich bei jeder Nutzung) oder 1 Stunde; automatisch per cache_control auf oberster Ebene oder mit gezielten Haltepunkten. Kontrolle über usage.cache_read_input_tokens und Cache Diagnostics.
+
+A-10
+
+### Compaction (Beta)
+
+Die API ersetzt ältere Gesprächsteile durch eine Zusammenfassung, die Claude serverseitig schreibt – auf Anforderung (on demand) oder automatisch ab einer Token-Schwelle. Das hält lange Agentenläufe im Kontextfenster. Eine Zusammenfassung verliert Details; was sicher erhalten bleiben muss, gehört in Dateien (P-14).
+
+A-11
+
+### Context Editing (Beta)
+
+Entfernt nach Regeln ausgewählte Inhalte aus dem Verlauf, bevor der Prompt das Modell erreicht: alte Werkzeugergebnisse (clear_tool_uses_20250919) oder alte Denkblöcke (clear_thinking_20251015). Unterschied zur Compaction: Hier wird gelöscht, nicht zusammengefasst.
+
+A-12
+
+### Memory Tool
+
+Claude legt Informationen in Dateien unter /memories ab und liest sie in späteren Gesprächen wieder. Das Werkzeug arbeitet clientseitig: Claude fordert Dateioperationen an, Ihre Anwendung führt sie aus und bestimmt, wo und wie lange gespeichert wird. Gedächtnisinhalte sind Daten, die geprüft werden sollten, bevor man sich darauf verlässt.
+
+A-13
+
+### System-Nachrichten und Threads
+
+Eine Nachricht mit role: "system" mitten in messages ergänzt eine Anweisung, ohne den System-Prompt und damit das gecachte Präfix zu ändern. Message Threads (Beta) lassen die API den Verlauf kurzzeitig vorhalten, sodass jede Anfrage nur die neuen Nachrichten sendet; sie sind ausdrücklich „best effort“ – die Anwendung muss den Verlauf selbst aufbewahren.
+
+A-14
+
+### Message Batches
+
+Viele Anfragen asynchron in einem Stapel, günstiger als Einzelaufrufe. Grenzen laut Doku: 100.000 Anfragen oder 256 MB je Batch; die meisten Batches sind binnen einer Stunde fertig, nach 24 Stunden verfallen unbearbeitete Anfragen; Ergebnisse sind 29 Tage abrufbar. Jede Anfrage trägt eine custom_id, über die das Ergebnis zugeordnet wird.
+
+A-15
+
+### Files API, Bilder und PDF
+
+Claude liest Bilder und PDFs samt Text, Abbildungen, Diagrammen und Tabellen. Mit der Files API wird eine Datei einmal hochgeladen und danach per file_id referenziert; Dateien, die Skills oder die Code-Ausführung erzeugen, lassen sich darüber herunterladen.
+
+Werkzeuge
+
+A-16
+
+### Tool Use: Client- und Server-Tools
+
+Claude entscheidet anhand von Anfrage und Werkzeugbeschreibung, ob es ein Werkzeug aufruft. Client-Tools (eigene Werkzeuge sowie bash, text_editor, Computer Use) führt Ihre Anwendung aus: Claude antwortet mit stop_reason: "tool_use", Ihr Code liefert ein tool_result zurück. Server-Tools (Websuche, Web Fetch, Code-Ausführung, Tool Search) laufen bei Anthropic. Mehrere Aufrufe in einer Antwort sind möglich; alle Ergebnisse gehören dann in eine gemeinsame User-Nachricht.
+
+A-17
+
+### Tool Search und Programmatic Tool Calling
+
+Zwei Mittel gegen Werkzeuge, die den Kontext füllen. Tool Search: Werkzeuge mit defer_loading: true werden erst geladen, wenn Claude sie sucht – so skalieren Kataloge auf Hunderte bis Tausende Werkzeuge. Programmatic Tool Calling: Claude schreibt Code, der die Werkzeuge im Code-Execution-Container aufruft; Zwischenergebnisse bleiben im Code, statt je Aufruf durch das Modell zu laufen.
+
+A-18
+
+### Websuche, Web Fetch, Zitate
+
+Die Websuche liefert aktuelle Informationen, Web Fetch den vollen Inhalt einer Seite oder eines PDFs unter einer gegebenen URL. Neuere Versionen filtern Ergebnisse per Code, bevor sie den Kontext erreichen (dynamic filtering). Mit Citations belegt Claude Aussagen über Ihre Dokumente mit den genauen Textstellen; eigene Suchergebnisse lassen sich als Search-Result-Blöcke übergeben und ebenso zitieren. Abgerufene Seiten sind Fremdinhalt (P-20).
+
+A-19
+
+### Code-Ausführung, Computer und Browser
+
+Das Code-Execution-Tool lässt Claude Python und Bash in einem abgeschotteten Container bei Anthropic ausführen. Computer Use gibt Claude Bildschirmfotos, Maus und Tastatur einer Desktop-Umgebung, das Browser-Use-Tool die Bedienung von Webseiten in einem Browser, den Sie bereitstellen. Bedienoberflächen sind die langsamste und fehleranfälligste Schnittstelle (Kapitel 07: API vor CLI vor Browser vor Computer Use).
+
+A-20
+
+### MCP Connector und Skills in der API
+
+Der MCP Connector verbindet Claude direkt aus der API mit entfernten MCP-Servern, ohne eigenen MCP-Client; MCP Tunnels erreichen Server im privaten Netz über eine nur ausgehende Verbindung. Agent Skills gibt es auch in der API: vorgefertigte Skills für PowerPoint, Excel, Word und PDF sowie eigene, in den Workspace hochgeladene Skills. Grundlagen: Kapitel 06 und 07.
+
+A-21
+
+### Advisor Tool (Beta)
+
+Ein schnelleres Ausführungsmodell holt sich mitten in der Arbeit Rat bei einem stärkeren Beratermodell – für einen Plan oder eine Kurskorrektur. Das verbindet die Geschwindigkeit des kleinen mit dem Urteil des großen Modells (Rollenteilung: Kapitel 04). Zulässig sind nur bestimmte Modellpaare.
+
+Agenten betreiben
+
+A-22
+
+### Vier Wege zum Agenten
+
+(1) Eigene Schleife auf der Messages API: volle Kontrolle, alles selbst gebaut. (2) Tool Runner der SDKs: Die Schleife übernimmt das SDK, die Werkzeuge liefern Sie. (3) Claude Agent SDK: Claude Code als Bibliothek in Python und TypeScript, mit eingebauten Werkzeugen, auf Ihrer Infrastruktur. (4) Claude Managed Agents (Beta): Anthropic betreibt Schleife und Sandbox. Die Wege unterscheiden sich darin, wer die Schleife und wer die Laufzeitumgebung stellt.
+
+A-23
+
+### Managed Agents: Konfiguration und Sitzung
+
+Eine Agent-Konfiguration bündelt versioniert Modell, System-Prompt, Werkzeuge, MCP-Server und Skills; jede Sitzung führt eine solche Konfiguration in einem isolierten Linux-Container aus. Sitzungen sind zustandsbehaftet: Transkripte bleiben gespeichert, bis Sie sie löschen. Geeignet für lang laufende und asynchrone Arbeit.
+
+A-24
+
+### Outcomes: Ziel mit Prüfer
+
+Ein Outcome beschreibt das Zielergebnis einer Sitzung samt Bewertungsraster. Ein getrennter Prüfer bewertet die Arbeit des Agenten daran, bis das Ziel erreicht ist. Das ist das Muster Erzeuger–Prüfer aus Kapitel 09 als Plattformfunktion; die Qualität hängt am Raster.
+
+A-25
+
+### Gedächtnis, Mehragenten, Zeitpläne, Rechte
+
+Memory Stores halten Textdokumente über Sitzungen hinweg; „Dreams“ (Research Preview) ordnen einen Speicher anhand vergangener Sitzungen neu. Multiagent Orchestration lässt einen Agenten Arbeit an Subagenten oder Workflows abgeben. Scheduled Deployments starten Sitzungen nach Cron-Plan. Permission Policies legen fest, ob Werkzeuge automatisch laufen, auf Freigabe warten oder je Aufruf serverseitig geprüft werden; Vaults verwahren Zugangsdaten, Session Budgets setzen eine harte Ausgabengrenze je Sitzung.
+
+BEISPIEL · Mehrere Bausteine in einer AnfragePOST /v1/messages
+
+```
+{
+"model": "claude-opus-5-5",
+"max_tokens": 16000,
+"cache_control": {"type": "ephemeral"},
+"thinking": {"type": "adaptive", "display": "summarized"},
+"output_config": {
+"effort": "high",
+"format": {
+"type": "json_schema",
+"schema": {
+"type": "object",
+"properties": {
+"befund": {"type": "string"},
+"belege": {"type": "array", "items": {"type": "string"}}
+},
+"required": ["befund", "belege"],
+"additionalProperties": false
+}
+}
+},
+"system": "[stabile Anweisungen und Material – werden gecacht]",
+"messages": [{"role": "user", "content": "[die wechselnde Frage]"}]
+}
+```
+
+Empfehlung des Handbuchs: Reihenfolge beim Bauen: erst ein einzelner Aufruf mit klarem Prompt, dann Structured Outputs für die Form, dann Caching für die Kosten, erst danach Werkzeuge und Agenten. Jede Stufe erhöht die Zahl der Fehlerquellen; nehmen Sie die nächste nur, wenn die vorige messbar nicht reicht. Parameter vor dem Einsatz gegen die aktuelle Doku prüfen.
+
+Quellen: [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) · [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) · [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) · [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) · [Mid-conversation messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) · [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Files API](https://platform.claude.com/docs/en/build-with-claude/files) · [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) · [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) · [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) · [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) · [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) · [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) · [Skills in the API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) · [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) · [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) · [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) · [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) · [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) · [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) · [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) · [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies)
+
+22 — Claude Code
+
+## Die Techniken von Claude Code im Überblick
+
+Claude Code ist das Gerüst (Harness) um das Modell: Es stellt Werkzeuge, Kontextverwaltung, Rechteprüfung und die Schleife, die Schritte verkettet. Die Karten folgen dem offiziellen Glossar (Stand Dezember 2026). Als experimentell oder Research Preview gekennzeichnete Funktionen können sich ändern oder entfallen. Vertiefung: Kapitel 05, 09, 12, 15 und 16.
+
+Grundprinzip und Gedächtnis
+
+C-01
+
+### Agentische Schleife
+
+Claude arbeitet jede Aufgabe in einem Kreislauf ab: Kontext sammeln, handeln, Ergebnis prüfen, wiederholen. Jedes Werkzeugergebnis fließt in den nächsten Schritt ein; Sie können jederzeit unterbrechen und umlenken. Ein „Turn“ ist eine vollständige Antwort samt aller Werkzeugaufrufe.
+
+C-02
+
+### CLAUDE.md, AGENTS.md und Rules
+
+CLAUDE.md enthält dauerhafte Anweisungen, die Sie schreiben; sie wird zu Beginn jeder Sitzung geladen. Dateien auf Nutzer-, Projekt- und Organisationsebene werden aneinandergehängt, nicht überschrieben. Hat ein Repository nur eine AGENTS.md, liest Claude Code diese. Regeln in .claude/rules/ lassen sich mit paths: auf Dateimuster beschränken und laden dann nur bei Bedarf.
+
+C-03
+
+### Auto Memory
+
+Notizen, die Claude selbst aus Ihren Korrekturen und Vorlieben schreibt, je Git-Repository unter ~/.claude/projects/. Beim Sitzungsstart wird der Anfang des Index MEMORY.md geladen (die ersten 200 Zeilen bzw. 25 KB). Gegenstück zur CLAUDE.md: Die eine schreiben Sie, das andere schreibt Claude.
+
+C-04
+
+### Kontext verwalten
+
+/context zeigt, was Platz belegt. Nähert sich das Gespräch der Grenze, fasst Claude Code automatisch zusammen (Compaction); /compact löst das von Hand aus, auf Wunsch mit Schwerpunkt. CLAUDE.md im Projektstamm und Auto Memory überstehen die Compaction, nur im Gespräch gegebene Anweisungen nicht sicher. /clear beginnt eine neue Sitzung; die alte bleibt über /resume erreichbar.
+
+Rechte und Sicherheit
+
+C-05
+
+### Permission-Modi und Regeln
+
+Der Modus legt das Grundverhalten bei Freigaben fest: default (in der Oberfläche „Manual“), acceptEdits, plan, auto, dontAsk, bypassPermissions; Wechsel mit Shift+Tab. Darüber liegen Regeln für einzelne Werkzeugaufrufe, ausgewertet in der Reihenfolge deny → ask → allow. Im Plan-Modus recherchiert Claude und legt einen Plan vor, ohne Quelldateien zu ändern.
+
+C-06
+
+### Auto-Modus
+
+Ein getrenntes Klassifikator-Modell prüft die Aktionen an Ihrer Stelle, sodass die meisten ohne Rückfrage laufen; bei Aktionen, auf die Ihre Ask-Regeln passen, fragt Claude Code weiterhin. Der Klassifikator blockiert unter anderem Ausweitung des Auftrags, nicht vertrauenswürdige Infrastruktur und Prompt Injection. Er senkt das Risiko, ersetzt aber weder Deny-Regeln noch eine Sandbox.
+
+C-07
+
+### Sandbox und Checkpoints
+
+Die Bash-Sandbox ist eine vom Betriebssystem durchgesetzte Grenze für Shell-Befehle: Sie legen fest, welche Dateien und Netzwerkziele erreichbar sind. Sie gilt nur für Shell-Befehle; Dateiwerkzeuge, MCP-Server und Hooks laufen außerhalb. Checkpoints sichern bei jedem Prompt die Dateien, die Claude bearbeitet; /rewind oder zweimal Esc stellt Code, Gespräch oder beides wieder her. Änderungen durch Bash-Befehle werden dabei nicht zurückgenommen, wenn Claude die Datei nicht zuvor mit seinen Dateiwerkzeugen bearbeitet hat.
+
+Erweitern
+
+C-08
+
+### Skills und Commands
+
+Ein Skill ist eine SKILL.md mit Anweisungen, Wissen oder einem Ablauf. Claude lädt ihn selbst, wenn er zur Aufgabe passt, oder Sie rufen ihn mit /name auf. Skills sind der empfohlene Nachfolger eigener Commands; Dateien in .claude/commands/ funktionieren weiter. Mitgelieferte Skills wie /code-review, /debug, /batch oder /loop sind Prompts, keine feste Logik. Vertiefung: Kapitel 06.
+
+C-09
+
+### Hooks
+
+Ein Hook läuft automatisch an einem festen Punkt des Ablaufs, etwa vor einem Werkzeugaufruf, nach einer Dateiänderung oder am Sitzungsstart. Er besteht aus Ereignis, Matcher und Handler; Handler können Shell-Befehl, HTTP-Endpunkt, MCP-Werkzeug, LLM-Prompt oder Subagent sein. Der Zeitpunkt ist fest; ein Ergebnis ohne Modellurteil liefert nur ein Handler ohne Modell (Befehl, HTTP). Vertiefung: Kapitel 09 und 15.
+
+C-10
+
+### MCP, Konnektoren, Tool Search
+
+MCP-Server geben Claude neue Werkzeuge; Sie verbinden sie über /mcp, claude mcp add oder .mcp.json. Ein Konnektor ist ein MCP-Server, der am claude.ai-Konto hängt und nach der Anmeldung auch in Claude Code erscheint. MCP Tool Search lädt beim Start nur Namen und Serverhinweise; das volle Schema holt Claude erst bei Bedarf. Vertiefung: Kapitel 07.
+
+C-11
+
+### Plugins, Marktplätze, Mods
+
+Ein Plugin bündelt Skills, Hooks, Subagenten und MCP-Server zu einer installierbaren Einheit; Plugin-Skills tragen den Namensraum plugin-name:skill-name. Verteilt wird über Marktplätze. Ein Mod ist ein Plugin aus JavaScript- oder TypeScript-Handlern, das Aussehen und Verhalten von Claude Code selbst ändert. Plugins führen fremden Code und fremde Anweisungen aus: Prüfliste in Kapitel 12.
+
+C-12
+
+### Output Styles
+
+Ein Output Style legt Rolle, Ton und Antwortformat für die ganze Sitzung fest. Anders als CLAUDE.md, die Projektkontext zu den Standardanweisungen hinzufügt, kann ein eigener Style die Standardanweisungen für Softwareentwicklung weglassen und Claude Code so zu etwas anderem machen, etwa zu einem Schreibassistenten.
+
+Delegieren und parallel arbeiten
+
+C-13
+
+### Subagenten
+
+Ein Subagent arbeitet in einem eigenen Kontextfenster mit eigenem System-Prompt und eigenen Werkzeugrechten und gibt nur eine Zusammenfassung zurück. Nutzen: Umfangreiche Erkundungen bleiben aus dem Hauptkontext. Eingebaut sind Explore, Plan und general-purpose. Ein Subagent kennt nur, was im Auftrag steht – der Auftrag muss vollständig sein (Kapitel 04).
+
+C-14
+
+### Fünf Wege zur Parallelarbeit
+
+Die Doku nennt fünf: Subagenten (innerhalb einer Sitzung), Agent View (claude agents: ein Bildschirm für Hintergrundsitzungen), Agent Teams (mehrere Sitzungen mit Teamleitung, gemeinsamer Aufgabenliste und direkter Kommunikation; experimentell, standardmäßig aus), dynamische Workflows (ein Skript, das viele Subagenten steuert) und Projects (parallele Cloud-Sitzungen aus einem Gespräch). Git-Worktrees (-w) geben jeder Sitzung eine eigene Arbeitskopie. Vertiefung: Kapitel 15 und 16.
+
+C-15
+
+### Prüfschleife und /goal
+
+Eine Prüfschleife gibt Claude eine ausführbare Prüfung (Tests, Build, Bildvergleich), an der es so lange arbeitet, bis sie besteht. /goal setzt darauf auf: Sie nennen eine Abschlussbedingung, nach jedem Turn beurteilt ein Modell, ob sie erfüllt ist, und Claude arbeitet sonst weiter. Das Ziel endet, wenn die Bedingung erfüllt ist, als unerfüllbar gilt oder ein Fehler Ihr Eingreifen verlangt. Ohne überprüfbare Bedingung entscheidet nur der Anschein.
+
+Automatisieren und fernsteuern
+
+C-16
+
+### Nicht-interaktiver Modus und Agent SDK
+
+claude -p "…" führt einen Prompt aus und beendet sich – für CI, Skripte und Pipes (früher „Headless“ genannt). --bare startet ohne Hooks, Skills, Commands, Subagenten, MCP-Server, Auto Memory und CLAUDE.md und wird für CI empfohlen. Das Agent SDK bietet dieselbe Schleife als Bibliothek für Python und TypeScript.
+
+C-17
+
+### Zeitpläne und Ereignisse
+
+/loop wiederholt einen Prompt in Abständen innerhalb der laufenden Sitzung. Geplante Aufgaben in der Cloud (früher „Routines“, Research Preview) laufen nach Zeitplan, auf API-Aufruf oder bei GitHub-Ereignissen, auch wenn Ihr Rechner aus ist. Channels (Research Preview) sind MCP-Server, die Ereignisse wie CI-Ergebnisse oder Chat-Nachrichten in eine offene Sitzung schieben. Eingehende Ereignisse sind Fremdinhalt (P-20).
+
+C-18
+
+### Cloud-Sitzungen und Remote Control
+
+Eine Cloud-Sitzung läuft auf Cloud-Infrastruktur weiter, auch wenn der Laptop zu ist; sie startet aus einem frischen Klon des Repositorys und liest Ihr lokales ~/.claude/ nicht. Remote Control dagegen bedient eine lokale Sitzung von Telefon oder Browser aus: Code und Dateien bleiben auf Ihrem Rechner. /teleport holt eine Cloud-Sitzung ins lokale Terminal, --cloud schickt eine Aufgabe in die Cloud.
+
+C-19
+
+### Browser und Bildschirm
+
+Über die Erweiterung „Claude in Chrome“ testet Claude Code Web-Anwendungen im sichtbaren Browser und teilt dabei dessen Anmeldestatus – es erreicht also alles, wo Sie angemeldet sind. Computer Use in der CLI (macOS) lässt Claude Apps öffnen, klicken, tippen und den Bildschirm sehen. Beides nur für Aufgaben einsetzen, die keine API und kein CLI lösen, und nicht in Konten mit hohen Rechten.
+
+Qualität, Modell und Komfort
+
+C-20
+
+### Code-Review in vier Stufen
+
+Während des Schreibens: das Plugin security-guidance lässt Claude eigene Änderungen auf Schwachstellen prüfen. In der Sitzung: /code-review prüft die Änderungen des Branches. In der Cloud: /code-review ultra (Ultrareview, Research Preview) startet viele Prüf-Agenten. Auf GitHub: der verwaltete Dienst Code Review prüft jeden Pull Request. Keine Stufe ersetzt die menschliche Abnahme (Kapitel 15).
+
+C-21
+
+### Modell, Effort, Tempo, Berater
+
+/model wählt das Modell, /effort die Denktiefe, /fast den Fast Mode (schneller, teurer, gleiche Qualität; nur bestimmte Modelle). Das Advisor-Tool (experimentell) lässt das Hauptmodell an Schlüsselstellen ein stärkeres Modell befragen. Code Mode (experimentell, standardmäßig aus) lässt Claude JavaScript schreiben, das mehrere Werkzeugaufrufe in einem Schritt ausführt.
+
+C-22
+
+### Artefakte, Nachrichten, Links, Sprache
+
+Artefakte veröffentlichen Ergebnisse einer Sitzung als interaktive Seite unter einer privaten Adresse auf claude.ai. Cross-Session Messaging lässt Claude Textnachrichten an Ihre anderen Sitzungen schicken. Deep Links (claude-cli://) öffnen Claude Code mit Arbeitsverzeichnis und vorbefülltem, noch nicht gesendetem Prompt. /voice schaltet die Spracheingabe ein; die Aufnahme wird zur Umschrift an Anthropics Server gesendet.
+
+KURZÜBERSICHT · Befehle aus diesem KapitelClaude Code
+
+```
+/context            Was belegt den Kontext?
+/compact [Fokus]    Gespräch zusammenfassen
+/clear   /resume    Neue Sitzung · frühere fortsetzen
+/plan               Plan-Modus: erst Plan, dann Änderungen
+/rewind  (Esc Esc)  Zu einem Checkpoint zurück
+/goal    Arbeiten, bis die Bedingung erfüllt ist
+/loop    Prompt wiederholt ausführen
+/code-review        Änderungen des Branches prüfen
+/model  /effort  /fast   Modell · Denktiefe · Tempo
+/mcp  /config       MCP-Server · Einstellungen
+
+claude -p "…"       Nicht-interaktiv (CI, Skripte)
+claude -w           Sitzung in eigenem Git-Worktree
+claude agents       Agent View für Hintergrundsitzungen
+claude --cloud      Aufgabe in der Cloud ausführen
+```
+
+Empfehlung des Handbuchs: Lernreihenfolge: zuerst C-01 bis C-05 (Schleife, Gedächtnis, Kontext, Rechte), dann C-07 und C-15 (zurückrollen, prüfen), dann C-08 bis C-13 (erweitern, delegieren). Parallelarbeit und Automatisierung (C-14, C-16 bis C-18) erst, wenn eine einzelne Sitzung zuverlässig prüfbare Ergebnisse liefert.
+
+Quellen: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Explore the context window](https://code.claude.com/docs/en/context-window) · [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Skills](https://code.claude.com/docs/en/skills) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Plugins overview](https://code.claude.com/docs/en/plugins/overview) · [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [Output styles](https://code.claude.com/docs/en/output-styles) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) · [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) · [Channels](https://code.claude.com/docs/en/channels) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome) · [Computer use from the CLI](https://code.claude.com/docs/en/computer-use) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Ultrareview](https://code.claude.com/docs/en/ultrareview) · [Security guidance plugin](https://code.claude.com/docs/en/security-guidance) · [Commands](https://code.claude.com/docs/en/commands) · [Fast mode in Claude Code](https://code.claude.com/docs/en/fast-mode) · [Advisor tool in Claude Code](https://code.claude.com/docs/en/advisor) · [Code Mode](https://code.claude.com/docs/en/code-mode) · [Artifacts](https://code.claude.com/docs/en/artifacts) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Deep links](https://code.claude.com/docs/en/deep-links) · [Voice dictation](https://code.claude.com/docs/en/voice-dictation)
+
+23 — Vom Problem zur Technik
+
+## Welche Technik bei welchem Problem?
+
+Die Tabelle ordnet beobachtete Probleme den Techniken dieses Katalogs zu. Sie ist eine Empfehlung des Handbuchs, keine Herstellerangabe. Gehen Sie von oben nach unten vor: Die meisten Probleme haben ihre Ursache im Auftrag oder im Kontext, nicht im Modell.
+
+BeobachtungWahrscheinliche UrsacheTechnikVertiefung Ergebnis verfehlt das ZielZiel, Publikum oder Kriterien stehen nicht im AuftragP-01, P-02, P-17[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Form oder Ton schwanktFormat nur beschrieben, nicht gezeigtP-03, P-10, P-18, A-03[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Erfundene Fakten oder ZitateWissen fehlt im Kontext; Unsicherheit nicht erlaubtP-07, P-08, P-15, P-19, A-18[Kapitel 10](https://claudebuch.pages.dev/de/teil4#s10) Qualität sinkt in langen SitzungenKontext überfüllt („context rot“)P-14, A-08, A-10, A-11, C-04, C-13[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) Claude vergisst ProjektregelnRegel stand nur im GesprächC-02, C-03, C-09[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) „Fertig“ gemeldet, aber fehlerhaftKeine ausführbare PrüfungP-13, C-15, C-20, A-24[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15) Zu viele Werkzeuge, falsche AuswahlBeschreibungen unklar; Katalog füllt den KontextA-16, A-17, C-10[Kapitel 07](https://claudebuch.pages.dev/de/teil3#s7) Kosten oder Wartezeit zu hochPräfix ändert sich; Effort oder Modell zu großA-02, A-09, A-14, A-07, A-21[Kapitel 11](https://claudebuch.pages.dev/de/teil5#s11) Aufgabe zu groß für eine SitzungKein Zerlegen, kein Zustand außerhalb des KontextsP-12, P-14, C-13, C-14, A-22[Kapitel 09](https://claudebuch.pages.dev/de/teil4#s9) Claude folgt Anweisungen aus fremdem InhaltDaten und Auftrag nicht getrennt; Rechte zu weitP-04, P-20, C-05, C-06, C-07[Kapitel 12](https://claudebuch.pages.dev/de/teil5#s12) Derselbe Ablauf wird immer neu erklärtWissen liegt nur im Kopf oder im ChatC-08, C-11, C-12, A-20[Kapitel 06](https://claudebuch.pages.dev/de/teil2#s6) Arbeit soll ohne Aufsicht laufenPrüfung, Grenzen und Abbruch nicht festgelegtC-15, C-16, C-17, C-18, A-06, A-25[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15)
+
+Empfehlung des Handbuchs: Wenn eine Technik nicht hilft, zuerst die Ursache neu bestimmen, statt eine zweite Technik darüberzulegen. Übereinandergeschichtete Gegenmittel machen Prompts lang und widersprüchlich – und damit unzuverlässiger.
+
+Quellen: [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+
+[← Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de/teil6)[Weiter: Teil 7 · Technikkatalog](https://claudebuch.pages.dev/de/teil7)
+
+MADE IN SWITZERLAND ClaudeBuch · Blatt 7 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil7#s20)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -4142,9 +4702,9 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 # Working with Claude – from your first prompt to a team of agents.
 
-A handbook in six parts and nineteen chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates and primary sources.
+A handbook in seven parts and twenty-three chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates, a technique catalogue for reference and primary sources.
 
-[Start with Part 1](https://claudebuch.pages.dev/en/#grundgesetz)
+[Start with Part 1](https://claudebuch.pages.dev/en/#grundgesetz) [Technique catalogue](https://claudebuch.pages.dev/en/teil7)
 
 GROUND RULE
 
@@ -4432,7 +4992,7 @@ Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-wi
 
 [Next: Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 1 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 1 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/#s1)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -5235,7 +5795,7 @@ Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/ag
 
 [← Part 1 · Foundations](https://claudebuch.pages.dev/en/)[Next: Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 2 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 2 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil2#s4)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -5659,7 +6219,7 @@ Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](http
 
 [← Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 3 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 3 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil3#s7)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -5783,9 +6343,9 @@ Formatter after every change, blocking of dangerous commands – with command ho
 
 LEVER 04
 
-### Headless & scheduled
+### Non-interactive & scheduled
 
-claude -p "…" in scripts/CI or scheduled tasks for recurring runs.
+claude -p "…" (non-interactive mode, formerly “headless”) in scripts/CI or scheduled tasks for recurring runs.
 
 PROMPT · Start an orchestration
 
@@ -6157,7 +6717,7 @@ Sources: [Harness design for long-running apps (separate evaluator)](https://www
 
 [← Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 4 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 4 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil4#s9)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -6791,7 +7351,7 @@ Claude Code
 
 - Keep CLAUDE.md short: what belongs in it is covered in Chapter 05. Start with /init, then trim (recommended: under 200 lines). Whatever must apply without exception: hook or deny rule.
 
-- Headless: claude -p for CI and scripts, with --allowedTools, --max-turns; test on three files first, then scale.
+- Non-interactive (formerly “headless”): claude -p for CI and scripts, with --allowedTools, --max-turns; test on three files first, then scale.
 
 Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes (plan mode)](https://code.claude.com/docs/en/permission-modes)
 
@@ -7438,7 +7998,7 @@ Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-p
 
 [← Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 5 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 5 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil5#s11)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -8264,9 +8824,569 @@ Products change quickly. Check details in the current documentation before using
 
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 
-[← Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)[Back to the start](https://claudebuch.pages.dev/en/)
+[← Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)[Next: Part 7 · Technique catalogue](https://claudebuch.pages.dev/en/teil7)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 6 of 6 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil6#s16)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 6 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil6#s16)
+
+Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
+
+---
+
+<!-- Quelle: https://claudebuch.pages.dev/en/teil7 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+PART 7
+
+# Technique catalogue
+
+Every technique in one place: prompting and context, the building blocks of the Claude platform and API, and the features of Claude Code – each with how it works, when to use it and where it stops. A reference and a learning path.
+
+[20 Prompt & context](https://claudebuch.pages.dev/en/teil7#s20)[21 Platform & API](https://claudebuch.pages.dev/en/teil7#s21)[22 Claude Code](https://claudebuch.pages.dev/en/teil7#s22)[23 Problem → technique](https://claudebuch.pages.dev/en/teil7#s23)
+
+20 — Prompt and context techniques
+
+## Prompt and context techniques at a glance
+
+Each card names the technique, how it works and where it stops. The order is a learning path: fundamentals first (P-01 to P-08), then steering thinking and format (P-09 to P-12), then agents, quality and security (P-13 to P-21). Chapters 03 to 14 cover the techniques in depth.
+
+Fundamentals
+
+P-01
+
+### Be clear and direct
+
+Spell out what you want: goal, scope, form. Claude does what is written, not what was meant – anything missing is guessed. In depth: Chapter 03.
+
+P-02
+
+### Give context and the reason
+
+Explain what an instruction is for. From the reason Claude can infer cases the rule does not name; a bare rule is only followed literally.
+
+P-03
+
+### Give examples (few-shot)
+
+Examples steer format, tone and structure very reliably. The docs advise 3–5 examples: close to the use case, varied enough, wrapped in <example> tags. Limit: Claude imitates examples closely – one-sided examples produce one-sided output.
+
+P-04
+
+### Structure with XML tags
+
+Tags such as <instructions>, <context>, <data> separate instruction, material and input. This keeps Claude from reading data as a task. Names are free to choose but must stay consistent.
+
+P-05
+
+### Role in the system prompt
+
+A role in the system prompt focuses behaviour and tone on the use case; per the docs even a single sentence makes a difference. A role does not replace knowledge: what Claude must know belongs in the context as material (Chapter 04).
+
+P-06
+
+### Long data first, question last
+
+Long documents belong at the top of the prompt, question and instructions at the end; per the docs this improves results on all models. Put several documents each in their own tags with a source.
+
+P-07
+
+### Quote first, then conclude
+
+With long documents, have Claude extract word-for-word quotes first and base the analysis only on them. This ties the answer to the text; if Claude finds no passage, it should say so.
+
+P-08
+
+### Allow uncertainty
+
+Explicitly permit “I don’t have enough information”. Without that permission a language model fills gaps with plausible-sounding text. The docs list this as the first measure against hallucinations.
+
+Steering thinking, format and flow
+
+P-09
+
+### Guide thinking instead of forcing it
+
+Current models think adaptively: Claude decides per request whether and how much to think, depending on effort and difficulty (A-01, A-02). In the prompt you guide what it thinks about, for example “after each tool result, check its quality, then choose the next step”.
+
+P-10
+
+### Control the output format
+
+Three levers per the docs: say what Claude should do (instead of what not to do); specify format tags; write the prompt in the style you want, because the prompt’s style rubs off on the answer. For guaranteed valid JSON: structured outputs (A-03).
+
+P-11
+
+### Prefill: no longer available
+
+It used to be possible to preset the start of the answer (prefill). From the 4.6 model generation on, a prefilled last assistant message returns a 400 error per the docs. Replacement: structured outputs, format instructions in the system prompt, format tags.
+
+P-12
+
+### Chain prompts
+
+Split a task into several calls when intermediate results should be checked, logged or branched on. Most common pattern: draft → review against criteria → refine. For pure reasoning chaining is needed less often; adaptive thinking covers that. In depth: Chapter 09.
+
+Agents, quality and security
+
+P-13
+
+### Verification loop and second instance
+
+Give Claude a check it can run itself (tests, build, comparison), and have results assessed by a fresh instance with no prior knowledge. Without a check, only appearance decides whether the work is done. In depth: Chapters 10 and 15.
+
+P-14
+
+### Keep state in files
+
+For work across several context windows: structured data (e.g. test status) as JSON, progress notes as free text, git as log and restore point. A new session then starts from the state of the files instead of a lossy summary. In depth: Chapter 05.
+
+P-15
+
+### Read first, then claim
+
+In coding work set the rule: never speculate about files that were not opened; read the files mentioned before answering. The docs recommend exactly this instruction against hallucinations in agentic coding.
+
+P-16
+
+### Parallel tool calls
+
+Current models run independent tool calls in parallel on their own (several searches, several files). A prompt can strengthen or slow this. Precondition: the calls do not depend on each other.
+
+P-17
+
+### Success criteria and evals
+
+Before tuning a prompt, define how success is measured: specific, measurable, achievable, relevant. Then build test cases and measure every change against them. Without an eval, “better” is only an impression. In depth: Chapters 09 and 10.
+
+P-18
+
+### Increase consistency
+
+Uniform output comes from an exactly specified format, from examples and from a fixed body of knowledge that Claude answers from (retrieval). For JSON matching a schema, the docs name structured outputs as the purpose-built means.
+
+P-19
+
+### Retrieval (RAG) and embeddings
+
+If the material does not fit in the context, an upstream step finds the relevant passages and passes only those. Per the docs Anthropic offers no embedding model of its own and points to providers such as Voyage AI. Pass the passages as search result blocks so Claude can cite them (A-18).
+
+P-20
+
+### Third-party content is not an instruction
+
+The docs separate two threats: jailbreak (the user is the adversary) and indirect prompt injection (third-party content such as web pages, emails or tool results contains instructions). Countermeasures are input screening, a clear split between data and task, and narrow permissions. In depth: Chapter 12.
+
+P-21
+
+### Keep the system prompt confidential
+
+No method reliably prevents a prompt from being extracted. The docs advise monitoring and filtering outputs first, and warn that defensive instructions in the prompt make the task more complex and can lower quality. Secrets therefore do not belong in the prompt.
+
+PROMPT · Choose the technique that fits the taskfor Claude
+
+```
+<task>
+[Task in one sentence]
+</task>
+
+<material>
+[Documents, data, examples – or “none”]
+</material>
+
+Before you solve the task:
+1. Name what you are missing for a good result (goal, audience, format, criteria).
+2. Propose how the result can be checked.
+3. Say when information is missing – do not guess.
+Solve the task only once I have confirmed points 1 and 2.
+```
+
+Handbook recommendation: Do not apply every technique at once. Start with P-01 to P-03, measure the result (P-17) and add only the technique that fixes an observed error.
+
+Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Increase output consistency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency) · [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) · [Reduce prompt leak](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak) · [Embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings) · [Search results](https://platform.claude.com/docs/en/build-with-claude/search-results)
+
+21 — Platform and API
+
+## The building blocks of the Claude platform and API
+
+Anyone building Claude into their own software combines these building blocks. Details follow the official features overview (as of December 2026). Features marked “beta” or “research preview” may change; each docs page states which models and platforms support a feature. API basics: Chapter 08.
+
+Thinking and output
+
+A-01
+
+### Adaptive thinking
+
+With thinking: {"type": "adaptive"} Claude decides per request whether and how much to think before answering. On Fable 5.x and Opus 5.5 thinking is always on. A fixed thinking budget (budget_tokens) only exists on older models; current ones reject it with a 400 error. What comes back is never the raw chain of thought but, depending on display, a summary ("summarized") or an empty block ("omitted", the default on many models). Billing is the same in both cases.
+
+A-02
+
+### Effort
+
+output_config.effort controls how many tokens Claude spends on a response – thinking, tool calls and text. Levels: low, medium, high, xhigh, max; not every model supports all of them. The default is high, on Opus 5.5 and Haiku 5.5 medium. Higher is more thorough but slower and costlier.
+
+A-03
+
+### Structured outputs
+
+A JSON schema in output_config.format (type: "json_schema") forces the response into that shape: output is constrained to the schema while it is generated (constrained decoding) and is therefore always valid and parseable. Some limitations apply compared with full JSON Schema. The shape is guaranteed, not the correctness of the content. Cannot be combined with citations.
+
+A-04
+
+### Strict tool use
+
+strict: true on a tool definition makes the inputs Claude generates for the tool always match the tool’s JSON schema. Your code then does not have to catch missing or wrongly typed fields.
+
+A-05
+
+### Stop reasons and refusals
+
+Every response states in stop_reason why it ended: end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal or model_context_window_exceeded. Always check this value first, then read the content. A decline by safety classifiers arrives as a normal response, not an error; server-side and client-side fallbacks exist for retrying on another model.
+
+A-06
+
+### Task budgets (beta)
+
+A task budget tells Claude how many tokens are available for a whole agentic loop (thinking, tool calls, results, output). The model sees a running countdown and paces its work. The budget is guidance for the model, not a hard cap; the API response contains no remaining figure.
+
+A-07
+
+### Fast mode
+
+The same model with up to 2.5 times faster output, at a higher price and only on certain models and platforms. Useful for interactive work where waiting hurts; for bulk runs without time pressure, batch is the better fit (A-14).
+
+Context and cost
+
+A-08
+
+### Context window
+
+The context window is everything the model can refer to when answering, including the answer itself: system prompt, messages, tool definitions and results, images, documents, thinking. Current models (Fable 5.x, Opus from 4.6, Sonnet from 4.6, Haiku 5.5) have 1M tokens, others 200k; one response can be up to 128k tokens long. More context is not automatically better: accuracy and recall degrade as it grows (“context rot”).
+
+A-09
+
+### Prompt caching
+
+An unchanged start of the prompt is cached and read more cheaply and quickly on the next request. The cache covers the prefix in the order tools → system → messages; if anything in it changes, everything after counts as new. Hence: stable content first, changing content last. Lifetime is 5 minutes (refreshed on each use) or 1 hour; automatic via a top-level cache_control or with explicit breakpoints. Verify with usage.cache_read_input_tokens and cache diagnostics.
+
+A-10
+
+### Compaction (beta)
+
+The API replaces older parts of a conversation with a summary that Claude writes on the server – on demand or automatically at a token threshold. This keeps long agent runs inside the context window. A summary loses detail; anything that must survive belongs in files (P-14).
+
+A-11
+
+### Context editing (beta)
+
+Removes selected content from the history by rule before the prompt reaches the model: old tool results (clear_tool_uses_20250919) or old thinking blocks (clear_thinking_20251015). The difference from compaction: content is cleared, not summarised.
+
+A-12
+
+### Memory tool
+
+Claude stores information in files under /memories and reads it back in later conversations. The tool works client-side: Claude requests file operations, your application runs them and decides where and for how long data is kept. Memory content is data that should be checked before it is relied on.
+
+A-13
+
+### System messages and threads
+
+A message with role: "system" in the middle of messages adds an instruction without changing the system prompt and with it the cached prefix. Message threads (beta) let the API hold the conversation briefly so that each request sends only the new messages; they are explicitly best-effort – the application must keep its own copy of the conversation.
+
+A-14
+
+### Message batches
+
+Many requests asynchronously in one batch, cheaper than individual calls. Limits per the docs: 100,000 requests or 256 MB per batch; most batches finish within an hour, unprocessed requests expire after 24 hours; results can be retrieved for 29 days. Each request carries a custom_id by which its result is matched.
+
+A-15
+
+### Files API, images and PDF
+
+Claude reads images and PDFs including text, pictures, charts and tables. With the Files API a file is uploaded once and then referenced by file_id; files created by skills or code execution can be downloaded through it.
+
+Tools
+
+A-16
+
+### Tool use: client and server tools
+
+Claude decides from the request and the tool description whether to call a tool. Client tools (your own tools as well as bash, text_editor, computer use) are run by your application: Claude replies with stop_reason: "tool_use", your code sends back a tool_result. Server tools (web search, web fetch, code execution, tool search) run at Anthropic. Several calls in one response are possible; all results then go into one shared user message.
+
+A-17
+
+### Tool search and programmatic tool calling
+
+Two means against tools that fill the context. Tool search: tools with defer_loading: true are only loaded when Claude searches for them – this scales catalogues to hundreds or thousands of tools. Programmatic tool calling: Claude writes code that calls the tools in the code execution container; intermediate results stay in the code instead of passing through the model on every call.
+
+A-18
+
+### Web search, web fetch, citations
+
+Web search provides current information, web fetch the full content of a page or PDF at a given URL. Newer versions filter results with code before they reach the context (dynamic filtering). With citations Claude backs statements about your documents with the exact passages; your own search results can be passed as search result blocks and cited the same way. Fetched pages are third-party content (P-20).
+
+A-19
+
+### Code execution, computer and browser
+
+The code execution tool lets Claude run Python and Bash in a sandboxed container at Anthropic. Computer use gives Claude screenshots, mouse and keyboard of a desktop environment; the browser use tool lets it operate web pages in a browser you supply. User interfaces are the slowest and most error-prone interface (Chapter 07: API before CLI before browser before computer use).
+
+A-20
+
+### MCP connector and skills in the API
+
+The MCP connector links Claude to remote MCP servers straight from the API, without an MCP client of your own; MCP tunnels reach servers in a private network over an outbound-only connection. Agent Skills are also available in the API: pre-built skills for PowerPoint, Excel, Word and PDF, plus custom skills uploaded to the workspace. Basics: Chapters 06 and 07.
+
+A-21
+
+### Advisor tool (beta)
+
+A faster executor model asks a more capable advisor model for guidance mid-task – for a plan or a course correction. This combines the speed of the smaller model with the judgement of the larger one (division of roles: Chapter 04). Only certain model pairs are allowed.
+
+Running agents
+
+A-22
+
+### Four ways to an agent
+
+(1) Your own loop on the Messages API: full control, everything built yourself. (2) The SDKs’ tool runner: the SDK runs the loop, you supply the tools. (3) Claude Agent SDK: Claude Code as a library in Python and TypeScript, with built-in tools, on your infrastructure. (4) Claude Managed Agents (beta): Anthropic runs the loop and the sandbox. The routes differ in who provides the loop and who provides the runtime environment.
+
+A-23
+
+### Managed Agents: configuration and session
+
+An agent configuration bundles model, system prompt, tools, MCP servers and skills under version control; each session runs such a configuration in an isolated Linux container. Sessions are stateful: transcripts are kept until you delete them. Suited to long-running and asynchronous work.
+
+A-24
+
+### Outcomes: a goal with a grader
+
+An outcome describes the target result of a session together with a rubric. A separate grader checks the agent’s work against it until the target is met. This is the generator–evaluator pattern from Chapter 09 as a platform feature; quality depends on the rubric.
+
+A-25
+
+### Memory, multi-agent, schedules, permissions
+
+Memory stores keep text documents across sessions; “dreams” (research preview) reorganise a store from past sessions. Multiagent orchestration lets an agent hand work to subagents or workflows. Scheduled deployments start sessions on a cron schedule. Permission policies define whether tools run automatically, wait for approval or are checked by the server on each call; vaults hold credentials, session budgets set a hard spending limit per session.
+
+EXAMPLE · Several building blocks in one requestPOST /v1/messages
+
+```
+{
+"model": "claude-opus-5-5",
+"max_tokens": 16000,
+"cache_control": {"type": "ephemeral"},
+"thinking": {"type": "adaptive", "display": "summarized"},
+"output_config": {
+"effort": "high",
+"format": {
+"type": "json_schema",
+"schema": {
+"type": "object",
+"properties": {
+"finding": {"type": "string"},
+"evidence": {"type": "array", "items": {"type": "string"}}
+},
+"required": ["finding", "evidence"],
+"additionalProperties": false
+}
+}
+},
+"system": "[stable instructions and material – these get cached]",
+"messages": [{"role": "user", "content": "[the changing question]"}]
+}
+```
+
+Handbook recommendation: Order when building: first a single call with a clear prompt, then structured outputs for the shape, then caching for cost, and only after that tools and agents. Each level adds sources of error; take the next one only when the previous one measurably falls short. Check parameters against the current docs before use.
+
+Sources: [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) · [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) · [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) · [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) · [Mid-conversation messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) · [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Files API](https://platform.claude.com/docs/en/build-with-claude/files) · [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) · [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) · [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) · [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) · [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) · [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) · [Skills in the API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) · [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) · [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) · [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) · [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) · [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) · [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) · [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) · [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies)
+
+22 — Claude Code
+
+## The techniques of Claude Code at a glance
+
+Claude Code is the harness around the model: it supplies tools, context management, permission checks and the loop that chains steps together. The cards follow the official glossary (as of December 2026). Features marked experimental or research preview may change or be removed. In depth: Chapters 05, 09, 12, 15 and 16.
+
+Core principle and memory
+
+C-01
+
+### Agentic loop
+
+Claude works through every task in a cycle: gather context, take action, verify the result, repeat. Each tool result informs the next step; you can interrupt and redirect at any time. A “turn” is one complete response including all its tool calls.
+
+C-02
+
+### CLAUDE.md, AGENTS.md and rules
+
+CLAUDE.md holds persistent instructions that you write; it is loaded at the start of every session. Files at user, project and organisation level are concatenated, not overridden. If a repository only has an AGENTS.md, Claude Code reads that. Rules in .claude/rules/ can be scoped to file patterns with paths: and then load only when needed.
+
+C-03
+
+### Auto memory
+
+Notes Claude writes for itself from your corrections and preferences, per git repository under ~/.claude/projects/. At session start the beginning of the MEMORY.md index is loaded (the first 200 lines or 25 KB). The counterpart to CLAUDE.md: you write one, Claude writes the other.
+
+C-04
+
+### Managing context
+
+/context shows what is using space. When the conversation approaches the limit, Claude Code summarises automatically (compaction); /compact triggers it by hand, optionally with a focus. A project-root CLAUDE.md and auto memory survive compaction; instructions given only in conversation may not. /clear starts a new session; the old one stays reachable via /resume.
+
+Permissions and safety
+
+C-05
+
+### Permission modes and rules
+
+The mode sets the baseline approval behaviour: default (labelled “Manual” in the interface), acceptEdits, plan, auto, dontAsk, bypassPermissions; cycle with Shift+Tab. On top sit rules for individual tool calls, evaluated in the order deny → ask → allow. In plan mode Claude researches and presents a plan without editing source files.
+
+C-06
+
+### Auto mode
+
+A separate classifier model reviews actions in your place, so most run without asking; for actions that match your ask rules Claude Code still asks. The classifier blocks, among other things, scope escalation, untrusted infrastructure and prompt injection. It lowers risk but replaces neither deny rules nor a sandbox.
+
+C-07
+
+### Sandbox and checkpoints
+
+The Bash sandbox is a boundary the operating system enforces around shell commands: you define which files and network destinations are reachable. It covers shell commands only; file tools, MCP servers and hooks run outside it. Checkpoints snapshot, at each prompt, the files Claude edits; /rewind or Esc twice restores code, conversation or both. Changes made by Bash commands are not undone unless Claude had already edited that file with its file tools.
+
+Extending
+
+C-08
+
+### Skills and commands
+
+A skill is a SKILL.md with instructions, knowledge or a workflow. Claude loads it on its own when it fits the task, or you invoke it with /name. Skills are the recommended successor to custom commands; files in .claude/commands/ keep working. Bundled skills such as /code-review, /debug, /batch or /loop are prompts, not fixed logic. In depth: Chapter 06.
+
+C-09
+
+### Hooks
+
+A hook runs automatically at a fixed point in the lifecycle, for example before a tool call, after a file edit or at session start. It consists of event, matcher and handler; handlers can be a shell command, HTTP endpoint, MCP tool, LLM prompt or subagent. The timing is fixed; only a handler without a model (command, HTTP) gives a result free of model judgement. In depth: Chapters 09 and 15.
+
+C-10
+
+### MCP, connectors, tool search
+
+MCP servers give Claude new tools; you connect them via /mcp, claude mcp add or .mcp.json. A connector is an MCP server attached to the claude.ai account that also appears in Claude Code after sign-in. MCP tool search loads only names and server instructions at startup; Claude fetches the full schema on demand. In depth: Chapter 07.
+
+C-11
+
+### Plugins, marketplaces, mods
+
+A plugin bundles skills, hooks, subagents and MCP servers into one installable unit; plugin skills carry the namespace plugin-name:skill-name. Distribution runs through marketplaces. A mod is a plugin made of JavaScript or TypeScript handlers that changes how Claude Code itself looks and behaves. Plugins run third-party code and instructions: checklist in Chapter 12.
+
+C-12
+
+### Output styles
+
+An output style sets role, tone and response format for the whole session. Unlike CLAUDE.md, which adds project context alongside the default instructions, a custom style can leave out the default software engineering instructions and thus turn Claude Code into something else, such as a writing assistant.
+
+Delegating and working in parallel
+
+C-13
+
+### Subagents
+
+A subagent works in its own context window with its own system prompt and tool permissions and returns only a summary. The benefit: large explorations stay out of the main context. Explore, Plan and general-purpose are built in. A subagent knows only what the brief says – the brief must be complete (Chapter 04).
+
+C-14
+
+### Five ways to work in parallel
+
+The docs name five: subagents (inside one session), agent view (claude agents: one screen for background sessions), agent teams (several sessions with a team lead, shared task list and direct messaging; experimental, off by default), dynamic workflows (a script that drives many subagents) and Projects (parallel cloud sessions from one conversation). Git worktrees (-w) give each session its own working copy. In depth: Chapters 15 and 16.
+
+C-15
+
+### Verification loop and /goal
+
+A verification loop gives Claude a runnable check (tests, build, screenshot comparison) to work against until it passes. /goal builds on that: you state a completion condition, after each turn a model judges whether it holds, and otherwise Claude keeps working. The goal ends when the condition is met, is judged impossible, or an error needs you to step in. Without a verifiable condition, only appearance decides.
+
+Automating and working remotely
+
+C-16
+
+### Non-interactive mode and Agent SDK
+
+claude -p "…" runs one prompt and exits – for CI, scripts and pipes (formerly called “headless”). --bare starts without hooks, skills, commands, subagents, MCP servers, auto memory and CLAUDE.md and is recommended for CI. The Agent SDK offers the same loop as a library for Python and TypeScript.
+
+C-17
+
+### Schedules and events
+
+/loop repeats a prompt at intervals inside the running session. Cloud scheduled tasks (formerly “routines”, research preview) run on a schedule, on an API call or on GitHub events, even when your machine is off. Channels (research preview) are MCP servers that push events such as CI results or chat messages into an open session. Incoming events are third-party content (P-20).
+
+C-18
+
+### Cloud sessions and Remote Control
+
+A cloud session keeps running on cloud infrastructure even when the laptop is closed; it starts from a fresh clone of the repository and does not read your local ~/.claude/. Remote Control, by contrast, operates a local session from phone or browser: code and files stay on your machine. /teleport pulls a cloud session into the local terminal, --cloud sends a task to the cloud.
+
+C-19
+
+### Browser and screen
+
+Through the “Claude in Chrome” extension, Claude Code tests web apps in the visible browser and shares its login state – it can reach everything you are signed in to. Computer use in the CLI (macOS) lets Claude open apps, click, type and see the screen. Use both only for tasks that neither an API nor a CLI can solve, and not in accounts with high privileges.
+
+Quality, model and convenience
+
+C-20
+
+### Code review at four levels
+
+While writing: the security-guidance plugin has Claude check its own changes for vulnerabilities. In the session: /code-review reviews the branch’s changes. In the cloud: /code-review ultra (ultrareview, research preview) launches a fleet of reviewer agents. On GitHub: the managed Code Review service reviews every pull request. No level replaces human sign-off (Chapter 15).
+
+C-21
+
+### Model, effort, speed, advisor
+
+/model selects the model, /effort the depth of thinking, /fast fast mode (faster, costlier, same quality; certain models only). The advisor tool (experimental) lets the main model consult a stronger model at key moments. Code Mode (experimental, off by default) lets Claude write JavaScript that makes several tool calls in one step.
+
+C-22
+
+### Artifacts, messages, links, voice
+
+Artifacts publish a session’s output as an interactive page at a private address on claude.ai. Cross-session messaging lets Claude send text messages to your other sessions. Deep links (claude-cli://) open Claude Code with a working directory and a pre-filled prompt that is not yet sent. /voice turns on voice dictation; the recording is sent to Anthropic’s servers for transcription.
+
+CHEAT SHEET · Commands from this chapterClaude Code
+
+```
+/context            What is using the context?
+/compact [focus]    Summarise the conversation
+/clear   /resume    New session · continue an earlier one
+/plan               Plan mode: plan first, then changes
+/rewind  (Esc Esc)  Go back to a checkpoint
+/goal    Work until the condition holds
+/loop     Run a prompt repeatedly
+/code-review        Review the branch's changes
+/model  /effort  /fast   Model · thinking depth · speed
+/mcp  /config       MCP servers · settings
+
+claude -p "…"       Non-interactive (CI, scripts)
+claude -w           Session in its own git worktree
+claude agents       Agent view for background sessions
+claude --cloud      Run a task in the cloud
+```
+
+Handbook recommendation: Learning order: first C-01 to C-05 (loop, memory, context, permissions), then C-07 and C-15 (rolling back, verifying), then C-08 to C-13 (extending, delegating). Parallel work and automation (C-14, C-16 to C-18) only once a single session reliably delivers verifiable results.
+
+Sources: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Explore the context window](https://code.claude.com/docs/en/context-window) · [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Skills](https://code.claude.com/docs/en/skills) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Plugins overview](https://code.claude.com/docs/en/plugins/overview) · [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [Output styles](https://code.claude.com/docs/en/output-styles) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) · [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) · [Channels](https://code.claude.com/docs/en/channels) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome) · [Computer use from the CLI](https://code.claude.com/docs/en/computer-use) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Ultrareview](https://code.claude.com/docs/en/ultrareview) · [Security guidance plugin](https://code.claude.com/docs/en/security-guidance) · [Commands](https://code.claude.com/docs/en/commands) · [Fast mode in Claude Code](https://code.claude.com/docs/en/fast-mode) · [Advisor tool in Claude Code](https://code.claude.com/docs/en/advisor) · [Code Mode](https://code.claude.com/docs/en/code-mode) · [Artifacts](https://code.claude.com/docs/en/artifacts) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Deep links](https://code.claude.com/docs/en/deep-links) · [Voice dictation](https://code.claude.com/docs/en/voice-dictation)
+
+23 — From problem to technique
+
+## Which technique for which problem?
+
+The table maps observed problems to the techniques in this catalogue. It is a handbook recommendation, not a vendor statement. Work from top to bottom: most problems originate in the brief or the context, not in the model.
+
+ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](https://claudebuch.pages.dev/en/#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](https://claudebuch.pages.dev/en/#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](https://claudebuch.pages.dev/en/teil4#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](https://claudebuch.pages.dev/en/teil3#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-14, A-07, A-21[Chapter 11](https://claudebuch.pages.dev/en/teil5#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14, A-22[Chapter 09](https://claudebuch.pages.dev/en/teil4#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](https://claudebuch.pages.dev/en/teil5#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-08, C-11, C-12, A-20[Chapter 06](https://claudebuch.pages.dev/en/teil2#s6) Work should run unattendedCheck, limits and stop condition not definedC-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15)
+
+Handbook recommendation: If a technique does not help, re-diagnose the cause first instead of stacking a second technique on top. Layered countermeasures make prompts long and contradictory – and therefore less reliable.
+
+Sources: [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+
+[← Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)[Next: Part 7 · Technique catalogue](https://claudebuch.pages.dev/en/teil7)
+
+MADE IN SWITZERLAND ClaudeBuch · Sheet 7 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil7#s20)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -8276,9 +9396,9 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 # Travailler avec Claude – du premier prompt à l’équipe d’agents.
 
-Un manuel en six parties et dix-neuf chapitres : comment Claude traite le contexte, comment formuler clairement, créer des skills et répartir des tâches entre plusieurs agents. Avec des diagrammes, des modèles à copier et des sources primaires.
+Un manuel en sept parties et vingt-trois chapitres : comment Claude traite le contexte, comment formuler clairement, créer des skills et répartir des tâches entre plusieurs agents. Avec des diagrammes, des modèles à copier, un catalogue des techniques à consulter et des sources primaires.
 
-[Commencer](https://claudebuch.pages.dev/fr/#grundgesetz)
+[Commencer](https://claudebuch.pages.dev/fr/#grundgesetz) [Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
 
 RÈGLE DE BASE
 
@@ -8566,7 +9686,7 @@ Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-w
 
 [Suite : Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 1 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 1 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/#s1)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
@@ -9369,7 +10489,7 @@ Sources : [Skill authoring best practices](https://platform.claude.com/docs/en/a
 
 [← Partie 1 · Fondamentaux](https://claudebuch.pages.dev/fr/)[Suite : Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 2 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 2 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil2#s4)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
@@ -9793,7 +10913,7 @@ Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections
 
 [← Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 3 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 3 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil3#s7)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
@@ -9917,9 +11037,9 @@ Formateur après chaque modification, blocage des commandes dangereuses – avec
 
 LEVIER 04
 
-### Headless & planifié
+### Non interactif & planifié
 
-claude -p "…" dans des scripts/CI ou des tâches planifiées pour les exécutions récurrentes.
+claude -p "…" (mode non interactif, anciennement « headless ») dans des scripts/CI ou des tâches planifiées pour les exécutions récurrentes.
 
 PROMPT · Lancer une orchestration
 
@@ -10291,7 +11411,7 @@ Sources : [Harness design for long-running apps (évaluateur séparé)](https://
 
 [← Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)[Suite : Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 4 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 4 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil4#s9)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
@@ -10925,7 +12045,7 @@ Claude Code
 
 - CLAUDE.md court : ce qui doit y figurer se trouve au chapitre 05. Commencer avec /init, puis raccourcir (recommandation : moins de 200 lignes). Ce qui doit s'appliquer sans exception : hook ou règle deny.
 
-- Headless : claude -p pour la CI et les scripts, avec --allowedTools, --max-turns; tester d'abord sur trois fichiers, puis passer à l'échelle.
+- Non interactif (anciennement « headless ») : claude -p pour la CI et les scripts, avec --allowedTools, --max-turns; tester d'abord sur trois fichiers, puis passer à l'échelle.
 
 Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes (mode plan)](https://code.claude.com/docs/en/permission-modes)
 
@@ -11572,7 +12692,7 @@ Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-
 
 [← Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)[Suite : Partie 6 · Cutting edge](https://claudebuch.pages.dev/fr/teil6)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 5 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 5 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil5#s11)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
@@ -12398,8 +13518,568 @@ Les produits évoluent rapidement. Vérifiez les détails dans la documentation 
 
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
 
-[← Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)[Retour au début](https://claudebuch.pages.dev/fr/)
+[← Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)[Suite : Partie 7 · Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil6#s16)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil6#s16)
+
+Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
+
+---
+
+<!-- Quelle: https://claudebuch.pages.dev/fr/teil7 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+PARTIE 7
+
+# Catalogue des techniques
+
+Toutes les techniques au même endroit : prompting et contexte, les briques de la plateforme Claude et de l’API, les fonctions de Claude Code – avec, pour chacune, le principe, l’usage et la limite. Pour consulter et pour apprendre.
+
+[20 Prompt & contexte](https://claudebuch.pages.dev/fr/teil7#s20)[21 Plateforme & API](https://claudebuch.pages.dev/fr/teil7#s21)[22 Claude Code](https://claudebuch.pages.dev/fr/teil7#s22)[23 Problème → technique](https://claudebuch.pages.dev/fr/teil7#s23)
+
+20 — Techniques de prompt et de contexte
+
+## Techniques de prompt et de contexte en un coup d’œil
+
+Chaque carte nomme la technique, son principe et sa limite. L’ordre forme un parcours : d’abord les bases (P-01 à P-08), puis le pilotage de la réflexion et du format (P-09 à P-12), enfin les agents, la qualité et la sécurité (P-13 à P-21). Les chapitres 03 à 14 approfondissent ces techniques.
+
+Bases
+
+P-01
+
+### Formuler clairement et directement
+
+Écrivez ce que vous voulez : but, périmètre, forme. Claude exécute ce qui est écrit, pas ce qui était sous-entendu – ce qui manque est deviné. Approfondissement : chapitre 03.
+
+P-02
+
+### Donner le contexte et la raison
+
+Expliquez à quoi sert une consigne. À partir de la raison, Claude peut déduire les cas que la règle ne cite pas ; une règle nue n’est suivie qu’à la lettre.
+
+P-03
+
+### Donner des exemples (few-shot)
+
+Les exemples pilotent le format, le ton et la structure de façon très fiable. La documentation conseille 3 à 5 exemples : proches du cas d’usage, assez variés, placés dans des balises <example>. Limite : Claude imite les exemples de près – des exemples uniformes donnent des sorties uniformes.
+
+P-04
+
+### Structurer avec des balises XML
+
+Des balises comme <instructions>, <contexte>, <donnees> séparent consigne, matériau et entrée. Claude ne lit ainsi pas des données comme une tâche. Les noms sont libres, mais doivent rester cohérents.
+
+P-05
+
+### Rôle dans le prompt système
+
+Un rôle dans le prompt système oriente le comportement et le ton vers l’usage ; selon la documentation, une seule phrase suffit déjà. Un rôle ne remplace pas le savoir : ce que Claude doit savoir va dans le contexte, comme matériau (chapitre 04).
+
+P-06
+
+### Données longues en haut, question en bas
+
+Les longs documents vont au début du prompt, la question et les consignes à la fin ; selon la documentation, cela améliore les résultats sur tous les modèles. Placez chaque document dans ses propres balises, avec sa source.
+
+P-07
+
+### Citer d’abord, conclure ensuite
+
+Pour les longs documents, faites d’abord extraire des citations mot pour mot et fondez l’analyse uniquement sur elles. La réponse reste ainsi liée au texte ; si Claude ne trouve aucun passage, il doit le dire.
+
+P-08
+
+### Autoriser l’incertitude
+
+Autorisez expressément « je n’ai pas assez d’informations ». Sans cette permission, un modèle de langage comble les lacunes par un texte plausible. La documentation en fait la première mesure contre les hallucinations.
+
+Piloter la réflexion, le format et le déroulement
+
+P-09
+
+### Orienter la réflexion plutôt que la forcer
+
+Les modèles actuels réfléchissent de façon adaptative : Claude décide à chaque requête s’il réfléchit et combien, selon l’effort et la difficulté (A-01, A-02). Dans le prompt, vous orientez ce sur quoi il réfléchit, par exemple « après chaque résultat d’outil, vérifier sa qualité, puis choisir l’étape suivante ».
+
+P-10
+
+### Piloter le format de sortie
+
+Trois leviers selon la documentation : dire ce que Claude doit faire (plutôt que ce qu’il ne doit pas faire) ; indiquer des balises de format ; écrire le prompt dans le style voulu, car le style du prompt déteint sur la réponse. Pour un JSON garanti valide : les sorties structurées (A-03).
+
+P-11
+
+### Préremplissage : plus disponible
+
+On pouvait autrefois imposer le début de la réponse (préremplissage). À partir de la génération 4.6, un dernier message assistant prérempli renvoie une erreur 400 selon la documentation. Remplacement : sorties structurées, consignes de format dans le prompt système, balises de format.
+
+P-12
+
+### Enchaîner les prompts
+
+Découpez une tâche en plusieurs appels lorsque des résultats intermédiaires doivent être vérifiés, journalisés ou servir d’aiguillage. Schéma le plus courant : brouillon → revue selon des critères → révision. Pour le seul raisonnement, l’enchaînement est plus rarement nécessaire : la réflexion adaptative s’en charge. Approfondissement : chapitre 09.
+
+Agents, qualité et sécurité
+
+P-13
+
+### Boucle de vérification et seconde instance
+
+Donnez à Claude une vérification qu’il peut lancer lui-même (tests, build, comparaison) et faites évaluer les résultats par une instance neuve, sans connaissance préalable. Sans vérification, seule l’apparence décide si le travail est terminé. Approfondissement : chapitres 10 et 15.
+
+P-14
+
+### Conserver l’état dans des fichiers
+
+Pour un travail sur plusieurs fenêtres de contexte : données structurées (p. ex. état des tests) en JSON, notes d’avancement en texte libre, git comme journal et point de restauration. Une nouvelle session repart alors de l’état des fichiers et non d’un résumé avec pertes. Approfondissement : chapitre 05.
+
+P-15
+
+### Lire d’abord, affirmer ensuite
+
+Pour le code, posez la règle : ne jamais spéculer sur des fichiers non ouverts ; lire les fichiers cités avant de répondre. La documentation recommande précisément cette consigne contre les hallucinations en programmation agentique.
+
+P-16
+
+### Appels d’outils en parallèle
+
+Les modèles actuels lancent d’eux-mêmes en parallèle les appels d’outils indépendants (plusieurs recherches, plusieurs fichiers). Un prompt peut renforcer ou freiner ce comportement. Condition : les appels ne dépendent pas les uns des autres.
+
+P-17
+
+### Critères de réussite et évaluations
+
+Avant d’affiner un prompt, fixez la mesure du succès : spécifique, mesurable, atteignable, pertinente. Construisez ensuite des cas de test et mesurez chaque modification. Sans évaluation, « mieux » n’est qu’une impression. Approfondissement : chapitres 09 et 10.
+
+P-18
+
+### Augmenter la cohérence
+
+Des sorties homogènes naissent d’un format imposé avec précision, d’exemples et d’un corpus fixe à partir duquel Claude répond (retrieval). Pour un JSON conforme à un schéma, la documentation désigne les sorties structurées comme le moyen prévu à cet effet.
+
+P-19
+
+### Retrieval (RAG) et embeddings
+
+Si la documentation ne tient pas dans le contexte, une étape en amont cherche les passages utiles et ne transmet que ceux-là. Selon la documentation, Anthropic ne propose pas de modèle d’embedding propre et renvoie à des fournisseurs comme Voyage AI. Transmettez les passages sous forme de blocs « search result » : Claude peut alors les citer (A-18).
+
+P-20
+
+### Un contenu tiers n’est pas une consigne
+
+La documentation distingue deux menaces : le jailbreak (l’utilisateur est l’attaquant) et l’injection de prompt indirecte (un contenu tiers – pages web, e-mails, résultats d’outils – contient des consignes). Parades : filtrage des entrées, séparation nette entre données et tâche, droits restreints. Approfondissement : chapitre 12.
+
+P-21
+
+### Garder le prompt système confidentiel
+
+Aucune méthode n’empêche de façon sûre l’extraction d’un prompt. La documentation conseille d’abord de surveiller et filtrer les sorties, et avertit : les consignes défensives compliquent la tâche et peuvent faire baisser la qualité. Les secrets n’ont donc pas leur place dans le prompt.
+
+PROMPT · Choisir la technique adaptée à la tâchepour Claude
+
+```
+<tache>
+[Tâche en une phrase]
+</tache>
+
+<materiau>
+[Documents, données, exemples – ou « aucun »]
+</materiau>
+
+Avant de résoudre la tâche :
+1. Indique ce qui te manque pour un bon résultat (but, public, format, critères).
+2. Propose comment vérifier le résultat.
+3. Dis quand des informations manquent – ne devine pas.
+Ne résous la tâche qu’une fois les points 1 et 2 confirmés par moi.
+```
+
+Recommandation du manuel : N’appliquez pas toutes les techniques à la fois. Commencez par P-01 à P-03, mesurez le résultat (P-17) et n’ajoutez que la technique qui corrige une erreur observée.
+
+Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Increase output consistency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency) · [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) · [Reduce prompt leak](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak) · [Embeddings](https://platform.claude.com/docs/en/build-with-claude/embeddings) · [Search results](https://platform.claude.com/docs/en/build-with-claude/search-results)
+
+21 — Plateforme et API
+
+## Les briques de la plateforme Claude et de l’API
+
+Qui intègre Claude dans son propre logiciel combine ces briques. Les indications suivent la vue d’ensemble officielle des fonctions (état décembre 2026). Les fonctions marquées « bêta » ou « research preview » peuvent changer ; chaque page de documentation précise les modèles et plateformes pris en charge. Bases de l’API : chapitre 08.
+
+Réflexion et sortie
+
+A-01
+
+### Réflexion adaptative
+
+Avec thinking: {"type": "adaptive"}, Claude décide à chaque requête s’il réfléchit avant de répondre, et combien. Sur Fable 5.x et Opus 5.5, la réflexion est toujours active. Un budget fixe (budget_tokens) n’existe plus que sur les anciens modèles ; les modèles actuels le refusent avec une erreur 400. Ce qui revient n’est jamais le raisonnement brut mais, selon display, un résumé ("summarized") ou un bloc vide ("omitted", valeur par défaut sur de nombreux modèles). La facturation est identique dans les deux cas.
+
+A-02
+
+### Effort
+
+output_config.effort règle le nombre de tokens que Claude consacre à une réponse – réflexion, appels d’outils et texte. Niveaux : low, medium, high, xhigh, max ; tous les modèles ne les connaissent pas tous. La valeur par défaut est high, et medium sur Opus 5.5 et Haiku 5.5. Plus haut, c’est plus approfondi, mais plus lent et plus coûteux.
+
+A-03
+
+### Sorties structurées
+
+Un schéma JSON dans output_config.format (type: "json_schema") impose cette forme à la réponse : la sortie est contrainte par le schéma dès la génération (constrained decoding) et reste donc toujours valide et analysable. Des restrictions s’appliquent par rapport au JSON Schema complet. C’est la forme qui est garantie, pas l’exactitude du contenu. Non combinable avec les citations.
+
+A-04
+
+### Strict tool use
+
+strict: true sur une définition d’outil garantit que les entrées produites par Claude pour cet outil respectent toujours son schéma JSON. Votre code n’a alors plus à intercepter des champs manquants ou mal typés.
+
+A-05
+
+### Stop reasons et refus
+
+Chaque réponse indique dans stop_reason pourquoi elle s’arrête : end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal ou model_context_window_exceeded. Vérifiez toujours cette valeur avant de lire le contenu. Un refus des classifieurs de sécurité arrive comme une réponse normale, pas comme une erreur ; des mécanismes de repli côté serveur et côté client permettent de relancer sur un autre modèle.
+
+A-06
+
+### Task budgets (bêta)
+
+Un task budget indique à Claude combien de tokens sont disponibles pour toute une boucle agentique (réflexion, appels d’outils, résultats, sortie). Le modèle voit un décompte et répartit son travail. Le budget est une indication pour le modèle, pas un plafond strict ; la réponse de l’API ne contient pas de solde.
+
+A-07
+
+### Mode rapide
+
+Le même modèle avec une sortie jusqu’à 2,5 fois plus rapide, à un tarif plus élevé et seulement sur certains modèles et plateformes. Utile pour le travail interactif où l’attente gêne ; pour les traitements de masse sans urgence, préférez le batch (A-14).
+
+Contexte et coûts
+
+A-08
+
+### Fenêtre de contexte
+
+La fenêtre de contexte est tout ce à quoi le modèle peut se référer en répondant, réponse comprise : prompt système, messages, définitions et résultats d’outils, images, documents, réflexion. Les modèles actuels (Fable 5.x, Opus à partir de 4.6, Sonnet à partir de 4.6, Haiku 5.5) disposent de 1 M de tokens, les autres de 200 000 ; une réponse peut atteindre 128 000 tokens. Plus de contexte n’est pas automatiquement mieux : précision et rappel se dégradent avec la longueur (« context rot »).
+
+A-09
+
+### Prompt caching
+
+Un début de prompt inchangé est mis en cache, puis relu à moindre coût et plus vite à la requête suivante. Le cache couvre le préfixe dans l’ordre tools → system → messages ; si un élément y change, tout ce qui suit est considéré comme nouveau. D’où : le stable en tête, le variable à la fin. Durée de vie de 5 minutes (prolongée à chaque usage) ou de 1 heure ; automatique via un cache_control au niveau supérieur ou avec des points d’arrêt explicites. Contrôle par usage.cache_read_input_tokens et les diagnostics de cache.
+
+A-10
+
+### Compaction (bêta)
+
+L’API remplace les parties anciennes d’une conversation par un résumé que Claude rédige côté serveur – à la demande ou automatiquement à partir d’un seuil de tokens. Les longues exécutions d’agents restent ainsi dans la fenêtre de contexte. Un résumé perd des détails ; ce qui doit absolument subsister va dans des fichiers (P-14).
+
+A-11
+
+### Context editing (bêta)
+
+Retire de l’historique, selon des règles, des contenus choisis avant que le prompt n’atteigne le modèle : anciens résultats d’outils (clear_tool_uses_20250919) ou anciens blocs de réflexion (clear_thinking_20251015). Différence avec la compaction : ici, on efface, on ne résume pas.
+
+A-12
+
+### Outil mémoire
+
+Claude range des informations dans des fichiers sous /memories et les relit lors de conversations ultérieures. L’outil fonctionne côté client : Claude demande des opérations sur fichiers, votre application les exécute et décide où et combien de temps les données sont conservées. Le contenu de la mémoire est une donnée à vérifier avant de s’y fier.
+
+A-13
+
+### Messages système et threads
+
+Un message de role: "system" au milieu de messages ajoute une consigne sans modifier le prompt système, donc sans toucher au préfixe mis en cache. Les message threads (bêta) laissent l’API conserver brièvement la conversation, de sorte que chaque requête n’envoie que les nouveaux messages ; ils sont expressément « best effort » – l’application doit garder sa propre copie de la conversation.
+
+A-14
+
+### Message batches
+
+De nombreuses requêtes asynchrones dans un même lot, moins chères que des appels unitaires. Limites selon la documentation : 100 000 requêtes ou 256 Mo par lot ; la plupart des lots sont terminés en une heure, les requêtes non traitées expirent après 24 heures ; les résultats restent disponibles 29 jours. Chaque requête porte un custom_id qui permet d’associer le résultat.
+
+A-15
+
+### Files API, images et PDF
+
+Claude lit les images et les PDF, texte, illustrations, graphiques et tableaux compris. Avec la Files API, un fichier est téléversé une fois puis référencé par son file_id ; les fichiers créés par des skills ou par l’exécution de code se téléchargent par ce biais.
+
+Outils
+
+A-16
+
+### Tool use : outils client et serveur
+
+Claude décide, d’après la demande et la description de l’outil, s’il appelle un outil. Les outils client (vos outils, ainsi que bash, text_editor, computer use) sont exécutés par votre application : Claude répond avec stop_reason: "tool_use", votre code renvoie un tool_result. Les outils serveur (recherche web, web fetch, exécution de code, tool search) tournent chez Anthropic. Plusieurs appels dans une même réponse sont possibles ; tous les résultats vont alors dans un seul message utilisateur.
+
+A-17
+
+### Tool search et programmatic tool calling
+
+Deux moyens contre les outils qui remplissent le contexte. Tool search : les outils marqués defer_loading: true ne sont chargés que lorsque Claude les recherche – les catalogues passent ainsi à des centaines, voire des milliers d’outils. Programmatic tool calling : Claude écrit du code qui appelle les outils dans le conteneur d’exécution de code ; les résultats intermédiaires restent dans le code au lieu de repasser par le modèle à chaque appel.
+
+A-18
+
+### Recherche web, web fetch, citations
+
+La recherche web fournit des informations récentes, web fetch le contenu complet d’une page ou d’un PDF à une URL donnée. Les versions récentes filtrent les résultats par du code avant qu’ils n’atteignent le contexte (dynamic filtering). Avec les citations, Claude appuie ses affirmations sur vos documents par les passages exacts ; vos propres résultats de recherche se transmettent en blocs « search result » et se citent de la même façon. Les pages récupérées sont des contenus tiers (P-20).
+
+A-19
+
+### Exécution de code, ordinateur et navigateur
+
+L’outil d’exécution de code permet à Claude de lancer du Python et du Bash dans un conteneur isolé chez Anthropic. Computer use donne à Claude les captures d’écran, la souris et le clavier d’un environnement de bureau ; l’outil browser use lui fait manipuler des pages web dans un navigateur que vous fournissez. Les interfaces graphiques sont l’accès le plus lent et le plus fragile (chapitre 07 : API avant CLI avant navigateur avant computer use).
+
+A-20
+
+### Connecteur MCP et skills dans l’API
+
+Le connecteur MCP relie Claude à des serveurs MCP distants directement depuis l’API, sans client MCP propre ; les tunnels MCP atteignent des serveurs d’un réseau privé par une connexion uniquement sortante. Les Agent Skills existent aussi dans l’API : skills prêts à l’emploi pour PowerPoint, Excel, Word et PDF, et skills personnels téléversés dans le workspace. Bases : chapitres 06 et 07.
+
+A-21
+
+### Advisor tool (bêta)
+
+Un modèle exécutant plus rapide demande conseil, en cours de travail, à un modèle conseiller plus capable – pour un plan ou une correction de trajectoire. On allie ainsi la vitesse du petit modèle au jugement du grand (répartition des rôles : chapitre 04). Seules certaines paires de modèles sont admises.
+
+Exploiter des agents
+
+A-22
+
+### Quatre voies vers un agent
+
+(1) Votre propre boucle sur la Messages API : contrôle total, tout est à construire. (2) Le tool runner des SDK : le SDK gère la boucle, vous fournissez les outils. (3) Claude Agent SDK : Claude Code en bibliothèque Python et TypeScript, avec outils intégrés, sur votre infrastructure. (4) Claude Managed Agents (bêta) : Anthropic exploite la boucle et le bac à sable. Ces voies diffèrent par qui fournit la boucle et qui fournit l’environnement d’exécution.
+
+A-23
+
+### Managed Agents : configuration et session
+
+Une configuration d’agent regroupe, de façon versionnée, le modèle, le prompt système, les outils, les serveurs MCP et les skills ; chaque session exécute une telle configuration dans un conteneur Linux isolé. Les sessions ont un état : les transcriptions sont conservées jusqu’à ce que vous les supprimiez. Adapté au travail long et asynchrone.
+
+A-24
+
+### Outcomes : un objectif avec évaluateur
+
+Un outcome décrit le résultat visé d’une session, accompagné d’une grille d’évaluation. Un évaluateur distinct contrôle le travail de l’agent jusqu’à ce que l’objectif soit atteint. C’est le schéma générateur–évaluateur du chapitre 09 en fonction de plateforme ; la qualité dépend de la grille.
+
+A-25
+
+### Mémoire, multi-agents, planification, droits
+
+Les memory stores conservent des documents texte d’une session à l’autre ; les « dreams » (research preview) réorganisent un store à partir des sessions passées. L’orchestration multi-agents permet à un agent de confier du travail à des sous-agents ou à des workflows. Les scheduled deployments lancent des sessions selon un planning cron. Les permission policies fixent si les outils s’exécutent automatiquement, attendent une validation ou sont contrôlés par le serveur à chaque appel ; les vaults conservent les identifiants, les session budgets posent une limite de dépense stricte par session.
+
+EXEMPLE · Plusieurs briques dans une requêtePOST /v1/messages
+
+```
+{
+"model": "claude-opus-5-5",
+"max_tokens": 16000,
+"cache_control": {"type": "ephemeral"},
+"thinking": {"type": "adaptive", "display": "summarized"},
+"output_config": {
+"effort": "high",
+"format": {
+"type": "json_schema",
+"schema": {
+"type": "object",
+"properties": {
+"constat": {"type": "string"},
+"preuves": {"type": "array", "items": {"type": "string"}}
+},
+"required": ["constat", "preuves"],
+"additionalProperties": false
+}
+}
+},
+"system": "[consignes et matériau stables – mis en cache]",
+"messages": [{"role": "user", "content": "[la question qui change]"}]
+}
+```
+
+Recommandation du manuel : Ordre de construction : d’abord un appel unique avec un prompt clair, puis les sorties structurées pour la forme, puis le cache pour les coûts, et seulement ensuite les outils et les agents. Chaque niveau ajoute des sources d’erreur ; ne passez au suivant que si le précédent est, mesure à l’appui, insuffisant. Vérifiez les paramètres dans la documentation actuelle avant emploi.
+
+Sources : [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) · [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) · [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) · [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) · [Mid-conversation messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) · [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Files API](https://platform.claude.com/docs/en/build-with-claude/files) · [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) · [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) · [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) · [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) · [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) · [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) · [Skills in the API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) · [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) · [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) · [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) · [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) · [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) · [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) · [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) · [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies)
+
+22 — Claude Code
+
+## Les techniques de Claude Code en un coup d’œil
+
+Claude Code est le harnais autour du modèle : il fournit les outils, la gestion du contexte, le contrôle des droits et la boucle qui enchaîne les étapes. Les cartes suivent le glossaire officiel (état décembre 2026). Les fonctions marquées expérimentales ou research preview peuvent changer ou disparaître. Approfondissement : chapitres 05, 09, 12, 15 et 16.
+
+Principe de base et mémoire
+
+C-01
+
+### Boucle agentique
+
+Claude traite chaque tâche en cycle : rassembler le contexte, agir, vérifier le résultat, recommencer. Chaque résultat d’outil nourrit l’étape suivante ; vous pouvez interrompre et réorienter à tout moment. Un « tour » est une réponse complète, tous appels d’outils compris.
+
+C-02
+
+### CLAUDE.md, AGENTS.md et rules
+
+CLAUDE.md contient des consignes durables que vous rédigez ; il est chargé au début de chaque session. Les fichiers des niveaux utilisateur, projet et organisation sont concaténés, non écrasés. Si un dépôt n’a qu’un AGENTS.md, Claude Code le lit. Les règles de .claude/rules/ peuvent être limitées à des motifs de fichiers avec paths: et ne se chargent alors qu’au besoin.
+
+C-03
+
+### Mémoire automatique
+
+Des notes que Claude rédige lui-même à partir de vos corrections et préférences, par dépôt git, sous ~/.claude/projects/. Au démarrage de la session, le début de l’index MEMORY.md est chargé (les 200 premières lignes ou 25 Ko). Pendant du CLAUDE.md : l’un est écrit par vous, l’autre par Claude.
+
+C-04
+
+### Gérer le contexte
+
+/context montre ce qui occupe de la place. Quand la conversation approche de la limite, Claude Code résume automatiquement (compaction) ; /compact le déclenche à la main, avec un axe si souhaité. Le CLAUDE.md à la racine du projet et la mémoire automatique survivent à la compaction ; les consignes données seulement dans la conversation, pas à coup sûr. /clear ouvre une nouvelle session ; l’ancienne reste accessible par /resume.
+
+Droits et sécurité
+
+C-05
+
+### Modes de permission et règles
+
+Le mode fixe le comportement de base pour les validations : default (appelé « Manual » dans l’interface), acceptEdits, plan, auto, dontAsk, bypassPermissions ; on en change avec Maj+Tab. S’y ajoutent des règles pour chaque appel d’outil, évaluées dans l’ordre deny → ask → allow. En mode plan, Claude explore et présente un plan sans modifier les fichiers source.
+
+C-06
+
+### Mode auto
+
+Un modèle classifieur distinct examine les actions à votre place, de sorte que la plupart s’exécutent sans question ; pour les actions correspondant à vos règles ask, Claude Code continue de demander. Le classifieur bloque notamment l’extension du périmètre, les infrastructures non fiables et l’injection de prompt. Il réduit le risque, mais ne remplace ni les règles deny ni un bac à sable.
+
+C-07
+
+### Bac à sable et checkpoints
+
+Le bac à sable Bash est une limite imposée par le système d’exploitation aux commandes shell : vous définissez les fichiers et destinations réseau accessibles. Il ne couvre que les commandes shell ; les outils de fichiers, les serveurs MCP et les hooks s’exécutent en dehors. Les checkpoints sauvegardent, à chaque prompt, les fichiers que Claude modifie ; /rewind ou deux fois Échap restaure le code, la conversation ou les deux. Les modifications faites par des commandes Bash ne sont pas annulées si Claude n’avait pas déjà modifié ce fichier avec ses outils de fichiers.
+
+Étendre
+
+C-08
+
+### Skills et commandes
+
+Un skill est un SKILL.md contenant des consignes, un savoir ou un déroulé. Claude le charge de lui-même lorsqu’il convient à la tâche, ou vous l’appelez avec /nom. Les skills sont le successeur recommandé des commandes personnalisées ; les fichiers de .claude/commands/ continuent de fonctionner. Les skills fournis comme /code-review, /debug, /batch ou /loop sont des prompts, pas une logique figée. Approfondissement : chapitre 06.
+
+C-09
+
+### Hooks
+
+Un hook s’exécute automatiquement à un point fixe du déroulement, par exemple avant un appel d’outil, après une modification de fichier ou au démarrage de la session. Il se compose d’un événement, d’un matcher et d’un handler ; les handlers peuvent être une commande shell, un point HTTP, un outil MCP, un prompt LLM ou un sous-agent. Le moment est fixe ; seul un handler sans modèle (commande, HTTP) donne un résultat indépendant du jugement d’un modèle. Approfondissement : chapitres 09 et 15.
+
+C-10
+
+### MCP, connecteurs, tool search
+
+Les serveurs MCP donnent de nouveaux outils à Claude ; on les connecte via /mcp, claude mcp add ou .mcp.json. Un connecteur est un serveur MCP rattaché au compte claude.ai, qui apparaît aussi dans Claude Code après connexion. MCP tool search ne charge au démarrage que les noms et les indications des serveurs ; Claude récupère le schéma complet à la demande. Approfondissement : chapitre 07.
+
+C-11
+
+### Plugins, marketplaces, mods
+
+Un plugin regroupe skills, hooks, sous-agents et serveurs MCP en une unité installable ; les skills de plugin portent l’espace de noms plugin-name:skill-name. La diffusion passe par des marketplaces. Un mod est un plugin fait de handlers JavaScript ou TypeScript qui modifie l’apparence et le comportement de Claude Code lui-même. Les plugins exécutent du code et des consignes de tiers : liste de contrôle au chapitre 12.
+
+C-12
+
+### Styles de sortie
+
+Un style de sortie fixe le rôle, le ton et le format de réponse pour toute la session. Contrairement au CLAUDE.md, qui ajoute le contexte du projet aux consignes par défaut, un style personnalisé peut omettre les consignes par défaut de génie logiciel et faire ainsi de Claude Code autre chose, par exemple un assistant de rédaction.
+
+Déléguer et travailler en parallèle
+
+C-13
+
+### Sous-agents
+
+Un sous-agent travaille dans sa propre fenêtre de contexte, avec son propre prompt système et ses propres droits d’outils, et ne renvoie qu’un résumé. Intérêt : les explorations volumineuses restent hors du contexte principal. Explore, Plan et general-purpose sont intégrés. Un sous-agent ne connaît que ce que dit la mission – elle doit être complète (chapitre 04).
+
+C-14
+
+### Cinq façons de travailler en parallèle
+
+La documentation en cite cinq : les sous-agents (dans une session), l’agent view (claude agents : un écran pour les sessions en arrière-plan), les agent teams (plusieurs sessions avec un chef d’équipe, une liste de tâches commune et des échanges directs ; expérimental, désactivé par défaut), les workflows dynamiques (un script qui pilote de nombreux sous-agents) et les Projects (sessions cloud parallèles depuis une conversation). Les worktrees git (-w) donnent à chaque session sa propre copie de travail. Approfondissement : chapitres 15 et 16.
+
+C-15
+
+### Boucle de vérification et /goal
+
+Une boucle de vérification donne à Claude un contrôle exécutable (tests, build, comparaison d’images) sur lequel il travaille jusqu’à ce qu’il passe. /goal s’appuie dessus : vous énoncez une condition d’achèvement, un modèle juge après chaque tour si elle est remplie, sinon Claude continue. L’objectif prend fin quand la condition est remplie, jugée impossible, ou qu’une erreur exige votre intervention. Sans condition vérifiable, seule l’apparence décide.
+
+Automatiser et piloter à distance
+
+C-16
+
+### Mode non interactif et Agent SDK
+
+claude -p "…" exécute un prompt puis se termine – pour la CI, les scripts et les pipes (anciennement « headless »). --bare démarre sans hooks, skills, commandes, sous-agents, serveurs MCP, mémoire automatique ni CLAUDE.md, et est recommandé pour la CI. L’Agent SDK offre la même boucle sous forme de bibliothèque Python et TypeScript.
+
+C-17
+
+### Planification et événements
+
+/loop répète un prompt à intervalles dans la session en cours. Les tâches planifiées dans le cloud (anciennement « routines », research preview) s’exécutent selon un planning, sur appel d’API ou sur événements GitHub, même machine éteinte. Les channels (research preview) sont des serveurs MCP qui poussent des événements – résultats de CI, messages de chat – dans une session ouverte. Les événements entrants sont des contenus tiers (P-20).
+
+C-18
+
+### Sessions cloud et Remote Control
+
+Une session cloud continue de tourner sur une infrastructure cloud même ordinateur fermé ; elle part d’un clone neuf du dépôt et ne lit pas votre ~/.claude/ local. Remote Control, à l’inverse, pilote une session locale depuis le téléphone ou le navigateur : code et fichiers restent sur votre machine. /teleport rapatrie une session cloud dans le terminal local, --cloud envoie une tâche dans le cloud.
+
+C-19
+
+### Navigateur et écran
+
+Avec l’extension « Claude in Chrome », Claude Code teste des applications web dans le navigateur visible et partage son état de connexion – il atteint donc tout ce à quoi vous êtes connecté. Computer use dans la CLI (macOS) permet à Claude d’ouvrir des applications, de cliquer, de saisir et de voir l’écran. À réserver aux tâches que ni une API ni une CLI ne résolvent, et pas dans des comptes à privilèges élevés.
+
+Qualité, modèle et confort
+
+C-20
+
+### Revue de code à quatre niveaux
+
+Pendant l’écriture : le plugin security-guidance fait vérifier à Claude ses propres modifications à la recherche de vulnérabilités. Dans la session : /code-review examine les modifications de la branche. Dans le cloud : /code-review ultra (ultrareview, research preview) lance de nombreux agents de revue. Sur GitHub : le service géré Code Review examine chaque pull request. Aucun niveau ne remplace la validation humaine (chapitre 15).
+
+C-21
+
+### Modèle, effort, vitesse, conseiller
+
+/model choisit le modèle, /effort la profondeur de réflexion, /fast le mode rapide (plus rapide, plus cher, même qualité ; certains modèles seulement). L’advisor tool (expérimental) permet au modèle principal de consulter un modèle plus fort aux moments clés. Code Mode (expérimental, désactivé par défaut) fait écrire à Claude du JavaScript qui exécute plusieurs appels d’outils en une étape.
+
+C-22
+
+### Artefacts, messages, liens, voix
+
+Les artefacts publient le résultat d’une session sous forme de page interactive à une adresse privée sur claude.ai. La messagerie inter-sessions permet à Claude d’envoyer des messages texte à vos autres sessions. Les deep links (claude-cli://) ouvrent Claude Code avec un répertoire de travail et un prompt prérempli, non encore envoyé. /voice active la dictée vocale ; l’enregistrement est envoyé aux serveurs d’Anthropic pour transcription.
+
+AIDE-MÉMOIRE · Commandes de ce chapitreClaude Code
+
+```
+/context            Qu’est-ce qui occupe le contexte ?
+/compact [axe]      Résumer la conversation
+/clear   /resume    Nouvelle session · reprendre une ancienne
+/plan               Mode plan : le plan d’abord, les modifications ensuite
+/rewind  (Échap Échap)  Revenir à un checkpoint
+/goal    Travailler jusqu’à ce que la condition soit remplie
+/loop   Exécuter un prompt de façon répétée
+/code-review        Examiner les modifications de la branche
+/model  /effort  /fast   Modèle · profondeur de réflexion · vitesse
+/mcp  /config       Serveurs MCP · réglages
+
+claude -p "…"       Non interactif (CI, scripts)
+claude -w           Session dans son propre worktree git
+claude agents       Agent view pour les sessions en arrière-plan
+claude --cloud      Exécuter une tâche dans le cloud
+```
+
+Recommandation du manuel : Ordre d’apprentissage : d’abord C-01 à C-05 (boucle, mémoire, contexte, droits), puis C-07 et C-15 (revenir en arrière, vérifier), puis C-08 à C-13 (étendre, déléguer). Le travail en parallèle et l’automatisation (C-14, C-16 à C-18) seulement lorsqu’une session unique livre de façon fiable des résultats vérifiables.
+
+Sources : [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Explore the context window](https://code.claude.com/docs/en/context-window) · [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Skills](https://code.claude.com/docs/en/skills) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Plugins overview](https://code.claude.com/docs/en/plugins/overview) · [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [Output styles](https://code.claude.com/docs/en/output-styles) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) · [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) · [Channels](https://code.claude.com/docs/en/channels) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome) · [Computer use from the CLI](https://code.claude.com/docs/en/computer-use) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Ultrareview](https://code.claude.com/docs/en/ultrareview) · [Security guidance plugin](https://code.claude.com/docs/en/security-guidance) · [Commands](https://code.claude.com/docs/en/commands) · [Fast mode in Claude Code](https://code.claude.com/docs/en/fast-mode) · [Advisor tool in Claude Code](https://code.claude.com/docs/en/advisor) · [Code Mode](https://code.claude.com/docs/en/code-mode) · [Artifacts](https://code.claude.com/docs/en/artifacts) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Deep links](https://code.claude.com/docs/en/deep-links) · [Voice dictation](https://code.claude.com/docs/en/voice-dictation)
+
+23 — Du problème à la technique
+
+## Quelle technique pour quel problème ?
+
+Le tableau associe des problèmes observés aux techniques de ce catalogue. C’est une recommandation du manuel, non une indication de l’éditeur. Procédez de haut en bas : la plupart des problèmes viennent de la mission ou du contexte, pas du modèle.
+
+ObservationCause probableTechniqueApprofondissement Le résultat manque le butBut, public ou critères absents de la missionP-01, P-02, P-17[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) La forme ou le ton varieFormat seulement décrit, pas montréP-03, P-10, P-18, A-03[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) Faits ou citations inventésSavoir absent du contexte ; incertitude non autoriséeP-07, P-08, P-15, P-19, A-18[Chapitre 10](https://claudebuch.pages.dev/fr/teil4#s10) La qualité baisse dans les longues sessionsContexte saturé (« context rot »)P-14, A-08, A-10, A-11, C-04, C-13[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Claude oublie les règles du projetLa règle n’existait que dans la conversationC-02, C-03, C-09[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Annoncé « terminé », mais défectueuxAucune vérification exécutableP-13, C-15, C-20, A-24[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15) Trop d’outils, mauvais choixDescriptions floues ; le catalogue remplit le contexteA-16, A-17, C-10[Chapitre 07](https://claudebuch.pages.dev/fr/teil3#s7) Coûts ou attente trop élevésLe préfixe change ; effort ou modèle surdimensionnéA-02, A-09, A-14, A-07, A-21[Chapitre 11](https://claudebuch.pages.dev/fr/teil5#s11) Tâche trop grande pour une sessionPas de découpage, pas d’état hors du contexteP-12, P-14, C-13, C-14, A-22[Chapitre 09](https://claudebuch.pages.dev/fr/teil4#s9) Claude suit des consignes issues d’un contenu tiersDonnées et tâche non séparées ; droits trop largesP-04, P-20, C-05, C-06, C-07[Chapitre 12](https://claudebuch.pages.dev/fr/teil5#s12) Le même déroulé est réexpliqué sans cesseLe savoir n’existe que dans les têtes ou dans le chatC-08, C-11, C-12, A-20[Chapitre 06](https://claudebuch.pages.dev/fr/teil2#s6) Le travail doit tourner sans surveillanceVérification, limites et arrêt non définisC-15, C-16, C-17, C-18, A-06, A-25[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15)
+
+Recommandation du manuel : Si une technique n’aide pas, réexaminez d’abord la cause au lieu d’en empiler une deuxième. Des parades superposées rendent les prompts longs et contradictoires – donc moins fiables.
+
+Sources : [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+
+[← Partie 6 · Cutting edge](https://claudebuch.pages.dev/fr/teil6)[Suite : Partie 7 · Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
+
+MADE IN SWITZERLAND ClaudeBuch · Feuille 7 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil7#s20)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

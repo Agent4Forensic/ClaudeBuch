@@ -4,7 +4,7 @@ description: Applies the ClaudeBuch rules for working with Claude to a task - br
 license: CC-BY-NC-ND-4.0 (see LICENSE.txt)
 metadata:
   author: ClaudeBuch (Agent4Forensic)
-  version: "1.1.0"
+  version: "1.2.0"
   source: https://github.com/Agent4Forensic/ClaudeBuch
 ---
 
@@ -27,6 +27,7 @@ Answer in the user's language (German, Swiss German without "ß", English or Fre
 | to pick a model, interface or tool, use the API, save tokens | `references/models-tools-api.md` | 02, 07, 08, 11 |
 | several agents, a workflow (also inside a skill), optimising a workflow, a review | `references/orchestration-quality.md` | 09, 10, 15 |
 | to work safely with files, tools, MCP servers or untrusted data | `references/security.md` | 12 |
+| an overview of all techniques, or the technique that fits an observed problem | the reference file for the topic; point to the catalogue | 20–23 |
 
 Read only the file you need. Building a new skill from scratch is a different job: suggest the `claudbuch-skill-builder` skill if it is installed.
 

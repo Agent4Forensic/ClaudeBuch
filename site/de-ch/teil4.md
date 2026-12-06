@@ -116,9 +116,9 @@ Formatter nach jeder Änderung, Blockade gefährlicher Befehle – bei Befehls-H
 
 HEBEL 04
 
-### Headless & geplant
+### Nicht-interaktiv & geplant
 
-claude -p "…" in Skripten/CI oder geplante Aufgaben für wiederkehrende Läufe.
+claude -p "…" (nicht-interaktiver Modus, früher „Headless“) in Skripten/CI oder geplante Aufgaben für wiederkehrende Läufe.
 
 PROMPT · Orchestrierung anstossen
 
@@ -490,6 +490,6 @@ Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://w
 
 [← Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de-ch/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de-ch/teil5)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 4 von 6 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de-ch/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 4 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de-ch/teil4#s9)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

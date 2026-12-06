@@ -50,6 +50,14 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://claudebuch.pages.dev/fr/teil6"/>
   </url>
   <url>
+    <loc>https://claudebuch.pages.dev/de/teil7</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudebuch.pages.dev/de/teil7"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudebuch.pages.dev/de-ch/teil7"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudebuch.pages.dev/en/teil7"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://claudebuch.pages.dev/fr/teil7"/>
+  </url>
+  <url>
     <loc>https://claudebuch.pages.dev/de/rechtliches</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://claudebuch.pages.dev/de/rechtliches"/>
@@ -105,6 +113,14 @@
     <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudebuch.pages.dev/de-ch/teil6"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://claudebuch.pages.dev/en/teil6"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://claudebuch.pages.dev/fr/teil6"/>
+  </url>
+  <url>
+    <loc>https://claudebuch.pages.dev/de-ch/teil7</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudebuch.pages.dev/de/teil7"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudebuch.pages.dev/de-ch/teil7"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudebuch.pages.dev/en/teil7"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://claudebuch.pages.dev/fr/teil7"/>
   </url>
   <url>
     <loc>https://claudebuch.pages.dev/de-ch/rechtliches</loc>
@@ -164,6 +180,14 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://claudebuch.pages.dev/fr/teil6"/>
   </url>
   <url>
+    <loc>https://claudebuch.pages.dev/en/teil7</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudebuch.pages.dev/de/teil7"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudebuch.pages.dev/de-ch/teil7"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudebuch.pages.dev/en/teil7"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://claudebuch.pages.dev/fr/teil7"/>
+  </url>
+  <url>
     <loc>https://claudebuch.pages.dev/en/rechtliches</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://claudebuch.pages.dev/de/rechtliches"/>
@@ -219,6 +243,14 @@
     <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudebuch.pages.dev/de-ch/teil6"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://claudebuch.pages.dev/en/teil6"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://claudebuch.pages.dev/fr/teil6"/>
+  </url>
+  <url>
+    <loc>https://claudebuch.pages.dev/fr/teil7</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://claudebuch.pages.dev/de/teil7"/>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://claudebuch.pages.dev/de-ch/teil7"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://claudebuch.pages.dev/en/teil7"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://claudebuch.pages.dev/fr/teil7"/>
   </url>
   <url>
     <loc>https://claudebuch.pages.dev/fr/rechtliches</loc>

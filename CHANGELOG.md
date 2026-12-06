@@ -2,6 +2,25 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.8.0] – 2026-12-06
+
+### Hinzugefügt
+- Neuer Teil 7 „Technikkatalog“ (`teil7.html`, alle vier Sprachen) mit vier Kapiteln:
+  - Kapitel 20: 21 Prompt- und Kontexttechniken (P-01 bis P-21) je mit Wirkprinzip und Grenze, darunter Few-Shot, XML-Tags, Zitat-zuerst, Prompt-Verkettung, Evals, Retrieval/Embeddings, Abwehr von Prompt Injection und der Hinweis, dass Prefill ab der Modellgeneration 4.6 nicht mehr unterstützt wird; Prompt-Vorlage.
+  - Kapitel 21: 25 Bausteine der Claude-Plattform und der API (A-01 bis A-25): adaptives Denken, Effort, Structured Outputs, Strict Tool Use, Stop Reasons und Ablehnungen, Task Budgets, Fast Mode, Kontextfenster, Prompt Caching, Compaction, Context Editing, Memory Tool, System-Nachrichten im Gespräch und Message Threads, Batches, Files API, Client- und Server-Tools, Tool Search, Programmatic Tool Calling, Websuche/Web Fetch/Citations, Code-Ausführung, Computer und Browser Use, MCP Connector, Skills in der API, Advisor Tool, vier Wege zum Agenten, Managed Agents (Outcomes, Memory Stores, Dreams, Multiagent, Zeitpläne, Rechte); Beispielanfrage.
+  - Kapitel 22: 22 Techniken von Claude Code (C-01 bis C-22): agentische Schleife, CLAUDE.md/AGENTS.md/Rules, Auto Memory, Kontextverwaltung, Permission-Modi, Auto-Modus, Sandbox und Checkpoints, Skills, Hooks, MCP, Plugins und Mods, Output Styles, Subagenten, fünf Wege zur Parallelarbeit, Prüfschleife und `/goal`, nicht-interaktiver Modus, Zeitpläne und Channels, Cloud-Sitzungen und Remote Control, Chrome und Computer Use, Code-Review, Modell/Effort/Fast Mode/Advisor/Code Mode, Artefakte und weitere; Kurzübersicht der Befehle.
+  - Kapitel 23: Tabelle „Welche Technik bei welchem Problem?“ (zwölf Beobachtungen mit wahrscheinlicher Ursache, Techniken und Kapitelverweis), als Empfehlung des Handbuchs gekennzeichnet.
+- 87 Quellenverweise in Teil 7 (platform.claude.com, code.claude.com, anthropic.com), alle Seiten am 2026-12-06 abgerufen; `SOURCES.md` neu erzeugt.
+- Startseite: Schaltfläche „Technikkatalog“; Navigation aller Seiten um Teil 7 ergänzt, Blattzählung „von 7“.
+
+### Geändert
+- `scripts/site_meta.py` und `scripts/check_site.py` kennen `teil7`; Beschreibungen für Teil 7 in drei Sprachen.
+- READMEs, `CLAUDE.md` (32 Seiten) und `MAINTENANCE.md` (neue Checkliste „Technikkatalog“) angepasst.
+- Arbeitsleitfaden `claudbuch-work-guide` 1.2.0: Verweis auf den Technikkatalog (Kapitel 20–23); ZIP neu erstellt.
+
+### Geprüft
+- Aussagen in Teil 7 gegen die am 2026-12-06 abgerufenen Doku-Seiten geprüft (Funktionsübersicht, Thinking, Effort, Structured Outputs, Prompt Caching, Context Windows, Compaction, Context Editing, Batch, Tool Use, Managed Agents, Claude-Code-Glossar und Befehlsliste).
+
 ## [1.7.0] – 2026-12-06
 
 ### Hinzugefügt

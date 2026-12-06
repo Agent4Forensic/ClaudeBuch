@@ -795,6 +795,6 @@ Sources : [Skill authoring best practices](https://platform.claude.com/docs/en/a
 
 [← Partie 1 · Fondamentaux](https://claudebuch.pages.dev/fr/)[Suite : Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 2 sur 6 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 2 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil2#s4)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
