@@ -12,6 +12,11 @@ Alle nennenswerten Änderungen am ClaudBuch. Format angelehnt an [Keep a Changel
 - Pflege: `CLAUDE.md`, `MAINTENANCE.md`, `scripts/check_site.py` und wöchentlicher Wartungs-Workflow.
 - Kapitel 15: „Neu seit Herbst 2026“ mit Handoff (Sitzungsübergabe, Übergabedokument, Cross-Session-Messaging, Refusal Fallback), Workflows, Parallelarbeit, Skills über MCP, Agenten-Gedächtnis und API-Neuerungen.
 - Release-Workflow (Tag `v*` oder manuell über Actions) und `CITATION.cff`.
+- Hosting auf Cloudflare Pages mit automatischem Deployment bei Push auf `main`; Ländersperre (EU, Schweiz, USA, Kanada) über `functions/_middleware.js` mit Test.
+- Für Suchmaschinen und KI-Assistenten: Seitenbeschreibungen, canonical, hreflang, Open Graph mit Vorschaubild, JSON-LD (schema.org), Markdown-Fassung jeder Seite, `llms.txt`, `llms-full.txt`, `sitemap.xml`, `robots.txt` – erzeugt von `scripts/site_meta.py`.
+- Sicherheit: Content-Security-Policy (Meta-Tag und HTTP-Header), weitere Sicherheitsheader über `site/_headers`, selbst gehostete Schriften statt Google Fonts (keine externen Ressourcen mehr), Prüfungen (h) und (i) in `check_site.py`, CI-Workflow.
+- Barrierefreiheit: Sprunglink „Zum Inhalt“, `<main>`-Landmarke, Wortabstände in Überschriften mit Zeilenumbruch.
+- Footer: Link auf das Repository.
 - Lizenz: Creative Commons BY-NC-ND 4.0 (`LICENSE`, offizieller Volltext; auch im Skill-ZIP, in `CITATION.cff` und im Skill-Frontmatter).
 
 ### Geändert

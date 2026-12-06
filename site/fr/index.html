@@ -2,12 +2,45 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- claudbuch:meta -->
+<meta name="description" content="Partie 1 : ce qui se passe dans Claude, où travailler avec Claude et comment lui parler pour obtenir des réponses précises – les bases, avec sources primaires.">
+<meta name="author" content="Jan (Agent4Forensic)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="canonical" href="https://claudbuch.pages.dev/fr/">
+<link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/">
+<link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/">
+<link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/">
+<link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/">
+<link rel="alternate" hreflang="x-default" href="https://claudbuch.pages.dev/">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="author" href="https://github.com/Agent4Forensic">
+<link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
+<link rel="describedby" href="../llms.txt" type="text/markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ClaudBuch">
+<meta property="og:title" content="ClaudBuch – Partie 1 : Fondamentaux">
+<meta property="og:description" content="Partie 1 : ce qui se passe dans Claude, où travailler avec Claude et comment lui parler pour obtenir des réponses précises – les bases, avec sources primaires.">
+<meta property="og:url" content="https://claudbuch.pages.dev/fr/">
+<meta property="og:image" content="https://claudbuch.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClaudBuch – pile isométrique de trois couches dans le style Industrial Sketch">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="de_CH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/Agent4Forensic#person","name":"Jan","alternateName":"Agent4Forensic","url":"https://github.com/Agent4Forensic"},{"@type":"WebSite","@id":"https://claudbuch.pages.dev/#website","url":"https://claudbuch.pages.dev/","name":"ClaudBuch","description":"Manuel indépendant pour travailler avec Claude, Claude Code et les Agent Skills – appuyé sur des sources primaires.","inLanguage":["de","de-CH","en","fr"],"publisher":{"@id":"https://github.com/Agent4Forensic#person"}},{"@type":"TechArticle","@id":"https://claudbuch.pages.dev/fr/#artikel","headline":"ClaudBuch – Partie 1 : Fondamentaux","description":"Partie 1 : ce qui se passe dans Claude, où travailler avec Claude et comment lui parler pour obtenir des réponses précises – les bases, avec sources primaires.","url":"https://claudbuch.pages.dev/fr/","inLanguage":"fr","author":{"@id":"https://github.com/Agent4Forensic#person"},"publisher":{"@id":"https://github.com/Agent4Forensic#person"},"datePublished":"2026-12-06","dateModified":"2026-12-06","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"image":"https://claudbuch.pages.dev/og.png","about":[{"@type":"SoftwareApplication","name":"Claude","applicationCategory":"AI assistant","creator":{"@type":"Organization","name":"Anthropic"}}],"keywords":"Claude, Claude Code, Agent Skills, Prompt Engineering, MCP, Context Engineering, Multi-Agent, KI-Sicherheit","articleSection":["Ce qui se passe dans la tête de Claude","Où tu travailles avec Claude – et pour quoi","Comment parler à Claude pour qu'il réponde avec précision"],"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://claudbuch.pages.dev/fr/#reihe","name":"ClaudBuch – manuel pour travailler avec Claude","url":"https://claudbuch.pages.dev/fr/","hasPart":[{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/#seite","url":"https://claudbuch.pages.dev/fr/","name":"ClaudBuch – Partie 1 : Fondamentaux"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil2#seite","url":"https://claudbuch.pages.dev/fr/teil2","name":"ClaudBuch – Partie 2 : Planifier & savoir"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil3#seite","url":"https://claudbuch.pages.dev/fr/teil3","name":"ClaudBuch – Partie 3 : Outils & code"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil4#seite","url":"https://claudbuch.pages.dev/fr/teil4","name":"ClaudBuch – Partie 4 : Automatiser & qualité"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil5#seite","url":"https://claudbuch.pages.dev/fr/teil5","name":"ClaudBuch – Partie 5 : Exploitation & pratique"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil6#seite","url":"https://claudbuch.pages.dev/fr/teil6","name":"ClaudBuch – Partie 6 : Cutting edge"}]},"mainEntityOfPage":"https://claudbuch.pages.dev/fr/","sameAs":"https://github.com/Agent4Forensic/ClaudBuch"}]}</script>
+<!-- /claudbuch:meta -->
 <title>ClaudBuch – Partie 1 : Fondamentaux</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ClaudBuch – un manuel indépendant pour travailler avec Claude : prompting, contexte, skills, MCP, orchestration, qualité et sécurité, avec sources.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
+
 <style>
 body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
 a{color:#A8481F}a:hover{color:#7A3313}
@@ -35,8 +68,10 @@ a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
 ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#1B1B19;color:#F3F1EA;padding:10px 14px;font-family:'JetBrains Mono',Consolas,monospace;font-size:14px}.skip:focus{left:8px}</style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Aller au contenu</a>
 <div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
 
 <header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
@@ -63,12 +98,13 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <a href="#s3" class="mono" style="font-size: 13px; color: #1B1B19">03 Communication</a>
 </nav>
 </header>
+<main id="inhalt" tabindex="-1">
 
 <!-- HERO -->
 <section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; align-items: center; gap: 14px"><span class="lbl">Feuille 00 · Vue d'ensemble · Rév. 12/2026</span><span class="dim"></span></div>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 7vw, 96px); line-height: .95; letter-spacing: -0.035em; font-weight: 700">Maîtriser Claude.<br><span style="color: #B4532F">Un plan de construction</span> pour le vrai travail.</h1>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 7vw, 96px); line-height: .95; letter-spacing: -0.035em; font-weight: 700">Maîtriser Claude. <br><span style="color: #B4532F">Un plan de construction</span> pour le vrai travail.</h1>
 <p style="font-size: 19px; line-height: 1.6; max-width: 600px; color: #3A3832">Six parties, dix-huit chapitres : comment Claude pense, comment communiquer avec précision, comment écrire des skills qui se déclenchent de façon fiable et comment répartir des tâches entre plusieurs agents – avec des principes, des diagrammes et des modèles à copier.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
 <a href="#s1" class="card mono" style="padding: 14px 22px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Commencer</a>
@@ -162,7 +198,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <!-- 03 KOMMUNIKATION -->
 <section id="s3" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">03 — Communication</span><span class="dim"></span></div>
-<h2>Comment parler à Claude<br>pour qu'il réponde avec précision</h2>
+<h2>Comment parler à Claude <br>pour qu'il réponde avec précision</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Traite Claude comme une brillante nouvelle collègue à son premier jour : très compétente, mais sans aucune connaissance préalable de toi, de ton projet et de tes exigences. Plus le briefing est clair, meilleur est le résultat.</p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
@@ -224,11 +260,13 @@ au lieu d'estimer.</pre>
 </section>
 
 
+</main>
 <footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><span></span><a href="teil2.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Suite : Partie 2 · Planifier &amp; savoir</a></div>
 <div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
 <span style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px 6px 6px; box-shadow: 3px 3px 0 #1B1B19"><svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Drapeau suisse"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg><span class="mono" style="font-size: 12px; font-weight: 600; letter-spacing: .1em">MADE IN SWITZERLAND</span></span>
 <span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Feuille 1 sur 6</span>
+<a rel="noopener" href="https://github.com/Agent4Forensic/ClaudBuch" class="mono" style="font-size: 12px">Code source sur GitHub</a>
 <a href="#s1" class="mono" style="font-size: 12px">↑ Retour au début de cette partie</a>
 </div>
 <p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Informations à jour en décembre 2026.</p>

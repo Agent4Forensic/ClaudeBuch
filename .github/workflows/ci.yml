@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Konsistenz, Metadaten, externe Ressourcen
+        run: python3 scripts/check_site.py
+
+      - name: Skill validieren
+        run: python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-skill-builder
+
+      - name: Node einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ländersperre testen
+        run: node scripts/test_middleware.mjs

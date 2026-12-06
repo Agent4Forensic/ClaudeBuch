@@ -1,0 +1,373 @@
+<!-- Quelle: https://claudbuch.pages.dev/en/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+Sheet 4 of 6
+
+PART 4
+
+# Automation & Quality
+
+Distribute tasks across multiple agents, build repeatable workflows and secure quality with rubrics and self-improvement.
+
+[09 Orchestration](https://claudbuch.pages.dev/en/teil4#s9)[10 Quality](https://claudbuch.pages.dev/en/teil4#s10)
+
+09 — Orchestration & workflows
+
+## Distribute tasks deliberately: patterns for multi-agent work
+
+Orchestration means: Claude breaks a large task down and distributes parts to specialised runs or subagents, each with its own clean context. Always start with the simplest pattern that works.
+
+### A · Chaining
+
+PROMPT CHAINING
+
+Outline→Check→Draft→Copy-edit
+
+Fixed sequence, each step uses the result of the previous one. Checkable gates between the steps. When: clearly decomposable tasks.
+
+### B · Routing
+
+ROUTING
+
+Input⇉
+
+Code specialistText specialistData specialist
+
+A classification decides which specialised workflow takes over. When: very different request types.
+
+### C · Parallelisation
+
+FAN-OUT / FAN-IN
+
+Task⇉
+
+Part 1Part 2Part 3
+
+⇉Merge
+
+Independent parts simultaneously. Or the same task several times, then vote. When: Breadth, speed, second opinion.
+
+### D · Orchestrator–workers
+
+DYNAMIC
+
+Orchestrator⇄
+
+Worker · researchWorker · codeWorker · test
+
+A lead agent plans at runtime, assigns subtasks, collects and evaluates results. When: subtasks are not known in advance.
+
+### E · Generator–evaluator
+
+EVALUATOR-OPTIMIZER
+
+Generator→ draft →Evaluator↺ Feedback
+
+One creates, another evaluates against clear criteria until it fits. When: measurable quality criteria exist.
+
+### Decision aid
+
+COST / BENEFIT
+
+- Every agent costs its own tokens: according to Anthropic, agents use about 4 times and multi-agent systems about 15 times as many tokens as a chat.
+
+- Worth it for broad, parallelisable tasks, hardly for tightly interlinked ones.
+
+- A good single prompt beats a poorly briefed swarm of agents.
+
+Fig. 9.1 · A good subtask – what every worker needs to receive
+
+Subagents start without your conversation history. They only know what is in the brief. That's why every subtask needs the same care as your own prompt.
+
+GOAL
+
+What exactly should come out?
+
+CONTEXT
+
+Paths, sources, prior knowledge, purpose.
+
+BOUNDARIES
+
+What not to touch? Where to stop?
+
+TOOLS
+
+Only the necessary permissions.
+
+RETURN
+
+Fixed format: finding, evidence, open points.
+
+LEVER 01
+
+### Plan first
+
+Plan mode or “plan first, then wait for approval”. Mistakes in the plan are cheap, mistakes in the code expensive.
+
+LEVER 02
+
+### Visible task list
+
+A to-do list keeps long runs on track and shows you the progress.
+
+LEVER 03
+
+### Hooks as guardrails
+
+Formatter after every change, blocking of dangerous commands – deterministic instead of by prompt (hook types: Chapter 15).
+
+LEVER 04
+
+### Headless & scheduled
+
+claude -p "…" in scripts/CI or scheduled tasks for recurring runs.
+
+PROMPT · Kick off orchestration
+
+```
+Goal: check the codebase for security risks.
+
+Approach:
+1. First create a plan and a task list.
+2. Start three subagents in parallel:
+   - A: input validation in src/api/
+   - B: handling of secrets and configuration
+   - C: dependencies and known vulnerabilities
+Each gets goal, paths, boundaries (read only)
+and returns: finding | evidence (file:line) | risk.
+3. Merge the results, remove duplicates,
+mark contradictions.
+4. Have an independent review agent verify the three
+most important findings against the code.
+5. Change nothing in the code until I approve the report.
+```
+
+.claude/agents/code-reviewer.mdClaude Code
+
+```
+---
+name: code-reviewer
+description: Reviews code changes for correctness,
+security and readability. Use proactively after every
+major change.
+tools: Read, Grep, Glob
+model: sonnet
+---
+You are an experienced reviewer.
+Review only the changed files.
+For every finding, state:
+- file and line
+- severity (high / medium / low)
+- a concrete suggestion for improvement
+Don't invent problems; if everything is fine, say so.
+```
+
+### From a single run to a repeatable workflow
+
+A workflow is a recorded procedure that runs equally well without a new briefing. Build it from a successful session and define which steps are code, which are model and where humans decide.
+
+Fig. 9.2 · Blueprint of a workflow
+
+TRIGGER
+
+Command, schedule, incoming file, hook
+
+INPUT
+
+What exactly comes in, validated
+
+CODE STEPS
+
+Parsing, filtering, calculating – deterministic
+
+MODEL STEPS
+
+Understanding, assessing, phrasing
+
+GATES
+
+Checks and human approvals
+
+OUTPUT + LOG
+
+Result, log, metrics
+
+Where a workflow lives SkillSlash commandSubagentHookscheduled taskclaude -p in a script / CI
+
+Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/subagents) · [Docs: hooks](https://code.claude.com/docs/en/hooks)
+
+10 — Quality: unslop, review, self-improvement
+
+## Secure good results – and let them get better
+
+Quality comes from three building blocks: clear style rules against generic AI text, testable rubrics and loops in which answers and workflows improve against these rubrics. The judgement stays with you.
+
+### Unslop: avoid generic AI text
+
+Typical slop patterns
+
+✕ “Great question!”, “Happy to help!”
+
+✕ “In today's fast-paced world …”
+
+✕ empty superlatives: “groundbreaking”, “seamless”
+
+✕ lists of three out of reflex
+
+✕ a summary that repeats everything
+
+✕ “It's important to note that …”
+
+✕ hedging cascades: “could possibly”
+
+✕ emojis, bold-text inflation
+
+✕ “significantly”, “considerably” without a number
+
+✕ offers of more help at the end of every answer
+
+TEMPLATE · Style guidein preferences or skill
+
+```
+<style>
+Write like an experienced technical author for colleagues.
+- First sentence = key message. No introductory filler.
+- Concrete: numbers, names, examples instead of adjectives.
+- Active voice, short sentences, one idea per paragraph.
+- Name uncertainty once, clearly, don't scatter it.
+- Lists only for genuine enumerations.
+- No closing summary, no emojis.
+Before output: delete every sentence that can go
+without loss of information.
+</style>
+```
+
+### Checks and reviews against a rubric
+
+Fig. 10.1 · The review cycle
+
+1 · GENERATE
+
+Result with evidence
+
+→
+
+2 · EXECUTE
+
+Run tests, code, calculations
+
+→
+
+3 · CROSS-CHECK
+
+fresh instance against a rubric
+
+→
+
+4 · DECIDE
+
+A human approves
+
+TEMPLATE · Review rubricfor a review agent
+
+```
+You are reviewing a result. You don't know how it
+was produced – assess only what is in front of you.
+
+<criteria>
+C1 Correctness  – are facts/code right? (evidence!)
+C2 Complete     – all acceptance criteria met?
+C3 Evidence     – every statement verifiable?
+C4 Separation   – finding vs. assumption marked?
+C5 Style        – style guide followed?
+</criteria>
+
+Output as JSON per criterion:
+"score": 1–5, "evidence": "file:line / quote",
+"defect": "...", "fix": "concrete suggestion"
+Don't invent defects. Score 5 only with evidence.
+```
+
+### Demand sources
+
+A file, page or URL for every statement. Whatever can't be backed up stands out.
+
+### Finding ≠ interpretation
+
+Separate sections for confirmed facts, assumptions and open questions.
+
+### Reviewer without prior knowledge
+
+A new instance, only result + rubric. Otherwise the work grades itself.
+
+### Calculate instead of estimating
+
+Check numbers with code – reproducible and traceable.
+
+### Self-improvement: answers and workflows
+
+Fig. 10.2 · An answer improves itself
+
+① DRAFT
+
+according to goal and style
+
+② CRITIQUE
+
+against the rubric, with evidence
+
+④ STOP
+
+all scores ≥ 4 or max. 3 rounds
+
+③ REVISE
+
+only the defects, the rest stays
+
+```
+Create a draft. Then rate it strictly
+against <criteria>. Revise only the defects.
+Repeat until all scores ≥ 4, at most 3 times.
+Output the final version and the last rating.
+```
+
+Fig. 10.3 · A workflow improves itself
+
+1 · Run
+
+Execute the workflow/skill normally
+
+2 · Log
+
+Note corrections, questions, errors
+
+3 · Proposal
+
+Claude proposes changes to SKILL.md / CLAUDE.md as a diff
+
+4 · Eval
+
+Run test cases: better and nothing broken?
+
+5 · Approval
+
+You adopt it, version in Git
+
+```
+At the end of the task: what did I have to correct
+or ask about? Propose minimal changes for that
+to skills/x/SKILL.md as a diff. Change nothing
+without my approval. Then run evals/.
+```
+
+GUARDRAILS
+
+Self-improvement needs a fixed eval set, a round limit and human approval. Without these three, the system optimises for the wrong goal, keeps getting longer or lets errors creep in.
+
+Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+
+[← Part 3 · Tools & Code](https://claudbuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudbuch.pages.dev/en/teil5)
+
+MADE IN SWITZERLAND ClaudBuch · Sheet 4 of 6 [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil4#s9)
+
+Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Information as of December 2026.

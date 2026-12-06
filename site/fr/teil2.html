@@ -2,12 +2,44 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- claudbuch:meta -->
+<meta name="description" content="Partie 2 : fixer séparément l&#x27;objectif et la méthode, modèles de rôles et démarrage de projet, ranger le savoir au bon endroit et écrire des skills chargés au besoin.">
+<meta name="author" content="Jan (Agent4Forensic)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="canonical" href="https://claudbuch.pages.dev/fr/teil2">
+<link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/teil2">
+<link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/teil2">
+<link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/teil2">
+<link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/teil2">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="author" href="https://github.com/Agent4Forensic">
+<link rel="alternate" type="text/markdown" href="teil2.md" title="Markdown">
+<link rel="describedby" href="../llms.txt" type="text/markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ClaudBuch">
+<meta property="og:title" content="ClaudBuch – Partie 2 : Planifier &amp; savoir">
+<meta property="og:description" content="Partie 2 : fixer séparément l&#x27;objectif et la méthode, modèles de rôles et démarrage de projet, ranger le savoir au bon endroit et écrire des skills chargés au besoin.">
+<meta property="og:url" content="https://claudbuch.pages.dev/fr/teil2">
+<meta property="og:image" content="https://claudbuch.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClaudBuch – pile isométrique de trois couches dans le style Industrial Sketch">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="de_CH">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/Agent4Forensic#person","name":"Jan","alternateName":"Agent4Forensic","url":"https://github.com/Agent4Forensic"},{"@type":"WebSite","@id":"https://claudbuch.pages.dev/#website","url":"https://claudbuch.pages.dev/","name":"ClaudBuch","description":"Manuel indépendant pour travailler avec Claude, Claude Code et les Agent Skills – appuyé sur des sources primaires.","inLanguage":["de","de-CH","en","fr"],"publisher":{"@id":"https://github.com/Agent4Forensic#person"}},{"@type":"TechArticle","@id":"https://claudbuch.pages.dev/fr/teil2#artikel","headline":"ClaudBuch – Partie 2 : Planifier & savoir","description":"Partie 2 : fixer séparément l'objectif et la méthode, modèles de rôles et démarrage de projet, ranger le savoir au bon endroit et écrire des skills chargés au besoin.","url":"https://claudbuch.pages.dev/fr/teil2","inLanguage":"fr","author":{"@id":"https://github.com/Agent4Forensic#person"},"publisher":{"@id":"https://github.com/Agent4Forensic#person"},"datePublished":"2026-12-06","dateModified":"2026-12-06","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"image":"https://claudbuch.pages.dev/og.png","about":[{"@type":"SoftwareApplication","name":"Claude","applicationCategory":"AI assistant","creator":{"@type":"Organization","name":"Anthropic"}}],"keywords":"Claude, Claude Code, Agent Skills, Prompt Engineering, MCP, Context Engineering, Multi-Agent, KI-Sicherheit","articleSection":["Fixer le quoi et le comment séparément","Ranger le savoir au bon endroit","Skills : un savoir spécialisé que Claude charge lui-même au besoin"],"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://claudbuch.pages.dev/fr/#reihe","name":"ClaudBuch – manuel pour travailler avec Claude","url":"https://claudbuch.pages.dev/fr/","hasPart":[{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/#seite","url":"https://claudbuch.pages.dev/fr/","name":"ClaudBuch – Partie 1 : Fondamentaux"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil2#seite","url":"https://claudbuch.pages.dev/fr/teil2","name":"ClaudBuch – Partie 2 : Planifier & savoir"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil3#seite","url":"https://claudbuch.pages.dev/fr/teil3","name":"ClaudBuch – Partie 3 : Outils & code"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil4#seite","url":"https://claudbuch.pages.dev/fr/teil4","name":"ClaudBuch – Partie 4 : Automatiser & qualité"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil5#seite","url":"https://claudbuch.pages.dev/fr/teil5","name":"ClaudBuch – Partie 5 : Exploitation & pratique"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/fr/teil6#seite","url":"https://claudbuch.pages.dev/fr/teil6","name":"ClaudBuch – Partie 6 : Cutting edge"}]},"mainEntityOfPage":"https://claudbuch.pages.dev/fr/teil2","sameAs":"https://github.com/Agent4Forensic/ClaudBuch"}]}</script>
+<!-- /claudbuch:meta -->
 <title>ClaudBuch – Partie 2 : Planifier & savoir</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ClaudBuch – un manuel indépendant pour travailler avec Claude : prompting, contexte, skills, MCP, orchestration, qualité et sécurité, avec sources.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
+
 <style>
 body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
 a{color:#A8481F}a:hover{color:#7A3313}
@@ -35,8 +67,10 @@ a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
 ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#1B1B19;color:#F3F1EA;padding:10px 14px;font-family:'JetBrains Mono',Consolas,monospace;font-size:14px}.skip:focus{left:8px}</style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Aller au contenu</a>
 <div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
 
 <header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
@@ -63,6 +97,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <a href="#s6" class="mono" style="font-size: 13px; color: #1B1B19">06 Skills</a>
 </nav>
 </header>
+<main id="inhalt" tabindex="-1">
 
 <!-- INTRO -->
 <section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
@@ -79,7 +114,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <!-- 04 ZIELE -->
 <section id="s4" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">04 — Objectifs &amp; démarches</span><span class="dim"></span></div>
-<h2>Fixer le quoi et le comment<br>séparément</h2>
+<h2>Fixer le quoi et le comment <br>séparément</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">La plupart des résultats faibles ne viennent pas d'une mauvaise formulation, mais d'un objectif flou. Décris d'abord <b>à quoi on reconnaît un résultat terminé</b> – puis décide consciemment quelle part de la démarche tu imposes.</p>
 
 <div class="auto2" style="margin-top: 40px">
@@ -492,7 +527,7 @@ Détails : @docs/architektur.md
 <!-- 06 SKILLS -->
 <section id="s6" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">06 — Skills</span><span class="dim"></span></div>
-<h2>Skills : un savoir spécialisé que Claude<br>charge lui-même au besoin</h2>
+<h2>Skills : un savoir spécialisé que Claude <br>charge lui-même au besoin</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Un skill est un dossier contenant un <span class="mono" style="font-size: 16px">SKILL.md</span> – des instructions, éventuellement complétées par des scripts, des références et des modèles. Au lieu d'expliquer chaque fois la même chose, tu l'écris une fois. Claude reconnaît lui-même quand le skill convient.</p>
 
 <div class="auto2" style="margin-top: 40px; align-items: stretch">
@@ -592,11 +627,13 @@ Entrée : msgstore.db → sortie : voir assets/exemple.md</pre>
 </section>
 
 
+</main>
 <footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><a href="index.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; text-decoration: none; color: #1B1B19">← Partie 1 · Fondamentaux</a><a href="teil3.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Suite : Partie 3 · Outils &amp; code</a></div>
 <div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
 <span style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px 6px 6px; box-shadow: 3px 3px 0 #1B1B19"><svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Drapeau suisse"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg><span class="mono" style="font-size: 12px; font-weight: 600; letter-spacing: .1em">MADE IN SWITZERLAND</span></span>
 <span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Feuille 2 sur 6</span>
+<a rel="noopener" href="https://github.com/Agent4Forensic/ClaudBuch" class="mono" style="font-size: 12px">Code source sur GitHub</a>
 <a href="#s4" class="mono" style="font-size: 12px">↑ Retour au début de cette partie</a>
 </div>
 <p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Informations à jour en décembre 2026.</p>

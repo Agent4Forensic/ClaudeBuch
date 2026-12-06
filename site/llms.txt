@@ -1,0 +1,48 @@
+# ClaudBuch
+
+> Unabhängiges, mit Primärquellen belegtes Lernhandbuch für die Arbeit mit Claude, Claude Code und Agent Skills (Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität, Sicherheit). Vier Sprachfassungen: Deutsch, Deutsch (Schweiz), Englisch, Französisch. Nicht von Anthropic erstellt oder geprüft.
+
+Autor: Jan (Agent4Forensic) (https://github.com/Agent4Forensic). Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Stand: 2026-12-06. Quellcode: https://github.com/Agent4Forensic/ClaudBuch. Jede Seite gibt es zusätzlich als Markdown (.md).
+
+## Deutsch
+
+- [ClaudBuch – Teil 1: Grundlagen](https://claudbuch.pages.dev/de/index.md): Teil 1: Was in Claude passiert, wo du mit Claude arbeitest und wie du so mit Claude sprichst, dass es präzise antwortet – Grundlagen mit Primärquellen.
+- [ClaudBuch – Teil 2: Planen & Wissen](https://claudbuch.pages.dev/de/teil2.md): Teil 2: Ziel und Lösungsweg getrennt vorgeben, Rollenmodelle und Projektstart, Wissen an der richtigen Stelle ablegen und Skills schreiben, die Claude bei Bedarf lädt.
+- [ClaudBuch – Teil 3: Werkzeuge & Code](https://claudbuch.pages.dev/de/teil3.md): Teil 3: Claude mit Software arbeiten lassen – Werkzeuge, MCP und Computer Use – und für jeden Arbeitsschritt das passende Werkzeug wählen, Code statt Agent wo möglich.
+- [ClaudBuch – Teil 4: Automatisieren & Qualität](https://claudbuch.pages.dev/de/teil4.md): Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.
+- [ClaudBuch – Teil 5: Betrieb & Praxis](https://claudbuch.pages.dev/de/teil5.md): Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln und eine Schritt-für-Schritt-Anleitung.
+- [ClaudBuch – Teil 6: Cutting Edge](https://claudbuch.pages.dev/de/teil6.md): Teil 6: Was die besten Projekte und meistgenutzten Skills anders machen, aktuelle Neuerungen, der installierbare Skill-Builder und alle Primärquellen zum Vertiefen.
+
+## English
+
+- [ClaudBuch – Part 1: Foundations](https://claudbuch.pages.dev/en/index.md): Part 1: What happens inside Claude, where you work with Claude and how to talk to Claude so it answers precisely – foundations backed by primary sources.
+- [ClaudBuch – Part 2: Planning & Knowledge](https://claudbuch.pages.dev/en/teil2.md): Part 2: Specify goal and approach separately, role models and project kickoff, store knowledge in the right place and write skills that Claude loads on demand.
+- [ClaudBuch – Part 3: Tools & Code](https://claudbuch.pages.dev/en/teil3.md): Part 3: Let Claude work with software – tools, MCP and computer use – and pick the right tool for every step, preferring code over agents where possible.
+- [ClaudBuch – Part 4: Automation & Quality](https://claudbuch.pages.dev/en/teil4.md): Part 4: Distribute tasks with multi-agent and orchestration patterns, secure results through reviews and keep improving answers and workflows.
+- [ClaudBuch – Part 5: Operations & Practice](https://claudbuch.pages.dev/en/teil5.md): Part 5: Efficient design per token, working securely locally, in containers, VMs or air-gapped, defending against manipulation, sixteen rules and a step-by-step guide.
+- [ClaudBuch – Part 6: Cutting Edge](https://claudbuch.pages.dev/en/teil6.md): Part 6: What the best projects and most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.
+
+## Français
+
+- [ClaudBuch – Partie 1 : Fondamentaux](https://claudbuch.pages.dev/fr/index.md): Partie 1 : ce qui se passe dans Claude, où travailler avec Claude et comment lui parler pour obtenir des réponses précises – les bases, avec sources primaires.
+- [ClaudBuch – Partie 2 : Planifier & savoir](https://claudbuch.pages.dev/fr/teil2.md): Partie 2 : fixer séparément l'objectif et la méthode, modèles de rôles et démarrage de projet, ranger le savoir au bon endroit et écrire des skills chargés au besoin.
+- [ClaudBuch – Partie 3 : Outils & code](https://claudbuch.pages.dev/fr/teil3.md): Partie 3 : faire travailler Claude avec des logiciels – outils, MCP et computer use – et choisir le bon outil pour chaque étape, du code plutôt qu'un agent si possible.
+- [ClaudBuch – Partie 4 : Automatiser & qualité](https://claudbuch.pages.dev/fr/teil4.md): Partie 4 : répartir les tâches avec des modèles multi-agents et d'orchestration, garantir les résultats par des revues et améliorer réponses et workflows.
+- [ClaudBuch – Partie 5 : Exploitation & pratique](https://claudbuch.pages.dev/fr/teil5.md): Partie 5 : design efficace par token, travailler en sécurité en local, en conteneur, en VM ou air-gapped, contrer la manipulation, seize règles et un guide pas à pas.
+- [ClaudBuch – Partie 6 : Cutting edge](https://claudbuch.pages.dev/fr/teil6.md): Partie 6 : ce que font différemment les meilleurs projets et les skills les plus utilisés, nouveautés, le Skill-Builder installable et toutes les sources primaires.
+
+## Deutsch (Schweiz)
+
+Entspricht der deutschen Fassung mit „ss“ statt „ß“.
+
+- [ClaudBuch – Teil 1: Grundlagen](https://claudbuch.pages.dev/de-ch/index.md): Teil 1: Was in Claude passiert, wo du mit Claude arbeitest und wie du so mit Claude sprichst, dass es präzise antwortet – Grundlagen mit Primärquellen.
+- [ClaudBuch – Teil 2: Planen & Wissen](https://claudbuch.pages.dev/de-ch/teil2.md): Teil 2: Ziel und Lösungsweg getrennt vorgeben, Rollenmodelle und Projektstart, Wissen an der richtigen Stelle ablegen und Skills schreiben, die Claude bei Bedarf lädt.
+- [ClaudBuch – Teil 3: Werkzeuge & Code](https://claudbuch.pages.dev/de-ch/teil3.md): Teil 3: Claude mit Software arbeiten lassen – Werkzeuge, MCP und Computer Use – und für jeden Arbeitsschritt das passende Werkzeug wählen, Code statt Agent wo möglich.
+- [ClaudBuch – Teil 4: Automatisieren & Qualität](https://claudbuch.pages.dev/de-ch/teil4.md): Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.
+- [ClaudBuch – Teil 5: Betrieb & Praxis](https://claudbuch.pages.dev/de-ch/teil5.md): Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln und eine Schritt-für-Schritt-Anleitung.
+- [ClaudBuch – Teil 6: Cutting Edge](https://claudbuch.pages.dev/de-ch/teil6.md): Teil 6: Was die besten Projekte und meistgenutzten Skills anders machen, aktuelle Neuerungen, der installierbare Skill-Builder und alle Primärquellen zum Vertiefen.
+
+## Volltext
+
+- [llms-full.txt](https://claudbuch.pages.dev/llms-full.txt): alle Teile auf Deutsch und Englisch in einer Datei (Konvention einiger Anbieter, nicht Teil der llms.txt-Spezifikation)
+- [Quellenverzeichnis](https://github.com/Agent4Forensic/ClaudBuch/blob/main/SOURCES.md): alle externen Primärquellen

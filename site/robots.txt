@@ -1,2 +1,6 @@
+# ClaudBuch – Suchmaschinen und KI-Assistenten (Suche, Nutzeranfragen, Training) sind willkommen.
+# robots.txt wirkt nur im Wurzelverzeichnis des Hosts (RFC 9309), hier also unter Cloudflare Pages.
 User-agent: *
 Allow: /
+
+Sitemap: https://claudbuch.pages.dev/sitemap.xml

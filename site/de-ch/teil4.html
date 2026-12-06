@@ -2,12 +2,44 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
+<!-- claudbuch:meta -->
+<meta name="description" content="Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.">
+<meta name="author" content="Jan (Agent4Forensic)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F1EA">
+<link rel="canonical" href="https://claudbuch.pages.dev/de-ch/teil4">
+<link rel="alternate" hreflang="de" href="https://claudbuch.pages.dev/de/teil4">
+<link rel="alternate" hreflang="de-CH" href="https://claudbuch.pages.dev/de-ch/teil4">
+<link rel="alternate" hreflang="en" href="https://claudbuch.pages.dev/en/teil4">
+<link rel="alternate" hreflang="fr" href="https://claudbuch.pages.dev/fr/teil4">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+<link rel="author" href="https://github.com/Agent4Forensic">
+<link rel="alternate" type="text/markdown" href="teil4.md" title="Markdown">
+<link rel="describedby" href="../llms.txt" type="text/markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ClaudBuch">
+<meta property="og:title" content="ClaudBuch – Teil 4: Automatisieren &amp; Qualität">
+<meta property="og:description" content="Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.">
+<meta property="og:url" content="https://claudbuch.pages.dev/de-ch/teil4">
+<meta property="og:image" content="https://claudbuch.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ClaudBuch – isometrischer Stapel aus drei Ebenen im Stil Industrial Sketch">
+<meta property="og:locale" content="de_CH">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/Agent4Forensic#person","name":"Jan","alternateName":"Agent4Forensic","url":"https://github.com/Agent4Forensic"},{"@type":"WebSite","@id":"https://claudbuch.pages.dev/#website","url":"https://claudbuch.pages.dev/","name":"ClaudBuch","description":"Unabhängiges Lernhandbuch für die Arbeit mit Claude, Claude Code und Skills – mit Primärquellen.","inLanguage":["de","de-CH","en","fr"],"publisher":{"@id":"https://github.com/Agent4Forensic#person"}},{"@type":"TechArticle","@id":"https://claudbuch.pages.dev/de-ch/teil4#artikel","headline":"ClaudBuch – Teil 4: Automatisieren & Qualität","description":"Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.","url":"https://claudbuch.pages.dev/de-ch/teil4","inLanguage":"de-CH","author":{"@id":"https://github.com/Agent4Forensic#person"},"publisher":{"@id":"https://github.com/Agent4Forensic#person"},"datePublished":"2026-12-06","dateModified":"2026-12-06","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"image":"https://claudbuch.pages.dev/og.png","about":[{"@type":"SoftwareApplication","name":"Claude","applicationCategory":"AI assistant","creator":{"@type":"Organization","name":"Anthropic"}}],"keywords":"Claude, Claude Code, Agent Skills, Prompt Engineering, MCP, Context Engineering, Multi-Agent, KI-Sicherheit","articleSection":["Aufgaben gezielt verteilen: Muster für Multi-Agenten-Arbeit","Gute Ergebnisse sichern – und besser werden lassen"],"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://claudbuch.pages.dev/de-ch/#reihe","name":"ClaudBuch – Lernhandbuch für die Arbeit mit Claude","url":"https://claudbuch.pages.dev/de-ch/","hasPart":[{"@type":"WebPage","@id":"https://claudbuch.pages.dev/de-ch/#seite","url":"https://claudbuch.pages.dev/de-ch/","name":"ClaudBuch – Teil 1: Grundlagen"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/de-ch/teil2#seite","url":"https://claudbuch.pages.dev/de-ch/teil2","name":"ClaudBuch – Teil 2: Planen & Wissen"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/de-ch/teil3#seite","url":"https://claudbuch.pages.dev/de-ch/teil3","name":"ClaudBuch – Teil 3: Werkzeuge & Code"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/de-ch/teil4#seite","url":"https://claudbuch.pages.dev/de-ch/teil4","name":"ClaudBuch – Teil 4: Automatisieren & Qualität"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/de-ch/teil5#seite","url":"https://claudbuch.pages.dev/de-ch/teil5","name":"ClaudBuch – Teil 5: Betrieb & Praxis"},{"@type":"WebPage","@id":"https://claudbuch.pages.dev/de-ch/teil6#seite","url":"https://claudbuch.pages.dev/de-ch/teil6","name":"ClaudBuch – Teil 6: Cutting Edge"}]},"mainEntityOfPage":"https://claudbuch.pages.dev/de-ch/teil4","sameAs":"https://github.com/Agent4Forensic/ClaudBuch"}]}</script>
+<!-- /claudbuch:meta -->
 <title>ClaudBuch – Teil 4: Automatisieren & Qualität</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ClaudBuch – unabhängiges Lernhandbuch zu Claude: Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität und Sicherheit, mit Quellen.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
+
 <style>
 body{margin:0;background:#F3F1EA;color:#1B1B19;font-family:Inter,system-ui,sans-serif}
 a{color:#A8481F}a:hover{color:#7A3313}
@@ -35,8 +67,10 @@ a:focus-visible{outline:2px solid #B4532F;outline-offset:3px}
 ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.55}
 </style>
 <style>html{scroll-behavior:smooth}</style>
+<style>.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#1B1B19;color:#F3F1EA;padding:10px 14px;font-family:'JetBrains Mono',Consolas,monospace;font-size:14px}.skip:focus{left:8px}</style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <div class="gbg" style="min-height: 100vh; padding-bottom: 120px">
 
 <header style="border-bottom: 1.5px solid #1B1B19; background: #F3F1EA">
@@ -62,6 +96,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <a href="#s10" class="mono" style="font-size: 13px; color: #1B1B19">10 Qualität</a>
 </nav>
 </header>
+<main id="inhalt" tabindex="-1">
 
 <!-- INTRO -->
 <section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 0; box-sizing: border-box">
@@ -78,7 +113,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <!-- 09 ORCHESTRIERUNG -->
 <section id="s9" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">09 — Orchestrierung &amp; Workflows</span><span class="dim"></span></div>
-<h2>Aufgaben gezielt verteilen:<br>Muster für Multi-Agenten-Arbeit</h2>
+<h2>Aufgaben gezielt verteilen: <br>Muster für Multi-Agenten-Arbeit</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Orchestrierung heisst: Claude zerlegt eine grosse Aufgabe und verteilt Teile auf spezialisierte Durchläufe oder Subagenten mit jeweils eigenem, sauberem Kontext. Fang immer mit dem einfachsten Muster an, das funktioniert.</p>
 
 <div class="auto2" style="margin-top: 40px">
@@ -193,7 +228,7 @@ Erfinde keine Probleme; wenn alles passt, sag es.</pre>
 <!-- 10 QUALITÄT -->
 <section id="s10" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">10 — Qualität: Unslop, Review, Selbstverbesserung</span><span class="dim"></span></div>
-<h2>Gute Ergebnisse sichern –<br>und besser werden lassen</h2>
+<h2>Gute Ergebnisse sichern – <br>und besser werden lassen</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Qualität entsteht aus drei Bausteinen: klare Stilvorgaben gegen generischen KI-Text, prüfbare Bewertungsraster und Schleifen, in denen Antworten und Workflows sich anhand dieser Raster verbessern. Das Urteil bleibt bei dir.</p>
 
 <h3 style="margin-top: 48px; font-size: 26px">Unslop: generischen KI-Text vermeiden</h3>
@@ -301,11 +336,13 @@ ohne meine Freigabe. Lass danach evals/ laufen.</pre>
 <p style="font-size: 12px; line-height: 1.6; margin-top: 24px; color: #55524A">Quellen: <a rel="noopener" href="https://www.anthropic.com/engineering/harness-design-long-running-apps">Harness design for long-running apps (getrennter Evaluator)</a></p>
 </section>
 
+</main>
 <footer style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 0; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center"><a href="teil3.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; text-decoration: none; color: #1B1B19">← Teil 3 · Werkzeuge &amp; Code</a><a href="teil5.html" class="card mono tab" style="padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Weiter: Teil 5 · Betrieb &amp; Praxis</a></div>
 <div style="margin-top: 40px; border-top: 1.5px solid #1B1B19; padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
 <span style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1B1B19; background: #FFFDF8; padding: 6px 12px 6px 6px; box-shadow: 3px 3px 0 #1B1B19"><svg width="28" height="28" viewBox="0 0 32 32" role="img" aria-label="Schweizer Flagge"><rect width="32" height="32" fill="#DA291C"></rect><rect x="13" y="6" width="6" height="20" fill="#FFFFFF"></rect><rect x="6" y="13" width="20" height="6" fill="#FFFFFF"></rect></svg><span class="mono" style="font-size: 12px; font-weight: 600; letter-spacing: .1em">MADE IN SWITZERLAND</span></span>
 <span class="mono" style="font-size: 12px; color: #55524A">ClaudBuch · Blatt 4 von 6</span>
+<a rel="noopener" href="https://github.com/Agent4Forensic/ClaudBuch" class="mono" style="font-size: 12px">Quellcode auf GitHub</a>
 <a href="#s9" class="mono" style="font-size: 12px">↑ Zum Anfang dieses Teils</a>
 </div>
 <p style="margin-top: 18px; font-size: 13px; line-height: 1.5; color: #55524A">Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Stand der Angaben: Dezember 2026.</p>

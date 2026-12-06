@@ -53,7 +53,6 @@ jobs:
             --max-retries 3
             --retry-wait-time 10
             --exclude-loopback
-            --exclude '^https://fonts\.(googleapis|gstatic)\.com'
             'site/**/*.html'
             README.md
             SOURCES.md
