@@ -192,7 +192,131 @@ Résultat, journal, indicateurs
 
 Où vit un workflow SkillCommande slashSous-agentHooktâche planifiéeclaude -p dans un script / CI
 
-Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Doc hooks](https://code.claude.com/docs/en/hooks)
+### Représenter des workflows complexes dans un skill
+
+Un skill peut porter toute une procédure, pas seulement des règles. Pour les tâches complexes, la documentation recommande de découper la procédure en étapes claires et successives et, pour les workflows particulièrement complexes, de fournir une liste de contrôle que Claude copie et coche. Les éléments ci-dessous proviennent de la documentation sur les skills et les sous-agents ; les étiquettes FIXED / FREE / APPROVAL sont une convention de ce manuel (chapitre 18).
+
+WF-01
+
+### Étapes et liste de contrôle
+
+Étapes numérotées dans un ordre fixe ; sous forme de liste à cocher, Claude n’en saute aucune.
+
+WF-02
+
+### Degré de liberté par étape
+
+Selon la documentation, la précision d’une instruction dépend de la fragilité et de la variabilité de l’étape : prescrire exactement les étapes fragiles (FIXED), ne donner que des principes pour les étapes ouvertes (FREE), rendre les validations explicites (APPROVAL).
+
+WF-03
+
+### Planifier, valider, exécuter
+
+Pour les modifications en masse, destructrices ou à fort enjeu : créer d’abord un fichier de plan (p. ex. changes.json), le valider par un script, puis exécuter et vérifier le résultat.
+
+WF-04
+
+### Boucle de rétroaction
+
+Lancer le validateur → corriger les erreurs → relancer. Des scripts avec des messages d’erreur précis aident Claude à corriger lui-même le problème.
+
+WF-05
+
+### Embranchements
+
+Nommer explicitement les points de décision (« Création ? → procédure A. Modification ? → procédure B »). Placer les sous-procédures longues dans des fichiers de référence séparés, à un seul niveau de renvoi.
+
+WF-06
+
+### Intégrer des sous-agents
+
+Dans Claude Code, context: fork (avec agent) exécute un skill dans un sous-agent – sans l’historique de la conversation ; les instructions doivent donc se suffire à elles-mêmes. À l’inverse, le champ skills d’un sous-agent précharge des skills comme connaissances métier.
+
+Découper ou non ? La documentation recommande les sous-agents pour les étapes à sortie volumineuse, avec leurs propres droits d’outils ou pour un travail autonome qui renvoie un résumé ; la conversation principale pour les nombreux allers-retours et les phases qui partagent beaucoup de contexte. Recommandation du manuel : un skill par objectif, l’état intermédiaire dans des fichiers (chapitre 05), et ne découper en plusieurs skills que si les parties doivent aussi se déclencher séparément.
+
+SKILL.md · ossature d’une procédure en plusieurs étapesexemple
+
+```
+---
+name: rapport-trimestriel
+description: Crée le rapport trimestriel à partir de l'export CSV et
+des tickets. À utiliser pour rapport trimestriel ou rapport T.
+---
+# Rapport trimestriel
+
+## Procédure (copier cette liste et la cocher)
+- [ ] 1. FIXED: python scripts/load.py data/ (écrit out/donnees.json)
+- [ ] 2. FIXED: python scripts/check.py out/donnees.json
+Erreurs ? Les corriger, revérifier.
+- [ ] 3. FREE: interpréter les anomalies, citer les preuves
+- [ ] 4. Plan dans out/plan.md : sections, indicateurs, sources
+- [ ] 5. APPROVAL: montrer le plan, attendre la validation
+- [ ] 6. Rédiger le rapport selon assets/modele.md
+- [ ] 7. FIXED: python scripts/verify.py out/rapport.md
+(tous les chiffres contre donnees.json)
+
+## Embranchements
+- Tickets manquants : créer seulement la partie A, signaler la lacune.
+- Plus de 5 équipes : un sous-agent par équipe,
+retour : indicateurs | preuves | points ouverts.
+
+## État
+Avancement dans out/status.md ; au redémarrage, reprendre là.
+```
+
+### Mesurer et optimiser les workflows
+
+Anthropic recommande de commencer par la solution la plus simple et de n’ajouter de la complexité que si elle améliore le résultat de manière démontrable (« you should consider adding complexity only when it demonstrably improves outcomes »). Optimiser signifie donc : mesurer, changer une chose, mesurer à nouveau.
+
+OPT-01
+
+### Référence et jeu d’évaluation
+
+Exécuter quelques tâches réalistes, chacune dans une session neuve, avec et sans le skill ou le workflow, puis comparer. Selon la documentation, créer d’abord les évaluations, puis écrire les instructions.
+
+OPT-02
+
+### Mesurer par étape
+
+Recommandation du manuel : pour chaque étape, noter si le résultat remplit les critères, quelles corrections ont été nécessaires et – si journalisés – les tokens et la durée (chapitre 11).
+
+OPT-03
+
+### Changer un seul levier
+
+Commencer par l’étape la plus coûteuse ou la plus sujette aux erreurs : remplacer une étape de modèle par un script, un modèle plus petit, supprimer des étapes inutiles, déporter les étapes à sortie volumineuse dans un sous-agent.
+
+OPT-04
+
+### Observer l’usage
+
+La documentation conseille d’observer comment Claude utilise réellement le skill : ordre de lecture inattendu, renvois manqués, fichiers jamais lus – et de restructurer en conséquence, pas sur des suppositions.
+
+OPT-05
+
+### N’adopter que les améliorations
+
+Mesurer à nouveau par rapport à la référence ; adopter si c’est mieux et que rien d’existant ne casse. Versionner les changements ; auto-amélioration seulement avec limite de tours et validation (chapitre 10).
+
+PROMPT · Revue de workflow après une exécutionpour Claude Code
+
+```
+Analyse la dernière exécution de [workflow/skill] à l'aide de
+out/ et logs/. Crée un tableau par étape :
+Étape | critères remplis ? | corrections | tokens/durée
+(si journalisés) | cause supposée
+
+Propose ensuite au plus trois changements, chacun avec l'effet
+attendu, la manière de le mesurer et le risque pour la qualité.
+De préférence : remplacer une étape de modèle par un script,
+un modèle plus petit, supprimer des étapes. Plus d'agents
+seulement avec justification. Ne change rien sans ma validation.
+Ensuite, exécute evals/ et compare avec la référence.
+```
+
+Règle empirique du manuel : un workflow s’améliore rarement avec davantage d’agents, plus souvent avec moins d’étapes de modèle, des critères plus nets et un contrôle au bon endroit.
+
+Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Doc hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Documentation Skills (context: fork, évaluation)](https://code.claude.com/docs/en/skills)
 
 10 — Qualité : unslop, revue, auto-amélioration
 

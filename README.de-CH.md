@@ -32,8 +32,8 @@ Das ClaudeBuch besteht aus sechs Teilen mit 19 Kapiteln, jeweils in Deutsch, Deu
 | 1 · Grundlagen | 01 Das Modell verstehen · 02 Die Werkzeugkiste · 03 Kommunikation |
 | 2 · Planen & Wissen | 04 Ziele & Lösungswege (inkl. Rollen- und Führungsmodelle) · 05 Kontext & Gedächtnis (inkl. Projektstart) · 06 Skills |
 | 3 · Werkzeuge & Code | 07 Anbindung: MCP & Software · 08 Code, Agent oder eigenes Modell (inkl. Claude API direkt nutzen) |
-| 4 · Automatisieren & Qualität | 09 Orchestrierung & Workflows · 10 Qualität: Unslop, Review, Selbstverbesserung |
-| 5 · Betrieb & Praxis | 11 Effizienz & Tokens · 12 Sicherheit & Isolation (inkl. Manipulationstechniken) · 13 Kurzreferenz (inkl. Best-Result-Playbook) · 14 Anleitung in einfachen Schritten · 15 Softwareprojekt mit Claude Code: vom Repo bis zum Release |
+| 4 · Automatisieren & Qualität | 09 Orchestrierung & Workflows (inkl. Workflows als Skill, Optimierung) · 10 Qualität: Unslop, Review, Selbstverbesserung |
+| 5 · Betrieb & Praxis | 11 Effizienz & Tokens · 12 Sicherheit & Isolation (inkl. Manipulationstechniken) · 13 Kurzreferenz (inkl. Best-Result-Playbook) · 14 Anleitung in einfachen Schritten (inkl. Form des Ergebnisses festlegen) · 15 Softwareprojekt mit Claude Code: vom Repo bis zum Release |
 | 6 · Cutting Edge | 16 Cutting Edge · 17 Die meistgenutzten Skills – seziert · 18 Der ClaudeBuch Skill-Builder · 19 Quellen & Weiterlesen |
 
 ### Qualitätsanspruch

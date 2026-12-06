@@ -883,6 +883,62 @@ Ne commence que lorsque je suis d'accord.
 
 Un principe similaire existe sous forme de skill prêt à l'emploi : grill-me (chapitre 17).
 
+### Définir la forme du résultat
+
+Claude peut résoudre la même tâche sous forme de réponse, de code, de spécification d’agent ou de skill. Recommandation du manuel : indiquer explicitement la forme souhaitée – ou laisser Claude choisir la forme et la justifier, à l’aide de l’arbre de décision du chapitre 08. Chaque forme a un contenu minimal qui doit figurer dans la demande.
+
+FORM-01
+
+### Code / algorithme
+
+Quand la règle peut être formulée exactement. Livrables : code, tests avec cas limites, validation des entrées, utilisation dans le README (chapitre 08).
+
+FORM-02
+
+### Appel de modèle dans le code
+
+Quand chaque cas nécessite la compréhension du langage mais se déroule de la même façon. Livrables : prompt, schéma de sortie fixe, choix du modèle, traitement par lots (chapitres 08, 11).
+
+FORM-03
+
+### Spécification d’agent (sous-agent)
+
+Quand les résultats intermédiaires déterminent le chemin. Dans Claude Code, un fichier sous .claude/agents/ avec name, description (quand déléguer), éventuellement tools et model ; dans le corps : rôle, objectif, limites, format de retour.
+
+FORM-04
+
+### Skill
+
+Quand la tâche revient. Dossier avec SKILL.md (description = quoi + quand), procédure sous forme de liste de contrôle, scripts/ pour les étapes fixes, tâches de test (chapitre 06, Skill Builder au chapitre 18).
+
+Les formes mixtes sont courantes : un skill appelle des scripts et peut confier certaines étapes à des sous-agents (chapitre 09) ; un sous-agent peut précharger des skills comme connaissances métier.
+
+MODÈLE · Imposer la forme du résultatprêt à copier
+
+```
+<tache>[Ce qui doit être résolu, en une phrase]</tache>
+
+<forme_du_resultat>
+Livre le résultat sous forme de : [code | définition de sous-agent | skill | réponse]
+Ou : choisis la forme adaptée et justifie-la en trois phrases.
+Critères : la règle peut-elle être formulée exactement ? La tâche
+revient-elle ? Le chemin dépend-il de résultats intermédiaires ?
+</forme_du_resultat>
+
+<livrables>
+Code : fichiers, tests avec cas limites, validation des entrées, usage dans le README.
+Sous-agent : .claude/agents/[nom].md avec name, description, tools, model ;
+rôle, objectif, limites, format de retour.
+Skill : skills/[nom]/SKILL.md (description : quoi + quand), procédure en
+liste de contrôle, scripts/ pour les étapes fixes, evals/ avec 3 tâches de test.
+</livrables>
+
+<acceptation>[critères vérifiables]</acceptation>
+Montre-moi d'abord le plan et la liste des fichiers. Ne crée les fichiers qu'après validation.
+```
+
+Sources : [Documentation Subagents (frontmatter)](https://code.claude.com/docs/en/sub-agents) · [Documentation Skills](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) (le reste : recommandations du manuel)
+
 15 — Projet logiciel avec Claude Code
 
 ## Du dépôt à la release : développer un logiciel avec Claude Code

@@ -2,6 +2,18 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.7.0] – 2026-12-06
+
+### Hinzugefügt
+- Teil 4, Kapitel 09: „Komplexe Workflows als Skill abbilden“ (Schritte und Checkliste, Freiheitsgrad je Schritt, Planen–Prüfen–Ausführen mit Plan-Datei, Rückkopplungsschleife, Verzweigungen, Subagenten über `context: fork` bzw. `skills`, Kriterien fürs Zerlegen) mit SKILL.md-Gerüst für einen mehrstufigen Ablauf.
+- Teil 4, Kapitel 09: „Workflows messen und optimieren“ (Baseline mit und ohne Skill in frischen Sitzungen, Messung je Schritt, ein Hebel pro Runde, Nutzung beobachten, nur Verbesserungen übernehmen) mit Prompt für ein Workflow-Review; Zitat aus „Building effective agents“.
+- Teil 5, Kapitel 14: „Die Form des Ergebnisses festlegen“ (Code, Modellaufruf im Code, Subagent-Vorgabe, Skill – je mit Mindestumfang) mit kopierfertiger Vorlage.
+- Quellen: Skill authoring best practices (platform.claude.com), Doku Skills und Subagents (code.claude.com), abgerufen am 2026-12-06.
+
+### Geändert
+- Arbeitsleitfaden `claudbuch-work-guide` 1.1.0: Workflows im Skill, Workflow-Optimierung und Ergebnisform ergänzt; ZIP neu erstellt.
+- READMEs: Kapitelübersicht ergänzt.
+
 ## [1.6.0] – 2026-12-06
 
 ### Hinzugefügt

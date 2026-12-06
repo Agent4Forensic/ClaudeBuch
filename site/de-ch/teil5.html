@@ -625,6 +625,38 @@ Schlag danach vor:
 Fang erst an, wenn ich zustimme.</pre>
 </div>
 <p style="font-size: 14px; line-height: 1.55; margin-top: 12px; color: #3A3832">Ein ähnliches Prinzip gibt es als fertigen Skill: <b>grill-me</b> (Kapitel 17).</p>
+<h3 id="ergebnisform" style="margin-top: 64px; font-size: 26px">Die Form des Ergebnisses festlegen</h3>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Claude kann dieselbe Aufgabe als Antwort, als Code, als Agent-Vorgabe oder als Skill lösen. Empfehlung des Handbuchs: die gewünschte Form ausdrücklich nennen – oder Claude die Form wählen und begründen lassen, anhand des Entscheidungsbaums aus Kapitel 08. Jede Form hat einen Mindestumfang, der in den Auftrag gehört.</p>
+<div class="auto" style="margin-top: 24px">
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">FORM-01</p><h3 style="margin-top: 8px; font-size: 17px">Code / Algorithmus</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Wenn sich die Regel exakt fassen lässt. Lieferumfang: Code, Tests mit Grenzfällen, Prüfung der Eingaben, Aufruf in der README (Kapitel 08).</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">FORM-02</p><h3 style="margin-top: 8px; font-size: 17px">Modellaufruf im Code</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Wenn jeder Fall Sprachverständnis braucht, aber gleich abläuft. Lieferumfang: Prompt, festes Ausgabeschema, Modellwahl, Batch-Verarbeitung (Kapitel 08, 11).</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">FORM-03</p><h3 style="margin-top: 8px; font-size: 17px">Agent-Vorgabe (Subagent)</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Wenn Zwischenergebnisse den Weg bestimmen. In Claude Code eine Datei unter <code>.claude/agents/</code> mit <code>name</code>, <code>description</code> (wann delegiert wird), optional <code>tools</code> und <code>model</code>; im Text Rolle, Ziel, Grenzen, Rückgabeformat.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">FORM-04</p><h3 style="margin-top: 8px; font-size: 17px">Skill</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Wenn die Aufgabe wiederkehrt. Ordner mit SKILL.md (<code>description</code> = was + wann), Ablauf als Checkliste, <code>scripts/</code> für feste Schritte, Testaufgaben (Kapitel 06, Skill-Builder in Kapitel 18).</p></div>
+</div>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 24px; max-width: 820px; color: #3A3832">Mischformen sind üblich: Ein Skill ruft Skripte auf und kann einzelne Schritte an Subagenten geben (Kapitel 09); ein Subagent kann Skills als Fachwissen vorladen.</p>
+<div class="card" style="margin-top: 24px; padding: 0; overflow: hidden; box-shadow: 5px 5px 0 #D97757">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #D97757; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">VORLAGE · Ergebnisform vorgeben</span><span class="mono" style="font-size: 12px">kopierfertig</span></div>
+<pre style="padding: 22px">&lt;aufgabe&gt;[Was gelöst werden soll, ein Satz]&lt;/aufgabe&gt;
+
+&lt;ergebnisform&gt;
+Liefere das Ergebnis als: [Code | Subagent-Definition | Skill | Antwort]
+Oder: Wähle die passende Form und begründe sie in drei Sätzen.
+Kriterien: Lässt sich die Regel exakt fassen? Kommt die Aufgabe
+wieder? Hängt der Weg von Zwischenergebnissen ab?
+&lt;/ergebnisform&gt;
+
+&lt;lieferumfang&gt;
+Code: Dateien, Tests mit Grenzfällen, Eingabeprüfung, Aufruf in README.
+Subagent: .claude/agents/[name].md mit name, description, tools, model;
+  Rolle, Ziel, Grenzen, Rückgabeformat.
+Skill: skills/[name]/SKILL.md (description: was + wann), Ablauf als
+  Checkliste, scripts/ für feste Schritte, evals/ mit 3 Testaufgaben.
+&lt;/lieferumfang&gt;
+
+&lt;abnahme&gt;[testbare Kriterien]&lt;/abnahme&gt;
+Zeig mir zuerst Plan und Dateiliste. Erstelle die Dateien erst nach Freigabe.</pre>
+</div>
+<p style="font-size: 12px; line-height: 2.1; margin-top: 18px; color: #55524A">Quellen: <a rel="noopener" href="https://code.claude.com/docs/en/sub-agents">Doku Subagents (Frontmatter)</a> · <a rel="noopener" href="https://code.claude.com/docs/en/skills">Doku Skills</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Skill authoring best practices</a> (Rest: Empfehlungen des Handbuchs)</p>
 </section>
 
 <section id="s15" class="sec">

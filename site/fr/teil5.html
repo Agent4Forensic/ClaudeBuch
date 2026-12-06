@@ -625,6 +625,38 @@ Propose ensuite :
 Ne commence que lorsque je suis d'accord.</pre>
 </div>
 <p style="font-size: 14px; line-height: 1.55; margin-top: 12px; color: #3A3832">Un principe similaire existe sous forme de skill prêt à l'emploi : <b>grill-me</b> (chapitre 17).</p>
+<h3 id="ergebnisform" style="margin-top: 64px; font-size: 26px">Définir la forme du résultat</h3>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Claude peut résoudre la même tâche sous forme de réponse, de code, de spécification d’agent ou de skill. Recommandation du manuel : indiquer explicitement la forme souhaitée – ou laisser Claude choisir la forme et la justifier, à l’aide de l’arbre de décision du chapitre 08. Chaque forme a un contenu minimal qui doit figurer dans la demande.</p>
+<div class="auto" style="margin-top: 24px">
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">FORM-01</p><h3 style="margin-top: 8px; font-size: 17px">Code / algorithme</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Quand la règle peut être formulée exactement. Livrables : code, tests avec cas limites, validation des entrées, utilisation dans le README (chapitre 08).</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">FORM-02</p><h3 style="margin-top: 8px; font-size: 17px">Appel de modèle dans le code</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Quand chaque cas nécessite la compréhension du langage mais se déroule de la même façon. Livrables : prompt, schéma de sortie fixe, choix du modèle, traitement par lots (chapitres 08, 11).</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">FORM-03</p><h3 style="margin-top: 8px; font-size: 17px">Spécification d’agent (sous-agent)</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Quand les résultats intermédiaires déterminent le chemin. Dans Claude Code, un fichier sous <code>.claude/agents/</code> avec <code>name</code>, <code>description</code> (quand déléguer), éventuellement <code>tools</code> et <code>model</code> ; dans le corps : rôle, objectif, limites, format de retour.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">FORM-04</p><h3 style="margin-top: 8px; font-size: 17px">Skill</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Quand la tâche revient. Dossier avec SKILL.md (<code>description</code> = quoi + quand), procédure sous forme de liste de contrôle, <code>scripts/</code> pour les étapes fixes, tâches de test (chapitre 06, Skill Builder au chapitre 18).</p></div>
+</div>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 24px; max-width: 820px; color: #3A3832">Les formes mixtes sont courantes : un skill appelle des scripts et peut confier certaines étapes à des sous-agents (chapitre 09) ; un sous-agent peut précharger des skills comme connaissances métier.</p>
+<div class="card" style="margin-top: 24px; padding: 0; overflow: hidden; box-shadow: 5px 5px 0 #D97757">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #D97757; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">MODÈLE · Imposer la forme du résultat</span><span class="mono" style="font-size: 12px">prêt à copier</span></div>
+<pre style="padding: 22px">&lt;tache&gt;[Ce qui doit être résolu, en une phrase]&lt;/tache&gt;
+
+&lt;forme_du_resultat&gt;
+Livre le résultat sous forme de : [code | définition de sous-agent | skill | réponse]
+Ou : choisis la forme adaptée et justifie-la en trois phrases.
+Critères : la règle peut-elle être formulée exactement ? La tâche
+revient-elle ? Le chemin dépend-il de résultats intermédiaires ?
+&lt;/forme_du_resultat&gt;
+
+&lt;livrables&gt;
+Code : fichiers, tests avec cas limites, validation des entrées, usage dans le README.
+Sous-agent : .claude/agents/[nom].md avec name, description, tools, model ;
+  rôle, objectif, limites, format de retour.
+Skill : skills/[nom]/SKILL.md (description : quoi + quand), procédure en
+  liste de contrôle, scripts/ pour les étapes fixes, evals/ avec 3 tâches de test.
+&lt;/livrables&gt;
+
+&lt;acceptation&gt;[critères vérifiables]&lt;/acceptation&gt;
+Montre-moi d'abord le plan et la liste des fichiers. Ne crée les fichiers qu'après validation.</pre>
+</div>
+<p style="font-size: 12px; line-height: 2.1; margin-top: 18px; color: #55524A">Sources : <a rel="noopener" href="https://code.claude.com/docs/en/sub-agents">Documentation Subagents (frontmatter)</a> · <a rel="noopener" href="https://code.claude.com/docs/en/skills">Documentation Skills</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Skill authoring best practices</a> (le reste : recommandations du manuel)</p>
 </section>
 
 <section id="s15" class="sec">

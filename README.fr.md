@@ -32,8 +32,8 @@ Le ClaudeBuch comprend six parties et 19 chapitres, chacun en allemand, allemand
 | 1 · Fondamentaux | 01 Comprendre le modèle · 02 La boîte à outils · 03 Communication |
 | 2 · Planifier & savoir | 04 Objectifs & démarches (y c. modèles de rôles et de conduite) · 05 Contexte & mémoire (y c. démarrage de projet) · 06 Skills |
 | 3 · Outils & code | 07 Intégration : MCP & logiciels · 08 Code, agent ou modèle maison (y c. utiliser l’API Claude) |
-| 4 · Automatiser & qualité | 09 Orchestration & workflows · 10 Qualité : unslop, revue, auto-amélioration |
-| 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide pas à pas · 15 Projet logiciel avec Claude Code : du dépôt à la release |
+| 4 · Automatiser & qualité | 09 Orchestration & workflows (y c. workflows dans un skill, optimisation) · 10 Qualité : unslop, revue, auto-amélioration |
+| 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide pas à pas (y c. définir la forme du résultat) · 15 Projet logiciel avec Claude Code : du dépôt à la release |
 | 6 · Cutting edge | 16 Cutting edge · 17 Les skills les plus utilisés, disséqués · 18 Le Skill-Builder ClaudeBuch · 19 Sources & lectures complémentaires |
 
 ### Exigences de qualité

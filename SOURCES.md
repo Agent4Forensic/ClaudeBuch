@@ -63,6 +63,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system)
 - [Doku Subagents](https://code.claude.com/docs/en/sub-agents)
 - [Doku Hooks](https://code.claude.com/docs/en/hooks)
+- [Doku Skills (context: fork, Evaluierung)](https://code.claude.com/docs/en/skills)
 
 ## Teil 5 · Betrieb & Praxis
 
@@ -91,7 +92,6 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Best practices for prompt engineering](https://claude.com/blog/best-practices-for-prompt-engineering)
 - [My prompt isn't giving a helpful answer](https://support.claude.com/en/articles/7996857-my-prompt-isn-t-giving-me-a-helpful-answer)
 - [What are artifacts?](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them)
-- [Extend Claude with skills (Claude Code Docs)](https://code.claude.com/docs/en/skills)
 - [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions)
 - [Common workflows](https://code.claude.com/docs/en/common-workflows)

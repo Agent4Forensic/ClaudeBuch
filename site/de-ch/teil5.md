@@ -883,6 +883,62 @@ Fang erst an, wenn ich zustimme.
 
 Ein ähnliches Prinzip gibt es als fertigen Skill: grill-me (Kapitel 17).
 
+### Die Form des Ergebnisses festlegen
+
+Claude kann dieselbe Aufgabe als Antwort, als Code, als Agent-Vorgabe oder als Skill lösen. Empfehlung des Handbuchs: die gewünschte Form ausdrücklich nennen – oder Claude die Form wählen und begründen lassen, anhand des Entscheidungsbaums aus Kapitel 08. Jede Form hat einen Mindestumfang, der in den Auftrag gehört.
+
+FORM-01
+
+### Code / Algorithmus
+
+Wenn sich die Regel exakt fassen lässt. Lieferumfang: Code, Tests mit Grenzfällen, Prüfung der Eingaben, Aufruf in der README (Kapitel 08).
+
+FORM-02
+
+### Modellaufruf im Code
+
+Wenn jeder Fall Sprachverständnis braucht, aber gleich abläuft. Lieferumfang: Prompt, festes Ausgabeschema, Modellwahl, Batch-Verarbeitung (Kapitel 08, 11).
+
+FORM-03
+
+### Agent-Vorgabe (Subagent)
+
+Wenn Zwischenergebnisse den Weg bestimmen. In Claude Code eine Datei unter .claude/agents/ mit name, description (wann delegiert wird), optional tools und model; im Text Rolle, Ziel, Grenzen, Rückgabeformat.
+
+FORM-04
+
+### Skill
+
+Wenn die Aufgabe wiederkehrt. Ordner mit SKILL.md (description = was + wann), Ablauf als Checkliste, scripts/ für feste Schritte, Testaufgaben (Kapitel 06, Skill-Builder in Kapitel 18).
+
+Mischformen sind üblich: Ein Skill ruft Skripte auf und kann einzelne Schritte an Subagenten geben (Kapitel 09); ein Subagent kann Skills als Fachwissen vorladen.
+
+VORLAGE · Ergebnisform vorgebenkopierfertig
+
+```
+<aufgabe>[Was gelöst werden soll, ein Satz]</aufgabe>
+
+<ergebnisform>
+Liefere das Ergebnis als: [Code | Subagent-Definition | Skill | Antwort]
+Oder: Wähle die passende Form und begründe sie in drei Sätzen.
+Kriterien: Lässt sich die Regel exakt fassen? Kommt die Aufgabe
+wieder? Hängt der Weg von Zwischenergebnissen ab?
+</ergebnisform>
+
+<lieferumfang>
+Code: Dateien, Tests mit Grenzfällen, Eingabeprüfung, Aufruf in README.
+Subagent: .claude/agents/[name].md mit name, description, tools, model;
+Rolle, Ziel, Grenzen, Rückgabeformat.
+Skill: skills/[name]/SKILL.md (description: was + wann), Ablauf als
+Checkliste, scripts/ für feste Schritte, evals/ mit 3 Testaufgaben.
+</lieferumfang>
+
+<abnahme>[testbare Kriterien]</abnahme>
+Zeig mir zuerst Plan und Dateiliste. Erstelle die Dateien erst nach Freigabe.
+```
+
+Quellen: [Doku Subagents (Frontmatter)](https://code.claude.com/docs/en/sub-agents) · [Doku Skills](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) (Rest: Empfehlungen des Handbuchs)
+
 15 — Softwareprojekt mit Claude Code
 
 ## Vom Repo bis zum Release: Software bauen mit Claude Code

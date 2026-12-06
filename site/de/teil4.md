@@ -192,7 +192,131 @@ Ergebnis, Protokoll, Kennzahlen
 
 Wo ein Workflow lebt SkillSlash-CommandSubagentHookgeplante Aufgabeclaude -p im Skript / CI
 
-Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Doku Hooks](https://code.claude.com/docs/en/hooks)
+### Komplexe Workflows als Skill abbilden
+
+Ein Skill kann einen ganzen Ablauf tragen, nicht nur Regeln. Für komplexe Aufgaben empfiehlt die Doku, den Ablauf in klare, aufeinanderfolgende Schritte zu gliedern und bei besonders komplexen Abläufen eine Checkliste mitzugeben, die Claude kopiert und abhakt. Die folgenden Bausteine stammen aus der Skill- und Subagent-Doku; die Etiketten FIXED / FREE / APPROVAL sind eine Konvention dieses Handbuchs (Kapitel 18).
+
+WF-01
+
+### Schritte und Checkliste
+
+Nummerierte Schritte in fester Reihenfolge; als abhakbare Liste überspringt Claude keine Schritte.
+
+WF-02
+
+### Freiheitsgrad je Schritt
+
+Laut Doku richtet sich die Genauigkeit der Anweisung danach, wie fehleranfällig und variabel ein Schritt ist: fragile Schritte exakt vorgeben (FIXED), offene nur mit Prinzipien (FREE), Freigaben ausdrücklich (APPROVAL).
+
+WF-03
+
+### Planen, prüfen, ausführen
+
+Bei Massenänderungen, zerstörenden oder folgenreichen Schritten: erst eine Plan-Datei (z. B. changes.json) erzeugen, sie per Skript prüfen, dann ausführen und das Ergebnis verifizieren.
+
+WF-04
+
+### Rückkopplungsschleife
+
+Validator ausführen → Fehler beheben → erneut ausführen. Skripte mit konkreten Fehlermeldungen helfen Claude, den Fehler selbst zu korrigieren.
+
+WF-05
+
+### Verzweigungen
+
+Entscheidungspunkte ausdrücklich nennen („Neu erstellen? → Ablauf A. Bearbeiten? → Ablauf B“). Lange Teilabläufe in eigene Referenzdateien, nur eine Ebene tief verweisen.
+
+WF-06
+
+### Subagenten einbinden
+
+In Claude Code lässt context: fork (mit agent) einen Skill in einem Subagenten laufen – ohne Gesprächsverlauf, die Anweisungen müssen also für sich stehen. Umgekehrt lädt das Feld skills eines Subagenten Skills als Fachwissen vor.
+
+Zerlegen oder nicht? Die Doku empfiehlt Subagenten für Schritte mit viel Ausgabe, mit eigenen Werkzeugrechten oder für in sich abgeschlossene Arbeit, die eine Zusammenfassung zurückgibt; das Hauptgespräch dagegen für viel Hin und Her und Phasen, die viel Kontext teilen. Empfehlung des Handbuchs: einen Skill pro Zweck, Zwischenstände in Dateien festhalten (Kapitel 05) und nur dann in mehrere Skills aufteilen, wenn die Teile auch einzeln ausgelöst werden sollen.
+
+SKILL.md · Gerüst für einen mehrstufigen AblaufBeispiel
+
+```
+---
+name: quartalsbericht
+description: Erstellt den Quartalsbericht aus Export-CSV und
+Ticketdaten. Verwenden bei Quartalsbericht oder Q-Bericht.
+---
+# Quartalsbericht
+
+## Ablauf (Checkliste kopieren und abhaken)
+- [ ] 1. FIXED: python scripts/load.py data/ (schreibt out/daten.json)
+- [ ] 2. FIXED: python scripts/check.py out/daten.json
+Fehler? Beheben, erneut prüfen.
+- [ ] 3. FREE: Auffälligkeiten deuten, Belege aus daten.json nennen
+- [ ] 4. Plan in out/plan.md: Abschnitte, Kennzahlen, Quellen
+- [ ] 5. APPROVAL: Plan zeigen, auf Freigabe warten
+- [ ] 6. Bericht nach assets/vorlage.md schreiben
+- [ ] 7. FIXED: python scripts/verify.py out/bericht.md
+(alle Zahlen gegen daten.json)
+
+## Verzweigungen
+- Ticketdaten fehlen: nur Teil A erstellen, Lücke im Bericht nennen.
+- Mehr als 5 Teams: je Team ein Subagent,
+Rückgabe: Kennzahlen | Belege | offene Punkte.
+
+## Zustand
+Fortschritt in out/status.md; bei Neustart dort weitermachen.
+```
+
+### Workflows messen und optimieren
+
+Anthropic empfiehlt, mit der einfachsten Lösung zu beginnen und Komplexität nur hinzuzufügen, wenn sie das Ergebnis nachweisbar verbessert („you should consider adding complexity only when it demonstrably improves outcomes“). Optimieren heißt deshalb: messen, eine Stelle ändern, erneut messen.
+
+OPT-01
+
+### Baseline und Eval-Set
+
+Einige realistische Aufgaben je in einer frischen Sitzung mit und ohne Skill bzw. Workflow laufen lassen und vergleichen. Laut Doku Evaluierungen zuerst anlegen, dann die Anleitung schreiben.
+
+OPT-02
+
+### Je Schritt messen
+
+Empfehlung des Handbuchs: pro Schritt festhalten, ob das Ergebnis die Kriterien erfüllt, welche Korrekturen nötig waren und – soweit protokolliert – Tokens und Dauer (Kapitel 11).
+
+OPT-03
+
+### Einen Hebel ändern
+
+Am teuersten oder fehleranfälligsten Schritt ansetzen: Modellschritt durch Skript ersetzen, kleineres Modell, überflüssige Schritte streichen, Schritte mit viel Ausgabe in einen Subagenten auslagern.
+
+OPT-04
+
+### Nutzung beobachten
+
+Die Doku rät, zu beobachten, wie Claude den Skill tatsächlich nutzt: unerwartete Lesereihenfolge, übersehene Verweise, nie gelesene Dateien – und danach umzubauen, nicht nach Vermutungen.
+
+OPT-05
+
+### Nur Verbesserungen übernehmen
+
+Erneut gegen die Baseline messen; übernehmen, wenn es besser ist und nichts Bestehendes bricht. Änderungen versionieren, Selbstverbesserung nur mit Rundenlimit und Freigabe (Kapitel 10).
+
+PROMPT · Workflow-Review nach einem Lauffür Claude Code
+
+```
+Analysiere den letzten Lauf von [Workflow/Skill] anhand von
+out/ und logs/. Erstelle eine Tabelle je Schritt:
+Schritt | Kriterien erfüllt? | Korrekturen | Tokens/Dauer
+(falls protokolliert) | vermutete Ursache
+
+Schlage danach höchstens drei Änderungen vor, jeweils mit
+erwarteter Wirkung, Messweg und Risiko für die Qualität.
+Bevorzugt: Modellschritt durch Skript ersetzen, kleineres
+Modell, Schritte streichen. Mehr Agenten nur mit Begründung.
+Ändere nichts ohne meine Freigabe. Danach evals/ ausführen
+und mit der Baseline vergleichen.
+```
+
+Faustregel des Handbuchs: Ein Workflow wird selten durch mehr Agenten besser, häufiger durch weniger Modellschritte, schärfere Kriterien und eine Prüfung an der richtigen Stelle.
+
+Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Doku Skills (context: fork, Evaluierung)](https://code.claude.com/docs/en/skills)
 
 10 — Qualität: Unslop, Review, Selbstverbesserung
 

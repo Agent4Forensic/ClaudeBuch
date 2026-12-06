@@ -32,6 +32,15 @@ Specify the goal (what) separately from the approach (how). Four approaches: **e
 
 Say in one sentence what the problem is · describe how you recognise a good result · provide material and background · classify the kind of task · decide whether to prescribe the path · set boundaries · have it checked before you adopt it · record what worked.
 
+## Specify the form of the result (chapter 14)
+
+Name the deliverable, or let Claude choose and justify it (decision tree, chapter 08):
+- **Code / algorithm** – the rule can be stated exactly: code, tests with edge cases, input validation, usage notes.
+- **Model call in code** – language understanding, same procedure per case: prompt, fixed output schema, model choice, batch.
+- **Agent specification (subagent)** – intermediate results decide the path: `.claude/agents/[name].md` with `name`, `description` (when to delegate), optional `tools`, `model`; body with role, goal, boundaries, return format.
+- **Skill** – the task recurs: SKILL.md (description = what + when), procedure as checklist, `scripts/` for fixed steps, evals.
+Ask for the plan and file list first; create files after approval.
+
 ## Universal template (chapter 13)
 
 ```

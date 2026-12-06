@@ -883,6 +883,62 @@ Only start once I agree.
 
 A similar principle is available as a ready-made skill: grill-me (Chapter 17).
 
+### Specifying the form of the result
+
+Claude can solve the same task as an answer, as code, as an agent specification or as a skill. The handbook’s recommendation: name the desired form explicitly – or let Claude choose the form and justify it, using the decision tree from Chapter 08. Each form has a minimum scope that belongs in the request.
+
+FORM-01
+
+### Code / algorithm
+
+When the rule can be stated exactly. Deliverables: code, tests with edge cases, input validation, usage in the README (Chapter 08).
+
+FORM-02
+
+### Model call in code
+
+When every case needs language understanding but runs the same way. Deliverables: prompt, fixed output schema, model choice, batch processing (Chapters 08, 11).
+
+FORM-03
+
+### Agent specification (subagent)
+
+When intermediate results determine the path. In Claude Code, a file under .claude/agents/ with name, description (when to delegate), optionally tools and model; in the body role, goal, boundaries, return format.
+
+FORM-04
+
+### Skill
+
+When the task recurs. Folder with SKILL.md (description = what + when), procedure as a checklist, scripts/ for fixed steps, test tasks (Chapter 06, Skill Builder in Chapter 18).
+
+Mixed forms are common: a skill calls scripts and can hand individual steps to subagents (Chapter 09); a subagent can preload skills as domain knowledge.
+
+TEMPLATE · Specify the form of the resultcopy-ready
+
+```
+<task>[What should be solved, one sentence]</task>
+
+<result_form>
+Deliver the result as: [code | subagent definition | skill | answer]
+Or: choose the suitable form and justify it in three sentences.
+Criteria: can the rule be stated exactly? Does the task recur?
+Does the path depend on intermediate results?
+</result_form>
+
+<deliverables>
+Code: files, tests with edge cases, input validation, usage in README.
+Subagent: .claude/agents/[name].md with name, description, tools, model;
+role, goal, boundaries, return format.
+Skill: skills/[name]/SKILL.md (description: what + when), procedure as
+a checklist, scripts/ for fixed steps, evals/ with 3 test tasks.
+</deliverables>
+
+<acceptance>[testable criteria]</acceptance>
+Show me the plan and the file list first. Create the files only after approval.
+```
+
+Sources: [Subagents docs (frontmatter)](https://code.claude.com/docs/en/sub-agents) · [Skills docs](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) (rest: the handbook’s recommendations)
+
 15 — Software project with Claude Code
 
 ## From repo to release: building software with Claude Code

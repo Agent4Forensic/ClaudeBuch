@@ -192,7 +192,131 @@ Result, log, metrics
 
 Where a workflow lives SkillSlash commandSubagentHookscheduled taskclaude -p in a script / CI
 
-Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Docs: hooks](https://code.claude.com/docs/en/hooks)
+### Mapping complex workflows into a skill
+
+A skill can carry a whole procedure, not just rules. For complex tasks the docs recommend breaking the procedure into clear, sequential steps and, for particularly complex workflows, providing a checklist that Claude copies and checks off. The building blocks below come from the skill and subagent docs; the labels FIXED / FREE / APPROVAL are a convention of this handbook (Chapter 18).
+
+WF-01
+
+### Steps and checklist
+
+Numbered steps in a fixed order; as a checklist, Claude does not skip any of them.
+
+WF-02
+
+### Degree of freedom per step
+
+According to the docs, how specific an instruction is depends on how fragile and variable the step is: prescribe fragile steps exactly (FIXED), give open ones only principles (FREE), make approvals explicit (APPROVAL).
+
+WF-03
+
+### Plan, validate, execute
+
+For bulk, destructive or high-stakes steps: first create a plan file (e.g. changes.json), validate it with a script, then execute and verify the result.
+
+WF-04
+
+### Feedback loop
+
+Run the validator → fix errors → run again. Scripts with specific error messages help Claude correct the problem itself.
+
+WF-05
+
+### Branches
+
+Name decision points explicitly (“Creating new? → workflow A. Editing? → workflow B”). Put long sub-procedures into separate reference files, referenced only one level deep.
+
+WF-06
+
+### Bringing in subagents
+
+In Claude Code, context: fork (with agent) runs a skill in a subagent – without the conversation history, so the instructions must stand on their own. Conversely, a subagent’s skills field preloads skills as domain knowledge.
+
+Split it or not? The docs recommend subagents for steps with verbose output, with their own tool permissions or for self-contained work that returns a summary; the main conversation for frequent back-and-forth and phases that share a lot of context. The handbook’s recommendation: one skill per purpose, intermediate state in files (Chapter 05), and split into several skills only if the parts should also trigger on their own.
+
+SKILL.md · skeleton for a multi-step procedureexample
+
+```
+---
+name: quarterly-report
+description: Creates the quarterly report from the CSV export and
+ticket data. Use for quarterly report or Q report.
+---
+# Quarterly report
+
+## Procedure (copy this checklist and check it off)
+- [ ] 1. FIXED: python scripts/load.py data/ (writes out/data.json)
+- [ ] 2. FIXED: python scripts/check.py out/data.json
+Errors? Fix them, check again.
+- [ ] 3. FREE: interpret anomalies, cite evidence from data.json
+- [ ] 4. Plan in out/plan.md: sections, metrics, sources
+- [ ] 5. APPROVAL: show the plan, wait for approval
+- [ ] 6. Write the report following assets/template.md
+- [ ] 7. FIXED: python scripts/verify.py out/report.md
+(all figures against data.json)
+
+## Branches
+- Ticket data missing: create part A only, state the gap in the report.
+- More than 5 teams: one subagent per team,
+return: metrics | evidence | open points.
+
+## State
+Progress in out/status.md; on restart, continue from there.
+```
+
+### Measuring and optimising workflows
+
+Anthropic recommends starting with the simplest solution and adding complexity only when it demonstrably improves the result (“you should consider adding complexity only when it demonstrably improves outcomes”). Optimising therefore means: measure, change one thing, measure again.
+
+OPT-01
+
+### Baseline and eval set
+
+Run a few realistic tasks, each in a fresh session, with and without the skill or workflow, and compare. According to the docs, create evaluations first, then write the instructions.
+
+OPT-02
+
+### Measure per step
+
+The handbook’s recommendation: for each step, record whether the result meets the criteria, which corrections were needed and – where logged – tokens and duration (Chapter 11).
+
+OPT-03
+
+### Change one lever
+
+Start with the most expensive or error-prone step: replace a model step with a script, use a smaller model, drop unnecessary steps, move steps with verbose output into a subagent.
+
+OPT-04
+
+### Observe the usage
+
+The docs advise watching how Claude actually uses the skill: unexpected reading order, missed references, files never read – and restructuring based on that, not on assumptions.
+
+OPT-05
+
+### Adopt only improvements
+
+Measure against the baseline again; adopt if it is better and nothing existing breaks. Version changes; self-improvement only with a round limit and approval (Chapter 10).
+
+PROMPT · Workflow review after a runfor Claude Code
+
+```
+Analyse the last run of [workflow/skill] using out/ and logs/.
+Create a table per step:
+Step | criteria met? | corrections | tokens/duration
+(if logged) | suspected cause
+
+Then propose at most three changes, each with expected effect,
+how we measure it and the risk to quality.
+Preferred: replace a model step with a script, a smaller
+model, drop steps. More agents only with a reason.
+Change nothing without my approval. Afterwards run evals/
+and compare with the baseline.
+```
+
+The handbook’s rule of thumb: a workflow rarely gets better through more agents, more often through fewer model steps, sharper criteria and a check in the right place.
+
+Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Skills docs (context: fork, evaluation)](https://code.claude.com/docs/en/skills)
 
 10 — Quality: unslop, review, self-improvement
 
