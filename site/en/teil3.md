@@ -63,7 +63,7 @@ Database, files, service
 server.py · minimal MCP serverPython SDK
 
 ```
-from mcp.server import MCPServer
+from mcp.server.mcpserver import MCPServer
 import sqlite3
 
 mcp = MCPServer("sqlite-tools")
@@ -78,7 +78,7 @@ rows = con.execute(
 return [r[0] for r in rows]
 
 if __name__ == "__main__":
-mcp.run()   # stdio
+mcp.run(transport="stdio")
 ```
 
 ```
@@ -364,7 +364,7 @@ API-02
 
 ### Count tokens first
 
-POST /v1/messages/count_tokens takes the same inputs as a message (system prompt, tools, images, PDFs) and returns an estimate of the input tokens. Server tools, the MCP connector and images or documents with a URL or file source are rejected there.
+POST /v1/messages/count_tokens takes the same inputs as a message (system prompt, tools, images, PDFs) and returns an estimate of the input tokens. Server tools (except the advisor tool), the MCP connector and images or documents with a URL or file source are rejected there.
 
 API-03
 
@@ -376,7 +376,7 @@ API-04
 
 ### Retry, but properly
 
-By default the SDKs retry up to two times (configurable with max_retries), for example on connection errors, 408, 409, 429 and 5xx. They wait for retry-after, otherwise back off exponentially. An error in the middle of a stream is not retried.
+By default the SDKs retry up to two times (configurable with max_retries); if the response carries an x-should-retry header they follow it, otherwise they retry on connection errors, timeouts, 408, 409, 429 and 5xx. They wait for retry-after, otherwise back off exponentially. An error in the middle of a stream is not retried.
 
 API-05
 

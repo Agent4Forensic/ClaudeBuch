@@ -63,7 +63,7 @@ Datenbank, Dateien, Dienst
 server.py · minimaler MCP-ServerPython-SDK
 
 ```
-from mcp.server import MCPServer
+from mcp.server.mcpserver import MCPServer
 import sqlite3
 
 mcp = MCPServer("sqlite-tools")
@@ -78,7 +78,7 @@ rows = con.execute(
 return [r[0] for r in rows]
 
 if __name__ == "__main__":
-mcp.run()   # stdio
+mcp.run(transport="stdio")
 ```
 
 ```
@@ -364,7 +364,7 @@ API-02
 
 ### Tokens vorab zählen
 
-POST /v1/messages/count_tokens nimmt dieselben Eingaben wie eine Nachricht (System-Prompt, Tools, Bilder, PDFs) und liefert eine Schätzung der Eingabe-Tokens. Server-Tools, der MCP-Connector und Bilder oder Dokumente per URL bzw. Datei werden dort abgelehnt.
+POST /v1/messages/count_tokens nimmt dieselben Eingaben wie eine Nachricht (System-Prompt, Tools, Bilder, PDFs) und liefert eine Schätzung der Eingabe-Tokens. Server-Tools (außer dem Advisor Tool), der MCP-Connector und Bilder oder Dokumente per URL bzw. Datei werden dort abgelehnt.
 
 API-03
 
@@ -376,7 +376,7 @@ API-04
 
 ### Wiederholen, aber richtig
 
-Die SDKs wiederholen standardmäßig bis zu zweimal (einstellbar mit max_retries), u. a. bei Verbindungsfehlern, 408, 409, 429 und 5xx. Sie warten auf retry-after, sonst exponentiell. Ein Fehler mitten im Stream wird nicht wiederholt.
+Die SDKs wiederholen standardmäßig bis zu zweimal (einstellbar mit max_retries); setzt die Antwort den Header x-should-retry, folgen sie ihm, sonst wiederholen sie bei Verbindungsfehlern, Timeouts, 408, 409, 429 und 5xx. Sie warten auf retry-after, sonst exponentiell. Ein Fehler mitten im Stream wird nicht wiederholt.
 
 API-05
 

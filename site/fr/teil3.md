@@ -63,7 +63,7 @@ Base de données, fichiers, service
 server.py · serveur MCP minimalSDK Python
 
 ```
-from mcp.server import MCPServer
+from mcp.server.mcpserver import MCPServer
 import sqlite3
 
 mcp = MCPServer("sqlite-tools")
@@ -78,7 +78,7 @@ rows = con.execute(
 return [r[0] for r in rows]
 
 if __name__ == "__main__":
-mcp.run()   # stdio
+mcp.run(transport="stdio")
 ```
 
 ```
@@ -364,7 +364,7 @@ API-02
 
 ### Compter les tokens d’abord
 
-POST /v1/messages/count_tokens accepte les mêmes entrées qu’un message (prompt système, outils, images, PDF) et renvoie une estimation des tokens d’entrée. Les outils serveur, le connecteur MCP et les images ou documents par URL ou fichier y sont refusés.
+POST /v1/messages/count_tokens accepte les mêmes entrées qu’un message (prompt système, outils, images, PDF) et renvoie une estimation des tokens d’entrée. Les outils serveur (sauf l’advisor tool), le connecteur MCP et les images ou documents par URL ou fichier y sont refusés.
 
 API-03
 
@@ -376,7 +376,7 @@ API-04
 
 ### Réessayer, mais correctement
 
-Par défaut, les SDK réessaient jusqu’à deux fois (réglable avec max_retries), par exemple en cas d’erreur de connexion, 408, 409, 429 et 5xx. Ils attendent retry-after, sinon un délai exponentiel. Une erreur au milieu d’un flux n’est pas réessayée.
+Par défaut, les SDK réessaient jusqu’à deux fois (réglable avec max_retries) ; si la réponse porte l’en-tête x-should-retry, ils le suivent, sinon ils réessaient en cas d’erreur de connexion, de délai dépassé, 408, 409, 429 et 5xx. Ils attendent retry-after, sinon un délai exponentiel. Une erreur au milieu d’un flux n’est pas réessayée.
 
 API-05
 

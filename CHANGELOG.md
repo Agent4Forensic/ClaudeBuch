@@ -13,6 +13,8 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
   - Kapitel 23: Zuordnungen berichtigt (Fast Mode nur bei Wartezeit, CLAUDE.md/Rules statt Output Styles, Rechte und Sandbox bei unbeaufsichtigter Arbeit).
   - Französische Fassung sprachlich geschärft (P-03, P-05, P-19, P-21, A-02, C-04, C-09).
 - Teil 4 und 5: „Headless“ heißt wie in der aktuellen Doku „nicht-interaktiver Modus“ (frühere Bezeichnung in Klammern).
+- Startseite: Die Turmgrafik zeigt sieben Teile; die oberste Ebene führt zum Technikkatalog.
+- Teil 3, Kapitel 07 und 08 nach Gegenprüfung präzisiert: Importpfad `mcp.server.mcpserver` und ausdrücklicher Transport im Beispielserver wie im Migration Guide; Token Counting nimmt das Advisor Tool an; die SDKs folgen dem Header `x-should-retry`.
 
 ### Behoben
 - Teil 7: Die letzte Schaltfläche der Fußzeile verwies auf die Seite selbst; sie führt jetzt zum Anfang.
