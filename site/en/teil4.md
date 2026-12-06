@@ -106,7 +106,7 @@ LEVER 02
 
 ### Visible task list
 
-A to-do list keeps long runs on track and shows you the progress. Depending on version and model, Claude Code only shows it when you ask for it.
+A to-do list keeps long runs on track and shows you the progress. On newer models Claude Code keeps the list only after opt-in (CLAUDE_CODE_ENABLE_TODO_TOOLS=1); it is on by default only up to Opus 4.7, Sonnet 4.6 and Haiku 4.5.
 
 LEVER 03
 
@@ -190,7 +190,7 @@ OUTPUT + LOG
 
 Result, log, metrics
 
-Where a workflow lives SkillSlash commandSubagentHookscheduled taskclaude -p in a script / CI
+Where a workflow lives SkillSkill (formerly slash command)SubagentHookscheduled taskclaude -p in a script / CI
 
 ### Mapping complex workflows into a skill
 

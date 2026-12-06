@@ -34,7 +34,7 @@ Prompt Caching (API): stabile Teile nach vorn, Variables ans Ende. Selten Benöt
 
 Werkzeug-Definitionen
 
-Reduzieren: nur benötigte MCP-Server aktivieren. Jede Tool-Beschreibung belegt Kontext, auch ungenutzt.
+Reduzieren: nur benötigte MCP-Server aktivieren. In Claude Code werden MCP-Tool-Definitionen standardmässig erst bei Bedarf geladen (Tool Search); ohne Tool Search, etwa bei eigenen API-Aufrufen, belegt jede Definition Kontext, auch ungenutzt.
 
 Ausgabe
 
@@ -142,7 +142,7 @@ FÜR: hochsensible Daten
 }
 ```
 
-Rückfragen und Sicherheitsprüfungen abschalten (--dangerously-skip-permissions; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read sperren nur Claudes Lesewerkzeuge – ein Shell-Befehl wie cat .env wird erst durch die Sandbox verhindert. Reihenfolge der Auswertung: deny vor ask vor allow.
+Rückfragen und Sicherheitsprüfungen abschalten (--dangerously-skip-permissions; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read gelten für Claudes Dateiwerkzeuge und für Dateibefehle, die Claude Code in einem Bash-Befehl erkennt (z. B. cat .env). Indirekte Zugriffe – etwa ein rekursives grep oder ein Skript, das die Datei selbst öffnet – verhindert erst die Sandbox. Reihenfolge der Auswertung: deny vor ask vor allow.
 
 Bedrohungen & Gegenmittel
 
@@ -363,7 +363,7 @@ Marketplace per Tag/Ref pinnen, Auto-Update für fremde Quellen aus lassen, Tool
 
 9 · Logging
 
-Tool-Aufrufe protokollieren (MCP-Spezifikation, OWASP LLM06); in Claude Code über OpenTelemetry-Metriken. Hilft bei der Aufklärung, verhindert aber nichts.
+Tool-Aufrufe protokollieren (MCP-Spezifikation, OWASP LLM06); in Claude Code über OpenTelemetry-Events (z. B. tool_result, tool_decision). Hilft bei der Aufklärung, verhindert aber nichts.
 
 10 · Lesen und Schreiben trennen
 
@@ -618,7 +618,7 @@ Claude Code
 
 - Spezifisch prompten: Datei nennen, Symptom beschreiben, sagen wie „behoben“ aussieht. Dateien per @pfad, Screenshots einfügen. Für den vollen Umfang: „be ambitious“.
 
-- Früh gegensteuern: Esc stoppt und behält den Stand; /rewind (oder zweimal Esc) rollt Code und/oder Gespräch zurück. Checkpoints ersetzen git nicht – Bash-Änderungen werden nicht wiederhergestellt.
+- Früh gegensteuern: Esc stoppt und behält den Stand; /rewind (oder zweimal Esc) rollt Code und/oder Gespräch zurück. Checkpoints ersetzen git nicht – Dateien, die nur ein Bash-Befehl verändert hat, werden nicht wiederhergestellt.
 
 - /clear zwischen Aufgaben; Neustart nach Fehlversuchen: siehe Fehler 2 unten.
 
@@ -684,7 +684,7 @@ Ein Reviewer findet immer etwas – Ergebnis: unnötige Abstraktionen. → Gegen
 
 Skill löst nicht oder falsch aus; Claude muss zwischen Varianten raten. → Konkrete Schlüsselwörter, eine Standardvariante.
 
-Punkte 1–7 aus der Claude-Code-Doku („Keep CLAUDE.md short“, „Steer the session“, „Give Claude a check to run“, „Know what subagents cost“, „What you can stop doing“, „Review against your spec“), 8 aus Skills-Doku und Authoring-Guide. Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Punkte 1–4, 6 und 7 aus der Claude-Code-Doku („Keep cost and context down“, „Keep CLAUDE.md short“, „Steer the session“, „Give Claude a check to run“, „What you can stop doing“, „Review against your spec“), 5 Empfehlung des Handbuchs, 8 aus Skills-Doku und Authoring-Guide. Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Best-Result-Prompt · VorlageChat & Claude Code
 

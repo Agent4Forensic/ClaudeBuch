@@ -169,7 +169,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 
 <div class="auto" style="margin-top: 32px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 01</p><h3 style="margin-top: 8px; font-size: 17px">D'abord le plan</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Mode plan ou « planifie d'abord, puis attends la validation ». Les erreurs dans le plan coûtent peu, les erreurs dans le code coûtent cher.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 02</p><h3 style="margin-top: 8px; font-size: 17px">Liste de tâches visible</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Une liste de tâches maintient les longues sessions sur la bonne voie et rend l'avancement visible. Selon la version et le modèle, Claude Code ne l'affiche que sur demande.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 02</p><h3 style="margin-top: 8px; font-size: 17px">Liste de tâches visible</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Une liste de tâches maintient les longues sessions sur la bonne voie et rend l'avancement visible. Sur les modèles récents, Claude Code ne tient la liste qu'après activation (CLAUDE_CODE_ENABLE_TODO_TOOLS=1) ; elle n'est active par défaut que jusqu'à Opus 4.7, Sonnet 4.6 et Haiku 4.5.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 03</p><h3 style="margin-top: 8px; font-size: 17px">Les hooks comme garde-fous</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Formateur après chaque modification, blocage des commandes dangereuses – avec les hooks de commande, de façon déterministe plutôt que par prompt (types de hooks : chapitre 16).</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 04</p><h3 style="margin-top: 8px; font-size: 17px">Non interactif &amp; planifié</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px"><span class="mono" style="font-size: 13px">claude -p "…"</span> (mode non interactif, anciennement « headless ») dans des scripts/CI ou des tâches planifiées pour les exécutions récurrentes.</p></div>
 </div>
@@ -227,7 +227,7 @@ N'invente pas de problèmes ; si tout va bien, dis-le.</pre>
 </div>
 <div style="margin-top: 22px; border-top: 1.5px dashed #9C978A; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <span class="lbl" style="margin-right: 6px">Où vit un workflow</span>
-<span class="box">Skill</span><span class="box">Commande slash</span><span class="box">Sous-agent</span><span class="box">Hook</span><span class="box">tâche planifiée</span><span class="box">claude -p dans un script / CI</span>
+<span class="box">Skill</span><span class="box">Skill (anciennement commande slash)</span><span class="box">Sous-agent</span><span class="box">Hook</span><span class="box">tâche planifiée</span><span class="box">claude -p dans un script / CI</span>
 </div>
 </div>
 <h3 id="workflow-skill" style="margin-top: 64px; font-size: 26px">Représenter des workflows complexes dans un skill</h3>

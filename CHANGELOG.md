@@ -17,6 +17,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Teil 3, Kapitel 07 und 08 nach Gegenprüfung präzisiert: Importpfad `mcp.server.mcpserver` und ausdrücklicher Transport im Beispielserver wie im Migration Guide; Token Counting nimmt das Advisor Tool an; die SDKs folgen dem Header `x-should-retry`.
 - Teil 1 und 2 nach Gegenprüfung präzisiert: Hooks hängen an Ereignissen im Ablauf (Kapitel 02); MCP-Werkzeugnamen stehen ab Sitzungsstart im Kontext, Projekte in claude.ai mit Hinweis auf die neue Beta-Version, Sandbox-Hinweis vervollständigt (Kapitel 05); Orchestrator-Muster ohne Modellgrößen als Quellenangabe (Kapitel 04).
 - Teil 6, Kapitel 16 nach Gegenprüfung präzisiert: Schreibbereiche der Sandbox, Context Editing (Platzhalter nur für Tool-Ergebnisse, Beta), Schlüsselwort `ultracode` an beliebiger Stelle im Prompt, Gedächtnis als Hierarchie aus vier Bausteinen.
+- Teil 4 und 5 nach Gegenprüfung korrigiert: Read-Deny-Regeln erfassen auch erkannte Dateibefehle in Bash wie `cat` (Kapitel 12); MCP-Tool-Definitionen werden in Claude Code standardmäßig erst bei Bedarf geladen (Kapitel 11); Logging über OpenTelemetry-Events; Aufgabenliste auf neueren Modellen nur nach Opt-in (Kapitel 09); Checkpoints und Bash präzisiert, Quellenzuordnung der „Häufigen Fehler“ berichtigt (Kapitel 13); Slash-Commands als Teil der Skills.
 
 ### Behoben
 - Teil 7: Die letzte Schaltfläche der Fußzeile verwies auf die Seite selbst; sie führt jetzt zum Anfang.

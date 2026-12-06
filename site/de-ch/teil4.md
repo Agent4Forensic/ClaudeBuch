@@ -106,7 +106,7 @@ HEBEL 02
 
 ### Aufgabenliste sichtbar
 
-Eine Todo-Liste hält lange Läufe auf Kurs und zeigt Ihnen den Fortschritt. Je nach Version und Modell zeigt Claude Code sie erst auf Anfrage.
+Eine Todo-Liste hält lange Läufe auf Kurs und zeigt Ihnen den Fortschritt. Auf neueren Modellen führt Claude Code die Liste nur nach Opt-in (CLAUDE_CODE_ENABLE_TODO_TOOLS=1); standardmässig aktiv ist sie nur bis Opus 4.7, Sonnet 4.6 und Haiku 4.5.
 
 HEBEL 03
 
@@ -190,7 +190,7 @@ AUSGABE + LOG
 
 Ergebnis, Protokoll, Kennzahlen
 
-Wo ein Workflow lebt SkillSlash-CommandSubagentHookgeplante Aufgabeclaude -p im Skript / CI
+Wo ein Workflow lebt SkillSkill (früher Slash-Command)SubagentHookgeplante Aufgabeclaude -p im Skript / CI
 
 ### Komplexe Workflows als Skill abbilden
 

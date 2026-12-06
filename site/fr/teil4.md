@@ -106,7 +106,7 @@ LEVIER 02
 
 ### Liste de tâches visible
 
-Une liste de tâches maintient les longues sessions sur la bonne voie et rend l'avancement visible. Selon la version et le modèle, Claude Code ne l'affiche que sur demande.
+Une liste de tâches maintient les longues sessions sur la bonne voie et rend l'avancement visible. Sur les modèles récents, Claude Code ne tient la liste qu'après activation (CLAUDE_CODE_ENABLE_TODO_TOOLS=1) ; elle n'est active par défaut que jusqu'à Opus 4.7, Sonnet 4.6 et Haiku 4.5.
 
 LEVIER 03
 
@@ -190,7 +190,7 @@ SORTIE + JOURNAL
 
 Résultat, journal, indicateurs
 
-Où vit un workflow SkillCommande slashSous-agentHooktâche planifiéeclaude -p dans un script / CI
+Où vit un workflow SkillSkill (anciennement commande slash)Sous-agentHooktâche planifiéeclaude -p dans un script / CI
 
 ### Représenter des workflows complexes dans un skill
 

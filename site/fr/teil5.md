@@ -34,7 +34,7 @@ Prompt caching (API) : les parties stables en premier, les variables à la fin. 
 
 Définitions d'outils
 
-Faire le tri : n'activer que les serveurs MCP nécessaires. Chaque description d'outil occupe du contexte, même inutilisée.
+Faire le tri : n'activer que les serveurs MCP nécessaires. Dans Claude Code, les définitions d'outils MCP sont chargées par défaut à la demande (tool search) ; sans tool search, par exemple dans vos propres appels d'API, chaque définition occupe du contexte, même inutilisée.
 
 Sortie
 
@@ -142,7 +142,7 @@ POUR : données hautement sensibles
 }
 ```
 
-Désactiver les demandes de confirmation et les contrôles de sécurité (--dangerously-skip-permissions ; les règles deny restent actives) uniquement dans un conteneur ou une VM isolés sans accès aux secrets, avec un utilisateur non root. Les règles deny pour Read ne bloquent que les outils de lecture de Claude – une commande shell comme cat .env n'est arrêtée que par la sandbox. Ordre d'évaluation : deny avant ask avant allow.
+Désactiver les demandes de confirmation et les contrôles de sécurité (--dangerously-skip-permissions ; les règles deny restent actives) uniquement dans un conteneur ou une VM isolés sans accès aux secrets, avec un utilisateur non root. Les règles deny pour Read s'appliquent aux outils de fichiers de Claude et aux commandes de fichiers que Claude Code reconnaît dans une commande Bash (p. ex. cat .env). Les accès indirects – un grep récursif ou un script qui ouvre lui-même le fichier – ne sont arrêtés que par la sandbox. Ordre d'évaluation : deny avant ask avant allow.
 
 Menaces & contre-mesures
 
@@ -363,7 +363,7 @@ Lire les skills, plugins et serveurs MCP comme un logiciel étranger (liste de c
 
 9 · Journalisation
 
-Journaliser les appels d'outils (spécification MCP, OWASP LLM06) ; dans Claude Code via les métriques OpenTelemetry. Aide à l'élucidation, mais n'empêche rien.
+Journaliser les appels d'outils (spécification MCP, OWASP LLM06) ; dans Claude Code via les événements OpenTelemetry (p. ex. tool_result, tool_decision). Aide à l'élucidation, mais n'empêche rien.
 
 10 · Séparer lecture et écriture
 
@@ -618,7 +618,7 @@ Claude Code
 
 - Prompter de façon spécifique : nommer le fichier, décrire le symptôme, dire à quoi ressemble « corrigé ». Fichiers via @chemin, coller des captures d'écran. Pour le périmètre complet : « be ambitious ».
 
-- Corriger le cap tôt : Esc arrête et conserve l'état ; /rewind (ou deux fois Esc) annule le code et/ou la conversation. Les checkpoints ne remplacent pas git – les modifications faites par Bash ne sont pas restaurées.
+- Corriger le cap tôt : Esc arrête et conserve l'état ; /rewind (ou deux fois Esc) annule le code et/ou la conversation. Les checkpoints ne remplacent pas git – les fichiers modifiés uniquement par une commande Bash ne sont pas restaurés.
 
 - /clear entre les tâches; redémarrage après des tentatives ratées : voir l'erreur 2 ci-dessous.
 
@@ -684,7 +684,7 @@ Un relecteur trouve toujours quelque chose ; il en résulte des abstractions inu
 
 Le skill ne se déclenche pas ou se déclenche à tort ; Claude doit deviner entre les variantes. → Mots-clés concrets, une variante par défaut.
 
-Points 1–7 tirés de la documentation Claude Code (« Keep CLAUDE.md short », « Steer the session », « Give Claude a check to run », « Know what subagents cost », « What you can stop doing », « Review against your spec »), 8 de la documentation Skills et du guide de rédaction. Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Points 1–4, 6 et 7 tirés de la documentation Claude Code (« Keep cost and context down », « Keep CLAUDE.md short », « Steer the session », « Give Claude a check to run », « What you can stop doing », « Review against your spec »), 5 recommandation du manuel, 8 de la documentation Skills et du guide de rédaction. Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Prompt du meilleur résultat · modèleChat & Claude Code
 

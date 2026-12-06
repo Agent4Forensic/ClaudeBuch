@@ -1639,7 +1639,7 @@ HEBEL 02
 
 ### Aufgabenliste sichtbar
 
-Eine Todo-Liste hält lange Läufe auf Kurs und zeigt Ihnen den Fortschritt. Je nach Version und Modell zeigt Claude Code sie erst auf Anfrage.
+Eine Todo-Liste hält lange Läufe auf Kurs und zeigt Ihnen den Fortschritt. Auf neueren Modellen führt Claude Code die Liste nur nach Opt-in (CLAUDE_CODE_ENABLE_TODO_TOOLS=1); standardmäßig aktiv ist sie nur bis Opus 4.7, Sonnet 4.6 und Haiku 4.5.
 
 HEBEL 03
 
@@ -1723,7 +1723,7 @@ AUSGABE + LOG
 
 Ergebnis, Protokoll, Kennzahlen
 
-Wo ein Workflow lebt SkillSlash-CommandSubagentHookgeplante Aufgabeclaude -p im Skript / CI
+Wo ein Workflow lebt SkillSkill (früher Slash-Command)SubagentHookgeplante Aufgabeclaude -p im Skript / CI
 
 ### Komplexe Workflows als Skill abbilden
 
@@ -2065,7 +2065,7 @@ Prompt Caching (API): stabile Teile nach vorn, Variables ans Ende. Selten Benöt
 
 Werkzeug-Definitionen
 
-Reduzieren: nur benötigte MCP-Server aktivieren. Jede Tool-Beschreibung belegt Kontext, auch ungenutzt.
+Reduzieren: nur benötigte MCP-Server aktivieren. In Claude Code werden MCP-Tool-Definitionen standardmäßig erst bei Bedarf geladen (Tool Search); ohne Tool Search, etwa bei eigenen API-Aufrufen, belegt jede Definition Kontext, auch ungenutzt.
 
 Ausgabe
 
@@ -2173,7 +2173,7 @@ FÜR: hochsensible Daten
 }
 ```
 
-Rückfragen und Sicherheitsprüfungen abschalten (--dangerously-skip-permissions; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read sperren nur Claudes Lesewerkzeuge – ein Shell-Befehl wie cat .env wird erst durch die Sandbox verhindert. Reihenfolge der Auswertung: deny vor ask vor allow.
+Rückfragen und Sicherheitsprüfungen abschalten (--dangerously-skip-permissions; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read gelten für Claudes Dateiwerkzeuge und für Dateibefehle, die Claude Code in einem Bash-Befehl erkennt (z. B. cat .env). Indirekte Zugriffe – etwa ein rekursives grep oder ein Skript, das die Datei selbst öffnet – verhindert erst die Sandbox. Reihenfolge der Auswertung: deny vor ask vor allow.
 
 Bedrohungen & Gegenmittel
 
@@ -2394,7 +2394,7 @@ Marketplace per Tag/Ref pinnen, Auto-Update für fremde Quellen aus lassen, Tool
 
 9 · Logging
 
-Tool-Aufrufe protokollieren (MCP-Spezifikation, OWASP LLM06); in Claude Code über OpenTelemetry-Metriken. Hilft bei der Aufklärung, verhindert aber nichts.
+Tool-Aufrufe protokollieren (MCP-Spezifikation, OWASP LLM06); in Claude Code über OpenTelemetry-Events (z. B. tool_result, tool_decision). Hilft bei der Aufklärung, verhindert aber nichts.
 
 10 · Lesen und Schreiben trennen
 
@@ -2649,7 +2649,7 @@ Claude Code
 
 - Spezifisch prompten: Datei nennen, Symptom beschreiben, sagen wie „behoben“ aussieht. Dateien per @pfad, Screenshots einfügen. Für den vollen Umfang: „be ambitious“.
 
-- Früh gegensteuern: Esc stoppt und behält den Stand; /rewind (oder zweimal Esc) rollt Code und/oder Gespräch zurück. Checkpoints ersetzen git nicht – Bash-Änderungen werden nicht wiederhergestellt.
+- Früh gegensteuern: Esc stoppt und behält den Stand; /rewind (oder zweimal Esc) rollt Code und/oder Gespräch zurück. Checkpoints ersetzen git nicht – Dateien, die nur ein Bash-Befehl verändert hat, werden nicht wiederhergestellt.
 
 - /clear zwischen Aufgaben; Neustart nach Fehlversuchen: siehe Fehler 2 unten.
 
@@ -2715,7 +2715,7 @@ Ein Reviewer findet immer etwas – Ergebnis: unnötige Abstraktionen. → Gegen
 
 Skill löst nicht oder falsch aus; Claude muss zwischen Varianten raten. → Konkrete Schlüsselwörter, eine Standardvariante.
 
-Punkte 1–7 aus der Claude-Code-Doku („Keep CLAUDE.md short“, „Steer the session“, „Give Claude a check to run“, „Know what subagents cost“, „What you can stop doing“, „Review against your spec“), 8 aus Skills-Doku und Authoring-Guide. Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Punkte 1–4, 6 und 7 aus der Claude-Code-Doku („Keep cost and context down“, „Keep CLAUDE.md short“, „Steer the session“, „Give Claude a check to run“, „What you can stop doing“, „Review against your spec“), 5 Empfehlung des Handbuchs, 8 aus Skills-Doku und Authoring-Guide. Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Best-Result-Prompt · VorlageChat & Claude Code
 
@@ -6336,7 +6336,7 @@ LEVER 02
 
 ### Visible task list
 
-A to-do list keeps long runs on track and shows you the progress. Depending on version and model, Claude Code only shows it when you ask for it.
+A to-do list keeps long runs on track and shows you the progress. On newer models Claude Code keeps the list only after opt-in (CLAUDE_CODE_ENABLE_TODO_TOOLS=1); it is on by default only up to Opus 4.7, Sonnet 4.6 and Haiku 4.5.
 
 LEVER 03
 
@@ -6420,7 +6420,7 @@ OUTPUT + LOG
 
 Result, log, metrics
 
-Where a workflow lives SkillSlash commandSubagentHookscheduled taskclaude -p in a script / CI
+Where a workflow lives SkillSkill (formerly slash command)SubagentHookscheduled taskclaude -p in a script / CI
 
 ### Mapping complex workflows into a skill
 
@@ -6762,7 +6762,7 @@ Prompt Caching (API): stable parts first, variables at the end. Rarely needed co
 
 Tool definitions
 
-Reduce: enable only the MCP servers you need. Every tool description takes up context, even unused.
+Reduce: enable only the MCP servers you need. In Claude Code, MCP tool definitions are deferred by default (tool search); without tool search, for example in your own API calls, every definition takes up context, even unused.
 
 Output
 
@@ -6870,7 +6870,7 @@ FOR: highly sensitive data
 }
 ```
 
-Turn off prompts and safety checks (--dangerously-skip-permissions; deny rules still apply) only in an isolated container or VM without access to secrets, as a non-root user. Read deny rules only block Claude's read tools – a shell command such as cat .env is only stopped by the sandbox. Evaluation order: deny before ask before allow.
+Turn off prompts and safety checks (--dangerously-skip-permissions; deny rules still apply) only in an isolated container or VM without access to secrets, as a non-root user. Read deny rules apply to Claude's file tools and to file commands that Claude Code recognises in a Bash command (e.g. cat .env). Indirect access – a recursive grep or a script that opens the file itself – is only stopped by the sandbox. Evaluation order: deny before ask before allow.
 
 Threats & countermeasures
 
@@ -7091,7 +7091,7 @@ Pin marketplaces by tag/ref, keep auto-update off for third-party sources, hash 
 
 9 · Logging
 
-Log tool calls (MCP specification, OWASP LLM06); in Claude Code via OpenTelemetry metrics. Helps with investigation, but prevents nothing.
+Log tool calls (MCP specification, OWASP LLM06); in Claude Code via OpenTelemetry events (e.g. tool_result, tool_decision). Helps with investigation, but prevents nothing.
 
 10 · Separate reading and writing
 
@@ -7346,7 +7346,7 @@ Claude Code
 
 - Prompt specifically: Name the file, describe the symptom, say what “fixed” looks like. Reference files via @path, paste screenshots. For the full scope: “be ambitious”.
 
-- Steer early: Esc stops and keeps the current state; /rewind (or press Esc twice) rolls back code and/or conversation. Checkpoints don't replace git – Bash changes are not restored.
+- Steer early: Esc stops and keeps the current state; /rewind (or press Esc twice) rolls back code and/or conversation. Checkpoints don't replace git – files changed only by a Bash command are not restored.
 
 - /clear between tasks; restarting after failed attempts: see Mistake 2 below.
 
@@ -7412,7 +7412,7 @@ A reviewer always finds something – result: unnecessary abstractions. → Have
 
 Skill doesn't trigger or triggers wrongly; Claude has to guess between variants. → Concrete keywords, one default variant.
 
-Points 1–7 from the Claude Code docs (“Keep CLAUDE.md short”, “Steer the session”, “Give Claude a check to run”, “Know what subagents cost”, “What you can stop doing”, “Review against your spec”), 8 from the Skills docs and authoring guide. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Points 1–4, 6 and 7 from the Claude Code docs (“Keep cost and context down”, “Keep CLAUDE.md short”, “Steer the session”, “Give Claude a check to run”, “What you can stop doing”, “Review against your spec”), 5 a handbook recommendation, 8 from the Skills docs and authoring guide. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Best-result prompt · templateChat & Claude Code
 
@@ -11033,7 +11033,7 @@ LEVIER 02
 
 ### Liste de tâches visible
 
-Une liste de tâches maintient les longues sessions sur la bonne voie et rend l'avancement visible. Selon la version et le modèle, Claude Code ne l'affiche que sur demande.
+Une liste de tâches maintient les longues sessions sur la bonne voie et rend l'avancement visible. Sur les modèles récents, Claude Code ne tient la liste qu'après activation (CLAUDE_CODE_ENABLE_TODO_TOOLS=1) ; elle n'est active par défaut que jusqu'à Opus 4.7, Sonnet 4.6 et Haiku 4.5.
 
 LEVIER 03
 
@@ -11117,7 +11117,7 @@ SORTIE + JOURNAL
 
 Résultat, journal, indicateurs
 
-Où vit un workflow SkillCommande slashSous-agentHooktâche planifiéeclaude -p dans un script / CI
+Où vit un workflow SkillSkill (anciennement commande slash)Sous-agentHooktâche planifiéeclaude -p dans un script / CI
 
 ### Représenter des workflows complexes dans un skill
 
@@ -11459,7 +11459,7 @@ Prompt caching (API) : les parties stables en premier, les variables à la fin. 
 
 Définitions d'outils
 
-Faire le tri : n'activer que les serveurs MCP nécessaires. Chaque description d'outil occupe du contexte, même inutilisée.
+Faire le tri : n'activer que les serveurs MCP nécessaires. Dans Claude Code, les définitions d'outils MCP sont chargées par défaut à la demande (tool search) ; sans tool search, par exemple dans vos propres appels d'API, chaque définition occupe du contexte, même inutilisée.
 
 Sortie
 
@@ -11567,7 +11567,7 @@ POUR : données hautement sensibles
 }
 ```
 
-Désactiver les demandes de confirmation et les contrôles de sécurité (--dangerously-skip-permissions ; les règles deny restent actives) uniquement dans un conteneur ou une VM isolés sans accès aux secrets, avec un utilisateur non root. Les règles deny pour Read ne bloquent que les outils de lecture de Claude – une commande shell comme cat .env n'est arrêtée que par la sandbox. Ordre d'évaluation : deny avant ask avant allow.
+Désactiver les demandes de confirmation et les contrôles de sécurité (--dangerously-skip-permissions ; les règles deny restent actives) uniquement dans un conteneur ou une VM isolés sans accès aux secrets, avec un utilisateur non root. Les règles deny pour Read s'appliquent aux outils de fichiers de Claude et aux commandes de fichiers que Claude Code reconnaît dans une commande Bash (p. ex. cat .env). Les accès indirects – un grep récursif ou un script qui ouvre lui-même le fichier – ne sont arrêtés que par la sandbox. Ordre d'évaluation : deny avant ask avant allow.
 
 Menaces & contre-mesures
 
@@ -11788,7 +11788,7 @@ Lire les skills, plugins et serveurs MCP comme un logiciel étranger (liste de c
 
 9 · Journalisation
 
-Journaliser les appels d'outils (spécification MCP, OWASP LLM06) ; dans Claude Code via les métriques OpenTelemetry. Aide à l'élucidation, mais n'empêche rien.
+Journaliser les appels d'outils (spécification MCP, OWASP LLM06) ; dans Claude Code via les événements OpenTelemetry (p. ex. tool_result, tool_decision). Aide à l'élucidation, mais n'empêche rien.
 
 10 · Séparer lecture et écriture
 
@@ -12043,7 +12043,7 @@ Claude Code
 
 - Prompter de façon spécifique : nommer le fichier, décrire le symptôme, dire à quoi ressemble « corrigé ». Fichiers via @chemin, coller des captures d'écran. Pour le périmètre complet : « be ambitious ».
 
-- Corriger le cap tôt : Esc arrête et conserve l'état ; /rewind (ou deux fois Esc) annule le code et/ou la conversation. Les checkpoints ne remplacent pas git – les modifications faites par Bash ne sont pas restaurées.
+- Corriger le cap tôt : Esc arrête et conserve l'état ; /rewind (ou deux fois Esc) annule le code et/ou la conversation. Les checkpoints ne remplacent pas git – les fichiers modifiés uniquement par une commande Bash ne sont pas restaurés.
 
 - /clear entre les tâches; redémarrage après des tentatives ratées : voir l'erreur 2 ci-dessous.
 
@@ -12109,7 +12109,7 @@ Un relecteur trouve toujours quelque chose ; il en résulte des abstractions inu
 
 Le skill ne se déclenche pas ou se déclenche à tort ; Claude doit deviner entre les variantes. → Mots-clés concrets, une variante par défaut.
 
-Points 1–7 tirés de la documentation Claude Code (« Keep CLAUDE.md short », « Steer the session », « Give Claude a check to run », « Know what subagents cost », « What you can stop doing », « Review against your spec »), 8 de la documentation Skills et du guide de rédaction. Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Points 1–4, 6 et 7 tirés de la documentation Claude Code (« Keep cost and context down », « Keep CLAUDE.md short », « Steer the session », « Give Claude a check to run », « What you can stop doing », « Review against your spec »), 5 recommandation du manuel, 8 de la documentation Skills et du guide de rédaction. Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Prompt du meilleur résultat · modèleChat & Claude Code
 

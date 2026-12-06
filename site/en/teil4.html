@@ -169,7 +169,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 
 <div class="auto" style="margin-top: 32px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVER 01</p><h3 style="margin-top: 8px; font-size: 17px">Plan first</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Plan mode or “plan first, then wait for approval”. Mistakes in the plan are cheap, mistakes in the code expensive.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVER 02</p><h3 style="margin-top: 8px; font-size: 17px">Visible task list</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">A to-do list keeps long runs on track and shows you the progress. Depending on version and model, Claude Code only shows it when you ask for it.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVER 02</p><h3 style="margin-top: 8px; font-size: 17px">Visible task list</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">A to-do list keeps long runs on track and shows you the progress. On newer models Claude Code keeps the list only after opt-in (CLAUDE_CODE_ENABLE_TODO_TOOLS=1); it is on by default only up to Opus 4.7, Sonnet 4.6 and Haiku 4.5.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVER 03</p><h3 style="margin-top: 8px; font-size: 17px">Hooks as guardrails</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Formatter after every change, blocking of dangerous commands – with command hooks deterministic instead of by prompt (hook types: Chapter 16).</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVER 04</p><h3 style="margin-top: 8px; font-size: 17px">Non-interactive &amp; scheduled</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px"><span class="mono" style="font-size: 13px">claude -p "…"</span> (non-interactive mode, formerly “headless”) in scripts/CI or scheduled tasks for recurring runs.</p></div>
 </div>
@@ -227,7 +227,7 @@ Don't invent problems; if everything is fine, say so.</pre>
 </div>
 <div style="margin-top: 22px; border-top: 1.5px dashed #9C978A; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <span class="lbl" style="margin-right: 6px">Where a workflow lives</span>
-<span class="box">Skill</span><span class="box">Slash command</span><span class="box">Subagent</span><span class="box">Hook</span><span class="box">scheduled task</span><span class="box">claude -p in a script / CI</span>
+<span class="box">Skill</span><span class="box">Skill (formerly slash command)</span><span class="box">Subagent</span><span class="box">Hook</span><span class="box">scheduled task</span><span class="box">claude -p in a script / CI</span>
 </div>
 </div>
 <h3 id="workflow-skill" style="margin-top: 64px; font-size: 26px">Mapping complex workflows into a skill</h3>

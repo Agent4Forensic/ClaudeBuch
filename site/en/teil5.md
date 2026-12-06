@@ -34,7 +34,7 @@ Prompt Caching (API): stable parts first, variables at the end. Rarely needed co
 
 Tool definitions
 
-Reduce: enable only the MCP servers you need. Every tool description takes up context, even unused.
+Reduce: enable only the MCP servers you need. In Claude Code, MCP tool definitions are deferred by default (tool search); without tool search, for example in your own API calls, every definition takes up context, even unused.
 
 Output
 
@@ -142,7 +142,7 @@ FOR: highly sensitive data
 }
 ```
 
-Turn off prompts and safety checks (--dangerously-skip-permissions; deny rules still apply) only in an isolated container or VM without access to secrets, as a non-root user. Read deny rules only block Claude's read tools – a shell command such as cat .env is only stopped by the sandbox. Evaluation order: deny before ask before allow.
+Turn off prompts and safety checks (--dangerously-skip-permissions; deny rules still apply) only in an isolated container or VM without access to secrets, as a non-root user. Read deny rules apply to Claude's file tools and to file commands that Claude Code recognises in a Bash command (e.g. cat .env). Indirect access – a recursive grep or a script that opens the file itself – is only stopped by the sandbox. Evaluation order: deny before ask before allow.
 
 Threats & countermeasures
 
@@ -363,7 +363,7 @@ Pin marketplaces by tag/ref, keep auto-update off for third-party sources, hash 
 
 9 · Logging
 
-Log tool calls (MCP specification, OWASP LLM06); in Claude Code via OpenTelemetry metrics. Helps with investigation, but prevents nothing.
+Log tool calls (MCP specification, OWASP LLM06); in Claude Code via OpenTelemetry events (e.g. tool_result, tool_decision). Helps with investigation, but prevents nothing.
 
 10 · Separate reading and writing
 
@@ -618,7 +618,7 @@ Claude Code
 
 - Prompt specifically: Name the file, describe the symptom, say what “fixed” looks like. Reference files via @path, paste screenshots. For the full scope: “be ambitious”.
 
-- Steer early: Esc stops and keeps the current state; /rewind (or press Esc twice) rolls back code and/or conversation. Checkpoints don't replace git – Bash changes are not restored.
+- Steer early: Esc stops and keeps the current state; /rewind (or press Esc twice) rolls back code and/or conversation. Checkpoints don't replace git – files changed only by a Bash command are not restored.
 
 - /clear between tasks; restarting after failed attempts: see Mistake 2 below.
 
@@ -684,7 +684,7 @@ A reviewer always finds something – result: unnecessary abstractions. → Have
 
 Skill doesn't trigger or triggers wrongly; Claude has to guess between variants. → Concrete keywords, one default variant.
 
-Points 1–7 from the Claude Code docs (“Keep CLAUDE.md short”, “Steer the session”, “Give Claude a check to run”, “Know what subagents cost”, “What you can stop doing”, “Review against your spec”), 8 from the Skills docs and authoring guide. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+Points 1–4, 6 and 7 from the Claude Code docs (“Keep cost and context down”, “Keep CLAUDE.md short”, “Steer the session”, “Give Claude a check to run”, “What you can stop doing”, “Review against your spec”), 5 a handbook recommendation, 8 from the Skills docs and authoring guide. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Skills (Troubleshooting)](https://code.claude.com/docs/en/skills) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
 
 Best-result prompt · templateChat & Claude Code
 
