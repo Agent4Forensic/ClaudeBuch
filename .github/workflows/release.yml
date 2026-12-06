@@ -4,6 +4,11 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version ohne v, z. B. 1.1.0 (muss in CHANGELOG.md stehen)"
+        required: true
 
 permissions:
   contents: write
@@ -11,6 +16,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,17 +31,21 @@ jobs:
       - name: Extract release notes from CHANGELOG
         run: |
           python3 - <<'PY'
-          import os, re
-          version = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          import os, re, sys
+          version = os.environ["TAG"].lstrip("v")
           text = open("CHANGELOG.md", encoding="utf-8").read()
           match = re.search(r"^## \[" + re.escape(version) + r"\].*?\n(.*?)(?=^## \[|\Z)", text, re.S | re.M)
-          notes = match.group(1).strip() if match else "Siehe CHANGELOG.md."
+          if not match:
+              sys.exit(f"Version {version} fehlt in CHANGELOG.md")
+          notes = match.group(1).strip()
           open("release-notes.md", "w", encoding="utf-8").write(notes + "\n")
           PY
 
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
-          name: ClaudBuch ${{ github.ref_name }}
+          tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
+          name: ClaudBuch ${{ env.TAG }}
           body_path: release-notes.md
           files: site/downloads/claudbuch-skill-builder.zip
