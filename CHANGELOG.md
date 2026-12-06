@@ -2,6 +2,23 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.9.0] – 2026-12-06
+
+### Hinzugefügt
+- Teil 7 nach einem Vollständigkeitsabgleich mit den beiden Doku-Indizes (`llms.txt` von platform.claude.com und code.claude.com, 375 bzw. 220 englische Einträge ohne API-Referenz) um 35 Karten erweitert (alle vier Sprachen), jetzt 102 Karten:
+  - Kapitel 20, P-22 bis P-28: Handeln oder vorschlagen, Umkehrbarkeit, Überbau und Test-Tricks, Länge/Sprache/Wartezeit, drei Bewertungsverfahren für Evals, konkurrierende Hypothesen, modellspezifische Leitfäden.
+  - Kapitel 21, A-26 bis A-39: Preserved Thinking, `tool_choice`, Effort je Nachricht, Fallback Credit, Fine-grained Tool Streaming, Koordinaten in Bildern, Werkzeug-Kombinationen, Modell-IDs und Abkündigungen, Datenstandort, Anmeldung ohne statische Schlüssel, Text-Wasserzeichen, Entwicklerwerkzeuge, Webhooks/Threads/Workflows der Managed Agents, Verweis auf die API-Grundlagen in Kapitel 08.
+  - Kapitel 22, C-23 bis C-35: Sitzungen fortsetzen und verzweigen, interaktiver Modus (`/btw`, `!`, Warteschlange), Oberflächen (IDE, Desktop, Mobil), Verbrauch und Statuszeile, Bedienung anpassen und teilen, Claude Tag, Claude Ship, Claude Security, Cloud-Umgebungen, lokale geplante Aufgaben, dynamische Workflows, Agent SDK im Detail, CI/Evals/Gateways.
+- 52 weitere Quellenverweise in Teil 7; jede URL am 2026-12-06 abgerufen (HTTP 200, Markdown). `SOURCES.md` neu erzeugt.
+- `MAINTENANCE.md`: Verfahren „Vollständigkeitsabgleich“ für den Technikkatalog.
+
+### Geändert
+- A-20: MCP Tunnels als Research Preview gekennzeichnet.
+
+### Geprüft
+- Kapitel 01 bis 19 vollständig (nicht mehr nur stichprobenartig) gegen die am 2026-12-06 abgerufene Anthropic-Doku gelesen; Korrekturen siehe 1.8.1.
+- Nicht gegenprüfbar (Hosts aus der Prüfumgebung nicht erreichbar, Stand 2026-12-06, Aussagen unverändert): OWASP (genai.owasp.org, cheatsheetseries.owasp.org), MCP-Spezifikation (modelcontextprotocol.io), arxiv.org, aclanthology.org, research.google, agentskills.io, skills.sh, skillselion.com sowie die GitHub-Seiten der in Kapitel 17 und 18 genannten Skills.
+
 ## [1.8.1] – 2026-12-06
 
 ### Geändert

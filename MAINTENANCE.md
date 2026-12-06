@@ -86,6 +86,8 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 - [ ] Kapitel 22 gegen das Claude-Code-Glossar (code.claude.com/docs/en/glossary) und die Befehlsliste abgleichen: Permission-Modi, Befehle der Kurzübersicht, als experimentell oder Research Preview gekennzeichnete Funktionen
 - [ ] Kapitel 20: Aussagen zum Prefill, zur Zahl der Beispiele und zu Embeddings gegen den Prompting-Leitfaden prüfen
 - [ ] Kennungen (P-xx, A-xx, C-xx) in der Tabelle von Kapitel 23 passen zu den Karten
+- [ ] Vollständigkeitsabgleich: die Indizes `platform.claude.com/llms.txt` und `code.claude.com/docs/llms.txt` abrufen und jeden englischen Eintrag (ohne API-Referenz je SDK, Release Notes, Abrechnung und Verwaltung) einer Karte oder einem Kapitel zuordnen; für nicht zugeordnete Funktionen eine Karte ergänzen oder den Ausschluss begründen. Zuletzt durchgeführt am 2026-12-06 (375 und 220 Einträge)
+- [ ] Statusangaben (Beta, öffentliche Beta, Research Preview) und Versionsnummern auf den Karten A-26 bis A-39 und C-23 bis C-35 gegen die Einzelseiten prüfen; Seiten, die auf eine andere Domain weiterleiten (z. B. Claude Tag), mit der Ziel-URL zitieren
 
 **Zahlen und Ranglisten (Teil 6)**
 - [ ] Installationszahlen von Skills/Plugins (skills.sh, Skillselion, claude.com/plugins) neu abrufen, mit neuem Datum versehen
