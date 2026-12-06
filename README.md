@@ -25,7 +25,7 @@ Das ClaudBuch besteht aus sechs Teilen mit 17 Kapiteln. Jedes Kapitel kombiniert
 | Teil | Kapitel |
 |---|---|
 | 1 · Grundlagen | 01 Das Modell verstehen · 02 Die Werkzeugkiste · 03 Kommunikation |
-| 2 · Planen & Wissen | 04 Ziele & Lösungswege · 05 Kontext & Gedächtnis · 06 Skills |
+| 2 · Planen & Wissen | 04 Ziele & Lösungswege (inkl. Rollen- und Führungsmodelle) · 05 Kontext & Gedächtnis · 06 Skills |
 | 3 · Werkzeuge & Code | 07 Anbindung: MCP & Software · 08 Code, Agent oder eigenes Modell |
 | 4 · Automatisieren & Qualität | 09 Orchestrierung & Workflows · 10 Qualität: Unslop, Review, Selbstverbesserung |
 | 5 · Betrieb & Praxis | 11 Effizienz & Tokens · 12 Sicherheit & Isolation · 13 Spickzettel · 14 Anleitung in einfachen Schritten |
