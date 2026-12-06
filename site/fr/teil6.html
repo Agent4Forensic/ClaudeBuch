@@ -60,7 +60,8 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <span class="lbl" style="font-size: 11px">Dans cette partie :</span>
 <a href="#s15" class="mono" style="font-size: 13px; color: #1B1B19">15 Cutting edge</a>
 <a href="#s16" class="mono" style="font-size: 13px; color: #1B1B19">16 Skills disséqués</a>
-<a href="#s17" class="mono" style="font-size: 13px; color: #1B1B19">17 Sources</a>
+<a href="#s17" class="mono" style="font-size: 13px; color: #1B1B19">17 Skill-Builder</a>
+<a href="#s18" class="mono" style="font-size: 13px; color: #1B1B19">18 Sources</a>
 </nav>
 </header>
 
@@ -71,22 +72,22 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <div style="flex: 1 1 560px; min-width: 0">
 <p class="mono" style="font-size: 16px; font-weight: 600; color: #B4532F">PARTIE 6</p>
 <h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6vw, 80px); line-height: .98; letter-spacing: -0.03em; font-weight: 700">Cutting edge</h1>
-<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">L'état de l'art actuel, les skills les plus utilisés en détail – et les sources primaires pour aller plus loin.</p>
+<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">L'état actuel de la technique, les skills les plus utilisés en détail, ton propre Skill-Builder – et les sources primaires pour aller plus loin.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="#s15" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">15 Cutting edge</a><a href="#s16" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">16 Skills disséqués</a><a href="#s17" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">17 Sources</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="#s15" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">15 Cutting edge</a><a href="#s16" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">16 Skills disséqués</a><a href="#s17" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">17 Skill-Builder</a><a href="#s18" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">18 Sources</a></div>
 </div>
 </section>
 <!-- 15 CUTTING EDGE -->
 <section id="s15" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">15 — Cutting edge</span><span class="dim"></span></div>
 <h2>Ce que les meilleurs projets<br>font différemment aujourd'hui</h2>
-<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Vérifié par rapport à la documentation et au blog technique d'Anthropic (état décembre 2026). Six évolutions qui font la différence entre « ça marche » et « ça marche de façon fiable et économique pendant des heures ».</p>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Vérifié par rapport à la documentation et au blog technique d'Anthropic (état décembre 2026). Des évolutions clés qui font la différence entre « ça marche » et « ça marche de façon fiable et économique pendant des heures ».</p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
 <span class="lbl">Radar 1 · Context engineering plutôt que simple prompting</span>
 <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 28px">
 <div style="flex: 1 1 380px; min-width: 0"><p style="font-size: 15px; line-height: 1.6">Anthropic décrit le contexte comme un budget d'attention limité (terme original : « attention budget ») : plus le nombre de tokens augmente, plus la capacité à retrouver précisément une information diminue (<i>Context Rot</i>). L'objectif est le plus petit ensemble de tokens très pertinents – pas la plus grande fenêtre.</p>
-<ul class="l" style="margin-top: 14px; font-size: 14px"><li><b>Juste à temps :</b> garder chemins et requêtes dans le contexte, ne charger les contenus via des outils qu'au besoin.</li><li><b>Notes structurées :</b> l'avancement dans des fichiers (to-do list, NOTES.md) hors de la fenêtre.</li><li><b>Sous-agents :</b> recherche et travail détaillé isolés, seul le condensé revient.</li></ul><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Source : <a rel="noopener" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic Engineering – Effective context engineering for AI agents</a></p></div>
+<ul class="l" style="margin-top: 14px; font-size: 14px"><li><b>Juste à temps :</b> garder chemins et requêtes dans le contexte, ne charger les contenus via des outils qu'au besoin.</li><li><b>Notes structurées :</b> l'avancement dans des fichiers (to-do list, PROGRESS.md – chapitre 05) hors de la fenêtre.</li><li><b>Sous-agents :</b> recherche et travail détaillé isolés, seul le condensé revient.</li></ul><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Source : <a rel="noopener" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic Engineering – Effective context engineering for AI agents</a></p></div>
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">BRIQUES D'API</p>
 <div style="border: 1.5px solid #1B1B19; padding: 12px 14px; background: #FFFDF8"><p style="font-weight: 600; font-size: 14px">Compaction côté serveur</p><p style="font-size: 13px; line-height: 1.5; margin-top: 4px">Résume les longs historiques – selon la doc, la stratégie principale pour les longues conversations.</p></div>
@@ -140,6 +141,159 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <ul class="l" style="margin-top: 14px; font-size: 14px"><li><b>Agent Skills, un standard ouvert</b> (agentskills.io) : le même format fonctionne d'un outil à l'autre.</li><li><b>Plugins</b> regroupent skills, sous-agents, hooks, serveurs MCP et LSP ; installation via des marketplaces avec <span class="mono" style="font-size: 12px">/plugin</span>. Lire le code source avant – les plugins apportent du code exécutable.</li><li><b>Hooks</b> ne sont plus seulement des commandes shell : aussi des endpoints HTTP, des appels d'outils MCP, des prompts LLM ou des sous-agents.</li><li><b>Les sous-agents</b> peuvent être dotés de leurs propres prompts, restrictions d'outils, modes de droits, hooks et skills.</li><li><b>Guides de prompting par modèle</b> : chaque génération de modèle a ses propres consignes (p. ex. calibrage de l'effort) – à lire avant de nouveaux projets.</li></ul><p style="font-size: 12px; line-height: 1.5; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://agentskills.io/specification">Agent Skills Specification</a> · <a rel="noopener" href="https://code.claude.com/docs/en/plugins-reference">Doc plugins</a> · <a rel="noopener" href="https://code.claude.com/docs/en/hooks">Doc hooks</a> · <a rel="noopener" href="https://code.claude.com/docs/en/subagents">Doc sous-agents</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a></p>
 </div>
 </div>
+<h3 style="margin-top: 56px; font-size: 26px">Nouveau depuis l'automne 2026</h3>
+<p style="font-size: 16px; line-height: 1.6; max-width: 820px; margin-top: 12px; color: #3A3832">Vérifié par rapport à la documentation et au changelog de Claude Code, aux notes de version de la plateforme et au blog technique (état au 6 décembre 2026). Beaucoup de ces fonctions sont en Research Preview, en bêta ou expérimentales – vérifier la documentation liée avant de les utiliser.</p>
+
+<div class="card" style="margin-top: 28px; padding: 28px">
+<span class="lbl">Radar 7 · Handoff – quatre significations, un objectif</span>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 14px; max-width: 880px">Dans Claude Code, « handoff » n'est <b>pas une commande intégrée</b> – la référence officielle des commandes ne contient aucun <span class="mono" style="font-size: 13px">/handoff</span>. Le terme apparaît avec quatre significations attestées. Point commun à toutes : le travail change de lieu, la mémoire ne suit que dans la mesure où tu la transmets.</p>
+<div style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 16px; background: #FFFDF8">
+<p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">A · TRANSFÉRER LA SESSION</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 6px">La même session change d'interface. Le changelog qualifie expressément de « hand-off » le passage en arrière-plan.</p>
+<ul class="l" style="margin-top: 8px; font-size: 13px">
+<li><b>Terminal → arrière-plan :</b> <span class="mono" style="font-size: 12px">←</span> sur un prompt vide ou <span class="mono" style="font-size: 12px">/background</span> (<span class="mono" style="font-size: 12px">/bg</span>); <span class="mono" style="font-size: 12px">/fork</span> copie dans une nouvelle session en arrière-plan. Vue d'ensemble : <span class="mono" style="font-size: 12px">claude agents</span>.</li>
+<li><b>Cloud → terminal :</b> <span class="mono" style="font-size: 12px">claude --teleport</span> ou <span class="mono" style="font-size: 12px">/teleport</span> (<span class="mono" style="font-size: 12px">/tp</span>), depuis un checkout du même dépôt.</li>
+<li><b>Terminal → cloud :</b> uniquement comme nouvelle session avec <span class="mono" style="font-size: 12px">claude --cloud "tâche"</span>. Selon la documentation, le transfert dans la CLI est « one-way ». Dans l'app de bureau : menu de session « Continue in cloud ».</li>
+<li><b>Terminal → app de bureau :</b> <span class="mono" style="font-size: 12px">/desktop</span> (alias <span class="mono" style="font-size: 12px">/app</span>).</li>
+<li><b>Continuer en local, piloter depuis le mobile :</b> <span class="mono" style="font-size: 12px">/remote-control</span> (<span class="mono" style="font-size: 12px">/rc</span>). Le code et les fichiers restent sur ta machine.</li>
+</ul>
+</div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 16px; background: #FBE9E0">
+<p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">B · DOCUMENT DE PASSATION</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Un agent neuf prend le relais via un fichier. Anthropic décrit cela pour les longues exécutions comme « structured handoff » : état et prochaines étapes dans un artefact (voir Radar 4).</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 8px">Tout prêt dans le skill <span class="mono" style="font-size: 12px">handoff</span> de Matt Pocock (dépôt mattpocock/skills). Selon SKILL.md :</p>
+<ul class="l" style="margin-top: 6px; font-size: 13px">
+<li>écrit dans le dossier temporaire (<span class="mono" style="font-size: 12px">$TMPDIR</span>, <span class="mono" style="font-size: 12px">/tmp</span>, <span class="mono" style="font-size: 12px">%TEMP%</span>), pas dans le projet,</li>
+<li>commence par la date et l'heure et avertit que les informations peuvent être périmées,</li>
+<li>propose des skills pour la session suivante, renvoie aux specs, issues et commits au lieu de les copier,</li>
+<li>caviarde les clés, mots de passe et données personnelles.</li>
+</ul>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 8px">Invocable uniquement à la main (<span class="mono" style="font-size: 12px">disable-model-invocation: true</span>): <span class="mono" style="font-size: 12px">/handoff but de la prochaine session</span>. Nous n'avons pas vérifié si la commande porte un préfixe de plugin après une installation via plugin.</p>
+</div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 16px; background: #FFFDF8">
+<p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">C · TRANSMETTRE UN CONSTAT</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Cross-Session Messaging : Claude trouve tes autres sessions (<span class="mono" style="font-size: 12px">ListAgents</span>) et leur envoie du texte (<span class="mono" style="font-size: 12px">SendMessage</span>). La documentation cite comme cas d'usage « Hand over a finding ».</p>
+<ul class="l" style="margin-top: 8px; font-size: 13px">
+<li>Seul du texte est transmis, jamais l'historique ni les fichiers.</li>
+<li>Un message entrant ne peut rien autoriser, les commandes qu'il contient ne s'exécutent pas.</li>
+<li>Vérifier avec <span class="mono" style="font-size: 12px">/list-agents</span>; à partir de v2.1.224 (macOS/Linux) ou v2.1.234 (Windows).</li>
+</ul>
+</div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 16px; background: #1B1B19; color: #F3F1EA">
+<p class="mono" style="font-size: 11px; color: #E8A285; font-weight: 600">D · LE MODÈLE PASSE LA MAIN (API)</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Si un modèle refuse une requête, un modèle de repli peut prendre le relais. Un bloc <span class="mono" style="font-size: 12px">fallback</span> dans la réponse marque, selon la documentation, « the handoff » ; le champ <span class="mono" style="font-size: 12px">model</span> indique le modèle qui a répondu. Détails dans le Radar 12.</p>
+</div>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 380px; min-width: 0">
+<p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">CE QUI SE PERD LORS DU TRANSFERT</p>
+<ul class="l" style="margin-top: 8px; font-size: 14px">
+<li><b>Arrière-plan :</b> les commandes shell, les sous-agents en arrière-plan et les tâches <span class="mono" style="font-size: 12px">/loop</span> suivent. Claude doit y redémarrer les workflows dynamiques, les moniteurs s'arrêtent.</li>
+<li><b>Teleport :</b> ce qui a déjà été compacté dans le cloud n'arrive que sous forme de résumé. Le terminal travaille sur sa propre copie.</li>
+<li><b>Continue in cloud :</b> la conversation suit sous forme de résumé. La boîte de dialogue indique si les fichiers déménagent aussi.</li>
+<li><b>Prérequis :</b> Teleport, le cloud et Remote Control nécessitent une connexion claude.ai. Remote Control ne fonctionne pas avec des clés API.</li>
+</ul>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">RÈGLES EMPIRIQUES DE CE MANUEL</p>
+<ul class="l" style="margin-top: 8px; font-size: 14px">
+<li>Contexte presque plein, tâche pas terminée : faire écrire un document de passation, le vérifier, puis <span class="mono" style="font-size: 12px">/clear</span>. Ainsi, tu décides toi-même de ce qui survit. Avec <span class="mono" style="font-size: 12px">/compact</span> , c'est le résumé qui décide.</li>
+<li>Longue exécution, le terminal doit se libérer : <span class="mono" style="font-size: 12px">/background</span>. La machine reste allumée, tu veux intervenir depuis le mobile : <span class="mono" style="font-size: 12px">/remote-control</span>.</li>
+<li>Travail recevable en justice : ne pas laisser le document de passation seulement dans le dossier temporaire, mais le versionner avec horodatage dans le dossier de l'affaire et vérifier les informations par rapport à l'état réel avant de poursuivre le travail.</li>
+<li>Avec des données sensibles, éviter les sessions cloud (<span class="mono" style="font-size: 12px">--cloud</span>, « Continue in cloud ») : par défaut, elles tournent sur une infrastructure gérée par Anthropic, le dépôt y est cloné ou téléversé. Teleport ne fait que ramener une telle session.</li>
+</ul>
+</div>
+</div>
+<div style="margin-top: 16px; border: 1.5px solid #1B1B19; background: #EDE9DF; padding: 12px 16px"><p class="mono" style="font-size: 12px; line-height: 1.6">claude plugin install mattpocock-skills@claude-plugins-official<br># ou via la CLI Skills :<br>npx skills@latest add mattpocock/skills</p></div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://code.claude.com/docs/en/commands">Commands</a> · <a rel="noopener" href="https://code.claude.com/docs/en/agent-view">Agent view</a> · <a rel="noopener" href="https://code.claude.com/docs/en/claude-code-on-the-web">Use Claude Code in the cloud</a> · <a rel="noopener" href="https://code.claude.com/docs/en/desktop">Desktop application</a> · <a rel="noopener" href="https://code.claude.com/docs/en/remote-control">Remote Control</a> · <a rel="noopener" href="https://code.claude.com/docs/en/cross-session-messaging">Cross-session messaging</a> · <a rel="noopener" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md">Claude Code CHANGELOG</a> · <a rel="noopener" href="https://www.anthropic.com/research/harness-design-long-running-apps">Harness design for long-running apps</a> · <a rel="noopener" href="https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/handoff/SKILL.md">mattpocock/skills: handoff</a> · <a rel="noopener" href="https://raw.githubusercontent.com/mattpocock/skills/main/README.md">mattpocock/skills README</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback">Refusals and fallback</a></p>
+</div>
+
+<div class="auto2" style="margin-top: 28px">
+<div class="card" style="padding: 28px">
+<span class="lbl">Radar 8 · Dynamic Workflows</span>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 14px">Claude écrit un script JavaScript qui orchestre de nombreux sous-agents. Le runtime l'exécute en arrière-plan, ta session reste utilisable. La différence avec les sous-agents : c'est le script qui tient le plan, pas Claude coup par coup. Les résultats intermédiaires se trouvent dans des variables plutôt que dans la fenêtre de contexte.</p>
+<ul class="l" style="margin-top: 14px; font-size: 14px">
+<li><b>Quand :</b> audits à l'échelle du dépôt, migrations sur des centaines de fichiers, recherche avec des sources recoupées, plans sous plusieurs angles.</li>
+<li><b>Démarrer :</b> <span class="mono" style="font-size: 12px">ultracode:</span> devant le prompt ou « use a workflow ». <span class="mono" style="font-size: 12px">/effort ultracode</span> laisse Claude décider lui-même pour chaque tâche d'une certaine ampleur.</li>
+<li><b>Inclus :</b> <span class="mono" style="font-size: 12px">/deep-research &lt;question&gt;</span> – recouper les sources, les confronter, rapport avec preuves.</li>
+<li><b>Observer :</b> <span class="mono" style="font-size: 12px">/workflows</span> (pause <span class="mono" style="font-size: 12px">p</span>, arrêt <span class="mono" style="font-size: 12px">x</span>, enregistrer <span class="mono" style="font-size: 12px">s</span> dans <span class="mono" style="font-size: 12px">.claude/workflows/</span> dans le projet ou <span class="mono" style="font-size: 12px">~/.claude/workflows/</span> pour toi seul).</li>
+<li><b>Limites :</b> par défaut jusqu'à 16 agents simultanés (moins avec peu de CPU), 1 000 appels <span class="mono" style="font-size: 12px">agent()</span> par exécution, pas de questions en cours d'exécution. L'avertissement « Large workflow » apparaît au-delà de 25 agents ou de 1,5 million de tokens estimés (pas avec ultracode actif) ; il ne freine pas l'exécution.</li>
+</ul>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 12px; color: #3A3832">Recommandation : tester d'abord sur un petit extrait (un dossier au lieu du dépôt entier). Enregistrer les bonnes exécutions – l'orchestration devient alors lisible, versionnable et répétable. Désactiver : <span class="mono" style="font-size: 12px">"disableWorkflows": true</span>.</p>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://code.claude.com/docs/en/workflows">Dynamic workflows</a> · <a rel="noopener" href="https://code.claude.com/docs/en/commands">Commands</a></p>
+</div>
+<div class="card" style="padding: 28px">
+<span class="lbl">Radar 9 · Travailler en parallèle dans Claude Code</span>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 14px">Les schémas du chapitre 09 disposent désormais d'outils concrets. La documentation cite cinq façons de traiter plusieurs tâches en même temps :</p>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start">Les sous-agents</span><p style="font-size: 13px; line-height: 1.5">Tâche annexe dans son propre contexte, seul le résumé revient.</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start; background: #D97757">Agent View</span><p style="font-size: 13px; line-height: 1.5"><span class="mono" style="font-size: 12px">claude agents</span>, <span class="mono" style="font-size: 12px">claude --bg "tâche"</span>. Les sessions en arrière-plan continuent même si tu fermes le terminal. Avant la première modification, la session passe dans son propre worktree sous <span class="mono" style="font-size: 12px">.claude/worktrees/</span>. Research Preview.</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start">Agent Teams</span><p style="font-size: 13px; line-height: 1.5">Un lead avec des coéquipiers, une liste de tâches commune et des messages directs. Expérimental, à activer avec <span class="mono" style="font-size: 12px">CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</span>. Pas d'isolation par worktree – répartir les fichiers.</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start">Workflows</span><p style="font-size: 13px; line-height: 1.5">Un script tient le plan (Radar 8).</p></div>
+<div style="display: flex; gap: 12px"><span class="box" style="align-self: flex-start">Projects</span><p style="font-size: 13px; line-height: 1.5">Une conversation continue sur claude.ai/code ou dans l'app de bureau. Claude lance un fil par tâche, qui tourne dans le cloud ou, si tu le souhaites, sur ta machine via Remote Control. Bêta publique (Pro, Max, Ultra, Team, Enterprise).</p></div>
+</div>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 12px; color: #3A3832">Règle empirique : selon la documentation, commencer les équipes avec 3–5 coéquipiers, de préférence d'abord pour la recherche et la revue plutôt que pour l'implémentation en parallèle. Chaque session parallèle consomme ses propres tokens.</p>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://code.claude.com/docs/en/agents">Run agents in parallel</a> · <a rel="noopener" href="https://code.claude.com/docs/en/agent-view">Agent view</a> · <a rel="noopener" href="https://code.claude.com/docs/en/agent-teams">Agent teams</a> · <a rel="noopener" href="https://code.claude.com/docs/en/claude-projects">Projects</a></p>
+</div>
+</div>
+
+<div class="auto2" style="margin-top: 28px">
+<div class="card" style="padding: 28px">
+<span class="lbl">Radar 10 · Skills : nouvelles voies et nouveaux outils</span>
+<ul class="l" style="margin-top: 14px; font-size: 14px">
+<li><b>Skills via MCP</b> (bêta depuis le 24 novembre 2026) : les serveurs MCP fournissent leurs propres skills. Dans Claude et dans Claude Code à partir de v2.1.331. Activé par défaut pour Pro, Max et Ultra, pour Team et Enterprise seulement après validation par un Owner. Des champs comme <span class="mono" style="font-size: 12px">allowed-tools</span>, <span class="mono" style="font-size: 12px">hooks</span> ou <span class="mono" style="font-size: 12px">paths</span> sont ignorés ici par Claude Code, les commandes <span class="mono" style="font-size: 12px">!</span> ne s'exécutent pas.</li>
+<li><b>Faire le ménage avec <span class="mono" style="font-size: 12px">/skill-doctor</span>:</b> affiche le coût en contexte et l'utilisation de chaque skill. Chaque skill listé coûte du contexte à chaque tour, même inutilisé.</li>
+<li><b>Skills en arrière-plan :</b> Avec <span class="mono" style="font-size: 12px">context: fork</span> , un skill tourne comme sous-agent, par défaut en arrière-plan. <span class="mono" style="font-size: 12px">background: false</span> attend le résultat. Depuis v2.1.337, un skill en cours peut être basculé après coup en arrière-plan dans les sessions de bureau, cloud et Remote Control.</li>
+<li><b>Empiler :</b> <span class="mono" style="font-size: 12px">/skill-a /skill-b texte</span> charge jusqu'à six skills à la fois (uniquement au prompt du terminal).</li>
+<li><b>API :</b> Agent Skills et Skills API (<span class="mono" style="font-size: 12px">/v1/skills</span>) sont utilisables sans en-tête bêta depuis le 19 août 2026.</li>
+</ul>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 12px; color: #3A3832">Recommandation : traiter les skills de serveurs MCP tiers comme des plugins – les lire avant la première validation. En mode auto, un classificateur décide sans lire le skill. En mode manuel et en mode acceptEdits, Claude Code demande ; « Allow this version » vaut jusqu'à ce que le serveur modifie les fichiers du skill. Si tu veux être interrogé à chaque fois, définis une règle ask comme <span class="mono" style="font-size: 12px">Skill(mcp__docs__*)</span>.</p>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://claude.com/changelog/mcp-servers-now-deliver-skills">MCP servers now deliver skills</a> · <a rel="noopener" href="https://code.claude.com/docs/en/skills">Extend Claude with skills</a> · <a rel="noopener" href="https://code.claude.com/docs/en/mcp">Claude Code: MCP</a> · <a rel="noopener" href="https://code.claude.com/docs/en/commands">Commands</a> · <a rel="noopener" href="https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md">Claude Code changelog</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/release-notes/overview">Platform release notes</a></p>
+</div>
+<div class="card" style="padding: 28px">
+<span class="lbl">Radar 11 · Mémoire en couches, Dreaming</span>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 14px">Un article d'Anthropic du 6 novembre 2026 classe la mémoire des agents entre les sessions en quatre couches :</p>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="border: 1.5px solid #1B1B19; padding: 10px 14px; background: #1B1B19; color: #F3F1EA"><p style="font-size: 13px"><b>Contexte injecté</b> – petit, se charge dans chaque session</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 10px 14px; background: #FBE9E0"><p style="font-size: 13px"><b>Représentations</b> – structurées, p. ex. un wiki avec liens</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 10px 14px; background: #FFFDF8"><p style="font-size: 13px"><b>Notes</b> – ce que Claude consigne pendant le travail</p></div>
+<div style="border: 1.5px solid #1B1B19; padding: 10px 14px; background: #EDE9DF"><p style="font-size: 13px"><b>Transcriptions</b> – journal consultable de toutes les étapes</p></div>
+</div>
+<ul class="l" style="margin-top: 14px; font-size: 14px">
+<li><b>Dreaming :</b> Claude réfléchit en arrière-plan sur les journaux, vérifie les notes par rapport aux transcriptions d'origine, corrige les erreurs et peut réorganiser les notes ou les promouvoir dans la couche injectée. Dans Claude Managed Agents depuis mai 2026, en Research Preview.</li>
+<li>Selon l'article : dire aux modèles actuels <i>à quoi</i> sert la mémoire, et non <i>comment</i>. Avec la règle fixe « ne noter que les échecs », Opus 5 et Opus 4.7 ont perdu une grande partie de l'avantage que leur apportait la mémoire.</li>
+<li>Selon l'article, la couche injectée doit rester petite : elle coûte des tokens, et une note erronée se retrouve dans chaque session.</li>
+</ul>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 12px; color: #3A3832">Transposé à Claude Code (recommandation) : CLAUDE.md et MEMORY.md constituent la couche injectée. Les vérifier régulièrement avec <span class="mono" style="font-size: 12px">/memory</span> par rapport à l'état réel (voir chapitre 12).</p>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://www.anthropic.com/research/components-of-agent-memory">The components of agent memory</a> · <a rel="noopener" href="https://claude.com/blog/new-in-claude-managed-agents">New in Claude Managed Agents</a></p>
+</div>
+</div>
+
+<div class="card" style="margin-top: 28px; padding: 28px">
+<span class="lbl">Radar 12 · Claude API &amp; plateforme : ce qui a changé pour tes propres pipelines</span>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 16px; background: #FBE9E0">
+<p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">REPLI EN CAS DE REFUS</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Si un modèle s'interrompt avec <span class="mono" style="font-size: 12px">stop_reason: "refusal"</span> (catégories notamment <span class="mono" style="font-size: 12px">cyber</span>, <span class="mono" style="font-size: 12px">bio</span>), un modèle de repli répond. Côté serveur (bêta) : <span class="mono" style="font-size: 12px">fallbacks="default"</span> ou une liste de trois modèles au maximum, en-tête <span class="mono" style="font-size: 12px">server-side-fallback-2026-07-01</span>. Côté client via un middleware du SDK. Pas dans la Batch API, pas de repli côté serveur pour Haiku 5.5.</p>
+</div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 16px; background: #FFFDF8">
+<p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">COMPACTION À LA DEMANDE</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Depuis le 14 septembre 2026, le résumé côté serveur peut être déclenché de façon ciblée (paramètre<span class="mono" style="font-size: 12px">compaction</span>, en-tête bêta <span class="mono" style="font-size: 12px">compact-2026-09-04</span>). Complète le Radar 1.</p>
+</div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 16px; background: #FFFDF8">
+<p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">SORTIS DE LA BÊTA</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Le 19 août 2026 : Files API, Agent Skills et Skills API, outil Computer Use. S'y est ajouté un nouvel outil Browser Use (<span class="mono" style="font-size: 12px">browser_toolset_20260801</span>).</p>
+</div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 16px; background: #1B1B19; color: #F3F1EA">
+<p class="mono" style="font-size: 11px; color: #E8A285; font-weight: 600">MODÈLES &amp; SDK</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 6px">Opus 5.5 (22 sept.), Sonnet 5.5 (28 sept.), Haiku 5.5 avec 1 million de tokens de contexte (7 oct.), Fable/Mythos 5.2 (9 nov.). Le 21 octobre 2026 sont arrivées la version d'API <span class="mono" style="font-size: 12px">2026-10-21</span> et de nouvelles versions majeures des SDK (p. ex. Python 2.0.0, TypeScript 1.0.0).</p>
+</div>
+</div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 16px; color: #3A3832">Recommandation pour le travail de forensique et de sécurité : selon la documentation, la catégorie <span class="mono" style="font-size: 12px">cyber</span> peut aussi toucher du travail de sécurité inoffensif (« Benign cybersecurity work can also trigger this category. », source : Refusals and fallback). Au lieu d'intercepter les refus à la main, configurer un repli vers un modèle qui traite la tâche – et consigner dans le journal quel modèle a produit chaque réponse (champ <span class="mono" style="font-size: 12px">model</span>). Avant de passer aux nouvelles versions majeures des SDK, tester tes propres scripts. Dans Claude Code, tu actives l'approche conseiller (chapitre 04) avec <span class="mono" style="font-size: 12px">/advisor fable|opus|sonnet</span> et tu la désactives avec <span class="mono" style="font-size: 12px">/advisor off</span> .</p>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback">Refusals and fallback</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/release-notes/overview">Claude Platform release notes</a> · <a rel="noopener" href="https://code.claude.com/docs/en/commands">Claude Code commands</a></p>
+</div>
+
 </section>
 
 <!-- 16 SKILLS SEZIERT -->
@@ -153,7 +307,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; background: #1B1B19; color: #F3F1EA">
 <p class="mono" style="padding: 14px 16px; font-size: 12px"></p><p class="mono" style="padding: 14px 16px; font-size: 12px; letter-spacing: .08em">SKILL</p><p class="mono" style="padding: 14px 16px; font-size: 12px; letter-spacing: .08em">AUTEUR</p><p class="mono" style="padding: 14px 16px; font-size: 12px; letter-spacing: .08em">BUT</p><p class="mono" style="padding: 14px 16px; font-size: 12px; letter-spacing: .08em">INSTALLATIONS</p>
 </div>
-<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45; background: #FBE9E0"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">find-skills</p><p style="padding: 12px 16px">Vercel Labs</p><p style="padding: 12px 16px">Trouve, vérifie et installe d'autres skills</p><p style="padding: 12px 16px">2 438 642 (Skillselion, juillet 2026)</p></div>
+<div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45; background: #FFFDF8"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">find-skills</p><p style="padding: 12px 16px">Vercel Labs</p><p style="padding: 12px 16px">Trouve, vérifie et installe d'autres skills</p><p style="padding: 12px 16px">2 438 642 (Skillselion, juillet 2026)</p></div>
 <div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">grill-me</p><p style="padding: 12px 16px">Matt Pocock</p><p style="padding: 12px 16px">T'interroge sur un plan ou un design jusqu'à ce que tout soit clair</p><p style="padding: 12px 16px">1,5 M (skills.sh, déc. 2026)</p></div>
 <div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45; background: #FFFDF8"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">frontend-design</p><p style="padding: 12px 16px">Anthropic</p><p style="padding: 12px 16px">Un design d'interface original plutôt que le look IA uniforme</p><p style="padding: 12px 16px">649 620 (Skillselion, juillet 2026)</p></div>
 <div style="display: grid; grid-template-columns: 50px 1.3fr 1fr 2fr 1.2fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.45"><p class="mono" style="padding: 12px 16px; font-weight: 600">•</p><p class="mono" style="padding: 12px 16px; font-weight: 600">vercel-react-best-practices</p><p style="padding: 12px 16px">Vercel</p><p style="padding: 12px 16px">Jeu de règles priorisé pour React et Next.js</p><p style="padding: 12px 16px">env. 625 000 (article Medium, 2026)</p></div>
@@ -210,7 +364,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 </div>
 <div class="card" style="padding: 24px; background: #EDE9DF">
 <h3 style="font-size: 17px">Ce qu'aucun best-seller ne fait</h3>
-<ul class="l" style="margin-top: 12px; font-size: 14px"><li>Répéter un savoir général que le modèle possède déjà.</li><li>Mettre plusieurs tâches sans rapport dans un seul skill.</li><li>Des descriptions vagues sans déclencheurs.</li><li>Tout écrire dans un énorme SKILL.md.</li></ul>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 12px">Aucun n'enfreint les anti-patterns du chapitre 06 : pas de culture générale, pas de touche-à-tout, pas de description vague, pas de SKILL.md géant.</p>
 </div>
 </div>
 <p style="font-size: 12px; line-height: 1.6; margin-top: 18px; color: #55524A">Sources de l'analyse : <a rel="noopener" href="https://github.com/vercel-labs/skills">vercel-labs/skills</a> · <a rel="noopener" href="https://github.com/mattpocock/skills">mattpocock/skills</a> · <a rel="noopener" href="https://github.com/anthropics/skills">anthropics/skills</a> · <a rel="noopener" href="https://github.com/vercel-labs/agent-skills">vercel-labs/agent-skills</a> · <a rel="noopener" href="https://github.com/obra/superpowers">obra/superpowers</a> · <a rel="noopener" href="https://claude.com/plugins/superpowers">claude.com/plugins/superpowers</a> · <a rel="noopener" href="https://github.com/hardikpandya/stop-slop">hardikpandya/stop-slop</a> · <a rel="noopener" href="https://skillselion.com/leaderboard">Classement Skillselion</a></p>
@@ -264,9 +418,155 @@ evals/ : 5 requêtes qui doivent déclencher, 5 qui ne doivent pas.</pre>
 </div>
 </section>
 
-<!-- 17 QUELLEN -->
+<!-- 17 SKILL-BUILDER -->
 <section id="s17" class="sec">
-<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">17 — Sources &amp; pour aller plus loin</span><span class="dim"></span></div>
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">Chapitre 17 — Le Skill-Builder ClaudBuch</span><span class="dim"></span></div>
+<h2>Ton skill, construit<br>par entretien : le Skill-Builder</h2>
+<p style="font-size: 18px; line-height: 1.6; max-width: 800px; margin-top: 18px; color: #3A3832">Tout ce manuel dans un skill installable : <span class="mono" style="font-size: 15px">claudbuch-skill-builder</span> te guide à travers un court entretien et construit exactement le skill dont tu as vraiment besoin – avec déclencheurs, déroulement, portes, scripts, cas de test et instructions d'installation. Ou il te dit honnêtement qu'un skill n'est pas du tout le bon outil.</p>
+
+<div class="card" style="margin-top: 40px; padding: 28px">
+<span class="lbl">Fig. 17.1 · Les phases du Skill-Builder</span>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">0 · UN SKILL CONVIENT-IL ?</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Ou plutôt prompt, préférences, CLAUDE.md, serveur MCP, sous-agent, hook, script ?</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">1 · EXPLORER</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">D'abord lire les fichiers, le code, l'historique et les skills existants, puis poser des questions.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FBE9E0"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">2 · ENTRETIEN</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">3 questions max. par tour, 2–4 options de réponse chacune, généralement 3–5 tours.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 12px; background: #D97757"><p class="mono" style="font-size: 11px; font-weight: 600">3 · SKILL-BRIEF · PORTE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Fiche signalétique à confirmer. Sans ton oui, rien n'est construit.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #1B1B19; color: #F3F1EA"><p class="mono" style="font-size: 11px; color: #E8A285; font-weight: 600">4 · GÉNÉRER</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">SKILL.md, references/, scripts/, evals/ selon le plan de construction des best-sellers.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; padding: 12px; background: #D97757"><p class="mono" style="font-size: 11px; font-weight: 600">5 · VÉRIFIER · PORTE</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Le script de validation et la liste de contrôle qualité doivent passer.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px; background: #FFFDF8"><p class="mono" style="font-size: 11px; color: #B4532F; font-weight: 600">6 · LIVRER</p><p style="font-size: 13px; margin-top: 4px; line-height: 1.45">Fichiers, ZIP, instructions d'installation pour ton environnement.</p></div>
+</div>
+<div style="margin-top: 22px; border-top: 1.5px dashed #9C978A; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span class="lbl" style="margin-right: 6px">Blocs de questions</span>
+<span class="box">A Problème &amp; objectif</span><span class="box">B Déclencheurs</span><span class="box">C Déroulement &amp; degré de liberté</span><span class="box">D Connaissances &amp; matériel</span><span class="box">E Outils, code, modèle</span><span class="box">F Qualité &amp; style</span><span class="box">G Sécurité &amp; limites</span><span class="box">H Environnement</span>
+</div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 16px; color: #3A3832">Chaque étape du déroulement généré reçoit une étiquette : <b>FIXED</b> (s'exécute exactement ainsi, p. ex. quand la valeur probante compte), <b>FREE</b> (seulement des principes, Claude choisit le chemin) ou <b>APPROVAL</b> (s'arrêter et attendre ta validation). Cela met en œuvre la règle empirique du chapitre 04 : imposer le chemin là où c'est fragile ; sinon des principes.</p>
+</div>
+
+<div class="auto2" style="margin-top: 28px">
+<div class="card" style="padding: 26px">
+<span class="lbl">Quatre langues</span>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px">
+<span class="box">DE · Deutsch</span><span class="box">DE-CH · Schweizer Hochdeutsch</span><span class="box">EN · English</span><span class="box">FR · Français</span>
+</div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 14px">Le skill détecte ta langue et mène l'entretien <i>et</i> rédige le skill généré dans cette langue. Pour l'allemand standard suisse, il écrit systématiquement « ss » au lieu de « ß ». Si la langue n'est pas claire, il demande une fois. Les questions se trouvent dans references/questions.md en allemand, anglais et français.</p>
+</div>
+<div class="card" style="padding: 26px; box-shadow: 5px 5px 0 #D97757">
+<span class="lbl">Télécharger</span>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<a class="card mono" href="../downloads/claudbuch-skill-builder.zip" download="" style="display: inline-block; padding: 14px 20px; font-size: 14px; font-weight: 600; text-decoration: none; color: #1B1B19; background: #D97757">Télécharger claudbuch-skill-builder.zip</a>
+<a class="mono" href="https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder" rel="noopener" style="font-size: 13px; color: #B4532F">Voir le dossier source sur GitHub →</a>
+</div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 14px">ZIP avec le dossier <span class="mono" style="font-size: 12px">claudbuch-skill-builder/</span> au niveau supérieur – comme claude.ai l'attend pour le téléversement. Lis SKILL.md et les deux scripts Python avant l'installation ; tous deux n'utilisent que la bibliothèque standard et ne modifient pas le dossier vérifié.</p>
+</div>
+</div>
+
+<h3 style="margin-top: 56px; font-size: 26px">Installer</h3>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Selon Anthropic, les skills personnalisés ne se synchronisent pas entre claude.ai et l'API. Claude Code (à partir de v2.1.273, connecté avec le même compte Claude) télécharge toutefois automatiquement les skills activés dans claude.ai vers <span class="mono" style="font-size: 12px">~/.claude/skills/synced/</span> – uniquement dans ce sens, pas en cas de connexion par clé API ni chez des fournisseurs cloud comme Amazon Bedrock. Installe donc le skill là où tu l'utilises.</p>
+<div class="auto2" style="margin-top: 24px">
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">A · claude.ai / application de bureau</span><span class="mono" style="font-size: 12px; color: #E8A285">Téléverser le ZIP</span></div>
+<div style="padding: 20px 22px">
+<ul class="l" style="font-size: 14px">
+<li><b>Prérequis :</b> exécution de code activée. Pour les forfaits individuels, sous <b>Settings &gt; Capabilities</b> (« Create and edit files ») ; pour Team activée par défaut, pour Enterprise un Owner doit activer dans les paramètres de l'organisation à la fois l'exécution de code et la création de fichiers, ainsi que les skills.</li>
+<li><b>Étape 1 :</b> télécharger le ZIP ci-dessus (ne pas le décompresser).</li>
+<li><b>Étape 2 :</b> <b>Customize &gt; Skills</b> ouvrir, cliquer sur <b>+</b> , choisir <b>Create skill</b> puis <b>Upload a skill</b> , sélectionner le ZIP.</li>
+<li><b>Étape 3 :</b> activer le skill dans la liste et le tester avec une phrase de départ ci-dessous.</li>
+</ul>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 12px; color: #55524A">Forfaits : le Help Center cite Free, Pro, Max, Ultra, Team et Enterprise ; la documentation de la plateforme cite pour les skills personnalisés Pro, Max, Ultra, Team et Enterprise. Pour Team et Enterprise, les Owners peuvent désactiver les skills personnalisés. Pour les téléversements, le Help Center indique une description de 200 caractères max., le guide plus récent sur claude.com/docs 1 024 caractères (comme la spécification Agent Skills). Par précaution, le Skill-Builder s'en tient à 200.</p>
+</div>
+</div>
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">B · Claude Code, personnel</span><span class="mono" style="font-size: 12px; color: #E8A285">tous tes projets</span></div>
+<pre style="padding: 22px"># Linux / macOS – dans le dossier contenant le ZIP
+mkdir -p ~/.claude/skills
+unzip claudbuch-skill-builder.zip -d ~/.claude/skills/
+# Résultat : ~/.claude/skills/claudbuch-skill-builder/SKILL.md
+
+# Windows (PowerShell)
+Expand-Archive claudbuch-skill-builder.zip `
+  -DestinationPath "$HOME\.claude\skills"</pre>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Claude Code détecte les nouveaux skills dans la session en cours ; s'il n'apparaît pas, <span class="mono" style="font-size: 12px">/reload-skills</span>aide. Démarrer avec <span class="mono" style="font-size: 12px">/claudbuch-skill-builder</span> ou simplement avec une phrase comme « Je veux construire un skill ». Les skills personnels ne s'appliquent pas dans les sessions Cowork et cloud.</p></div>
+</div>
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">C · Claude Code, dans le projet</span><span class="mono" style="font-size: 12px; color: #E8A285">pour toute l'équipe</span></div>
+<pre style="padding: 22px"># dans le dossier racine de ton dépôt
+mkdir -p .claude/skills
+unzip claudbuch-skill-builder.zip -d .claude/skills/
+git add .claude/skills/claudbuch-skill-builder
+git commit -m "Ajout du skill claudbuch-skill-builder"</pre>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">Le skill se trouve alors sous <span class="mono" style="font-size: 12px">.claude/skills/claudbuch-skill-builder/</span> et s'applique à toutes les sessions dans ce dépôt – quiconque le clone l'a aussi.</p></div>
+</div>
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">D · Skills CLI directement depuis GitHub</span><span class="mono" style="font-size: 12px; color: #E8A285">npx skills</span></div>
+<pre style="padding: 22px"># dans le projet actuel (.claude/skills/)
+npx skills add Agent4Forensic/ClaudBuch \
+  --skill claudbuch-skill-builder -a claude-code
+
+# global (~/.claude/skills/) : ajouter -g
+# en alternative, indiquer directement le sous-dossier :
+npx skills add https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder</pre>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF"><p style="font-size: 13px; line-height: 1.5">La CLI de Vercel Labs nécessite Node.js, cherche les skills entre autres dans <span class="mono" style="font-size: 12px">skills/&lt;name&gt;/SKILL.md</span> et connaît Claude Code comme cible. C'est un logiciel tiers, pas d'Anthropic – à vérifier au préalable comme toute source d'installation.</p></div>
+</div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources : <a rel="noopener" href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" rel="noopener">Use skills in Claude (Help Center)</a> · <a rel="noopener" href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills" rel="noopener">How to create custom skills (Help Center)</a> · <a rel="noopener" href="https://claude.com/docs/skills/how-to" rel="noopener">Create custom skills</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" rel="noopener">Agent Skills overview</a> · <a rel="noopener" href="https://code.claude.com/docs/en/skills" rel="noopener">Claude Code: Extend Claude with skills</a> · <a rel="noopener" href="https://github.com/vercel-labs/skills/blob/main/docs/commands.md" rel="noopener">skills CLI: Commands</a> · <a rel="noopener" href="https://github.com/vercel-labs/skills/blob/main/docs/agents.md" rel="noopener">skills CLI: Supported agents</a> · <a rel="noopener" href="https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md" rel="noopener">skills CLI: Creating skills</a></p>
+
+<h3 style="margin-top: 56px; font-size: 26px">Comment l'utiliser</h3>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Une phrase sur le problème suffit. Idéalement juste après une session dans laquelle tu as résolu la tâche avec Claude – le Skill-Builder distille alors le skill à partir du déroulement réel (astuce 04 du chapitre 06). Fournis tout de suite fichiers, modèles et exemples de résultats : ce qu'il peut lire lui-même, il ne le demande pas.</p>
+<div class="card" style="margin-top: 24px; padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #EDE9DF"><span class="mono" style="font-size: 13px; font-weight: 600">PHRASES DE DÉPART · en quatre langues</span></div>
+<pre style="padding: 22px; white-space: pre-wrap">DE     Ich will einen Skill bauen, der meine SQLite-Auswertungen
+       aus App-Extraktionen immer im gleichen Berichtsformat
+       dokumentiert. Vorlage und Beispielbericht hängen an.
+
+DE-CH  Ich möchte einen Skill erstellen, der unsere Pendenzenliste
+       jeden Montag zusammenfasst. Bitte in Schweizer Hochdeutsch,
+       also mit ss statt scharfem s.
+
+EN     Help me build a skill for our code review checklist.
+       Here is the checklist and two reviews I liked.
+
+FR     Aide-moi à créer un skill qui rédige nos rapports
+       d'intervention selon notre modèle (ci-joint).
+
+Claude Code, directement :   /claudbuch-skill-builder</pre>
+</div>
+
+<h3 style="margin-top: 56px; font-size: 26px">Ce que tu obtiens</h3>
+<div class="auto2" style="margin-top: 24px">
+<div class="card" style="padding: 26px">
+<span class="lbl">Résultat de l'entretien</span>
+<ul class="l" style="margin-top: 14px; font-size: 14px">
+<li><b>Examen préalable honnête :</b> recommandation de prompt, préférences, CLAUDE.md, serveur MCP, sous-agent, hook ou script, si cela convient mieux.</li>
+<li><b>Skill-Brief</b> à confirmer : but, non-objectifs, déclencheurs, étapes avec FIXED / FREE / APPROVAL, critères d'acceptation, limites, hypothèses.</li>
+<li><b>Dossier de skill prêt :</b> SKILL.md avec un frontmatter conforme aux règles, references/, scripts/ pour les étapes déterministes.</li>
+<li><b>evals/evals.json:</b> 5 requêtes qui doivent déclencher, 5 quasi-correspondances qui ne doivent pas, et au moins 3 tâches de test.</li>
+<li><b>Rapport de vérification</b> issu du script de validation et de la liste de contrôle qualité (M1–M8, sécurité, Unslop).</li>
+<li><b>Instructions d'installation</b> pour ton environnement, pour claude.ai avec le ZIP.</li>
+</ul>
+</div>
+<div class="card" style="padding: 26px">
+<span class="lbl">Contenu du dossier du skill</span>
+<pre style="margin-top: 14px; font-size: 13px">claudbuch-skill-builder/
+├── SKILL.md                 ← posture, déroulement, portes
+├── references/
+│   ├── questions.md         ← banque de questions A–H, DE/EN/FR
+│   ├── quality-checklist.md ← liste de contrôle avant sortie
+│   ├── skill-template.md    ← plan de construction des best-sellers
+│   └── install.md           ← installation par environnement
+├── scripts/
+│   ├── validate_skill.py    ← vérifie frontmatter &amp; règles
+│   └── package_skill.py     ← construit le ZIP à téléverser
+└── evals/
+    └── evals.json           ← tests de déclenchement propres</pre>
+<p style="font-size: 14px; line-height: 1.5; margin-top: 14px; border-top: 1.5px dashed #9C978A; padding-top: 12px"><b>Recommandation :</b> Tester le skill généré dans une session neuve qui ne connaît pas l'entretien (astuce 08 du chapitre 06), et le versionner comme du code.</p>
+</div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 18px; color: #55524A">Règles pour name et description dans le script de validation : <a rel="noopener" href="https://agentskills.io/specification" rel="noopener">Agent Skills Specification</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" rel="noopener">Agent Skills overview (mots réservés, pas de balises XML)</a> · <a rel="noopener" href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills" rel="noopener">How to create custom skills (Help Center : 200 caractères pour les téléversements)</a> · <a rel="noopener" href="https://claude.com/docs/skills/how-to" rel="noopener">Create custom skills (claude.com/docs : 1 024 caractères)</a>. Le déroulement de l'entretien, la banque de questions et la liste de contrôle sont des recommandations de ce manuel.</p>
+</section>
+
+<!-- 18 QUELLEN -->
+<section id="s18" class="sec">
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">18 — Sources &amp; lectures complémentaires</span><span class="dim"></span></div>
 <h2>Sources primaires pour approfondir</h2>
 <p style="font-size: 18px; line-height: 1.6; max-width: 760px; margin-top: 18px; color: #3A3832">Les produits évoluent vite. Vérifie les détails dans la documentation actuelle avant de les utiliser.</p>
 <div class="auto" style="margin-top: 32px">

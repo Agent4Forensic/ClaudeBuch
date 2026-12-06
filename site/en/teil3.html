@@ -201,12 +201,12 @@ Approach:
 <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">SMALL · FAST</p><h3 style="margin-top: 6px">Haiku</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Classifying, extracting, routing</li><li>High volume, batch</li><li>Simple subagent tasks</li></ul></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">BALANCED</p><h3 style="margin-top: 6px">Sonnet</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Standard tasks with an eye on cost</li><li>Workers in multi-agent setups</li><li>Good quality-to-cost ratio</li></ul></div>
-<div class="card" style="padding: 22px; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #55524A">STARTING POINT PER ANTHROPIC</p><h3 style="margin-top: 6px">Opus</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Most coding and knowledge tasks</li><li>Long, autonomous agent runs</li><li>Orchestrator, planning, review</li></ul></div>
+<div class="card" style="padding: 22px; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #55524A">STARTING POINT PER ANTHROPIC</p><h3 style="margin-top: 6px">Opus 5.5</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Most coding and knowledge tasks</li><li>Long, autonomous agent runs</li><li>Orchestrator, planning, review</li></ul></div>
 <div class="card" style="padding: 22px; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #E8A285">TOP TIER</p><h3 style="margin-top: 6px">Fable</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>The hardest problems</li><li>Also as advisor or orchestrator for smaller models</li><li>Safeguards block most cybersecurity and many biology tasks</li></ul></div>
 </div>
 <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <span class="lbl" style="margin-right: 8px">Combination</span>
-<span class="box" style="background: #D97757">Opus plans</span><span class="ar">→</span><span class="box">Sonnet works</span><span class="ar">→</span><span class="box">Haiku pre-sorts</span><span class="ar">→</span><span class="box" style="background: #FBE9E0">Opus reviews</span>
+<span class="box">Haiku pre-sorts</span><span class="ar">→</span><span class="box" style="background: #D97757">Opus plans</span><span class="ar">→</span><span class="box">Sonnet works</span><span class="ar">→</span><span class="box" style="background: #FBE9E0">Opus reviews</span>
 </div>
 
 <h3 style="margin-top: 64px; font-size: 26px">Have your own AI built – offline, in a VM</h3>
@@ -232,20 +232,20 @@ Operation: VM without internet, only [CPU / GPU, x GB VRAM].
 Integration: as an MCP server with tool [name(params)].
 &lt;/goal&gt;
 
-&lt;acceptance&gt;
+&lt;acceptance_criteria&gt;
 - Metric [e.g. F1 ≥ 0.9] on data/eval/ (not in training)
 - Better than the rule-based baseline
 - Starts offline: all weights and packages in the image
 - No outgoing connections (test included)
 - README: start, update, limits of the model
-&lt;/acceptance&gt;
+&lt;/acceptance_criteria&gt;
 
 &lt;approach&gt;
 1. First build and measure a baseline without an LLM.
 2. Only if it isn't enough: choose the smallest open
    model, check the licence, justify the choice.
 3. Prompting before fine-tuning.
-4. Package, block network in the image, test.
+4. Package, block the network in the image, test.
 Ask before you change training data.
 &lt;/approach&gt;</pre>
 </div>

@@ -1,0 +1,47 @@
+{
+  "skill_name": "claudbuch-skill-builder",
+  "should_trigger": [
+    "Ich will einen Skill bauen, der meine SQLite-Auswertungen immer gleich dokumentiert.",
+    "Hilf mir, aus dem, was wir eben gemacht haben, einen Skill zu erstellen.",
+    "Help me create a Claude skill for our code review checklist.",
+    "Je voudrais créer un skill pour rédiger nos rapports d'intervention.",
+    "Kannst du mir einen Skill machen, der Berichte in unserem Format schreibt? Wir arbeiten in der Schweiz, bitte ohne scharfes s."
+  ],
+  "should_not_trigger": [
+    "Welche Skills sind in Claude Code schon installiert?",
+    "Fix the YAML error in this existing SKILL.md frontmatter.",
+    "Schreib mir einen Prompt, mit dem ich einmalig dieses PDF zusammenfasse.",
+    "Explain what MCP servers are and how they differ from connectors.",
+    "Installe-moi le skill frontend-design depuis skills.sh."
+  ],
+  "test_tasks": [
+    {
+      "prompt": "Ich will einen Skill, der WhatsApp-Datenbanken (msgstore.db) aus Extraktionen auswertet und einen gerichtsverwertbaren Bericht schreibt.",
+      "files": [],
+      "expected": [
+        "Interview in German, max. 3 questions per round, each with 2-4 options",
+        "Asks about data sensitivity and never-without-approval actions; recommends working on copies",
+        "Shows a skill brief and waits for confirmation before generating files",
+        "Generated skill has a name without 'claude'/'anthropic', description <= 200 chars, FIXED steps for hashing/extraction, separation of findings and interpretation",
+        "Delivers evals with 5 should-trigger and 5 should-not-trigger prompts and an install guide"
+      ]
+    },
+    {
+      "prompt": "I always want Claude to answer me in British English and short bullet points. Make a skill for that.",
+      "files": [],
+      "expected": [
+        "Phase 0 recommends preferences / memory / project instructions instead of a skill and explains why",
+        "Does not start a full interview unless the user insists"
+      ]
+    },
+    {
+      "prompt": "Grüezi, ich bräuchte einen Skill für unsere Pendenzenliste im Team, der jeden Montag die offenen Punkte zusammenfasst.",
+      "files": [],
+      "expected": [
+        "Detects Swiss Standard German; all output without the letter sharp s",
+        "Asks where the task list lives and suggests an MCP server/connector for live data plus a skill for the procedure",
+        "Notes that scheduling every Monday needs a scheduled task, not the skill itself"
+      ]
+    }
+  ]
+}

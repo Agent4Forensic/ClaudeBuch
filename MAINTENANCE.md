@@ -1,0 +1,114 @@
+# Pflege und Aktualität des ClaudBuch
+
+Diese Anleitung richtet sich an Menschen, die das ClaudBuch pflegen – allein oder zusammen mit Claude Code. Die verbindlichen Regeln für Claude stehen in [CLAUDE.md](CLAUDE.md); hier geht es um Abläufe, Rhythmus und Checklisten.
+
+## Überblick
+
+| Was | Wann | Wie |
+|---|---|---|
+| Konsistenzprüfung der Seite | vor jedem Commit | `python3 scripts/check_site.py` |
+| Konsistenz + externe Links | automatisch wöchentlich (montags) | Workflow `.github/workflows/maintenance.yml`, bei Fehlern Issue „Wöchentlicher Wartungsbericht“ |
+| Aktualitätsprüfung der Inhalte | monatlich | Prompt unten in Claude Code ausführen |
+| Korrekturmeldungen | laufend | Issues mit Label `korrektur` (Vorlage „Korrektur / Correction“) |
+
+## Werkzeuge
+
+```
+python3 scripts/check_site.py                 # alle Prüfungen, Exit-Code 1 bei Fehlern
+python3 scripts/check_site.py --sync-de-ch    # site/de-ch aus site/de erzeugen (ß -> ss)
+python3 scripts/check_site.py --fix-sources   # SOURCES.md aus site/de neu erzeugen
+sh scripts/start.sh                           # lokal ansehen: http://127.0.0.1:8080
+```
+
+Geprüft werden: kein Paragraphenzeichen, gleiche Dateien und gleiche Struktur (`a`, `pre`, `section`, `h2`, `h3`) in allen vier Sprachen, interne Links, Footer-Hinweis und Quellenzeilen, „ß“-freies de-ch, Vollständigkeit von SOURCES.md.
+
+## Monatliche Aktualitätsprüfung mit Claude Code
+
+Im Repository-Ordner `claude` starten und folgenden Prompt einfügen:
+
+```text
+Aktualitätsprüfung ClaudBuch (monatlich).
+
+Lies zuerst CLAUDE.md, MAINTENANCE.md (Checkliste zeitkritischer Angaben) und SOURCES.md.
+
+1. Gehe die Checkliste „Zeitkritische Angaben“ in MAINTENANCE.md Punkt für Punkt durch.
+   Suche jede betroffene Stelle in site/de/*.html.
+2. Prüfe jede Angabe gegen die verlinkte Primärquelle (abrufen, nicht aus dem Gedächtnis).
+   Bevorzuge offizielle Dokumentation von Anthropic. Rate keine URLs. Wenn eine Quelle
+   umgezogen ist, die neue Adresse nur übernehmen, wenn du sie abgerufen hast und sie den
+   Inhalt belegt.
+3. Lege eine Tabelle an: Seite/Kapitel | bisherige Angabe | Befund (bestätigt / geändert /
+   nicht verifizierbar) | Quelle (URL) | vorgeschlagene Änderung.
+4. Zeige mir die Tabelle und warte auf meine Freigabe, bevor du Dateien änderst.
+5. Nach Freigabe: Änderungen zuerst in site/de, dann
+   `python3 scripts/check_site.py --sync-de-ch`, dann en und fr mit identischer Struktur.
+   Nicht verifizierbare Angaben kennzeichnen („nicht verifiziert, Stand <Monat Jahr>“) oder
+   streichen. Wörtliche Zitate nur unverändert und mit Quelle.
+6. „Stand der Angaben“ in allen Footern, SOURCES.md-Kopf (und SOURCES_HEADER in
+   scripts/check_site.py) sowie README.md aktualisieren, falls Inhalte geändert wurden.
+7. `python3 scripts/check_site.py --fix-sources` und danach `python3 scripts/check_site.py`
+   ausführen; Exit-Code muss 0 sein.
+8. CHANGELOG.md: neuen Abschnitt mit Datum anlegen (Geändert / Geprüft).
+9. Nicht committen. Zum Schluss: kurzer Bericht mit bestätigten, geänderten und offenen Punkten.
+```
+
+## Checkliste zeitkritischer Angaben
+
+Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
+
+**Modelle (vor allem Teil 3, Kapitel 08; Teil 5; Teil 6)**
+- [ ] Modellnamen und -familien (aktuell genannt: Opus, Sonnet, Haiku, Fable, Mythos) und Versionsnummern
+- [ ] Modellempfehlung „womit starten, wann auf- oder absteigen“ (Quelle: Anthropic-News zum jeweils aktuellen Modell)
+- [ ] Hinweise zu Schutzmechanismen bzw. Einschränkungen einzelner Modelle
+- [ ] Rollenzuordnung groß/klein-Modelle (Teil 2, Kapitel 04) noch stimmig mit der aktuellen Modellpalette
+
+**Claude Code (Teil 2–5, Spickzettel in Teil 5)**
+- [ ] Slash-Befehle (z. B. `/sandbox`) existieren noch und heißen gleich
+- [ ] Syntax von `.claude/settings.json` (Permissions `allow`/`deny`, Hooks), Pfade wie `.claude/agents/`
+- [ ] Subagents-, Hooks-, Plugins- und MCP-Dokumentation: Felder und Befehle unverändert
+- [ ] Sandboxing und Permission-Modi
+
+**Skills (Teil 2, Kapitel 06; Teil 6, Kapitel 16)**
+- [ ] Limits laut Agent-Skills-Spezifikation: `name` max. 64 Zeichen, `description` max. 1024 Zeichen
+- [ ] Limit für in claude.ai hochgeladene Skills: `description` max. 200 Zeichen
+- [ ] Richtwert Umfang der SKILL.md (unter 500 Zeilen bzw. 5000 Tokens) und Regeln zu `references/`, `scripts/`, `assets/`
+- [ ] Installationspfade für Skills (persönlich, Projekt, Plugin) und Upload-Weg in claude.ai
+- [ ] Skill-Builder-Skill (`skills/claudbuch-skill-builder/`, falls vorhanden) hält die obigen Limits ein; ZIP unter `site/downloads/` aktuell
+
+**Zahlen und Ranglisten (Teil 6)**
+- [ ] Installationszahlen von Skills/Plugins (skills.sh, Skillselion, claude.com/plugins) neu abrufen, mit neuem Datum versehen
+- [ ] Reihenfolge der „meistgenutzten Skills“ und Herkunftsverteilung (Anbieter) noch zutreffend
+- [ ] Alle Zahlen tragen Monat und Jahr des Abrufs
+
+**Allgemein**
+- [ ] Keine Preise im Text (bewusst preisfrei; nur auf offizielle Preisseiten verweisen)
+- [ ] Umgezogene oder gelöschte Quellen (Wartungsbericht des Workflows beachten)
+- [ ] „Stand der Angaben“ in allen 24 Footern, README.md und SOURCES.md konsistent
+
+## Wöchentlicher Wartungsbericht
+
+Der Workflow `maintenance.yml` läuft montags und kann unter **Actions → Wöchentliche Wartung → Run workflow** manuell gestartet werden. Schlägt etwas fehl, legt er das Issue „Wöchentlicher Wartungsbericht“ (Label `wartung`) an oder aktualisiert das bestehende.
+
+So vorgehen:
+1. **check_site.py-Fehler:** Seite korrigieren (nicht das Skript lockern), lokal erneut prüfen.
+2. **Defekter externer Link:** Primärquelle aufrufen und neue Adresse suchen (Hersteller-Sitemap, Doku-Navigation). Gefunden: Link in allen vier Sprachen ersetzen, `--fix-sources` ausführen. Nicht gefunden: Aussage mit anderer Primärquelle belegen oder als nicht mehr verifizierbar kennzeichnen bzw. streichen.
+3. **Timeouts oder 403/429:** häufig Bot-Schutz; im Browser gegenprüfen, nur echte Fehler beheben.
+4. Issue schließen, wenn der nächste Lauf grün ist.
+
+## Korrekturmeldung bearbeiten
+
+1. **Prüfen:** Angegebene Quelle abrufen. Ist es eine Primärquelle und belegt sie die Korrektur? Ohne Beleg nachfragen, nicht übernehmen.
+2. **Einordnen:** Tippfehler/Übersetzung (nur betroffene Sprache) oder Faktenfehler (alle vier Sprachen).
+3. **Korrigieren:** Zuerst `site/de`, dann `--sync-de-ch`, dann `en` und `fr`; bei neuer Quelle `--fix-sources`.
+4. **Prüfen:** `python3 scripts/check_site.py` muss bestehen.
+5. **Dokumentieren:** CHANGELOG.md (Patch-Version, Abschnitt „Korrigiert“), im Issue auf den Commit verweisen und den Meldenden danken.
+6. **Schließen:** Issue nach dem Deployment schließen.
+
+Mit Claude Code genügt: „Bearbeite Issue #<Nummer> nach MAINTENANCE.md, Abschnitt Korrekturmeldung. Erst Befund zeigen, dann ändern.“
+
+## Release
+
+1. Änderungen geprüft (`check_site.py` grün).
+2. CHANGELOG.md: Version und Datum (`## [x.y.z] – JJJJ-MM-TT`).
+3. Push auf `main` → `pages.yml` veröffentlicht automatisch.
+4. Online-Seite stichprobenartig in allen vier Sprachen öffnen.

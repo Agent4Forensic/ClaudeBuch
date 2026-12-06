@@ -211,7 +211,7 @@ If unsure: ask one question, then wait.
 <div style="border: 1.5px solid #1B1B19; padding: 18px; background: #FFFDF8">
 <p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">ORCHESTRATOR · LARGE LEADS</p>
 <div style="margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="box" style="background: #D97757; font-weight: 600">large model</span><span class="ar">↓ ↓ ↓</span><div style="display: flex; gap: 6px"><span class="box">small</span><span class="box">small</span><span class="box">small</span></div></div>
-<p style="font-size: 13px; line-height: 1.5; margin-top: 14px">The large model breaks down and distributes, small models do the work. <b>Best for:</b> broad tasks whose sub-steps are unclear in advance.</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 14px">The large model breaks the work down and distributes it; other (often smaller) models do the legwork. <b>Best for:</b> broad tasks whose sub-steps are unclear in advance.</p>
 </div>
 <div style="border: 1.5px solid #1B1B19; padding: 18px; background: #FBE9E0">
 <p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">ADVISOR · SMALL LEADS</p>
@@ -255,8 +255,8 @@ If unsure: ask one question, then wait.
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">Preferences / memory</p><p style="padding: 14px 18px">Who you are, how you want answers</p><p style="padding: 14px 18px">every session</p><p style="padding: 14px 18px">“Answer in English, technically, with code examples”</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Project</p><p style="padding: 14px 18px">Files + instructions on one topic</p><p style="padding: 14px 18px">in the project's chats</p><p style="padding: 14px 18px">Study materials, style guide</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">CLAUDE.md</p><p style="padding: 14px 18px">Commands, architecture, conventions of a repo</p><p style="padding: 14px 18px">on start in Claude Code</p><p style="padding: 14px 18px">“Tests with cargo test, no unwrap()”</p></div>
-<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FBE9E0"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #B4532F">→ chapter 06</span></p><p style="padding: 14px 18px">Reusable workflow</p><p style="padding: 14px 18px">only for a matching task</p><p style="padding: 14px 18px">Report template, analysis workflow</p></div>
-<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">MCP / Connector <span class="mono" style="font-size: 12px; color: #B4532F">→ chapter 07</span></p><p style="padding: 14px 18px">Access to external systems</p><p style="padding: 14px 18px">on tool call</p><p style="padding: 14px 18px">Notion, Drive, database, ticket system</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ chapter 06</span></p><p style="padding: 14px 18px">Reusable workflow</p><p style="padding: 14px 18px">only for a matching task</p><p style="padding: 14px 18px">Report template, analysis workflow</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">MCP / Connector <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ chapter 07</span></p><p style="padding: 14px 18px">Access to external systems</p><p style="padding: 14px 18px">on tool call</p><p style="padding: 14px 18px">Notion, Drive, database, ticket system</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Prompt</p><p style="padding: 14px 18px">Everything one-off for the current task</p><p style="padding: 14px 18px">now</p><p style="padding: 14px 18px">Goal, data, format of this request</p></div>
 </div>
 </div>
@@ -266,6 +266,227 @@ If unsure: ask one question, then wait.
 <div class="card" style="padding: 22px"><h3 style="font-size: 17px">State in files</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">For long projects, have progress recorded in a notes file – the next session picks up from there.</p></div>
 </div>
 <p style="font-size: 12px; line-height: 1.6; margin-top: 24px; color: #55524A">Sources: <a rel="noopener" href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> · <a rel="noopener" href="https://code.claude.com/docs/en/claude_code_docs_map">Claude Code docs</a></p>
+<!-- 05 KONTEXT: PROJEKTSTART -->
+<h3 style="margin-top: 72px; font-size: 26px">Project kickoff: what you tell Claude at the start, what you set up and how you structure it</h3>
+<p style="font-size: 17px; line-height: 1.6; max-width: 780px; margin-top: 14px; color: #3A3832">The first hour of a project determines how often you'll have to explain the same thing later. Goal of the start: Claude knows the goal and acceptance criteria, has a fixed place for lasting knowledge (project instructions or CLAUDE.md), clear limits through permissions, and a check against which it can measure its work. This applies to projects in the Claude App just as much as to repos with Claude Code.</p>
+
+<div class="card" style="margin-top: 32px; padding: 28px">
+<span class="lbl">Fig. · Project kickoff in six steps (recommendation)</span>
+<div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; background: #FBE9E0; padding: 14px"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">01</p><h3 style="font-size: 15px; margin-top: 4px">Clarify goal &amp; acceptance</h3><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Have Claude interview you, record the result as SPEC.md.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; background: #FFFDF8; padding: 14px"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">02</p><h3 style="font-size: 15px; margin-top: 4px">Create the project</h3><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Claude App: project. Claude Code: Git repo with a first commit.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; background: #FFFDF8; padding: 14px"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">03</p><h3 style="font-size: 15px; margin-top: 4px">Set up context</h3><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Project instructions + knowledge, or <span class="mono">/init</span> → trim CLAUDE.md.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; background: #EDE9DF; padding: 14px"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">04</p><h3 style="font-size: 15px; margin-top: 4px">Permissions &amp; security</h3><p style="font-size: 13px; line-height: 1.45; margin-top: 6px"><span class="mono">deny</span>rules for secrets, <span class="mono">ask</span> for risky commands.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; background: #FFFDF8; padding: 14px"><p class="mono" style="font-size: 12px; font-weight: 600; color: #B4532F">05</p><h3 style="font-size: 15px; margin-top: 4px">First task in plan mode</h3><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Fresh session, SPEC.md as the basis, approve the plan, then build.</p></div>
+<div style="border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #D97757; background: #D97757; padding: 14px"><p class="mono" style="font-size: 12px; font-weight: 600; color: #1B1B19">06</p><h3 style="font-size: 15px; margin-top: 4px">Capture what you learn</h3><p style="font-size: 13px; line-height: 1.45; margin-top: 6px">Corrected twice → CLAUDE.md. Workflows → skills.</p></div>
+</div>
+<p class="ar mono" style="font-size: 13px; margin-top: 16px">→ Step 06 is not an ending but a loop: the setup grows with every correction, not in advance.</p>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources: <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> · <a rel="noopener" href="https://code.claude.com/docs/en/permission-modes">Permission modes</a></p>
+</div>
+
+<h3 style="margin-top: 56px; font-size: 26px">What you say at the start</h3>
+<div class="auto2" style="margin-top: 24px">
+<div class="card" style="padding: 0; overflow: hidden; box-shadow: 5px 5px 0 #D97757">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #D97757; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">TEMPLATE · Kickoff prompt</span><span class="mono" style="font-size: 12px">first message</span></div>
+<pre style="padding: 22px">&lt;project&gt;
+Name: [project name]
+Goal: [what exists at the end: artefact, storage location, format]
+Purpose &amp; audience: [who uses it for what]
+&lt;/project&gt;
+
+&lt;acceptance_criteria&gt;
+- [ ] [testable, e.g. “all tests in tests/ green”]
+- [ ] [“runs offline on Windows 11”]
+- [ ] [“every statement with source file:line”]
+&lt;/acceptance_criteria&gt;
+
+&lt;framework&gt;
+Tech: [language, frameworks, versions]
+Limits: [e.g. no cloud services, no new
+  dependencies without asking]
+Non-goals: [what is explicitly out of scope]
+&lt;/framework&gt;
+
+&lt;way_of_working&gt;
+1. Don't build anything yet. Ask me questions
+   (multiple choice is fine) until you could
+   write a specification.
+   Write it to SPEC.md.
+2. Then: a plan with steps, affected
+   files and risks. Wait for approval.
+3. Small steps. After each step
+   run tests/checks and show the command
+   plus output as evidence.
+4. Keep the status in PROGRESS.md:
+   done / open / decisions.
+5. Never without approval: [delete, push, …]
+&lt;/way_of_working&gt;
+
+&lt;done_when&gt;
+All acceptance criteria met and evidenced,
+PROGRESS.md up to date, open items listed.
+&lt;/done_when&gt;</pre>
+</div>
+<div class="card" style="padding: 28px">
+<span class="lbl">Why these building blocks</span>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">1</span><p style="font-size: 14px; line-height: 1.5"><b>Have it interview you first.</b> Anthropic recommends that, when the goal is unclear, you ask Claude to interview you until a specification is in place, and to write it to SPEC.md. Then build in a <b>fresh session</b> so that the context is clean and a written definition of “done” exists.</p></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">2</span><p style="font-size: 14px; line-height: 1.5"><b>Plan before code.</b> In plan mode, Claude reads files, explores and writes a plan, but does not change any source code. Ways in: <span class="mono">Shift+Tab</span>, a single prompt with <span class="mono">/plan</span> or <span class="mono">claude --permission-mode plan</span>.</p></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">3</span><p style="font-size: 14px; line-height: 1.5"><b>Provide a check.</b> Without something Claude can run, it stops when the work “looks done”. According to the docs, you then become the test suite yourself. Demand evidence: the command that was run and its output.</p></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">4</span><p style="font-size: 14px; line-height: 1.5"><b>Status in files, not in the conversation history.</b> Anthropic's harness for long agent runs uses a progress file (“a log of what agents have done”, source: Anthropic Engineering) plus the Git log, which every new session reads first. PROGRESS.md is the lightweight version of this (recommendation).</p></div>
+<div style="display: flex; gap: 14px"><span class="mono" style="font-weight: 600; color: #B4532F; width: 22px">5</span><p style="font-size: 14px; line-height: 1.5"><b>“Never without approval” is only a wish.</b> A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in <span class="mono">deny</span>rules or hooks (see below).</p></div>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources: <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/permission-modes">Permission modes</a> · <a rel="noopener" href="https://anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a></p>
+</div>
+</div>
+
+<h3 style="margin-top: 56px; font-size: 26px">What you set up</h3>
+<div class="auto2" style="margin-top: 24px">
+<div class="card" style="padding: 28px">
+<p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">CLAUDE APP · PROJECTS</p>
+<h3 style="margin-top: 8px; font-size: 17px">Project with instructions and knowledge</h3>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 8px">According to Anthropic, projects are self-contained workspaces with their own chat histories and knowledge bases.</p>
+<ul class="l" style="margin-top: 12px; font-size: 14px">
+<li><b>Create:</b> “Projects” → “+ New Project”. Claude does <b>not</b>see the name and description; they are only for you.</li>
+<li><b>“Set project instructions”:</b> lasting rules for every chat in the project, e.g. role, tone, output format, evidence requirement.</li>
+<li><b>Project knowledge:</b> upload documents, text or code via “+” in the knowledge base.</li>
+<li><b>Large knowledge:</b> On paid plans, Claude switches to RAG as the context limit approaches; according to Support, up to 10 times the capacity.</li>
+<li><b>Free plan:</b> a maximum of five projects.</li>
+</ul>
+<div style="margin-top: 16px; border: 1.5px solid #1B1B19; background: #FBE9E0; padding: 12px 14px"><p style="font-size: 13px; line-height: 1.5"><b>Rule of thumb:</b> The instructions hold what applies to <i>every</i> question (short). The knowledge holds reference material (specification, glossary, style guide). The concrete task belongs in the chat.</p></div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources: <a rel="noopener" href="https://support.claude.com/en/articles/9517075-what-are-projects">What are projects?</a> · <a rel="noopener" href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">How can I create and manage projects?</a></p>
+</div>
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">CLAUDE CODE · Repo scaffold</span><span class="mono" style="font-size: 12px">only what you need</span></div>
+<pre style="padding: 22px; font-size: 12.5px">my-project/
+├── CLAUDE.md            # team instructions, every session
+├── CLAUDE.local.md      # personal, in .gitignore
+├── .mcp.json            # MCP servers for the whole team
+├── SPEC.md              # goal &amp; acceptance (recommendation)
+├── PROGRESS.md          # work status (recommendation)
+├── docs/
+│   └── architektur.md   # detailed knowledge, on demand
+├── tests/               # the check for Claude
+└── .claude/
+    ├── settings.json    # permissions, hooks: commit
+    ├── settings.local.json  # personal: do not commit
+    ├── rules/           # rules per topic/path
+    ├── skills/
+    │   └── release/SKILL.md # recurring workflow
+    └── agents/
+        └── reviewer.md  # subagent, own context</pre>
+<div style="border-top: 1.5px solid #1B1B19; padding: 16px 22px; background: #EDE9DF">
+<ul class="l" style="font-size: 13px">
+<li><b><span class="mono">/init</span></b> analyses the codebase and generates a starter CLAUDE.md with build and test commands and conventions. If one already exists, it suggests improvements instead of overwriting it. According to the docs, the work after that is “mostly removing lines”.</li>
+<li>According to the docs, most people only edit <span class="mono">CLAUDE.md</span> and <span class="mono">settings.json</span>. Skills, rules and subagents are optional and get added when needed.</li>
+<li><span class="mono">settings.local.json</span> is written by Claude Code itself when you choose “Yes, and don't ask again”, and it keeps the file out of Git.</li>
+</ul>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin: 0 22px 18px; color: #55524A">Sources: <a rel="noopener" href="https://code.claude.com/docs/en/claude-directory">Explore the .claude directory</a> · <a rel="noopener" href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> · <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices</a> · <a rel="noopener" href="https://code.claude.com/docs/en/settings">Settings files and precedence</a></p>
+</div>
+</div>
+
+<div class="auto2" style="margin-top: 28px">
+<div class="card" style="padding: 0; overflow: hidden; box-shadow: 5px 5px 0 #D97757">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #D97757; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">.claude/settings.json · Starting permissions</span><span class="mono" style="font-size: 12px">commit</span></div>
+<pre style="padding: 22px">{
+  "permissions": {
+    "allow": ["Bash(npm run test *)"],
+    "ask":   ["Bash(git push *)"],
+    "deny":  ["Read(./.env)",
+              "Read(./.env.*)",
+              "Read(./secrets/**)"]
+  }
+}</pre>
+</div>
+<div class="card" style="padding: 28px">
+<span class="lbl">Permissions &amp; security from the start</span>
+<ul class="l" style="margin-top: 14px; font-size: 14px">
+<li><b>CLAUDE.md is context, not enforcement.</b> Whatever must always or never happen belongs in <span class="mono">deny</span>rules, hooks or managed settings.</li>
+<li><b><span class="mono">deny</span> applies in every mode</b>, including auto mode and <span class="mono">bypassPermissions</span>. According to the docs, new interactive terminal and VS Code sessions start in auto mode (from Claude Code v2.1.283; if auto mode is not available, for example because it is switched off in the settings or not supported by the model, the session starts in manual mode).</li>
+<li><b>Know the limits:</b> A <span class="mono">Read</span>rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (<span class="mono">/sandbox</span>).</li>
+<li><b>Team vs. you:</b> <span class="mono">deny</span> and <span class="mono">ask</span> from the committed file take effect immediately, <span class="mono">allow</span>rules only once the person trusts the folder.</li>
+<li><b>Keep it small:</b> Anthropic advises keeping the enforced rules few. Forty rules are mostly preferences that Claude could weigh up on its own.</li>
+</ul>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources: <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/settings">Settings files and precedence</a> · <a rel="noopener" href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a></p>
+</div>
+</div>
+
+<h3 style="margin-top: 56px; font-size: 26px">How you structure it</h3>
+<div class="auto2" style="margin-top: 24px">
+<div class="card" style="padding: 0; overflow: hidden">
+<div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #FBE9E0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">TEMPLATE · CLAUDE.md</span><span class="mono" style="font-size: 12px">Goal: under 200 lines</span></div>
+<pre style="padding: 22px"># Project overview
+Offline tool for analysing app databases.
+Details: @docs/architektur.md
+
+# Commands
+- Install: uv sync
+- All tests: uv run pytest
+- One test: uv run pytest tests/test_x.py
+- Lint: uv run ruff check .
+
+# Architecture (non-obvious only)
+- src/legacy/ is still active, but don't
+  carry its patterns into new code
+
+# Conventions
+- Errors via src/lib/errors.py,
+  never raise bare exceptions
+
+# Gotchas
+- Integration tests need DB_PATH,
+  see .env.example
+
+# Prohibitions (reminder, enforced
+# via deny rule/hook)
+- No network access in the core</pre>
+</div>
+<div class="card" style="padding: 28px">
+<span class="lbl">Rules for the content</span>
+<ul class="l" style="margin-top: 14px; font-size: 14px">
+<li><b>Test before every line:</b> Could Claude find this by reading the code, and would it look? If both are yes: leave it out.</li>
+<li><b>What belongs in:</b> exact test, typecheck and lint commands, misleading spots in the code, decisions that aren't recorded in the repo, and everything you have already corrected twice.</li>
+<li><b>Concrete, not vague:</b> “Run <span class="mono">npm test</span> before committing” instead of “Test your changes” (examples from the docs).</li>
+<li><b>Structure:</b> Markdown headings and bullet points, no dense paragraphs. Remove contradictions, otherwise Claude may pick one arbitrarily.</li>
+<li><b>Imports:</b> <span class="mono">@path/to/file</span> pulls in a file as well. Relative paths resolve from the importing file, at most four levels deep. Imports organise, but save <b>no</b> context. A path in backticks is not imported.</li>
+<li><b>Check:</b> <span class="mono">/context all</span> shows whether the file is loaded. <span class="mono">/doctor prompt-audit</span> finds outdated or contradictory instructions.</li>
+</ul>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources: <a rel="noopener" href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> · <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a></p>
+</div>
+</div>
+
+<div class="card" style="margin-top: 28px; padding: 28px">
+<span class="lbl">Fig. · Lasting knowledge vs. task context – what goes where?</span>
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr); gap: 16px; align-items: center"><div style="background: #1B1B19; color: #F3F1EA; padding: 10px 14px; font-size: 14px; font-weight: 600">Managed <span class="mono" style="font-size: 11px">(organisation)</span></div><p style="font-size: 14px; line-height: 1.5">CLAUDE.md distributed by IT, e.g. <span class="mono">/etc/claude-code/CLAUDE.md</span> (Linux). Company-wide standards.</p></div>
+<div style="display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr); gap: 16px; align-items: center"><div style="background: #55524A; color: #F3F1EA; padding: 10px 14px; font-size: 14px; font-weight: 600">User <span class="mono" style="font-size: 11px">(all projects)</span></div><p style="font-size: 14px; line-height: 1.5"><span class="mono">~/.claude/CLAUDE.md</span>: your preferences everywhere, e.g. response style, commit format.</p></div>
+<div style="display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr); gap: 16px; align-items: center"><div style="background: #D97757; padding: 10px 14px; font-size: 14px; font-weight: 600">Project <span class="mono" style="font-size: 11px">(team, Git)</span></div><p style="font-size: 14px; line-height: 1.5"><span class="mono">./CLAUDE.md</span> or <span class="mono">./.claude/CLAUDE.md</span>, plus <span class="mono">.claude/rules/</span> (optionally with <span class="mono">paths:</span>, then loads only for matching files).</p></div>
+<div style="display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr); gap: 16px; align-items: center"><div style="background: #E8A285; padding: 10px 14px; font-size: 14px; font-weight: 600">Locally <span class="mono" style="font-size: 11px">(only you, here)</span></div><p style="font-size: 14px; line-height: 1.5"><span class="mono">./CLAUDE.local.md</span>, in <span class="mono">.gitignore</span>: sandbox URLs, your own test data.</p></div>
+<div style="display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr); gap: 16px; align-items: center"><div style="background: #FBE9E0; border: 1.5px solid #1B1B19; padding: 9px 14px; font-size: 14px; font-weight: 600">Auto memory <span class="mono" style="font-size: 11px">(Claude writes)</span></div><p style="font-size: 14px; line-height: 1.5"><span class="mono">~/.claude/projects/&lt;project&gt;/memory/</span>. Loads the first 200 lines or 25 KB of MEMORY.md. On by default locally.</p></div>
+<div style="display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr); gap: 16px; align-items: center"><div style="background: #FFFDF8; border: 1.5px dashed #1B1B19; padding: 9px 14px; font-size: 14px; font-weight: 600">Task <span class="mono" style="font-size: 11px">(ephemeral)</span></div><p style="font-size: 14px; line-height: 1.5">SPEC.md, PROGRESS.md, prompt in the chat. Archive after completion, <b>not</b> dump into CLAUDE.md (recommendation).</p></div>
+</div>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 16px">The files don't override each other; they are <b>concatenated</b>, from the filesystem root down to the working directory. Whatever is closer to the starting folder, Claude reads last. According to the docs, multi-step workflows or knowledge for only part of the code belong in a skill or a path-scoped rule rather than in CLAUDE.md. If the repo contains only an <span class="mono">AGENTS.md</span> and no CLAUDE.md, Claude Code reads that instead.</p>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Sources: <a rel="noopener" href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> · <a rel="noopener" href="https://code.claude.com/docs/en/claude-directory">Explore the .claude directory</a></p>
+</div>
+
+<div class="card" style="margin-top: 28px; padding: 28px; background: #FBE9E0; box-shadow: 5px 5px 0 #D97757">
+<span class="lbl">Project kickoff checklist</span>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 28px">
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> Goal, purpose and verifiable acceptance criteria are written down (SPEC.md or project knowledge).</p>
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> Non-goals and “never without approval” are named.</p>
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> Claude App: project created, project instructions short, reference material uploaded as knowledge.</p>
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> Claude Code: Git repo with a first commit, <span class="mono">/init</span> run, CLAUDE.md trimmed to the essentials.</p>
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> Exact commands for tests, lint and typecheck are in CLAUDE.md.</p>
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> There is at least one executable check (test, script) against which Claude can measure “done”.</p>
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> <span class="mono">.claude/settings.json</span> with <span class="mono">deny</span> for secrets and <span class="mono">ask</span> for risky commands, committed.</p>
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> <span class="mono">CLAUDE.local.md</span> and other personal files in <span class="mono">.gitignore</span>.</p>
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> First task in a fresh session in plan mode, plan approved only after review.</p>
+<p style="font-size: 14px; line-height: 1.5"><span class="mono" style="color: #B4532F; font-weight: 600">[ ]</span> Rule for later: same correction twice → CLAUDE.md, recurring workflow → skill.</p>
+</div>
+<p style="font-size: 12px; line-height: 1.6; margin-top: 14px; color: #55524A">Checklist: own compilation based on <a rel="noopener" href="https://code.claude.com/docs/en/best-practices">Best practices for Claude Code</a> · <a rel="noopener" href="https://code.claude.com/docs/en/memory">How Claude remembers your project</a> · <a rel="noopener" href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">How can I create and manage projects?</a></p>
+</div>
+
 </section>
 
 <!-- 06 SKILLS -->
@@ -348,7 +569,7 @@ Input: msgstore.db → output: see assets/example.md</pre>
 <div class="auto" style="margin-top: 24px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 01</p><h3 style="margin-top: 8px; font-size: 17px">Write the description a little “pushy”</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Skills tend to trigger too rarely rather than too often. Name concrete triggers: file types, terms, situations.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 02</p><h3 style="margin-top: 8px; font-size: 17px">Only write what Claude doesn't know</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">No textbook on SQLite. Only your conventions, pitfalls, internal formats and quality standards.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 03</p><h3 style="margin-top: 8px; font-size: 17px">Choose the degree of freedom deliberately</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Fragile workflows: exact commands. Creative tasks: principles. Narrow bridge – railings; open field – direction.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 03</p><h3 style="margin-top: 8px; font-size: 17px">Choose the degree of freedom deliberately</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Fragile processes: exact commands. Creative tasks: principles (rule of thumb from Chapter 04). Narrow bridge – railings; open field – direction.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 04</p><h3 style="margin-top: 8px; font-size: 17px">Distil from real work</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">First solve a task with Claude, then: “Turn this into a skill.” Whatever you had to explain repeatedly belongs in it.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 05</p><h3 style="margin-top: 8px; font-size: 17px">Build in feedback loops</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">“Run validation script → fix errors → check again.” Self-checking makes results stable.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #B4532F; font-weight: 600">TRICK 06</p><h3 style="margin-top: 8px; font-size: 17px">One skill, one purpose</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Several focused skills rather than one all-rounder – Claude can combine several.</p></div>

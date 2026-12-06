@@ -201,12 +201,12 @@ Démarche :
 <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">PETIT · RAPIDE</p><h3 style="margin-top: 6px">Haiku</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Classer, extraire, router</li><li>Gros volumes, batch</li><li>Tâches simples de sous-agents</li></ul></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">ÉQUILIBRÉ</p><h3 style="margin-top: 6px">Sonnet</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Tâches standard en surveillant les coûts</li><li>Workers dans des configurations multi-agents</li><li>Bon rapport qualité-prix</li></ul></div>
-<div class="card" style="padding: 22px; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #55524A">POINT DE DÉPART SELON ANTHROPIC</p><h3 style="margin-top: 6px">Opus</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>La plupart des tâches de code et de connaissance</li><li>Longues sessions d'agents autonomes</li><li>Orchestrateur, planification, revue</li></ul></div>
+<div class="card" style="padding: 22px; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #55524A">POINT DE DÉPART SELON ANTHROPIC</p><h3 style="margin-top: 6px">Opus 5.5</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>La plupart des tâches de code et de connaissance</li><li>Longues sessions d'agents autonomes</li><li>Orchestrateur, planification, revue</li></ul></div>
 <div class="card" style="padding: 22px; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #E8A285">HAUT DE GAMME</p><h3 style="margin-top: 6px">Fable</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Les problèmes les plus difficiles</li><li>Aussi comme conseiller ou orchestrateur de modèles plus petits</li><li>Les protections bloquent la plupart des tâches de cybersécurité et beaucoup de tâches de biologie</li></ul></div>
 </div>
 <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <span class="lbl" style="margin-right: 8px">Combinaison</span>
-<span class="box" style="background: #D97757">Opus planifie</span><span class="ar">→</span><span class="box">Sonnet travaille</span><span class="ar">→</span><span class="box">Haiku pré-trie</span><span class="ar">→</span><span class="box" style="background: #FBE9E0">Opus vérifie</span>
+<span class="box">Haiku pré-trie</span><span class="ar">→</span><span class="box" style="background: #D97757">Opus planifie</span><span class="ar">→</span><span class="box">Sonnet travaille</span><span class="ar">→</span><span class="box" style="background: #FBE9E0">Opus vérifie</span>
 </div>
 
 <h3 style="margin-top: 64px; font-size: 26px">Faire construire sa propre IA – hors ligne, dans une VM</h3>
@@ -232,13 +232,13 @@ Exploitation : VM sans internet, uniquement [CPU / GPU, x Go de VRAM].
 Intégration : comme serveur MCP avec l'outil [nom(params)].
 &lt;/objectif&gt;
 
-&lt;acceptation&gt;
+&lt;criteres_acceptation&gt;
 - Métrique [p. ex. F1 ≥ 0,9] sur data/eval/ (pas dans l'entraînement)
 - Meilleure que la baseline à base de règles
 - Démarre hors ligne : tous les poids et paquets dans l'image
 - Aucune connexion sortante (test inclus)
 - README : démarrage, mise à jour, limites du modèle
-&lt;/acceptation&gt;
+&lt;/criteres_acceptation&gt;
 
 &lt;demarche&gt;
 1. D'abord construire et mesurer une baseline sans LLM.

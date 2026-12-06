@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check site
+        run: python3 scripts/check_site.py
+
+      - name: Validate skill
+        run: python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-skill-builder
+
+      - name: Extract release notes from CHANGELOG
+        run: |
+          python3 - <<'PY'
+          import os, re
+          version = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          match = re.search(r"^## \[" + re.escape(version) + r"\].*?\n(.*?)(?=^## \[|\Z)", text, re.S | re.M)
+          notes = match.group(1).strip() if match else "Siehe CHANGELOG.md."
+          open("release-notes.md", "w", encoding="utf-8").write(notes + "\n")
+          PY
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ClaudBuch ${{ github.ref_name }}
+          body_path: release-notes.md
+          files: site/downloads/claudbuch-skill-builder.zip
