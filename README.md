@@ -104,6 +104,10 @@ Einmalige Einrichtung im Repository: **Settings → Pages → Build and deployme
 
 Idee, Konzept und inhaltliche Vorgaben: **Jan ([@Agent4Forensic](https://github.com/Agent4Forensic))**. Umsetzung mit Unterstützung von Claude (Anthropic). Zitierhinweis: [CITATION.cff](CITATION.cff).
 
+## Lizenz
+
+© 2026 Jan (Agent4Forensic). **Alle Rechte vorbehalten.** Ansehen, Lesen und Zitieren mit Quellenangabe sind erlaubt, ebenso die eigene, nicht kommerzielle Nutzung des Skill-Builders. Weiterverbreitung, Bearbeitung und kommerzielle Nutzung nur mit schriftlicher Zustimmung. Details: [LICENSE](LICENSE).
+
 ## Hinweis
 
 Das ClaudBuch ist ein unabhängiges Lernprojekt. Es wurde nicht von Anthropic erstellt, geprüft oder freigegeben. Claude ist eine Marke von Anthropic. Alle Angaben ohne Gewähr; maßgeblich ist die jeweils aktuelle Herstellerdokumentation.
@@ -112,4 +116,4 @@ Das ClaudBuch ist ein unabhängiges Lernprojekt. Es wurde nicht von Anthropic er
 
 ## English
 
-**ClaudBuch** is an independent handbook on working with Claude – prompting, context, skills, MCP, orchestration, quality assurance and security – available in German, Swiss German, English and French. Verifiable statements link to primary sources (see [SOURCES.md](SOURCES.md)); all information reflects the state of December 2026. The site is plain static HTML: open `site/index.html` or run `scripts/start.sh` / `scripts\start.bat`. ClaudBuch is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
+**ClaudBuch** is an independent handbook on working with Claude – prompting, context, skills, MCP, orchestration, quality assurance and security – available in German, Swiss German, English and French. Verifiable statements link to primary sources (see [SOURCES.md](SOURCES.md)); all information reflects the state of December 2026. The site is plain static HTML: open `site/index.html` or run `scripts/start.sh` / `scripts\start.bat`. © 2026 Jan (Agent4Forensic), all rights reserved: viewing, reading and quoting with attribution are permitted, as is personal non-commercial use of the skill builder; see [LICENSE](LICENSE). ClaudBuch is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
