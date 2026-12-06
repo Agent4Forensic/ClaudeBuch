@@ -2,7 +2,7 @@
   <img src="site/favicon.svg" width="72" height="72" alt="">
 </p>
 
-<h1 align="center">ClaudBuch</h1>
+<h1 align="center">ClaudeBuch</h1>
 
 <p align="center">
   Ein unabhängiges Lernhandbuch für die Arbeit mit Claude – von Prompting und Kontext über Skills und MCP bis zu Orchestrierung, Qualitätssicherung und Sicherheit.<br>
