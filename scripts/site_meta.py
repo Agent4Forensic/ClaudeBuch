@@ -112,8 +112,11 @@ TXT["de-ch"] = json.loads(de_ch(json.dumps(TXT["de"], ensure_ascii=False)))
 
 START, END = "<!-- claudbuch:meta -->", "<!-- /claudbuch:meta -->"
 LANG_START, LANG_END = "<!-- claudbuch:lang -->", "<!-- /claudbuch:lang -->"
+# Kein upgrade-insecure-requests im Meta-Tag: Es schreibt auch Links auf derselben Website auf https um,
+# lokal (http://127.0.0.1, scripts/start.sh) schlägt dann jeder Seitenwechsel fehl. HTTPS erzwingen
+# auf Cloudflare _headers (CSP-Header mit upgrade-insecure-requests und HSTS).
 CSP_PAGE = ("default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; "
-            "base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
+            "base-uri 'none'; form-action 'none'")
 
 
 def url(lang: str, page: str) -> str:
