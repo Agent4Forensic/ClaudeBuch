@@ -20,16 +20,16 @@
 
 ## Inhalt
 
-Das ClaudBuch besteht aus sechs Teilen mit 17 Kapiteln. Jedes Kapitel kombiniert Erklärungen, Diagramme und Vorlagen zum Kopieren.
+Das ClaudBuch besteht aus sechs Teilen mit 18 Kapiteln. Jedes Kapitel kombiniert Erklärungen, Diagramme und Vorlagen zum Kopieren.
 
 | Teil | Kapitel |
 |---|---|
 | 1 · Grundlagen | 01 Das Modell verstehen · 02 Die Werkzeugkiste · 03 Kommunikation |
-| 2 · Planen & Wissen | 04 Ziele & Lösungswege (inkl. Rollen- und Führungsmodelle) · 05 Kontext & Gedächtnis · 06 Skills |
+| 2 · Planen & Wissen | 04 Ziele & Lösungswege (inkl. Rollen- und Führungsmodelle) · 05 Kontext & Gedächtnis (inkl. Projektstart) · 06 Skills |
 | 3 · Werkzeuge & Code | 07 Anbindung: MCP & Software · 08 Code, Agent oder eigenes Modell |
 | 4 · Automatisieren & Qualität | 09 Orchestrierung & Workflows · 10 Qualität: Unslop, Review, Selbstverbesserung |
-| 5 · Betrieb & Praxis | 11 Effizienz & Tokens · 12 Sicherheit & Isolation · 13 Spickzettel · 14 Anleitung in einfachen Schritten |
-| 6 · Cutting Edge | 15 Was die besten Projekte heute anders machen · 16 Die meistgenutzten Skills – seziert · 17 Quellen |
+| 5 · Betrieb & Praxis | 11 Effizienz & Tokens · 12 Sicherheit & Isolation (inkl. Manipulationstechniken) · 13 Spickzettel (inkl. Best-Result-Playbook) · 14 Anleitung in einfachen Schritten |
+| 6 · Cutting Edge | 15 Was die besten Projekte heute anders machen · 16 Die meistgenutzten Skills – seziert · 17 Der ClaudBuch Skill-Builder · 18 Quellen |
 
 ## Qualitätsanspruch
 
@@ -39,6 +39,19 @@ Das ClaudBuch besteht aus sechs Teilen mit 17 Kapiteln. Jedes Kapitel kombiniert
 - **Getrennt:** Empfehlungen und Faustregeln des Handbuchs sind als solche formuliert und nicht als Herstellerangabe ausgegeben.
 
 Produkte rund um Claude ändern sich schnell. Wenn dir eine veraltete oder falsche Angabe auffällt, [melde sie bitte](https://github.com/Agent4Forensic/ClaudBuch/issues/new?template=korrektur.md) – idealerweise mit Quelle.
+
+## Skill-Builder: dein eigener Skill per Interview
+
+Im Ordner [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) liegt ein installierbarer Agent Skill. Er wendet alles aus dem ClaudBuch an und baut per Interview genau den einen Skill, den du brauchst – auf Deutsch, Schweizer Hochdeutsch, Englisch oder Französisch.
+
+| Umgebung | Installation |
+|---|---|
+| claude.ai | [ZIP herunterladen](site/downloads/claudbuch-skill-builder.zip) → Customize › Skills → „+“ → Upload a skill (Code-Ausführung muss aktiviert sein) |
+| Claude Code (persönlich) | Ordner nach `~/.claude/skills/claudbuch-skill-builder/` kopieren |
+| Claude Code (Projekt) | Ordner nach `.claude/skills/claudbuch-skill-builder/` im Projekt kopieren |
+| skills CLI | `npx skills add Agent4Forensic/ClaudBuch --skill claudbuch-skill-builder -a claude-code` |
+
+Details und Quellen: [`references/install.md`](skills/claudbuch-skill-builder/references/install.md) sowie Kapitel 17 der Website. Start: „Hilf mir, einen Skill zu bauen“ bzw. „Help me build a skill“.
 
 ## Lokal ansehen
 
@@ -60,17 +73,36 @@ site/                 Veröffentlichte Website (GitHub Pages)
 ├── de/ de-ch/ en/ fr/  je 6 Seiten: index.html, teil2.html … teil6.html
 ├── 404.html
 └── favicon.svg
-scripts/              Lokaler Webserver (start.sh, start.bat, serve.ps1)
-.github/workflows/    Deployment auf GitHub Pages inkl. Prüfung interner Links
+skills/               Skill-Builder (Agent Skill) inkl. Validator und Packer
+scripts/              Lokaler Webserver (start.sh, start.bat, serve.ps1), check_site.py
+.github/workflows/    pages.yml: Deployment auf GitHub Pages inkl. Prüfung interner Links
+                      maintenance.yml: wöchentliche Wartungsprüfung (Seite + externe Links)
+                      release.yml: Release mit Notizen und Skill-ZIP bei Tag v*
+CITATION.cff          Zitierangaben
 SOURCES.md            Alle Quellen
 CHANGELOG.md          Änderungshistorie
+CLAUDE.md             Arbeitsanweisungen für Claude Code
+MAINTENANCE.md        Pflegeanleitung und Aktualitätsprüfung
 ```
+
+## Pflege & Aktualität
+
+Das ClaudBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam aktuell gehalten zu werden:
+
+- [CLAUDE.md](CLAUDE.md) – verbindliche Regeln für Claude Code (Inhaltsregeln, Sprachfassungen, Quellen, Faktenprüfung).
+- [MAINTENANCE.md](MAINTENANCE.md) – Pflegeanleitung mit monatlichem Prompt zur Aktualitätsprüfung, Checkliste zeitkritischer Angaben und Ablauf für Korrekturmeldungen.
+- `python3 scripts/check_site.py` prüft vor jedem Commit Struktur, Links, Quellen und Footer aller Sprachfassungen.
+- Ein [wöchentlicher Workflow](.github/workflows/maintenance.yml) prüft die Seite und alle externen Links und meldet Probleme im Issue „Wöchentlicher Wartungsbericht“.
 
 ## Veröffentlichung
 
 Jeder Push auf `main`, der `site/` betrifft, wird automatisch über GitHub Actions auf GitHub Pages veröffentlicht. Vorher prüft der Workflow, dass alle internen Links auflösen.
 
 Einmalige Einrichtung im Repository: **Settings → Pages → Build and deployment → Source: „GitHub Actions“**.
+
+## Autor
+
+Idee, Konzept und inhaltliche Vorgaben: **Jan ([@Agent4Forensic](https://github.com/Agent4Forensic))**. Umsetzung mit Unterstützung von Claude (Anthropic). Zitierhinweis: [CITATION.cff](CITATION.cff).
 
 ## Hinweis
 

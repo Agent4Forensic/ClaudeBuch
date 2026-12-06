@@ -201,12 +201,12 @@ Vorgehen:
 <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">KLEIN · SCHNELL</p><h3 style="margin-top: 6px">Haiku</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Klassifizieren, Extrahieren, Routing</li><li>Hohe Stückzahl, Batch</li><li>Einfache Subagenten-Aufgaben</li></ul></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #55524A">AUSGEWOGEN</p><h3 style="margin-top: 6px">Sonnet</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Standardaufgaben mit Blick auf Kosten</li><li>Worker in Multi-Agenten-Setups</li><li>Gutes Verhältnis Qualität zu Kosten</li></ul></div>
-<div class="card" style="padding: 22px; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #55524A">STARTPUNKT LAUT ANTHROPIC</p><h3 style="margin-top: 6px">Opus</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Die meisten Coding- und Wissensaufgaben</li><li>Lange, selbstständige Agentenläufe</li><li>Orchestrator, Planung, Review</li></ul></div>
+<div class="card" style="padding: 22px; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #55524A">STARTPUNKT LAUT ANTHROPIC</p><h3 style="margin-top: 6px">Opus 5.5</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Die meisten Coding- und Wissensaufgaben</li><li>Lange, selbstständige Agentenläufe</li><li>Orchestrator, Planung, Review</li></ul></div>
 <div class="card" style="padding: 22px; background: #1B1B19; color: #F3F1EA; box-shadow: 5px 5px 0 #D97757"><p class="mono" style="font-size: 12px; color: #E8A285">SPITZENKLASSE</p><h3 style="margin-top: 6px">Fable</h3><ul class="l" style="margin-top: 12px; font-size: 14px"><li>Die schwersten Probleme</li><li>Auch als Berater oder Orchestrator kleinerer Modelle</li><li>Schutzmechanismen blockieren die meisten Cybersecurity- und viele Biologie-Aufgaben</li></ul></div>
 </div>
 <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <span class="lbl" style="margin-right: 8px">Kombination</span>
-<span class="box" style="background: #D97757">Opus plant</span><span class="ar">→</span><span class="box">Sonnet arbeitet</span><span class="ar">→</span><span class="box">Haiku sortiert vor</span><span class="ar">→</span><span class="box" style="background: #FBE9E0">Opus prüft</span>
+<span class="box">Haiku sortiert vor</span><span class="ar">→</span><span class="box" style="background: #D97757">Opus plant</span><span class="ar">→</span><span class="box">Sonnet arbeitet</span><span class="ar">→</span><span class="box" style="background: #FBE9E0">Opus prüft</span>
 </div>
 
 <h3 style="margin-top: 64px; font-size: 26px">Eine eigene KI bauen lassen – offline, in einer VM</h3>
@@ -232,13 +232,13 @@ Betrieb: VM ohne Internet, nur [CPU / GPU, x GB VRAM].
 Einbindung: als MCP-Server mit Tool [name(params)].
 &lt;/ziel&gt;
 
-&lt;abnahme&gt;
+&lt;abnahmekriterien&gt;
 - Metrik [z. B. F1 ≥ 0,9] auf data/eval/ (nicht im Training)
 - Besser als die regelbasierte Baseline
 - Startet offline: alle Gewichte und Pakete im Image
 - Keine ausgehenden Verbindungen (Test enthalten)
 - README: Start, Update, Grenzen des Modells
-&lt;/abnahme&gt;
+&lt;/abnahmekriterien&gt;
 
 &lt;vorgehen&gt;
 1. Erst Baseline ohne LLM bauen und messen.
