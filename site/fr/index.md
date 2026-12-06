@@ -1,7 +1,5 @@
 <!-- Quelle: https://claudebuch.pages.dev/fr/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Feuille 00 · Vue d'ensemble · Rév. 12/2026
-
 # Maîtriser Claude. Un plan de construction pour le vrai travail.
 
 Six parties, dix-huit chapitres : comment Claude pense, comment communiquer avec précision, comment écrire des skills qui se déclenchent de façon fiable et comment répartir des tâches entre plusieurs agents – avec des principes, des diagrammes et des modèles à copier.

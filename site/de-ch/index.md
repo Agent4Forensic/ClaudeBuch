@@ -1,7 +1,5 @@
 <!-- Quelle: https://claudebuch.pages.dev/de-ch/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Blatt 00 · Übersicht · Rev. 12/2026
-
 # Claude meistern. Bauplan für echte Arbeit.
 
 Sechs Teile, achtzehn Kapitel: wie Claude denkt, wie du präzise kommunizierst, wie du Skills schreibst, die zuverlässig greifen, und wie du Aufgaben auf mehrere Agenten verteilst – mit Prinzipien, Diagrammen und Vorlagen zum Kopieren.

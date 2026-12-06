@@ -1,7 +1,5 @@
 <!-- Quelle: https://claudebuch.pages.dev/fr/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Feuille 5 sur 6
-
 PARTIE 5
 
 # Exploitation & pratique
