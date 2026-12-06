@@ -29,10 +29,10 @@ Le ClaudeBuch comprend six parties et 18 chapitres, chacun en allemand, allemand
 |---|---|
 | 1 · Fondamentaux | 01 Comprendre le modèle · 02 La boîte à outils · 03 Communication |
 | 2 · Planifier & savoir | 04 Objectifs & démarches (y c. modèles de rôles et de conduite) · 05 Contexte & mémoire (y c. démarrage de projet) · 06 Skills |
-| 3 · Outils & code | 07 Intégration : MCP & logiciels · 08 Code, agent ou modèle propre |
+| 3 · Outils & code | 07 Intégration : MCP & logiciels · 08 Code, agent ou modèle maison |
 | 4 · Automatiser & qualité | 09 Orchestration & workflows · 10 Qualité : unslop, revue, auto-amélioration |
 | 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide en étapes simples |
-| 6 · Cutting edge | 15 Cutting edge · 16 Les skills les plus utilisés, disséqués · 17 Le Skill Builder du ClaudeBuch · 18 Sources & lectures complémentaires |
+| 6 · Cutting edge | 15 Cutting edge · 16 Les skills les plus utilisés, disséqués · 17 Le Skill-Builder ClaudeBuch · 18 Sources & lectures complémentaires |
 
 ## Exigences de qualité
 
@@ -107,7 +107,7 @@ scripts/                  start.sh, start.bat, serve.ps1   serveur web local
                           check_site.py                    contrôle de cohérence (avant chaque commit)
                           site_meta.py                     métadonnées, Markdown, sitemap, en-têtes
                           test_middleware.mjs              test de la restriction géographique
-.github/                  workflows/ci.yml           contrôles à chaque push et pull request
+.github/                  workflows/ci.yml           contrôles lors d’un push sur main et des pull requests
                           workflows/maintenance.yml  contrôle hebdomadaire (site et liens externes)
                           workflows/release.yml      release avec notes, ZIP du skill et somme de contrôle
                           workflows/pages.yml        déploiement GitHub Pages optionnel, manuel uniquement

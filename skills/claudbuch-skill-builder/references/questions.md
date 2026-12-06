@@ -2,7 +2,7 @@
 
 Use only the questions you still need. Max. 3 per round, each with 2–4 options plus "other". Recommended option first.
 
-Every question is given in **EN / DE / FR**. For **Schweizer Hochdeutsch (de-ch)** use the DE text and replace every "ß" with "ss" (e.g. "Massnahme", "gross"). If you rephrase, keep the meaning and the options.
+Every question is given in **EN / DE / FR**. For **Schweizer Hochdeutsch (de-ch)** use the DE text and replace every "ß" with "ss" (e.g. "Massnahme", "gross"). If you rephrase, keep the meaning and the options. The DE and FR texts use the informal „du“/« tu »; switch to „Sie“/« vous » if the user writes formally.
 
 ## Contents
 

@@ -558,7 +558,7 @@ En général ensuite : [autre-skill]
 evals/ : 5 requêtes qui doivent déclencher, 5 qui ne doivent pas.
 ```
 
-Chapitre 17 — Le Skill-Builder ClaudeBuch
+17 — Le Skill-Builder ClaudeBuch
 
 ## Ton skill, construit par entretien : le Skill-Builder
 

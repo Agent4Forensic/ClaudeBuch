@@ -43,7 +43,7 @@ SHARP_S = "ß"
 TEXT_EXT = {".html", ".htm", ".css", ".js", ".svg", ".txt", ".xml", ".json", ".md"}
 INTERNAL_EXT = (".html", ".svg", ".zip")
 # Eigene Links (Repository, Pages-Adresse) gehören nicht in SOURCES.md
-SELF_HOSTS = ("agent4forensic.github.io",)
+SELF_HOSTS = ("agent4forensic.github.io", "claudebuch.pages.dev")
 SELF_PREFIXES = ("https://github.com/agent4forensic/",)
 SOURCE_LINE_RE = re.compile(
     r">\s*(?:Quellen?|Sources?)(?:\s+(?:der Analyse|of the analysis|de l'analyse))?\s*:", re.I
@@ -51,7 +51,7 @@ SOURCE_LINE_RE = re.compile(
 
 SOURCES_HEADER = (
     "# Quellen\n\n"
-    "Alle externen Quellen des ClaudeBuch, automatisch aus der deutschen Fassung "
+    "Alle externen Quellen des ClaudeBuchs, automatisch aus der deutschen Fassung "
     "zusammengestellt. Abrufdatum aller Quellen: Dezember 2026.\n\n"
     "Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten "
     "Verzeichnisse und ändern sich laufend.\n"
@@ -431,6 +431,29 @@ def main() -> int:
                         errs.append(f"{rel(path)}: Meta-CSP enthält upgrade-insecure-requests "
                                     "(lokal über http schlagen Links fehl; nur in _headers verwenden)")
     check("k: lokale Seitenwechsel über http", errs)
+
+    # (l) Sicherheitsregeln aus CLAUDE.md: externe Links mit rel="noopener"; Inhaltsseiten ohne
+    #     Skripte, Inline-Event-Handler, iframes, Formulare (nur site/index.html und 404.html haben Inline-Skripte)
+    errs = []
+    script_ok = {os.path.join(SITE, "index.html"), os.path.join(SITE, "404.html")}
+    for dirpath, _, files in os.walk(SITE):
+        for f in files:
+            if not f.endswith(".html"):
+                continue
+            path = os.path.join(dirpath, f)
+            text = read(path)
+            for m in re.finditer(r'<a\b[^>]*\bhref="https?://[^"]*"[^>]*>', text, re.I):
+                rels = (re.search(r'\brel="([^"]*)"', m.group(0)) or ["", ""])[1].split()
+                if "noopener" not in rels:
+                    errs.append(f"{rel(path)}: externer Link ohne rel=\"noopener\": {m.group(0)[:80]}")
+            for m in re.finditer(r'<(iframe|form|embed|object)\b', text, re.I):
+                errs.append(f"{rel(path)}: verbotenes Element <{m.group(1)}>")
+            for m in re.finditer(r'<[a-z][^>]*\son[a-z]+\s*=', text, re.I):
+                errs.append(f"{rel(path)}: Inline-Event-Handler: {m.group(0)[:60]}")
+            if path not in script_ok:
+                for m in re.finditer(r'<script\b(?![^>]*type="application/ld\+json")', text, re.I):
+                    errs.append(f"{rel(path)}: Skript auf Inhaltsseite bei Zeichen {m.start()}")
+    check("l: noopener, keine Skripte/Handler/iframes/Formulare", errs)
 
     # Bericht
     print("ClaudeBuch – Seitenprüfung")

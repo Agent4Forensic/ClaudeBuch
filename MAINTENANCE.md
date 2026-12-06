@@ -1,4 +1,4 @@
-# Pflege und Aktualität des ClaudeBuch
+# Pflege und Aktualität des ClaudeBuchs
 
 Diese Anleitung richtet sich an Menschen, die das ClaudeBuch pflegen – allein oder zusammen mit Claude Code. Die verbindlichen Regeln für Claude stehen in [CLAUDE.md](CLAUDE.md); hier geht es um Abläufe, Rhythmus und Checklisten.
 
@@ -17,10 +17,13 @@ Diese Anleitung richtet sich an Menschen, die das ClaudeBuch pflegen – allein 
 python3 scripts/check_site.py                 # alle Prüfungen, Exit-Code 1 bei Fehlern
 python3 scripts/check_site.py --sync-de-ch    # site/de-ch aus site/de erzeugen (ß -> ss)
 python3 scripts/check_site.py --fix-sources   # SOURCES.md aus site/de neu erzeugen
+python3 scripts/site_meta.py                  # Metadaten, Markdown, llms.txt, Sitemap, _headers
+python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-skill-builder
+node scripts/test_middleware.mjs              # Test der Ländersperre
 sh scripts/start.sh                           # lokal ansehen: http://127.0.0.1:8080
 ```
 
-Geprüft werden: kein Paragraphenzeichen, gleiche Dateien und gleiche Struktur (`a`, `pre`, `section`, `h2`, `h3`) in allen vier Sprachen, interne Links, Footer-Hinweis und Quellenzeilen, „ß“-freies de-ch, Vollständigkeit von SOURCES.md.
+Geprüft werden: kein Paragraphenzeichen, gleiche Dateien und gleiche Struktur (`a`, `pre`, `section`, `h2`, `h3`) in allen vier Sprachen, interne Links, Footer-Hinweis und Quellenzeilen, „ß“-freies de-ch, Vollständigkeit von SOURCES.md, keine externen Ressourcen (h), aktuelle Metadaten (i), Markenname ClaudeBuch (j) und lokale Seitenwechsel über http (k).
 
 ## Monatliche Aktualitätsprüfung mit Claude Code
 
@@ -83,7 +86,7 @@ Diese Angaben veralten am schnellsten. Bei jeder Aktualitätsprüfung abhaken.
 **Allgemein**
 - [ ] Keine Preise im Text (bewusst preisfrei; nur auf offizielle Preisseiten verweisen)
 - [ ] Umgezogene oder gelöschte Quellen (Wartungsbericht des Workflows beachten)
-- [ ] „Stand der Angaben“ in allen 28 Footern, README.md und SOURCES.md konsistent
+- [ ] „Stand der Angaben“ in allen 28 Footern, in den vier READMEs, SOURCES.md (auch `SOURCES_HEADER` in `scripts/check_site.py`) und `CITATION.cff` (Version, Datum) konsistent
 
 ## Wöchentlicher Wartungsbericht
 
@@ -101,24 +104,18 @@ So vorgehen:
 2. **Einordnen:** Tippfehler/Übersetzung (nur betroffene Sprache) oder Faktenfehler (alle vier Sprachen).
 3. **Korrigieren:** Zuerst `site/de`, dann `--sync-de-ch`, dann `en` und `fr`; bei neuer Quelle `--fix-sources`.
 4. **Prüfen:** `python3 scripts/check_site.py` muss bestehen.
-5. **Dokumentieren:** CHANGELOG.md (Patch-Version, Abschnitt „Korrigiert“), im Issue auf den Commit verweisen und den Meldenden danken.
+5. **Dokumentieren:** CHANGELOG.md (Patch-Version, Abschnitt „Behoben“), im Issue auf den Commit verweisen und den Meldenden danken.
 6. **Schließen:** Issue nach dem Deployment schließen.
 
 Mit Claude Code genügt: „Bearbeite Issue #<Nummer> nach MAINTENANCE.md, Abschnitt Korrekturmeldung. Erst Befund zeigen, dann ändern.“
-
-## Release
-
-1. Änderungen geprüft (`check_site.py` grün).
-2. CHANGELOG.md: Version und Datum (`## [x.y.z] – JJJJ-MM-TT`).
-3. Push auf `main` → `pages.yml` veröffentlicht automatisch.
-4. Online-Seite stichprobenartig in allen vier Sprachen öffnen.
 
 ## Release erstellen
 
 1. Alles auf `main`, `python3 scripts/check_site.py` grün, Abschnitt `## [x.y.z]` in `CHANGELOG.md` vorhanden.
 2. Entweder Tag pushen (`git tag -a vX.Y.Z -m "ClaudeBuch X.Y.Z" && git push origin vX.Y.Z`)
    oder auf GitHub unter **Actions → Release → Run workflow** die Version (ohne `v`) eintragen.
-3. Der Workflow prüft Seite und Skill, legt Tag und Release an und hängt `claudbuch-skill-builder.zip` an.
+3. Vorher `version` und `date-released` in `CITATION.cff` anpassen.
+4. Der Workflow prüft Seite und Skill, legt Tag und Release an und hängt `claudbuch-skill-builder.zip` an.
 
 ## Veröffentlichung
 

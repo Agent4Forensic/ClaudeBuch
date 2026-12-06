@@ -32,7 +32,7 @@ Das ClaudeBuch besteht aus sechs Teilen mit 18 Kapiteln, jeweils in Deutsch, Deu
 | 3 · Werkzeuge & Code | 07 Anbindung: MCP & Software · 08 Code, Agent oder eigenes Modell |
 | 4 · Automatisieren & Qualität | 09 Orchestrierung & Workflows · 10 Qualität: Unslop, Review, Selbstverbesserung |
 | 5 · Betrieb & Praxis | 11 Effizienz & Tokens · 12 Sicherheit & Isolation (inkl. Manipulationstechniken) · 13 Spickzettel (inkl. Best-Result-Playbook) · 14 Anleitung in einfachen Schritten |
-| 6 · Cutting Edge | 15 Was die besten Projekte heute anders machen · 16 Die meistgenutzten Skills – seziert · 17 Der ClaudeBuch Skill-Builder · 18 Quellen |
+| 6 · Cutting Edge | 15 Cutting Edge · 16 Die meistgenutzten Skills – seziert · 17 Der ClaudeBuch Skill-Builder · 18 Quellen & Weiterlesen |
 
 ## Qualitätsanspruch
 
@@ -107,7 +107,7 @@ scripts/                  start.sh, start.bat, serve.ps1   lokaler Webserver
                           check_site.py                    Konsistenzprüfung (vor jedem Commit)
                           site_meta.py                     Metadaten, Markdown, Sitemap, Header
                           test_middleware.mjs              Test der Ländersperre
-.github/                  workflows/ci.yml           Prüfungen bei jedem Push und Pull Request
+.github/                  workflows/ci.yml           Prüfungen bei Push auf main und bei Pull Requests
                           workflows/maintenance.yml  wöchentliche Prüfung (Seite und externe Links)
                           workflows/release.yml      Release mit Notizen, Skill-ZIP und Prüfsumme
                           workflows/pages.yml        optionales GitHub-Pages-Deployment, nur manuell

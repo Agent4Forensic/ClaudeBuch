@@ -13,7 +13,8 @@ The ZIP contains the skill folder itself as its top-level entry:
 - Default output: <skill-name>.zip in the current directory.
 - Runs validate_skill.py (same folder) first and aborts on errors, unless --no-validate.
 - Skips junk and sensitive files: .git, __pycache__, .DS_Store, Thumbs.db, *.pyc,
-  .env*, *.pem, *.key, settings.local.json. Symlinks are not followed.
+  .env*, *.pem, *.key, settings.local.json, SSH keys (id_rsa …), credentials.json,
+  .netrc, .npmrc, .pypirc. Symlinks are not followed.
 - Reproducible: fixed timestamps and sorted entries, so the same input gives the same ZIP.
 
 Dependencies: Python 3.8+, standard library only. Never modifies the skill folder.
@@ -27,7 +28,9 @@ import zipfile
 from pathlib import Path
 
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache", ".venv", "venv", "node_modules", ".idea", ".vscode"}
-SKIP_FILES = {".DS_Store", "Thumbs.db", "desktop.ini", "settings.local.json"}
+SKIP_FILES = {".DS_Store", "Thumbs.db", "desktop.ini", "settings.local.json",
+              "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519", "credentials.json",
+              ".netrc", ".npmrc", ".pypirc", ".git-credentials"}
 SKIP_SUFFIXES = {".pyc", ".pyo", ".pem", ".key", ".p12", ".pfx", ".swp"}
 FIXED_DATE = (2026, 1, 1, 0, 0, 0)
 

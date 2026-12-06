@@ -21,12 +21,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Check site
         run: python3 scripts/check_site.py
 
       - name: Validate skill
         run: python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-skill-builder
+
+      - name: Skill-ZIP mit Quellordner vergleichen
+        run: |
+          python3 -B skills/claudbuch-skill-builder/scripts/package_skill.py skills/claudbuch-skill-builder "$RUNNER_TEMP/skill.zip" --no-validate
+          cmp "$RUNNER_TEMP/skill.zip" site/downloads/claudbuch-skill-builder.zip || { echo "::error::site/downloads/claudbuch-skill-builder.zip weicht vom Quellordner ab – ZIP neu erstellen (siehe CLAUDE.md)"; exit 1; }
+
+      - name: Versionsformat prüfen
+        run: |
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Ungültige Version: $TAG (erwartet vX.Y.Z)"; exit 1
+          fi
 
       - name: Extract release notes from CHANGELOG
         run: |

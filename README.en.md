@@ -23,7 +23,7 @@
 
 ## Contents
 
-ClaudeBuch has six parts with 18 chapters, each available in German, Swiss German, English and French. Every chapter combines explanations, diagrams and copy-ready templates.
+ClaudeBuch has six parts with 18 chapters, each available in German, German (Switzerland), English and French. Every chapter combines explanations, diagrams and copy-ready templates.
 
 | Part | Chapters |
 |---|---|
@@ -45,7 +45,7 @@ Products around Claude change quickly. If you spot outdated or incorrect informa
 
 ## Skill Builder: your own skill through an interview
 
-The folder [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) contains an installable Agent Skill. It applies everything in ClaudeBuch and builds, through an interview, exactly the one skill you need – in German, Swiss German, English or French.
+The folder [`skills/claudbuch-skill-builder/`](skills/claudbuch-skill-builder/) contains an installable Agent Skill. It applies everything in ClaudeBuch and builds, through an interview, exactly the one skill you need – in German, German (Switzerland), English or French.
 
 | Environment | Installation |
 |---|---|
@@ -107,7 +107,7 @@ scripts/                  start.sh, start.bat, serve.ps1   local web server
                           check_site.py                    consistency check (before every commit)
                           site_meta.py                     metadata, Markdown, sitemap, headers
                           test_middleware.mjs              test of the geo-restriction
-.github/                  workflows/ci.yml           checks on every push and pull request
+.github/                  workflows/ci.yml           checks on push to main and on pull requests
                           workflows/maintenance.yml  weekly check (site and external links)
                           workflows/release.yml      release with notes, skill ZIP and checksum
                           workflows/pages.yml        optional GitHub Pages deployment, manual only

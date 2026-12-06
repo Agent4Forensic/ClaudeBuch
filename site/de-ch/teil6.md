@@ -558,7 +558,7 @@ Danach üblicherweise: [anderer-skill]
 evals/: 5 Anfragen, die auslösen sollen, 5, die es nicht sollen.
 ```
 
-Kapitel 17 — Der ClaudeBuch Skill-Builder
+17 — Der ClaudeBuch Skill-Builder
 
 ## Dein Skill, im Interview gebaut: der Skill-Builder
 

@@ -2,7 +2,7 @@
 
 ## Zweck
 
-Das **ClaudeBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität, Sicherheit). Statisches HTML ohne Build-Schritt, veröffentlicht über GitHub Pages aus `site/`. Oberstes Ziel: **korrekt, belegt, datiert**. Lieber eine Aussage streichen als eine unbelegte stehen lassen.
+Das **ClaudeBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität, Sicherheit). Statisches HTML ohne Build-Schritt; Ausgabeverzeichnis ist `site/` (Veröffentlichung automatisch bei Push auf `main`, GitHub Pages nur optional und manuell über `pages.yml`). Oberstes Ziel: **korrekt, belegt, datiert**. Lieber eine Aussage streichen als eine unbelegte stehen lassen.
 
 ## Struktur
 
@@ -40,7 +40,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 - Jede Seite hat den Footer-Hinweis „nicht von Anthropic erstellt oder geprüft“ samt „Stand der Angaben: <Monat Jahr>“.
 - `de-ch` = `de` mit „ß“ → „ss“, sonst identisch (außer `lang` und aktivem Sprachumschalter). Gilt auch für `README.de-CH.md`.
 - Keine Preise nennen (ändern sich zu oft); auf die offizielle Preisseite verweisen.
-- Hosting-Anbieter nur auf der Seite „Rechtliches & Datenschutz“ nennen (Datenschutzhinweis), nicht in README, Doku oder Code-Kommentaren.
+- Hosting-Anbieter nur auf der Seite „Rechtliches & Datenschutz“ nennen (Datenschutzhinweis), nicht in README, Doku oder Code-Kommentaren. Ausnahmen, weil technisch nötig: die Domain in canonical/hreflang/og:url/Sitemap (`site_meta.py`), `url` in `CITATION.cff` und die Selbst-Domain in `check_site.py`.
 
 ## Inhalte ändern
 
@@ -61,16 +61,18 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 ## Version und Datum
 
 - `CHANGELOG.md`: neuer Abschnitt `## [x.y.z] – JJJJ-MM-TT`. Patch = Korrektur/Linkfix, Minor = neue Inhalte/Kapitelteile, Major = Umbau der Struktur.
-- Bei inhaltlicher Aktualisierung „Stand der Angaben“ in **allen** Footern (28 Seiten) anpassen, ebenso das Datum in `SOURCES.md` (Kopfzeile, auch in `scripts/check_site.py` → `SOURCES_HEADER`) und in `README.md` („Datiert“, englischer Absatz).
+- Bei inhaltlicher Aktualisierung „Stand der Angaben“ in **allen** Footern (28 Seiten) anpassen, ebenso das Datum in `SOURCES.md` (Kopfzeile, auch in `scripts/check_site.py` → `SOURCES_HEADER`) und in allen vier READMEs („Datiert“ bzw. „Dated“/„Daté“); dazu `version` und `date-released` in `CITATION.cff`.
 - Momentaufnahmen (z. B. Skill-Installationszahlen) mit eigenem Datum im Text.
 
 ## Vor jedem Commit
 
 ```
 python3 scripts/check_site.py
+python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-skill-builder
+node scripts/test_middleware.mjs
 ```
 
-Exit-Code muss 0 sein. Fehler nicht durch Anpassen des Skripts verstecken, sondern die Seite korrigieren. Warnungen (z. B. abweichende Zahl der Quellenzeilen) prüfen und begründen oder beheben.
+Exit-Code muss jeweils 0 sein. Fehler nicht durch Anpassen des Skripts verstecken, sondern die Seite korrigieren. Warnungen (z. B. abweichende Zahl der Quellenzeilen) prüfen und begründen oder beheben.
 
 ## Aktualisierung (Faktenprüfung)
 
@@ -84,7 +86,7 @@ Exit-Code muss 0 sein. Fehler nicht durch Anpassen des Skripts verstecken, sonde
 ## Skill (skills/claudbuch-skill-builder/)
 
 - Frontmatter von `SKILL.md`: `name` max. 64 Zeichen (Kleinbuchstaben, Ziffern, Bindestriche), `description` max. 200 Zeichen (Limit für Uploads in claude.ai).
-- Nach Änderungen das ZIP `site/downloads/claudbuch-skill-builder.zip` neu erstellen (Ordner `claudbuch-skill-builder/` als oberste Ebene im ZIP) und Links auf den Download in allen Sprachen prüfen.
+- Nach Änderungen das ZIP `site/downloads/claudbuch-skill-builder.zip` neu erstellen (Ordner `claudbuch-skill-builder/` als oberste Ebene im ZIP: `python3 skills/claudbuch-skill-builder/scripts/package_skill.py skills/claudbuch-skill-builder site/downloads/claudbuch-skill-builder.zip`) und Links auf den Download in allen Sprachen prüfen.
 
 ## Sicherheit
 

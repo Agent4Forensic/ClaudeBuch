@@ -16,7 +16,8 @@ Checks (ERROR = exit code 1, WARNING = reported only; --strict turns warnings in
   - unquoted values that would break YAML (": " inside a plain value)
   - body longer than 500 lines: WARNING
   - files referenced in the body (references/, scripts/, assets/, evals/) exist: WARNING
-  - obvious secrets (private keys, API-key patterns) in any text file: ERROR
+  - obvious secrets (private keys, API-key patterns) in any text file or file without
+    extension: ERROR
 
 Dependencies: Python 3.8+, standard library only. Read-only: changes no files.
 Exit codes: 0 valid, 1 errors found, 2 usage error.
@@ -144,7 +145,10 @@ def parse_frontmatter(lines: list[str], rep: Report) -> dict[str, str]:
 def check_secrets(folder: Path, rep: Report) -> None:
     found = False
     for path in sorted(folder.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+        # Files without extension (e.g. id_rsa, .env, .netrc) are scanned too.
+        if not path.is_file() or (path.suffix and path.suffix.lower() not in TEXT_SUFFIXES):
+            continue
+        if path.stat().st_size > 2_000_000:
             continue
         try:
             text = path.read_text(encoding="utf-8", errors="replace")

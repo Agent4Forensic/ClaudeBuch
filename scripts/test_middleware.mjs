@@ -16,7 +16,7 @@ for (const [country, want] of cases) {
   console.log(`${ok ? "OK  " : "FAIL"} ${String(country).padEnd(9)} -> ${res.status} (erwartet ${want})`);
 }
 const blocked = await call("RU");
-for (const h of ["Content-Security-Policy", "X-Content-Type-Options", "Cache-Control"]) {
+for (const h of ["Content-Security-Policy", "X-Content-Type-Options", "Cache-Control", "Strict-Transport-Security", "X-Robots-Tag"]) {
   if (!blocked.headers.get(h)) { failed++; console.log(`FAIL Header fehlt: ${h}`); }
 }
 if (failed) { console.error(`${failed} Fehler`); process.exit(1); }

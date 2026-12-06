@@ -127,12 +127,17 @@ Write files directly if you have file tools; otherwise output each file in its o
 - If you can run code, run `python3 scripts/validate_skill.py <path-to-generated-skill>` from this skill's folder (in Claude Code: `python3 ${CLAUDE_SKILL_DIR}/scripts/validate_skill.py <path>`). Fix every ERROR; fix or justify every WARNING.
 - Go through [references/quality-checklist.md](references/quality-checklist.md) item by item. Report the result in one short block (pass / fixed / open).
 - Without code execution: apply the same checks manually and say that you did.
+- If the same ERROR persists after 3 fix attempts, stop, show the validator output and ask the user how to proceed. Reason: repeated blind fixes tend to break other parts.
 
 ### 6. Deliver
 
 - List created files, then the install guide for the chosen environment.
 - For claude.ai: package with `python3 scripts/package_skill.py <skill-folder> [output.zip]` (ZIP must contain the skill folder as its top-level entry).
 - Recommend next steps: test with a **fresh session** that has no knowledge of this interview; run the trigger evals; refine the description until should/should-not both hold; review scripts before first use; version the skill in git.
+
+## Example
+
+User: "Hilf mir, einen Skill für meine Wochenberichte zu bauen." → Language DE (du). Fit check: recurring, same structure each week → skill fits. Reconnaissance: an existing report in the project shows the format. Interview round 1 (max. 3 questions): audience, sources, output format. Brief → user confirms → generate SKILL.md, a format reference, a collection script and the evals → validator passes → deliver with the install guide for Claude Code.
 
 ## Rules
 

@@ -9,7 +9,7 @@ Important: custom skills do **not** sync between claude.ai and the API. A skill 
 Requirements:
 - Plans: the Help Center lists skills for Free, Pro, Max, Ultra, Team and Enterprise; the platform documentation lists custom skills for Pro, Max, Ultra, Team and Enterprise. If upload is not offered, check plan and settings.
 - Code execution must be enabled. Individual plans: **Settings > Capabilities**, turn on code execution and file creation ("Create and edit files"). Team: on by default. Enterprise: an owner enables code execution, file creation and Skills in the organization settings. Team/Enterprise owners can turn off user-created skills.
-- Frontmatter for upload: `name` max. 64 characters. `description`: the Help Center says max. **200** characters, the newer claude.com/docs guide says 1,024 (as in the Agent Skills specification). Stay at or below 200 to be safe.
+- Frontmatter for upload: `name` max. 64 characters. `description`: the Help Center says max. **200** characters, the claude.com/docs guide says 1,024 (both as of December 2026) (as in the Agent Skills specification). Stay at or below 200 to be safe.
 
 Steps:
 1. Package the folder: `python3 scripts/package_skill.py path/to/<skill-name>` → `<skill-name>.zip`. The ZIP must contain the folder `<skill-name>/` as its top level (not the files directly); the folder name must match `name`.
@@ -51,7 +51,7 @@ Claude Code notes:
 - Claude uses the skill when it matches, or you start it directly with `/<skill-name>`.
 - In SKILL.md, reference bundled scripts as `${CLAUDE_SKILL_DIR}/scripts/...`.
 - The combined `description` and `when_to_use` text is truncated at 1,536 characters in the skill listing; put the key use case first.
-- Running a script is a Bash tool call and asks for permission (in manual mode; in auto mode the classifier usually decides).
+- Running a script is a Bash tool call; whether Claude Code asks for permission depends on the permission mode and your allow/deny rules.
 
 ## 4. Skills CLI (`npx skills`, from a Git repository)
 

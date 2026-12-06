@@ -558,7 +558,7 @@ Usually next: [other-skill]
 evals/: 5 requests that should trigger, 5 that should not.
 ```
 
-Chapter 17 — The ClaudeBuch Skill Builder
+17 — The ClaudeBuch Skill Builder
 
 ## Your skill, built in an interview: the Skill Builder
 

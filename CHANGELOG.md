@@ -2,6 +2,32 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.4.0] – 2026-12-06
+
+Ergebnis einer Gesamtprüfung durch 20 parallele Prüf-Agenten (Text, Fakten, Darstellung, Diagramme, Barrierefreiheit, Übersetzungen, Rechtliches, Code, Sicherheit, Doku).
+
+### Behoben
+- Veraltete oder umgeleitete Quellen-URLs in allen Sprachen korrigiert (u. a. anthropic.com/engineering → /research, `subagents` → `sub-agents`, Plugin-Doku, Help-Center-Artikel, Advisor-Artikel, `docs_map` → Best practices); doppelte `rel="noopener"` entfernt.
+- Teil 2: SKILL.md-Vorlage war ungültiges YAML (Doppelpunkt in der Description) und überschritt 200 Zeichen; jetzt `description: >-`, unter 200 Zeichen. Zeichenlimit der Description mit beiden Quellen (1024 laut Standard, 200 laut Hilfeartikel). `assets/beispiel.md` im Ordnerbaum ergänzt.
+- Teil 3: MCP-Beispiel auf das aktuelle Python-SDK umgestellt (`from mcp.server import MCPServer`, Quelle Migration Guide). Fable-Schutzmechanismen präzisiert, Modellversionen mit Stand, Azure ergänzt, Abb. 8.1 mit „nein“-Zweig bei Frage 3, TOOL-01 (Name, Beschreibung, Parameterschema), Laufzeit ohne Netzwerk (`--network none`).
+- Teil 5: `--dangerously-skip-permissions` korrekt beschrieben (Deny-Regeln greifen weiter, Nicht-root-Nutzer), Grenzen von Read-Deny-Regeln, Hinweis zu Umgebungsvariablen statt „Secrets über Umgebungsvariablen“; Abb. 13.1 „05 nicht bestanden → 06“; Opus-5-Hinweis eingegrenzt; „Course-correct early“ → „Steer the session“.
+- Teil 4: Bewertungsskala eindeutig (5 = voll erfüllt), Prüfer erhält Auftrag, Kriterien, Stilvorgabe und Ergebnis, Hooks nur als Befehls-Hooks deterministisch, Todo-Liste je nach Version, 4×/15× mit Herkunft und Datum, Abb. 10.1 „Prüfablauf“, Grammatik.
+- Teil 6: nicht belegbare Pauschalaussage über Bestseller-Skills ersetzt; nicht verifizierbare Installationszahlen gekennzeichnet; Skillselion als Sekundärquelle benannt; vercel-react-best-practices „70 Regeln“ mit Stand; Testaufgaben wie im Skill (2–3); Kontext-Editing-Doku verlinkt; `LICENSE.txt` im Ordnerbaum; Label „17 —“ wie die übrigen Kapitel.
+- Teil 1: Kapitel 02 hatte keine Quellenzeile; T-03 (kein Schutz allein), T-05 (adaptives Denken/Effort), T-07, T-08 mit Beleg, Stichtag des Trainingswissens, Sandbox „Risiko begrenzen“, Schwächen als Einschätzung gekennzeichnet.
+- Englisch/Französisch: fehlende Leerzeichen nach Inline-Elementen, Leerzeichen vor Satzzeichen, „modèle propre“ → „modèle maison“, einheitlich „Chapter NN“, weitere Formulierungen.
+- Darstellung auf schmalen Bildschirmen (320–600 px): Raster mit `min(100%, …)`, Schlüssel-Wert-Raster einspaltig, Abb. 1.1, 4.2 und 7.2 umbrechend, Codebäume scrollbar, Burger-Menü im Fluss statt über dem Inhalt.
+
+### Geändert
+- Barrierefreiheit: Textfarbe mit höherem Kontrast (#A8481F), scrollbare Bereiche per Tastatur erreichbar und benannt, reine Pfeile für Screenreader ausgeblendet, beschriftetes Burger-Menü und Sprachlinks, sanftes Scrollen nur ohne `prefers-reduced-motion`, größere Zeilenhöhe in Quellenzeilen.
+- Rechtliches: konkrete Länderliste der Sperre (EU, CH, US, CA; ohne Land 403), „wertet keine Besucherdaten aus“, Rechtsgrundlage für EU und Schweiz getrennt, EDÖB und Art. 21 DSGVO genannt, Lizenzhinweis mit ©, Namensnennung und Skill-Builder, „ohne Gewähr“.
+- Kennzeichnungen „Empfehlung/Einschätzung des Handbuchs“ und „Stand“ an mehreren Stellen ergänzt.
+- Skill: Stopp nach drei erfolglosen Korrekturversuchen, Beispielablauf, du/Sie-Hinweis in der Fragenbank, Validator prüft auch Dateien ohne Endung auf Geheimnisse, Packer schließt SSH-Schlüssel und Zugangsdateien aus; ZIP neu erstellt.
+- `check_site.py`: neue Prüfung (l) – externe Links mit `rel="noopener"`, keine Skripte, Inline-Event-Handler, iframes oder Formulare auf Inhaltsseiten.
+- Workflows: `persist-credentials: false`, Vergleich des Skill-ZIP mit dem Quellordner (CI und Release), Prüfung des Versionsformats im Release.
+- Ländersperre: 403-Antwort mit HSTS, `X-Robots-Tag: noindex` und `X-Frame-Options`.
+- Startskripte: Portprüfung, kein versehentlicher Start mit Python 2 bzw. dem Microsoft-Store-Platzhalter.
+- Doku: `CLAUDE.md` (Veröffentlichung, Prüfbefehle vor dem Commit, ZIP-Befehl, Ausnahmen der Hosting-Regel), `MAINTENANCE.md` (falscher Release-Abschnitt entfernt, Prüfungen h–l, Checkliste), READMEs (Kapitelnamen, CI-Auslöser), `SECURITY.md` (Schutzmaßnahmen auf Englisch, Name der CI-Prüfung), `CITATION.cff` 1.4.0; Hosting-Namen aus dem CHANGELOG entfernt.
+
 ## [1.3.0] – 2026-12-06
 
 ### Hinzugefügt
@@ -18,7 +44,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - `.github/dependabot.yml`: monatliche Aktualisierung der GitHub Actions.
 
 ### Geändert
-- README ohne Hosting-Details (Cloudflare) und ohne Online-Link; Projektstruktur aktualisiert (7 Seiten je Sprache, neue Dateien).
+- README ohne Hosting-Details und ohne Online-Link; Projektstruktur aktualisiert (7 Seiten je Sprache, neue Dateien).
 - Repository-Name überall auf `Agent4Forensic/ClaudeBuch` aktualisiert (Links, `CITATION.cff`, `site_meta.py`, `npx skills add`, 404-Seite); die Ausnahme in `CLAUDE.md` gilt nur noch für den Skill-Namen.
 - `.gitignore` ergänzt: `__pycache__`, `.env`, Schlüsseldateien, lokale Einstellungen.
 - Hosting-Anbieter wird nur noch auf der Seite „Rechtliches & Datenschutz“ genannt (Datenschutzhinweis). `DEPLOY.md` entfernt; README, `CLAUDE.md`, `MAINTENANCE.md`, `SECURITY.md`, Workflows, Code-Kommentare, `_headers` und `robots.txt` ohne Hosting-Angaben. Neue Regel in `CLAUDE.md`.
@@ -31,7 +57,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 ## [1.1.1] – 2026-12-06
 
 ### Behoben
-- Links zwischen den Seiten schlugen lokal (`scripts/start.sh`, http://127.0.0.1:8080) fehl, vor allem in Safari: Der Meta-CSP der Inhaltsseiten enthielt `upgrade-insecure-requests` und schrieb jeden Seitenwechsel auf `https://` um, das der lokale Server nicht kann. Die Anweisung steht jetzt nur noch im HTTP-Header (`_headers`, Cloudflare). Neue Prüfung (k) in `scripts/check_site.py`. Alle 436 internen Verweise der 28 Seiten über http im Browser geprüft.
+- Links zwischen den Seiten schlugen lokal (`scripts/start.sh`, http://127.0.0.1:8080) fehl, vor allem in Safari: Der Meta-CSP der Inhaltsseiten enthielt `upgrade-insecure-requests` und schrieb jeden Seitenwechsel auf `https://` um, das der lokale Server nicht kann. Die Anweisung steht jetzt nur noch im HTTP-Header (`_headers`). Neue Prüfung (k) in `scripts/check_site.py`. Alle 436 internen Verweise der 28 Seiten über http im Browser geprüft.
 - Sprachwahl auf der Startseite: Es werden alle bevorzugten Browsersprachen der Reihe nach geprüft (bisher nur die erste; z. B. „it, fr“ landete auf Englisch, „gsw“ bzw. „rm, de-CH“ nicht auf DE-CH).
 - Startseite leitet nicht mehr weiter, wenn sie von einer Seite des ClaudeBuchs aus oder mit `?wahl` bzw. `#wahl` aufgerufen wird; die Sprache lässt sich dort dann von Hand wählen.
 - Sprachumschalter zusätzlich im Footer jeder Seite (alle vier Sprachen), damit der Wechsel auch am Ende langer Seiten möglich ist; erzeugt von `scripts/site_meta.py` aus dem Umschalter im Kopf.
@@ -62,7 +88,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Pflege: `CLAUDE.md`, `MAINTENANCE.md`, `scripts/check_site.py` und wöchentlicher Wartungs-Workflow.
 - Kapitel 15: „Neu seit Herbst 2026“ mit Handoff (Sitzungsübergabe, Übergabedokument, Cross-Session-Messaging, Refusal Fallback), Workflows, Parallelarbeit, Skills über MCP, Agenten-Gedächtnis und API-Neuerungen.
 - Release-Workflow (Tag `v*` oder manuell über Actions) und `CITATION.cff`.
-- Hosting auf Cloudflare Pages mit automatischem Deployment bei Push auf `main`; Ländersperre (EU, Schweiz, USA, Kanada) über `functions/_middleware.js` mit Test.
+- Automatisches Deployment bei Push auf `main`; Ländersperre (EU, Schweiz, USA, Kanada) über `functions/_middleware.js` mit Test.
 - Für Suchmaschinen und KI-Assistenten: Seitenbeschreibungen, canonical, hreflang, Open Graph mit Vorschaubild, JSON-LD (schema.org), Markdown-Fassung jeder Seite, `llms.txt`, `llms-full.txt`, `sitemap.xml`, `robots.txt` – erzeugt von `scripts/site_meta.py`.
 - Sicherheit: Content-Security-Policy (Meta-Tag und HTTP-Header), weitere Sicherheitsheader über `site/_headers`, selbst gehostete Schriften statt Google Fonts (keine externen Ressourcen mehr), Prüfungen (h) und (i) in `check_site.py`, CI-Workflow.
 - Barrierefreiheit: Sprunglink „Zum Inhalt“, `<main>`-Landmarke, Wortabstände in Überschriften mit Zeilenumbruch.

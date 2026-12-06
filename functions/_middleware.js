@@ -36,6 +36,9 @@ export async function onRequest(context) {
       "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "no-referrer",
+      "Strict-Transport-Security": "max-age=31536000",
+      "X-Robots-Tag": "noindex",
+      "X-Frame-Options": "DENY",
     },
   });
 }

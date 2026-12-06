@@ -6,11 +6,15 @@ set PORT=%1
 if "%PORT%"=="" set PORT=8080
 set DIR=%~dp0..\site
 
-where python >nul 2>nul
-if %ERRORLEVEL%==0 (
+REM Python-Launcher "py" bevorzugen; "python" nur, wenn es wirklich Python 3 ist
+REM (nicht der Platzhalter aus dem Microsoft Store).
+set PY=
+py -3 -c "import sys" >nul 2>nul && set PY=py -3
+if not defined PY python -c "import sys; sys.exit(sys.version_info < (3, 7))" >nul 2>nul && set PY=python
+if defined PY (
   echo ClaudeBuch laeuft auf http://127.0.0.1:%PORT%  ^(Beenden: Strg+C^)
   start "" "http://127.0.0.1:%PORT%"
-  python -m http.server %PORT% --bind 127.0.0.1 --directory "%DIR%"
+  %PY% -m http.server %PORT% --bind 127.0.0.1 --directory "%DIR%"
   goto :eof
 )
 

@@ -58,7 +58,7 @@ Bitte halte dich bei Tests an die Regeln für verantwortungsvolles Vorgehen: kei
 Diese Punkte lassen sich nur in den Einstellungen auf GitHub setzen, nicht im Repository:
 
 - *Settings → Code security*: **Private vulnerability reporting**, **Dependabot alerts**, **Secret scanning** und **Push protection** aktivieren.
-- *Settings → Branches*: Schutzregel für `main` (Pull Request und erfolgreiche Prüfung `CI` vor dem Zusammenführen, kein Force-Push).
+- *Settings → Branches*: Schutzregel für `main` (Pull Request und erfolgreiche Prüfung `CI / check` vor dem Zusammenführen, kein Force-Push).
 - *Settings → Actions → General*: „Workflow permissions“ auf **Read repository contents** belassen.
 - Im eigenen GitHub-Profil unter *Settings → Emails*: **Keep my email addresses private** und **Block command line pushes that expose my email** aktivieren, damit Commits keine private E-Mail-Adresse enthalten.
 
@@ -81,4 +81,4 @@ Please include the affected file or URL, steps to reproduce, expected and actual
 
 **Out of scope:** bypassing the geo-restriction with a VPN or proxy (it is an access hurdle, not a protection of confidential data), content errors (please use the [correction template](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md)), vulnerabilities in third-party services, and scanner findings without demonstrated impact.
 
-The measures in place are listed in the German section above.
+**Measures in place:** no scripts on content pages (CSP `default-src 'none'`; the two inline scripts are allowed by SHA-256 hash), no external resources, trackers, cookies, forms or iframes, HTTP security headers incl. HSTS, `rel="noopener"` on external links, least-privilege GitHub workflows, local web servers bound to `127.0.0.1`, readable skill source without binaries plus a SHA-256 checksum in every release. Details in the German section above.
