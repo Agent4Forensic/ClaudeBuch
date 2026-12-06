@@ -16,7 +16,7 @@ Checks (ERROR = exit code 1, WARNING = reported only; --strict turns warnings in
   - unquoted values that would break YAML (": " inside a plain value)
   - body longer than 500 lines: WARNING
   - files referenced in the body (references/, scripts/, assets/, evals/) exist: WARNING
-  - obvious secrets (private keys, API-key patterns) in any text file: ERROR
+  - obvious secrets (private keys, API-key patterns) in any non-binary file, whatever its suffix: ERROR
 
 Dependencies: Python 3.8+, standard library only. Read-only: changes no files.
 Exit codes: 0 valid, 1 errors found, 2 usage error.
@@ -48,8 +48,6 @@ SECRET_PATTERNS = [
     (re.compile(r"\bgh[pousr]_[A-Za-z0-9]{36,}\b"), "GitHub token"),
     (re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}"), "Slack token"),
 ]
-TEXT_SUFFIXES = {".md", ".txt", ".py", ".sh", ".ps1", ".js", ".ts", ".json",
-                 ".yaml", ".yml", ".toml", ".ini", ".cfg", ".html", ".csv"}
 REF_RE = re.compile(r"(?<![\w/.-])((?:references|scripts|assets|evals)/[\w./-]+)")
 
 
@@ -144,12 +142,16 @@ def parse_frontmatter(lines: list[str], rep: Report) -> dict[str, str]:
 def check_secrets(folder: Path, rep: Report) -> None:
     found = False
     for path in sorted(folder.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+        # every file regardless of suffix (e.g. "config", ".env"); only binaries and .git are skipped
+        if not path.is_file() or ".git" in path.relative_to(folder).parts:
             continue
         try:
-            text = path.read_text(encoding="utf-8", errors="replace")
+            raw = path.read_bytes()
         except OSError:
             continue
+        if b"\0" in raw[:8192]:
+            continue
+        text = raw.decode("utf-8", errors="replace")
         for pattern, label in SECRET_PATTERNS:
             if pattern.search(text):
                 rep.error(f"possible secret ({label}) in {path.relative_to(folder)}")

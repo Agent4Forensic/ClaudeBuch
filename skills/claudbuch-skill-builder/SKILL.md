@@ -1,10 +1,10 @@
 ---
 name: claudbuch-skill-builder
-description: Builds one tailored Agent Skill via a short guided interview and writes SKILL.md, scripts and evals. Use to create a skill, Skill erstellen, Skill bauen, créer un skill. DE, DE-CH, EN, FR.
+description: Builds one new Agent Skill via a short interview, writing SKILL.md, scripts and evals. Use to create a skill, Skill erstellen, Skill bauen, créer un skill. Not for editing existing skills.
 license: CC-BY-NC-ND-4.0 (see LICENSE.txt)
 metadata:
   author: ClaudeBuch (Agent4Forensic)
-  version: "1.0.0"
+  version: "1.0.1"
   source: https://github.com/Agent4Forensic/ClaudeBuch
 ---
 
@@ -156,5 +156,5 @@ Write files directly if you have file tools; otherwise output each file in its o
 
 ## Related
 
-- After delivery, an evaluation skill such as Anthropic's `skill-creator` can run the evals with and without the skill and help tune the description.
+- To edit, test or tune an existing skill, use an evaluation skill such as Anthropic's `skill-creator` instead. After delivery it can also run the evals with and without the skill and help tune the description.
 - Background: ClaudeBuch, chapters 06 (Skills), 16 (Bestseller patterns M1–M8) and 17 (this skill).

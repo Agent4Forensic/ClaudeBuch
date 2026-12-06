@@ -2,6 +2,17 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.2.2] – 2026-12-06
+
+### Behoben
+- Skill-Builder: `validate_skill.py` durchsucht jetzt alle Dateien ohne Binärinhalt nach Zugangsdaten, unabhängig von der Endung. Bisher fiel z. B. ein API-Schlüssel in einer Datei `config` nicht auf und landete über `package_skill.py` im ZIP.
+
+### Geändert
+- Skill-Builder 1.0.1: `description` grenzt ab („Not for editing existing skills“), damit er nicht mit Anthropics `skill-creator` konkurriert; Hinweis unter „Related“. ZIP in `site/downloads/` neu erstellt.
+
+### Hinzugefügt
+- `scripts/test_skill_scripts.py` (Test für Validator und Packer), läuft in der CI.
+
 ## [1.2.1] – 2026-12-06
 
 ### Geändert

@@ -121,6 +121,7 @@ scripts/                  start.sh, start.bat, serve.ps1   local web server
                           check_site.py                    consistency check (before every commit)
                           site_meta.py                     metadata, Markdown, sitemap, headers
                           test_middleware.mjs              test of the geo-restriction
+                          test_skill_scripts.py            test of the Skill Builder scripts
 .github/                  workflows/ci.yml           checks on every push and pull request
                           workflows/maintenance.yml  weekly check (site and external links)
                           workflows/release.yml      release with notes, skill ZIP and checksum
