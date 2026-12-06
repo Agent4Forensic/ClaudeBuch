@@ -298,7 +298,7 @@ Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-wi
 
 [Weiter: Teil 2 · Planen & Wissen](https://claudbuch.pages.dev/de/teil2)
 
-Unabhängig · nichtkommerziell · mit Primärquellen ClaudBuch · Blatt 1 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/#s1)
+MADE IN SWITZERLAND ClaudBuch · Blatt 1 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/#s1)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -1102,7 +1102,7 @@ Quellen: [Skill authoring best practices](https://platform.claude.com/docs/en/ag
 
 [← Teil 1 · Grundlagen](https://claudbuch.pages.dev/de/)[Weiter: Teil 3 · Werkzeuge & Code](https://claudbuch.pages.dev/de/teil3)
 
-Unabhängig · nichtkommerziell · mit Primärquellen ClaudBuch · Blatt 2 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil2#s4)
+MADE IN SWITZERLAND ClaudBuch · Blatt 2 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil2#s4)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -1466,7 +1466,7 @@ Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](h
 
 [← Teil 2 · Planen & Wissen](https://claudbuch.pages.dev/de/teil2)[Weiter: Teil 4 · Automatisieren & Qualität](https://claudbuch.pages.dev/de/teil4)
 
-Unabhängig · nichtkommerziell · mit Primärquellen ClaudBuch · Blatt 3 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil3#s7)
+MADE IN SWITZERLAND ClaudBuch · Blatt 3 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil3#s7)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -1842,7 +1842,7 @@ Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://w
 
 [← Teil 3 · Werkzeuge & Code](https://claudbuch.pages.dev/de/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudbuch.pages.dev/de/teil5)
 
-Unabhängig · nichtkommerziell · mit Primärquellen ClaudBuch · Blatt 4 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil4#s9)
+MADE IN SWITZERLAND ClaudBuch · Blatt 4 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil4#s9)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -2703,7 +2703,7 @@ Dasselbe Prinzip gibt es als fertigen Skill: grill-me (Kapitel 16).
 
 [← Teil 4 · Automatisieren & Qualität](https://claudbuch.pages.dev/de/teil4)[Weiter: Teil 6 · Cutting Edge](https://claudbuch.pages.dev/de/teil6)
 
-Unabhängig · nichtkommerziell · mit Primärquellen ClaudBuch · Blatt 5 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil5#s11)
+MADE IN SWITZERLAND ClaudBuch · Blatt 5 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil5#s11)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -3505,7 +3505,7 @@ Produkte ändern sich schnell. Prüfe Detailangaben vor dem Einsatz in der aktue
 
 [← Teil 5 · Betrieb & Praxis](https://claudbuch.pages.dev/de/teil5)[Zurück zum Anfang](https://claudbuch.pages.dev/de/)
 
-Unabhängig · nichtkommerziell · mit Primärquellen ClaudBuch · Blatt 6 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil6#s15)
+MADE IN SWITZERLAND ClaudBuch · Blatt 6 von 6 [Rechtliches & Datenschutz](https://claudbuch.pages.dev/de/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieses Teils](https://claudbuch.pages.dev/de/teil6#s15)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
@@ -3805,7 +3805,7 @@ Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-wi
 
 [Next: Part 2 · Planning & Knowledge](https://claudbuch.pages.dev/en/teil2)
 
-Independent · non-commercial · primary sources ClaudBuch · Sheet 1 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/#s1)
+MADE IN SWITZERLAND ClaudBuch · Sheet 1 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/#s1)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -4609,7 +4609,7 @@ Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/ag
 
 [← Part 1 · Foundations](https://claudbuch.pages.dev/en/)[Next: Part 3 · Tools & Code](https://claudbuch.pages.dev/en/teil3)
 
-Independent · non-commercial · primary sources ClaudBuch · Sheet 2 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil2#s4)
+MADE IN SWITZERLAND ClaudBuch · Sheet 2 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil2#s4)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -4973,7 +4973,7 @@ Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](http
 
 [← Part 2 · Planning & Knowledge](https://claudbuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudbuch.pages.dev/en/teil4)
 
-Independent · non-commercial · primary sources ClaudBuch · Sheet 3 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil3#s7)
+MADE IN SWITZERLAND ClaudBuch · Sheet 3 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil3#s7)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -5349,7 +5349,7 @@ Sources: [Harness design for long-running apps (separate evaluator)](https://www
 
 [← Part 3 · Tools & Code](https://claudbuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudbuch.pages.dev/en/teil5)
 
-Independent · non-commercial · primary sources ClaudBuch · Sheet 4 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil4#s9)
+MADE IN SWITZERLAND ClaudBuch · Sheet 4 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil4#s9)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -6210,7 +6210,7 @@ The same principle is available as a ready-made skill: grill-me (Chapter 16).
 
 [← Part 4 · Automation & Quality](https://claudbuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudbuch.pages.dev/en/teil6)
 
-Independent · non-commercial · primary sources ClaudBuch · Sheet 5 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil5#s11)
+MADE IN SWITZERLAND ClaudBuch · Sheet 5 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil5#s11)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
@@ -7012,6 +7012,6 @@ Products change quickly. Check details in the current documentation before using
 
 [← Part 5 · Operations & Practice](https://claudbuch.pages.dev/en/teil5)[Back to the start](https://claudbuch.pages.dev/en/)
 
-Independent · non-commercial · primary sources ClaudBuch · Sheet 6 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil6#s15)
+MADE IN SWITZERLAND ClaudBuch · Sheet 6 of 6 [Legal & privacy](https://claudbuch.pages.dev/en/rechtliches) [Source code on GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Back to the start of this part](https://claudbuch.pages.dev/en/teil6#s15)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

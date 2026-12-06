@@ -794,6 +794,6 @@ Les produits évoluent vite. Vérifie les détails dans la documentation actuell
 
 [← Partie 5 · Exploitation & pratique](https://claudbuch.pages.dev/fr/teil5)[Retour au début](https://claudbuch.pages.dev/fr/)
 
-Indépendant · non commercial · sources primaires ClaudBuch · Feuille 6 sur 6 [Juridique & confidentialité](https://claudbuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudbuch.pages.dev/fr/teil6#s15)
+MADE IN SWITZERLAND ClaudBuch · Feuille 6 sur 6 [Juridique & confidentialité](https://claudbuch.pages.dev/fr/rechtliches) [Code source sur GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Retour au début de cette partie](https://claudbuch.pages.dev/fr/teil6#s15)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
