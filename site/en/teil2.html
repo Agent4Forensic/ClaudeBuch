@@ -253,7 +253,7 @@ If unsure: ask one question, then wait.
 <div style="border: 1.5px solid #1B1B19; padding: 18px; background: #FFFDF8">
 <p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">ORCHESTRATOR · LARGE LEADS</p>
 <div style="margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 6px"><span class="box" style="background: #D97757; font-weight: 600">large model</span><span class="ar" aria-hidden="true">↓ ↓ ↓</span><div style="display: flex; gap: 6px"><span class="box">small</span><span class="box">small</span><span class="box">small</span></div></div>
-<p style="font-size: 13px; line-height: 1.5; margin-top: 14px">The large model breaks the work down and distributes it; other (often smaller) models carry out the individual steps. <b>Best for:</b> broad tasks whose sub-steps are unclear in advance.</p>
+<p style="font-size: 13px; line-height: 1.5; margin-top: 14px">A central model breaks the work down and distributes it; other models carry out the individual steps. The source names no model sizes – a large model with smaller workers is a common line-up. <b>Best for:</b> broad tasks whose sub-steps are unclear in advance.</p>
 </div>
 <div style="border: 1.5px solid #1B1B19; padding: 18px; background: #FBE9E0">
 <p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">ADVISOR · SMALL LEADS</p>
@@ -298,7 +298,7 @@ If unsure: ask one question, then wait.
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Project</p><p style="padding: 14px 18px">Files + instructions on one topic</p><p style="padding: 14px 18px">in the project's chats</p><p style="padding: 14px 18px">Study materials, style guide</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">CLAUDE.md</p><p style="padding: 14px 18px">Commands, architecture, conventions of a repo</p><p style="padding: 14px 18px">on start in Claude Code</p><p style="padding: 14px 18px">“Tests with cargo test, no unwrap()”</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Skill <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ Chapter 06</span></p><p style="padding: 14px 18px">Reusable workflow</p><p style="padding: 14px 18px">only for a matching task</p><p style="padding: 14px 18px">Report template, analysis workflow</p></div>
-<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">MCP / Connector <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ Chapter 07</span></p><p style="padding: 14px 18px">Access to external systems</p><p style="padding: 14px 18px">on tool call</p><p style="padding: 14px 18px">Notion, Drive, database, ticket system</p></div>
+<div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5"><p style="padding: 14px 18px; font-weight: 600">MCP / Connector <span class="mono" style="font-size: 12px; color: #55524A; font-weight: 400">→ Chapter 07</span></p><p style="padding: 14px 18px">Access to external systems</p><p style="padding: 14px 18px">tool names at session start, schemas and results on call</p><p style="padding: 14px 18px">Notion, Drive, database, ticket system</p></div>
 <div style="display: grid; grid-template-columns: 1.1fr 1.4fr 1fr 1.3fr; border-top: 1.5px solid #1B1B19; font-size: 14px; line-height: 1.5; background: #FFFDF8"><p style="padding: 14px 18px; font-weight: 600">Prompt</p><p style="padding: 14px 18px">Everything one-off for the current task</p><p style="padding: 14px 18px">now</p><p style="padding: 14px 18px">Goal, data, format of this request</p></div>
 </div>
 </div>
@@ -387,7 +387,7 @@ PROGRESS.md up to date, open items listed.
 <div class="card" style="padding: 28px">
 <p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">CLAUDE APP · PROJECTS</p>
 <h3 style="margin-top: 8px; font-size: 17px">Project with instructions and knowledge</h3>
-<p style="font-size: 14px; line-height: 1.55; margin-top: 8px">According to Anthropic, projects are self-contained workspaces with their own chat histories and knowledge bases.</p>
+<p style="font-size: 14px; line-height: 1.55; margin-top: 8px">According to Anthropic, projects are self-contained workspaces with their own chat histories and knowledge bases. This describes the classic version of projects; a new version, in which a project is one ongoing conversation with parallel threads, is rolling out in stages as a beta according to Support (as of December 2026).</p>
 <ul class="l" style="margin-top: 12px; font-size: 14px">
 <li><b>Create:</b> “Projects” → “+ New Project”. Claude does <b>not</b> see the name and description; they are only for you.</li>
 <li><b>“Set project instructions”:</b> lasting rules for every chat in the project, e.g. role, tone, output format, evidence requirement.</li>
@@ -446,7 +446,7 @@ PROGRESS.md up to date, open items listed.
 <ul class="l" style="margin-top: 14px; font-size: 14px">
 <li><b>CLAUDE.md is context, not enforcement.</b> Whatever must always or never happen belongs in <span class="mono">deny</span> rules, hooks or managed settings.</li>
 <li><b><span class="mono">deny</span> applies in every mode</b>, including auto mode and <span class="mono">bypassPermissions</span>. According to the docs, new interactive terminal and VS Code sessions start in auto mode (from Claude Code v2.1.283; if auto mode is not available, for example because it is switched off in the settings or not supported by the model, the session starts in manual mode).</li>
-<li><b>Know the limits:</b> A <span class="mono">Read</span> rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (<span class="mono">/sandbox</span>).</li>
+<li><b>Know the limits:</b> A <span class="mono">Read</span> rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (<span class="mono">/sandbox</span>) and, per the docs, turn off the unsandboxed retry.</li>
 <li><b>Team vs. you:</b> <span class="mono">deny</span> and <span class="mono">ask</span> from the committed file take effect immediately, <span class="mono">allow</span> rules only once the person trusts the folder.</li>
 <li><b>Keep it small:</b> Anthropic advises keeping the enforced rules few. Forty rules are mostly preferences that Claude could weigh up on its own.</li>
 </ul>

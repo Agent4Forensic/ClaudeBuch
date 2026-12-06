@@ -115,7 +115,7 @@ Agentisches Arbeiten direkt im eigenen Repository.
 
 - Plan-Modus – erst Plan, dann Änderungen
 
-- Hooks – automatische Aktionen vor/nach Werkzeugaufrufen
+- Hooks – automatische Aktionen bei Ereignissen im Ablauf, z. B. vor/nach Werkzeugaufrufen oder beim Sitzungsstart
 
 - Sandbox & Checkpoints – Risiko beim autonomen Arbeiten begrenzen, Änderungen zurückdrehen
 
@@ -498,7 +498,7 @@ großes Modell↓ ↓ ↓
 
 kleinkleinklein
 
-Das große Modell zerlegt und verteilt, weitere (oft kleinere) Modelle arbeiten zu. Geeignet für: breite Aufgaben mit vorab unklaren Teilschritten.
+Ein zentrales Modell zerlegt und verteilt, weitere Modelle arbeiten zu; die Quelle nennt keine Modellgrößen – ein großes Modell mit kleineren Zuarbeitern ist eine verbreitete Besetzung. Geeignet für: breite Aufgaben mit vorab unklaren Teilschritten.
 
 ADVISOR · KLEIN FÜHRT
 
@@ -612,7 +612,7 @@ MCP / Connector → Kapitel 07
 
 Zugriff auf externe Systeme
 
-bei Werkzeugaufruf
+Werkzeugnamen bei Sitzungsstart, Schemas und Ergebnisse bei Aufruf
 
 Notion, Drive, Datenbank, Ticketsystem
 
@@ -759,7 +759,7 @@ CLAUDE-APP · PROJEKTE
 
 ### Projekt mit Anweisungen und Wissen
 
-Projekte sind laut Anthropic eigenständige Arbeitsbereiche mit eigenen Chatverläufen und Wissensbasen.
+Projekte sind laut Anthropic eigenständige Arbeitsbereiche mit eigenen Chatverläufen und Wissensbasen. Das beschreibt die klassische Projektversion; eine neue Version, in der ein Projekt eine fortlaufende Unterhaltung mit parallelen Threads ist, wird laut Support stufenweise als Beta eingeführt (Stand Dezember 2026).
 
 - Anlegen: „Projects“ → „+ New Project“. Name und Beschreibung sieht Claude nicht, sie dienen nur Ihrer eigenen Orientierung.
 
@@ -825,7 +825,7 @@ Berechtigungen & Sicherheit am Start
 
 - deny gilt in jedem Modus, auch im Auto-Modus und in bypassPermissions. Neue interaktive Terminal- und VS-Code-Sitzungen starten laut Doku im Auto-Modus (ab Claude Code v2.1.283; ist der Auto-Modus nicht verfügbar, etwa per Einstellung abgeschaltet oder vom Modell nicht unterstützt, startet die Sitzung im manuellen Modus).
 
-- Grenzen kennen: Eine Read-Regel greift nicht, wenn ein Skript die Datei öffnet. Für eine Grenze auf Betriebssystemebene zusätzlich die Sandbox (/sandbox) einschalten.
+- Grenzen kennen: Eine Read-Regel greift nicht, wenn ein Skript die Datei öffnet. Für eine Grenze auf Betriebssystemebene zusätzlich die Sandbox (/sandbox) einschalten und laut Doku den Wiederholungsversuch ohne Sandbox abschalten.
 
 - Team und Einzelperson: deny und ask aus der committeten Datei wirken sofort, allow-Regeln erst, wenn die Person dem Ordner vertraut.
 
@@ -4812,7 +4812,7 @@ Agentic work directly in your repository.
 
 - Plan mode – plan first, then changes
 
-- Hooks – automatic actions before/after tool calls
+- Hooks – automatic actions at lifecycle events, e.g. before/after tool calls or at session start
 
 - Sandbox & Checkpoints – limit the risk of autonomous work, roll back changes
 
@@ -5195,7 +5195,7 @@ large model↓ ↓ ↓
 
 smallsmallsmall
 
-The large model breaks the work down and distributes it; other (often smaller) models carry out the individual steps. Best for: broad tasks whose sub-steps are unclear in advance.
+A central model breaks the work down and distributes it; other models carry out the individual steps. The source names no model sizes – a large model with smaller workers is a common line-up. Best for: broad tasks whose sub-steps are unclear in advance.
 
 ADVISOR · SMALL LEADS
 
@@ -5309,7 +5309,7 @@ MCP / Connector → Chapter 07
 
 Access to external systems
 
-on tool call
+tool names at session start, schemas and results on call
 
 Notion, Drive, database, ticket system
 
@@ -5456,7 +5456,7 @@ CLAUDE APP · PROJECTS
 
 ### Project with instructions and knowledge
 
-According to Anthropic, projects are self-contained workspaces with their own chat histories and knowledge bases.
+According to Anthropic, projects are self-contained workspaces with their own chat histories and knowledge bases. This describes the classic version of projects; a new version, in which a project is one ongoing conversation with parallel threads, is rolling out in stages as a beta according to Support (as of December 2026).
 
 - Create: “Projects” → “+ New Project”. Claude does not see the name and description; they are only for you.
 
@@ -5522,7 +5522,7 @@ Permissions & security from the start
 
 - deny applies in every mode, including auto mode and bypassPermissions. According to the docs, new interactive terminal and VS Code sessions start in auto mode (from Claude Code v2.1.283; if auto mode is not available, for example because it is switched off in the settings or not supported by the model, the session starts in manual mode).
 
-- Know the limits: A Read rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (/sandbox).
+- Know the limits: A Read rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (/sandbox) and, per the docs, turn off the unsandboxed retry.
 
 - Team vs. you: deny and ask from the committed file take effect immediately, allow rules only once the person trusts the folder.
 
@@ -9509,7 +9509,7 @@ Travail agentique directement dans votre dépôt.
 
 - Mode plan – d'abord le plan, ensuite les modifications
 
-- Hooks – actions automatiques avant/après les appels d'outils
+- Hooks – actions automatiques lors d'événements du déroulement, p. ex. avant/après les appels d'outils ou au démarrage de la session
 
 - Sandbox & checkpoints – limiter le risque du travail autonome, annuler des modifications
 
@@ -9892,7 +9892,7 @@ grand modèle↓ ↓ ↓
 
 petitpetitpetit
 
-Le grand modèle décompose et répartit, d'autres modèles (souvent plus petits) apportent leur contribution. Idéal pour : des tâches larges dont les sous-étapes ne sont pas claires à l'avance.
+Un modèle central décompose et répartit, d'autres modèles apportent leur contribution ; la source ne précise pas la taille des modèles – un grand modèle avec de plus petits exécutants est une répartition courante. Idéal pour : des tâches larges dont les sous-étapes ne sont pas claires à l'avance.
 
 CONSEILLER · LE PETIT DIRIGE
 
@@ -10006,7 +10006,7 @@ MCP / connecteur → chapitre 07
 
 Accès à des systèmes externes
 
-lors d'un appel d'outil
+noms d'outils au démarrage de la session, schémas et résultats à l'appel
 
 Notion, Drive, base de données, système de tickets
 
@@ -10153,7 +10153,7 @@ APP CLAUDE · PROJETS
 
 ### Projet avec instructions et connaissances
 
-Selon Anthropic, les projets sont des espaces de travail autonomes avec leurs propres historiques de chat et bases de connaissances.
+Selon Anthropic, les projets sont des espaces de travail autonomes avec leurs propres historiques de chat et bases de connaissances. Cela décrit la version classique des projets ; une nouvelle version, où un projet est une conversation continue avec des threads parallèles, est déployée progressivement en bêta selon le support (état : décembre 2026).
 
 - Créer : « Projects » → « + New Project ». Le nom et la description, Claude ne les voit pas, ils ne servent qu'à vous.
 
@@ -10219,7 +10219,7 @@ Autorisations & sécurité dès le départ
 
 - deny s'applique dans tous les modes, y compris en mode auto et en bypassPermissions. Selon la documentation, les nouvelles sessions interactives dans le terminal et dans VS Code démarrent en mode auto (à partir de Claude Code v2.1.283 ; si le mode auto n'est pas disponible, par exemple parce qu'il est désactivé par un paramètre ou non pris en charge par le modèle, la session démarre en mode manuel).
 
-- Connaître les limites : Une règle Read ne s'applique pas lorsqu'un script ouvre le fichier. Pour une limite au niveau du système d'exploitation, activez en plus la sandbox (/sandbox).
+- Connaître les limites : Une règle Read ne s'applique pas lorsqu'un script ouvre le fichier. Pour une limite au niveau du système d'exploitation, activez en plus la sandbox (/sandbox) et, selon la documentation, désactivez la nouvelle tentative hors sandbox.
 
 - L'équipe et l'individu : deny et ask du fichier commité s'appliquent immédiatement, les règles allow seulement lorsque la personne fait confiance au dossier.
 

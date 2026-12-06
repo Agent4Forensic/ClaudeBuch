@@ -109,7 +109,7 @@ Travail agentique directement dans votre dépôt.
 
 - Mode plan – d'abord le plan, ensuite les modifications
 
-- Hooks – actions automatiques avant/après les appels d'outils
+- Hooks – actions automatiques lors d'événements du déroulement, p. ex. avant/après les appels d'outils ou au démarrage de la session
 
 - Sandbox & checkpoints – limiter le risque du travail autonome, annuler des modifications
 

@@ -192,7 +192,7 @@ grosses Modell↓ ↓ ↓
 
 kleinkleinklein
 
-Das grosse Modell zerlegt und verteilt, weitere (oft kleinere) Modelle arbeiten zu. Geeignet für: breite Aufgaben mit vorab unklaren Teilschritten.
+Ein zentrales Modell zerlegt und verteilt, weitere Modelle arbeiten zu; die Quelle nennt keine Modellgrössen – ein grosses Modell mit kleineren Zuarbeitern ist eine verbreitete Besetzung. Geeignet für: breite Aufgaben mit vorab unklaren Teilschritten.
 
 ADVISOR · KLEIN FÜHRT
 
@@ -306,7 +306,7 @@ MCP / Connector → Kapitel 07
 
 Zugriff auf externe Systeme
 
-bei Werkzeugaufruf
+Werkzeugnamen bei Sitzungsstart, Schemas und Ergebnisse bei Aufruf
 
 Notion, Drive, Datenbank, Ticketsystem
 
@@ -453,7 +453,7 @@ CLAUDE-APP · PROJEKTE
 
 ### Projekt mit Anweisungen und Wissen
 
-Projekte sind laut Anthropic eigenständige Arbeitsbereiche mit eigenen Chatverläufen und Wissensbasen.
+Projekte sind laut Anthropic eigenständige Arbeitsbereiche mit eigenen Chatverläufen und Wissensbasen. Das beschreibt die klassische Projektversion; eine neue Version, in der ein Projekt eine fortlaufende Unterhaltung mit parallelen Threads ist, wird laut Support stufenweise als Beta eingeführt (Stand Dezember 2026).
 
 - Anlegen: „Projects“ → „+ New Project“. Name und Beschreibung sieht Claude nicht, sie dienen nur Ihrer eigenen Orientierung.
 
@@ -519,7 +519,7 @@ Berechtigungen & Sicherheit am Start
 
 - deny gilt in jedem Modus, auch im Auto-Modus und in bypassPermissions. Neue interaktive Terminal- und VS-Code-Sitzungen starten laut Doku im Auto-Modus (ab Claude Code v2.1.283; ist der Auto-Modus nicht verfügbar, etwa per Einstellung abgeschaltet oder vom Modell nicht unterstützt, startet die Sitzung im manuellen Modus).
 
-- Grenzen kennen: Eine Read-Regel greift nicht, wenn ein Skript die Datei öffnet. Für eine Grenze auf Betriebssystemebene zusätzlich die Sandbox (/sandbox) einschalten.
+- Grenzen kennen: Eine Read-Regel greift nicht, wenn ein Skript die Datei öffnet. Für eine Grenze auf Betriebssystemebene zusätzlich die Sandbox (/sandbox) einschalten und laut Doku den Wiederholungsversuch ohne Sandbox abschalten.
 
 - Team und Einzelperson: deny und ask aus der committeten Datei wirken sofort, allow-Regeln erst, wenn die Person dem Ordner vertraut.
 

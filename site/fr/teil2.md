@@ -192,7 +192,7 @@ grand modèle↓ ↓ ↓
 
 petitpetitpetit
 
-Le grand modèle décompose et répartit, d'autres modèles (souvent plus petits) apportent leur contribution. Idéal pour : des tâches larges dont les sous-étapes ne sont pas claires à l'avance.
+Un modèle central décompose et répartit, d'autres modèles apportent leur contribution ; la source ne précise pas la taille des modèles – un grand modèle avec de plus petits exécutants est une répartition courante. Idéal pour : des tâches larges dont les sous-étapes ne sont pas claires à l'avance.
 
 CONSEILLER · LE PETIT DIRIGE
 
@@ -306,7 +306,7 @@ MCP / connecteur → chapitre 07
 
 Accès à des systèmes externes
 
-lors d'un appel d'outil
+noms d'outils au démarrage de la session, schémas et résultats à l'appel
 
 Notion, Drive, base de données, système de tickets
 
@@ -453,7 +453,7 @@ APP CLAUDE · PROJETS
 
 ### Projet avec instructions et connaissances
 
-Selon Anthropic, les projets sont des espaces de travail autonomes avec leurs propres historiques de chat et bases de connaissances.
+Selon Anthropic, les projets sont des espaces de travail autonomes avec leurs propres historiques de chat et bases de connaissances. Cela décrit la version classique des projets ; une nouvelle version, où un projet est une conversation continue avec des threads parallèles, est déployée progressivement en bêta selon le support (état : décembre 2026).
 
 - Créer : « Projects » → « + New Project ». Le nom et la description, Claude ne les voit pas, ils ne servent qu'à vous.
 
@@ -519,7 +519,7 @@ Autorisations & sécurité dès le départ
 
 - deny s'applique dans tous les modes, y compris en mode auto et en bypassPermissions. Selon la documentation, les nouvelles sessions interactives dans le terminal et dans VS Code démarrent en mode auto (à partir de Claude Code v2.1.283 ; si le mode auto n'est pas disponible, par exemple parce qu'il est désactivé par un paramètre ou non pris en charge par le modèle, la session démarre en mode manuel).
 
-- Connaître les limites : Une règle Read ne s'applique pas lorsqu'un script ouvre le fichier. Pour une limite au niveau du système d'exploitation, activez en plus la sandbox (/sandbox).
+- Connaître les limites : Une règle Read ne s'applique pas lorsqu'un script ouvre le fichier. Pour une limite au niveau du système d'exploitation, activez en plus la sandbox (/sandbox) et, selon la documentation, désactivez la nouvelle tentative hors sandbox.
 
 - L'équipe et l'individu : deny et ask du fichier commité s'appliquent immédiatement, les règles allow seulement lorsque la personne fait confiance au dossier.
 

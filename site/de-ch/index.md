@@ -109,7 +109,7 @@ Agentisches Arbeiten direkt im eigenen Repository.
 
 - Plan-Modus – erst Plan, dann Änderungen
 
-- Hooks – automatische Aktionen vor/nach Werkzeugaufrufen
+- Hooks – automatische Aktionen bei Ereignissen im Ablauf, z. B. vor/nach Werkzeugaufrufen oder beim Sitzungsstart
 
 - Sandbox & Checkpoints – Risiko beim autonomen Arbeiten begrenzen, Änderungen zurückdrehen
 

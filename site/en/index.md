@@ -109,7 +109,7 @@ Agentic work directly in your repository.
 
 - Plan mode – plan first, then changes
 
-- Hooks – automatic actions before/after tool calls
+- Hooks – automatic actions at lifecycle events, e.g. before/after tool calls or at session start
 
 - Sandbox & Checkpoints – limit the risk of autonomous work, roll back changes
 

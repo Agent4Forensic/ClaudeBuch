@@ -192,7 +192,7 @@ large model↓ ↓ ↓
 
 smallsmallsmall
 
-The large model breaks the work down and distributes it; other (often smaller) models carry out the individual steps. Best for: broad tasks whose sub-steps are unclear in advance.
+A central model breaks the work down and distributes it; other models carry out the individual steps. The source names no model sizes – a large model with smaller workers is a common line-up. Best for: broad tasks whose sub-steps are unclear in advance.
 
 ADVISOR · SMALL LEADS
 
@@ -306,7 +306,7 @@ MCP / Connector → Chapter 07
 
 Access to external systems
 
-on tool call
+tool names at session start, schemas and results on call
 
 Notion, Drive, database, ticket system
 
@@ -453,7 +453,7 @@ CLAUDE APP · PROJECTS
 
 ### Project with instructions and knowledge
 
-According to Anthropic, projects are self-contained workspaces with their own chat histories and knowledge bases.
+According to Anthropic, projects are self-contained workspaces with their own chat histories and knowledge bases. This describes the classic version of projects; a new version, in which a project is one ongoing conversation with parallel threads, is rolling out in stages as a beta according to Support (as of December 2026).
 
 - Create: “Projects” → “+ New Project”. Claude does not see the name and description; they are only for you.
 
@@ -519,7 +519,7 @@ Permissions & security from the start
 
 - deny applies in every mode, including auto mode and bypassPermissions. According to the docs, new interactive terminal and VS Code sessions start in auto mode (from Claude Code v2.1.283; if auto mode is not available, for example because it is switched off in the settings or not supported by the model, the session starts in manual mode).
 
-- Know the limits: A Read rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (/sandbox).
+- Know the limits: A Read rule does not apply when a script opens the file. For a boundary at the operating-system level, also enable the sandbox (/sandbox) and, per the docs, turn off the unsandboxed retry.
 
 - Team vs. you: deny and ask from the committed file take effect immediately, allow rules only once the person trusts the folder.
 
