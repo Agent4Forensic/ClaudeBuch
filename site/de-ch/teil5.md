@@ -1,7 +1,5 @@
 <!-- Quelle: https://claudebuch.pages.dev/de-ch/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Blatt 5 von 6
-
 TEIL 5
 
 # Betrieb & Praxis

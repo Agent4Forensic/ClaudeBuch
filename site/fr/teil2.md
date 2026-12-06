@@ -1,7 +1,5 @@
 <!-- Quelle: https://claudebuch.pages.dev/fr/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Feuille 2 sur 6
-
 PARTIE 2
 
 # Planifier & savoir

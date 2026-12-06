@@ -1,7 +1,5 @@
 <!-- Quelle: https://claudebuch.pages.dev/en/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Sheet 00 · Overview · Rev. 12/2026
-
 # Master Claude. A blueprint for real work.
 
 Six parts, eighteen chapters: how Claude thinks, how you communicate precisely, how you write skills that trigger reliably, and how you distribute tasks across multiple agents – with principles, diagrams and copy-ready templates.

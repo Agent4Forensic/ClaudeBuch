@@ -1,7 +1,5 @@
 <!-- Quelle: https://claudebuch.pages.dev/en/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Sheet 2 of 6
-
 PART 2
 
 # Planning & Knowledge

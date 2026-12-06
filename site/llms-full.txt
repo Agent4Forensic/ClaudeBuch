@@ -6,8 +6,6 @@ Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.
 
 <!-- Quelle: https://claudebuch.pages.dev/de/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Blatt 00 · Übersicht · Rev. 12/2026
-
 # Claude meistern. Bauplan für echte Arbeit.
 
 Sechs Teile, achtzehn Kapitel: wie Claude denkt, wie du präzise kommunizierst, wie du Skills schreibst, die zuverlässig greifen, und wie du Aufgaben auf mehrere Agenten verteilst – mit Prinzipien, Diagrammen und Vorlagen zum Kopieren.
@@ -305,8 +303,6 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 ---
 
 <!-- Quelle: https://claudebuch.pages.dev/de/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
-
-Blatt 2 von 6
 
 TEIL 2
 
@@ -1110,8 +1106,6 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 <!-- Quelle: https://claudebuch.pages.dev/de/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Blatt 3 von 6
-
 TEIL 3
 
 # Werkzeuge & Code
@@ -1473,8 +1467,6 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 ---
 
 <!-- Quelle: https://claudebuch.pages.dev/de/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
-
-Blatt 4 von 6
 
 TEIL 4
 
@@ -1849,8 +1841,6 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 ---
 
 <!-- Quelle: https://claudebuch.pages.dev/de/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
-
-Blatt 5 von 6
 
 TEIL 5
 
@@ -2711,8 +2701,6 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 <!-- Quelle: https://claudebuch.pages.dev/de/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Blatt 6 von 6
-
 TEIL 6
 
 # Cutting Edge
@@ -3513,8 +3501,6 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 <!-- Quelle: https://claudebuch.pages.dev/en/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Sheet 00 · Overview · Rev. 12/2026
-
 # Master Claude. A blueprint for real work.
 
 Six parts, eighteen chapters: how Claude thinks, how you communicate precisely, how you write skills that trigger reliably, and how you distribute tasks across multiple agents – with principles, diagrams and copy-ready templates.
@@ -3812,8 +3798,6 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 ---
 
 <!-- Quelle: https://claudebuch.pages.dev/en/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
-
-Sheet 2 of 6
 
 PART 2
 
@@ -4617,8 +4601,6 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 <!-- Quelle: https://claudebuch.pages.dev/en/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Sheet 3 of 6
-
 PART 3
 
 # Tools & Code
@@ -4980,8 +4962,6 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 ---
 
 <!-- Quelle: https://claudebuch.pages.dev/en/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
-
-Sheet 4 of 6
 
 PART 4
 
@@ -5356,8 +5336,6 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 ---
 
 <!-- Quelle: https://claudebuch.pages.dev/en/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
-
-Sheet 5 of 6
 
 PART 5
 
@@ -6217,8 +6195,6 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 ---
 
 <!-- Quelle: https://claudebuch.pages.dev/en/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
-
-Sheet 6 of 6
 
 PART 6
 

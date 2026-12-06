@@ -1,7 +1,5 @@
 <!-- Quelle: https://claudebuch.pages.dev/fr/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Feuille 4 sur 6
-
 PARTIE 4
 
 # Automatiser & qualité

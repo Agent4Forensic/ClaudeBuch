@@ -1,7 +1,5 @@
 <!-- Quelle: https://claudebuch.pages.dev/en/rechtliches · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
-Appendix
-
 LEGAL
 
 # Legal & privacy
