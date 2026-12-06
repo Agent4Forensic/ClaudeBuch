@@ -606,7 +606,7 @@ The skill detects your language and uses it for the interview and the generated 
 
 Download
 
-[Download claudbuch-skill-builder.zip](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [View source folder on GitHub →](https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder)
+[Download claudbuch-skill-builder.zip](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [View source folder on GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
 
 ZIP with the folder claudbuch-skill-builder/ as the top level – the way claude.ai expects it for upload. Read SKILL.md and the two Python scripts before installing; both use only the standard library and don't modify the folder they check.
 
@@ -657,12 +657,12 @@ D · Skills CLI directly from GitHubnpx skills
 
 ```
 # into the current project (.claude/skills/)
-npx skills add Agent4Forensic/ClaudBuch \
+npx skills add Agent4Forensic/ClaudeBuch \
   --skill claudbuch-skill-builder -a claude-code
 
 # global (~/.claude/skills/): add -g
 # alternatively, specify the subfolder directly:
-npx skills add https://github.com/Agent4Forensic/ClaudBuch/tree/main/skills/claudbuch-skill-builder
+npx skills add https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder
 ```
 
 The Vercel Labs CLI requires Node.js, looks for skills in places including skills/<name>/SKILL.md and knows Claude Code as a target. It is third-party software, not from Anthropic – check it beforehand like any installation source.

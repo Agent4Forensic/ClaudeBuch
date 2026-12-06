@@ -1,0 +1,12 @@
+# Hält die in .github/workflows verwendeten GitHub Actions aktuell (Sicherheitsupdates).
+# Das Projekt hat keine weiteren Paketabhängigkeiten (kein npm, kein pip).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "Actions"
+    labels:
+      - abhaengigkeiten

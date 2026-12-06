@@ -2,7 +2,7 @@
 # Die Datei selbst wird nicht ausgeliefert. Seiten tragen zusätzlich eine CSP als Meta-Tag;
 # frame-ancestors und HSTS wirken nur als HTTP-Header.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-Qc8ItEvmqzvQ7N1ekhMHG3iQo1NUSuBeEit9gS5v7oI=' 'sha256-jipYbnhUAnXd2fPfgSqXtkrZyQ+rc55hDNyNh+JSbSM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-Qc8ItEvmqzvQ7N1ekhMHG3iQo1NUSuBeEit9gS5v7oI=' 'sha256-fTlH3ZlcQ56AGBz0xdkwHtF1paXU7Ws32y48k8m6/0M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

@@ -3,6 +3,7 @@
 param([int]$Port = 8080)
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\site')).Path
+$rootSep = $root.TrimEnd('\') + '\'   # mit Trennzeichen: schliesst Nachbarordner wie site-alt aus
 $mime = @{
   '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css; charset=utf-8'
   '.js' = 'text/javascript; charset=utf-8'; '.svg' = 'image/svg+xml'
@@ -23,7 +24,7 @@ try {
     $full = [IO.Path]::GetFullPath((Join-Path $root $rel))
     $res = $ctx.Response
     # Schutz vor Pfad-Traversal: nur Dateien innerhalb von site\
-    if ($full.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) -and (Test-Path $full -PathType Leaf)) {
+    if ($full.StartsWith($rootSep, [StringComparison]::OrdinalIgnoreCase) -and (Test-Path $full -PathType Leaf)) {
       $ext = [IO.Path]::GetExtension($full).ToLower()
       $res.ContentType = $(if ($mime.ContainsKey($ext)) { $mime[$ext] } else { 'application/octet-stream' })
       $bytes = [IO.File]::ReadAllBytes($full)

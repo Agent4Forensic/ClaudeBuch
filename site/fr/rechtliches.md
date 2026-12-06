@@ -18,7 +18,7 @@ Lis les commandes, scripts et configurations avant de les exécuter et teste-les
 
 ### Pages liées
 
-Les exploitants des pages liées sont responsables de leur contenu. Signale tout contenu erroné ou illicite via [une demande de correction sur GitHub](https://github.com/Agent4Forensic/ClaudBuch/issues/new?template=korrektur.md) ; les signalements sont vérifiés rapidement et le contenu corrigé ou retiré. La responsabilité légale pour faute intentionnelle et négligence grave reste inchangée.
+Les exploitants des pages liées sont responsables de leur contenu. Signale tout contenu erroné ou illicite via [une demande de correction sur GitHub](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md) ; les signalements sont vérifiés rapidement et le contenu corrigé ou retiré. La responsabilité légale pour faute intentionnelle et négligence grave reste inchangée.
 
 ## Protection des données
 

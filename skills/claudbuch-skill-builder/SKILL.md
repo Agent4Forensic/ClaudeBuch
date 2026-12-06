@@ -5,7 +5,7 @@ license: CC-BY-NC-ND-4.0 (see LICENSE.txt)
 metadata:
   author: ClaudeBuch (Agent4Forensic)
   version: "1.0.0"
-  source: https://github.com/Agent4Forensic/ClaudBuch
+  source: https://github.com/Agent4Forensic/ClaudeBuch
 ---
 
 # ClaudeBuch Skill Builder

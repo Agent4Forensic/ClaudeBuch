@@ -3,3 +3,15 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+# Python/Node-Artefakte
+__pycache__/
+*.py[cod]
+node_modules/
+# Lokale Einstellungen und Geheimnisse (nie committen)
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+.wrangler/
+.dev.vars

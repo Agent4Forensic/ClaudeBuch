@@ -8,9 +8,9 @@ Prüft:
   (d) interne Links (.html/.svg/.zip, relativ) lösen auf (404.html wird ignoriert)
   (e) Footer mit Hinweis "Anthropic" auf jeder Sprachseite; Quellenzeile(n) auf teil2..teil6
       (Warnung, wenn die Zahl der Quellenzeilen zwischen den Sprachen abweicht)
-  (f) de-ch enthält kein "ß" (Warnung, wenn de-ch nicht der aus de erzeugten Fassung entspricht)
+  (f) de-ch enthält kein "ß" (Warnung, wenn de-ch bzw. README.de-CH.md nicht der aus de erzeugten Fassung entspricht)
   (g) SOURCES.md enthält jeden externen https-Link aus site/de
-  (j) Markenname: kein „ClaudBuch“ außerhalb von URL-Pfaden (Repository, /ClaudBuch/)
+  (j) Markenname: kein „ClaudBuch“ außerhalb von URL-Pfaden (z. B. alte Links)
   (i) Metadaten, Markdown-Fassungen, llms.txt, Sitemap aktuell (scripts/site_meta.py --check)
   (k) kein upgrade-insecure-requests im Meta-CSP der Seiten (bricht lokale Seitenwechsel über http)
   (h) keine extern geladenen Ressourcen (src=, url(), @import, <link rel=stylesheet|icon|…> mit http/https) –
@@ -159,6 +159,19 @@ def make_de_ch(de_html: str) -> str:
     return NAV_RE.sub(fix_nav, out)
 
 
+README_DE = os.path.join(ROOT, "README.md")
+README_DE_CH = os.path.join(ROOT, "README.de-CH.md")
+
+
+def make_readme_de_ch(de_md: str) -> str:
+    """README.de-CH.md aus README.md: ß -> ss, Sprachumschalter auf Deutsch (Schweiz) aktiv."""
+    out = de_md.replace(SHARP_S, "ss")
+    out = out.replace('<strong>Deutsch</strong> · <a href="README.de-CH.md">Deutsch (Schweiz)</a>',
+                      '<a href="README.md">Deutsch</a> · <strong>Deutsch (Schweiz)</strong>', 1)
+    return out.replace("README.md                 diese Datei; README.de-CH.md,",
+                       "README.md                 Deutsch; README.de-CH.md (diese Datei),", 1)
+
+
 def find_char(path: str, char: str, msg: str, limit: int = 5) -> list[str]:
     """Meldet Zeilen mit dem Zeichen; ab `limit` Treffern je Datei wird zusammengefasst."""
     lines = [n for n, line in enumerate(read(path).splitlines(), 1) if char in line]
@@ -237,6 +250,11 @@ def main() -> int:
                 with open(target, "w", encoding="utf-8", newline="") as fh:
                     fh.write(new)
                 print(f"de-ch aktualisiert: {rel(target)}")
+        new = make_readme_de_ch(read(README_DE))
+        if not os.path.exists(README_DE_CH) or read(README_DE_CH) != new:
+            with open(README_DE_CH, "w", encoding="utf-8", newline="") as fh:
+                fh.write(new)
+            print(f"de-ch aktualisiert: {rel(README_DE_CH)}")
 
     if args.fix_sources:
         write_sources(collect_sources())
@@ -340,6 +358,11 @@ def main() -> int:
             if os.path.exists(target) and META_BLOCK_RE.sub("", read(target)) != make_de_ch(read(os.path.join(SITE, "de", f))):
                 warns.append(f"site/de-ch/{f} weicht von site/de (mit ß -> ss) ab "
                              "(gewollt? sonst: python3 scripts/check_site.py --sync-de-ch)")
+    if not os.path.exists(README_DE_CH):
+        errs.append("README.de-CH.md fehlt (python3 scripts/check_site.py --sync-de-ch)")
+    elif read(README_DE_CH) != make_readme_de_ch(read(README_DE)):
+        warns.append("README.de-CH.md weicht von README.md (mit ß -> ss) ab "
+                     "(gewollt? sonst: python3 scripts/check_site.py --sync-de-ch)")
     check("f: de-ch ohne ß", errs, warns)
 
     # (g) SOURCES.md vollständig
