@@ -134,7 +134,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [vercel-labs/skills](https://github.com/vercel-labs/skills)
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 - [anthropics/skills](https://github.com/anthropics/skills)
-- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
+- [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 - [obra/superpowers](https://github.com/obra/superpowers)
 - [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers)
 - [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)

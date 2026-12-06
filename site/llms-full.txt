@@ -713,8 +713,10 @@ Nicht-Ziele: [was ausdrücklich nicht dazugehört]
 1. Bau noch nichts. Stell mir Rückfragen
    (gern als Auswahlfragen), bis du eine
    Spezifikation schreiben könntest.
-   Schreib sie nach SPEC.md und halte an; für Plan
-   und Bau starte ich eine frische Sitzung.
+   Schreib sie mit dieser Arbeitsweise (Punkte 2–5)
+   und <fertig_wenn> nach SPEC.md und halte an; Plan
+   und Bau starte ich in einer frischen Sitzung
+   mit SPEC.md als Grundlage.
 2. Dann: Plan mit Schritten, betroffenen
    Dateien und Risiken. Warte auf Freigabe.
 3. Kleine Schritte. Nach jedem Schritt
@@ -1441,7 +1443,7 @@ Wer macht was?
 
 Opus / Fable
 
-Architektur, Modellwahl, Bewertung der Ergebnisse, Fehleranalyse.
+Architektur, Modellwahl, Bewertung der Ergebnisse, Fehleranalyse (bei vertraulichen Daten nur anhand von Kennzahlen und freigegebenen Beispielen).
 
 Sonnet
 
@@ -1449,7 +1451,7 @@ Trainings-, Eval- und Paketierungs-Code schreiben, Tests, Doku.
 
 Haiku
 
-Daten vorsortieren, Labels vorschlagen (vom Menschen geprüft).
+Daten vorsortieren, Labels vorschlagen (vom Menschen geprüft) – nur bei Daten, die die Umgebung verlassen dürfen; sonst übernimmt das der Mensch oder das lokale Modell.
 
 Lokales Modell
 
@@ -2005,13 +2007,13 @@ Korrekturen, Rückfragen, Fehler notieren
 
 Claude schlägt Änderung an SKILL.md / CLAUDE.md als Diff vor
 
-4 · Eval
+4 · Freigabe & Eval
 
-Testfälle ausführen: besser und ohne Regressionen?
+Nach Ihrer Freigabe anwenden, Testfälle ausführen: besser und ohne Regressionen?
 
-5 · Freigabe
+5 · Übernahme
 
-Sie übernehmen, Version in Git
+Besser: Version in Git. Sonst verwerfen.
 
 ```
 Am Ende der Aufgabe: Was musste ich korrigieren
@@ -3106,7 +3108,7 @@ Leitplanken
 
 - PostToolUse mit Matcher Edit|Write: formatiert jede bearbeitete Datei, z. B. mit Prettier (braucht jq).
 
-- Geschützte Dateien wie .env, Lockfiles oder .git/: ein PreToolUse-Skript, das mit Exit-Code 2 Edit und Write blockiert.
+- Geschützte Dateien wie .env, Lockfiles oder .git/: ein PreToolUse-Skript, das mit Exit-Code 2 Edit und Write blockiert, fängt versehentliche Änderungen ab. Es greift nicht bei Bash-Befehlen; als harte Grenze zusätzlich eine Deny-Regel setzen (Kapitel 12).
 
 - Verbindlicher als ein Prompt: /goal setzt eine Bedingung, die ein separates Modell nach jedem Turn prüft – laut Doku vor allem für lange Hintergrundläufe wichtig. Es urteilt nur nach dem Gesprächsverlauf; die Bedingung sollte daher eine sichtbare Befehlsausgabe verlangen.
 
@@ -3728,7 +3730,7 @@ Statt zu improvisieren, leitet der Skill jede „Wie mache ich X?“-Frage durch
 
 Haltung
 
-Sehr kurz und gerade deshalb wirksam: Der Skill kehrt die Richtung um – nicht der Nutzer befragt die KI, sondern die KI den Nutzer, bis beide dasselbe Verständnis haben. Er arbeitet den Entscheidungsbaum Ast für Ast ab.
+Der Skill kehrt die Richtung um – nicht der Nutzer befragt die KI, sondern die KI den Nutzer, bis beide dasselbe Verständnis haben. Er arbeitet den Entscheidungsbaum Ast für Ast ab.
 
 - Fragen in Runden: alle Fragen, deren Voraussetzungen geklärt sind, nummeriert und mit empfohlener Antwort (frühere Fassung: eine Frage auf einmal).
 
@@ -3738,7 +3740,7 @@ Sehr kurz und gerade deshalb wirksam: Der Skill kehrt die Richtung um – nicht 
 
 Hinweis (Stand 6. Dez. 2026): grill-me besteht nur noch aus dem Aufruf von „grilling“ desselben Autors. Laut CHANGELOG des Repositories wurde „grilling“ von einer Frage pro Schritt auf Fragerunden umgestellt.
 
-Übertragbar: Ein Skill darf Verhalten ändern statt Wissen zu liefern – wenige Zeilen mit klarer Haltung reichen.
+Übertragbar: Nach Einschätzung des Handbuchs darf ein Skill Verhalten ändern statt Wissen zu liefern – eine klare Haltung zählt mehr als Umfang.
 
 ### frontend-design
 
@@ -3806,7 +3808,7 @@ Eine Verbotsliste typischer KI-Phrasen – laut README u. a. Floskel-Einstiege, 
 
 Einschätzung des Handbuchs: Alle haben einen eng umrissenen Zweck und eine Description mit konkreten Auslösern. Allgemeinwissen, das Claude ohnehin hat, wiederholen sie kaum. Umfangreiches Detailwissen lagern die größeren in eigene Dateien aus, statt es in SKILL.md zu packen.
 
-Quellen der Analyse: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion-Rangliste](https://skillselion.com/leaderboard)
+Quellen der Analyse: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion-Rangliste](https://skillselion.com/leaderboard)
 
 Abb. 17.1 · Acht Muster, die in den Bestsellern immer wiederkehren
 
@@ -4022,7 +4024,7 @@ Ergebnis des Interviews
 
 - Fertiger Skill-Ordner: SKILL.md mit regelkonformem Frontmatter, references/, scripts/ für deterministische Schritte.
 
-- evals/evals.json: 5 Anfragen, die auslösen sollen, 5 Beinahe-Treffer, die es nicht sollen, und 2–3 Testaufgaben mit Abnahmeprüfung.
+- evals/evals.json: 5 Anfragen, die auslösen sollen, 5 Beinahe-Treffer, die es nicht sollen, und mindestens 3 Testaufgaben mit Abnahmeprüfung.
 
 - Prüfbericht aus Validierungsskript und Qualitäts-Checkliste (M1–M8, Sicherheit, Unslop).
 
@@ -4135,7 +4137,7 @@ Produkte ändern sich schnell. Prüfen Sie Detailangaben vor dem Einsatz in der 
 
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 
-- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
+- [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
 [← Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)[Weiter: Teil 7 · Technikkatalog](https://claudebuch.pages.dev/de/teil7)
 
@@ -5631,8 +5633,10 @@ Non-goals: [what is explicitly out of scope]
 1. Don't build anything yet. Ask me questions
    (multiple choice is fine) until you could
    write a specification.
-   Write it to SPEC.md and stop; I start a fresh
-   session for the plan and the build.
+   Write it, together with this way of working
+   (points 2–5) and <done_when>, to SPEC.md and stop;
+   I start the plan and the build in a fresh session
+   based on SPEC.md.
 2. Then: a plan with steps, affected
    files and risks. Wait for approval.
 3. Small steps. After each step
@@ -6359,7 +6363,7 @@ Who does what?
 
 Opus / Fable
 
-Architecture, model choice, evaluation of results, error analysis.
+Architecture, model choice, evaluation of results, error analysis (with confidential data only on the basis of metrics and released examples).
 
 Sonnet
 
@@ -6367,7 +6371,7 @@ Writing training, eval and packaging code, tests, docs.
 
 Haiku
 
-Pre-sorting data, suggesting labels (checked by humans).
+Pre-sorting data, suggesting labels (checked by humans) – only for data that may leave the environment; otherwise a human or the local model does this.
 
 Local model
 
@@ -6923,13 +6927,13 @@ Note corrections, questions, errors
 
 Claude proposes changes to SKILL.md / CLAUDE.md as a diff
 
-4 · Eval
+4 · Approval & eval
 
-Run test cases: better and nothing broken?
+Apply after your approval, run test cases: better and nothing broken?
 
-5 · Approval
+5 · Adoption
 
-You adopt it, version in Git
+Better: version in Git. Otherwise discard.
 
 ```
 At the end of the task: what did I have to correct
@@ -8024,7 +8028,7 @@ Guardrails
 
 - PostToolUse with matcher Edit|Write: formats every edited file, e.g. with Prettier (needs jq).
 
-- Protected files such as .env, lockfiles or .git/: a PreToolUse script that blocks Edit and Write with exit code 2.
+- Protected files such as .env, lockfiles or .git/: a PreToolUse script that blocks Edit and Write with exit code 2 catches accidental changes. It does not apply to Bash commands; as a hard limit, add a deny rule as well (Chapter 12).
 
 - More binding than a prompt: /goal sets a condition that a separate model checks after every turn – according to the docs, mainly relevant for long background runs. It judges only by the conversation; the condition should therefore require a visible command output.
 
@@ -8646,7 +8650,7 @@ Adopt: Give the agent a decision procedure with measurable criteria instead of a
 
 Stance
 
-Very short, and effective precisely for that reason: the skill reverses the direction – you don't question the AI, it questions you until you share the same understanding. It works through the decision tree branch by branch.
+The skill reverses the direction – you don't question the AI, it questions you until you share the same understanding. It works through the decision tree branch by branch.
 
 - Questions in rounds: all questions whose prerequisites are settled, numbered and with a recommended answer (earlier version: one question at a time).
 
@@ -8656,7 +8660,7 @@ Very short, and effective precisely for that reason: the skill reverses the dire
 
 Note (as of 6 Dec. 2026): grill-me now consists only of the call to “grilling” by the same author. According to the repository’s CHANGELOG, “grilling” was reworked from one question at a time to rounds of questions.
 
-Adopt: A skill may change behaviour rather than deliver knowledge – a few lines with a clear stance are enough.
+Adopt: In the handbook's assessment, a skill may change behaviour rather than deliver knowledge – a clear stance matters more than length.
 
 ### frontend-design
 
@@ -8724,7 +8728,7 @@ Adopt: For style questions, concrete examples work better than adjectives like �
 
 The handbook's assessment: all of them have a narrowly defined purpose and a description with concrete triggers. They rarely repeat general knowledge Claude already has. The larger ones move extensive detail into separate files instead of packing it into SKILL.md.
 
-Sources of the analysis: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion leaderboard](https://skillselion.com/leaderboard)
+Sources of the analysis: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion leaderboard](https://skillselion.com/leaderboard)
 
 Fig. 17.1 · Eight patterns that recur in the most-installed skills
 
@@ -8940,7 +8944,7 @@ Result of the interview
 
 - Finished skill folder: SKILL.md with compliant frontmatter, references/, scripts/ for deterministic steps.
 
-- evals/evals.json: 5 requests that should trigger, 5 near misses that shouldn't, and 2–3 test tasks with acceptance checks.
+- evals/evals.json: 5 requests that should trigger, 5 near misses that shouldn't, and at least 3 test tasks with acceptance checks.
 
 - Check report from the validation script and quality checklist (M1–M8, security, Unslop).
 
@@ -9053,7 +9057,7 @@ Products change quickly. Check details in the current documentation before using
 
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 
-- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
+- [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
 [← Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)[Next: Part 7 · Technique catalogue](https://claudebuch.pages.dev/en/teil7)
 
@@ -10549,8 +10553,10 @@ Non-objectifs : [ce qui n'en fait explicitement pas partie]
 1. Ne construis rien pour l'instant. Pose-moi des questions
    (volontiers à choix multiples) jusqu'à ce que tu
    puisses écrire une spécification.
-   Écris-la dans SPEC.md et arrête-toi ; je lance une
-   nouvelle session pour le plan et la réalisation.
+   Écris-la, avec cette démarche (points 2–5) et
+   <termine_si>, dans SPEC.md et arrête-toi ; je lance
+   le plan et la réalisation dans une nouvelle session
+   fondée sur SPEC.md.
 2. Ensuite : un plan avec les étapes, les fichiers
    concernés et les risques. Attends la validation.
 3. Petites étapes. Après chaque étape,
@@ -11277,7 +11283,7 @@ Qui fait quoi ?
 
 Opus / Fable
 
-Architecture, choix du modèle, évaluation des résultats, analyse des erreurs.
+Architecture, choix du modèle, évaluation des résultats, analyse des erreurs (avec des données confidentielles, uniquement à partir d'indicateurs et d'exemples autorisés).
 
 Sonnet
 
@@ -11285,7 +11291,7 @@ Sonnet
 
 Haiku
 
-Pré-trier les données, proposer des étiquettes (vérifiées par des humains).
+Pré-trier les données, proposer des étiquettes (vérifiées par des humains) – uniquement pour des données qui peuvent quitter l'environnement ; sinon, un humain ou le modèle local s'en charge.
 
 Modèle local
 
@@ -11841,13 +11847,13 @@ Noter corrections, questions, erreurs
 
 Claude propose une modification de SKILL.md / CLAUDE.md sous forme de diff
 
-4 · Éval
+4 · Validation & éval
 
-Faire tourner les cas de test : mieux et rien de cassé ?
+Appliquer après votre validation, faire tourner les cas de test : mieux et rien de cassé ?
 
-5 · Validation
+5 · Adoption
 
-Adoption par vous, versionnement dans Git
+Mieux : version dans Git. Sinon, abandonner.
 
 ```
 À la fin de la tâche : qu'ai-je dû corriger
@@ -12942,7 +12948,7 @@ Garde-fous
 
 - PostToolUse avec le matcher Edit|Write : formate chaque fichier modifié, p. ex. avec Prettier (nécessite jq).
 
-- Fichiers protégés comme .env, les lockfiles ou .git/ : un script PreToolUse qui bloque Edit et Write avec le code de sortie 2.
+- Fichiers protégés comme .env, les lockfiles ou .git/ : un script PreToolUse qui bloque Edit et Write avec le code de sortie 2 intercepte les modifications accidentelles. Il ne s'applique pas aux commandes Bash ; comme limite stricte, ajoutez en plus une règle deny (chapitre 12).
 
 - Plus contraignant qu’un prompt : /goal fixe une condition qu’un modèle séparé vérifie après chaque tour – selon la doc, surtout utile pour les longues exécutions en arrière-plan. Il ne juge que d’après la conversation ; la condition devrait donc exiger une sortie de commande visible.
 
@@ -13564,7 +13570,7 @@ Au lieu d'improviser, le skill fait passer chaque question « comment faire X ? 
 
 Posture
 
-Très court et efficace précisément pour cette raison : le skill inverse les rôles – ce n'est pas vous qui interrogez l'IA, c'est elle qui vous interroge jusqu'à une compréhension commune. Il parcourt l'arbre de décision branche par branche.
+Le skill inverse les rôles – ce n'est pas vous qui interrogez l'IA, c'est elle qui vous interroge jusqu'à une compréhension commune. Il parcourt l'arbre de décision branche par branche.
 
 - Questions par séries : toutes les questions dont les préalables sont réglés, numérotées et accompagnées d'une réponse recommandée (version antérieure : une question à la fois).
 
@@ -13574,7 +13580,7 @@ Très court et efficace précisément pour cette raison : le skill inverse les r
 
 Remarque (état au 6 déc. 2026) : grill-me ne contient plus que l'appel à « grilling » du même auteur. D'après le CHANGELOG du dépôt, « grilling » est passé d'une question à la fois à des séries de questions.
 
-À reprendre : un skill peut changer un comportement plutôt que fournir du savoir – quelques lignes avec une posture claire suffisent.
+À reprendre : selon l'appréciation du manuel, un skill peut changer un comportement plutôt que fournir du savoir – une posture claire compte plus que la longueur.
 
 ### frontend-design
 
@@ -13642,7 +13648,7 @@ Une liste noire de formules typiques de l'IA – selon le README notamment intro
 
 Appréciation du manuel : tous ont un objectif étroitement délimité et une description avec des déclencheurs concrets. Ils répètent rarement des connaissances générales que Claude possède déjà. Les plus grands placent le savoir détaillé dans des fichiers séparés au lieu de tout mettre dans SKILL.md.
 
-Sources de l'analyse : [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Classement Skillselion](https://skillselion.com/leaderboard)
+Sources de l'analyse : [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Classement Skillselion](https://skillselion.com/leaderboard)
 
 Fig. 17.1 · Huit motifs récurrents chez les best-sellers
 
@@ -13858,7 +13864,7 @@ Résultat de l'entretien
 
 - Dossier de skill prêt : SKILL.md avec un frontmatter conforme aux règles, references/, scripts/ pour les étapes déterministes.
 
-- evals/evals.json: 5 requêtes qui doivent déclencher, 5 quasi-correspondances qui ne doivent pas, et 2–3 tâches de test avec contrôles d'acceptation.
+- evals/evals.json: 5 requêtes qui doivent déclencher, 5 quasi-correspondances qui ne doivent pas, et au moins 3 tâches de test avec contrôles d'acceptation.
 
 - Rapport de vérification issu du script de validation et de la liste de contrôle qualité (M1–M8, sécurité, Unslop).
 
@@ -13971,7 +13977,7 @@ Les produits évoluent rapidement. Vérifiez les détails dans la documentation 
 
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 
-- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
+- [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
 [← Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)[Suite : Partie 7 · Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
 

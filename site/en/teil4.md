@@ -470,13 +470,13 @@ Note corrections, questions, errors
 
 Claude proposes changes to SKILL.md / CLAUDE.md as a diff
 
-4 · Eval
+4 · Approval & eval
 
-Run test cases: better and nothing broken?
+Apply after your approval, run test cases: better and nothing broken?
 
-5 · Approval
+5 · Adoption
 
-You adopt it, version in Git
+Better: version in Git. Otherwise discard.
 
 ```
 At the end of the task: what did I have to correct

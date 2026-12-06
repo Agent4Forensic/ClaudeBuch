@@ -1070,7 +1070,7 @@ Guardrails
 
 - PostToolUse with matcher Edit|Write: formats every edited file, e.g. with Prettier (needs jq).
 
-- Protected files such as .env, lockfiles or .git/: a PreToolUse script that blocks Edit and Write with exit code 2.
+- Protected files such as .env, lockfiles or .git/: a PreToolUse script that blocks Edit and Write with exit code 2 catches accidental changes. It does not apply to Bash commands; as a hard limit, add a deny rule as well (Chapter 12).
 
 - More binding than a prompt: /goal sets a condition that a separate model checks after every turn – according to the docs, mainly relevant for long background runs. It judges only by the conversation; the condition should therefore require a visible command output.
 

@@ -409,7 +409,7 @@ Statt zu improvisieren, leitet der Skill jede „Wie mache ich X?“-Frage durch
 
 Haltung
 
-Sehr kurz und gerade deshalb wirksam: Der Skill kehrt die Richtung um – nicht der Nutzer befragt die KI, sondern die KI den Nutzer, bis beide dasselbe Verständnis haben. Er arbeitet den Entscheidungsbaum Ast für Ast ab.
+Der Skill kehrt die Richtung um – nicht der Nutzer befragt die KI, sondern die KI den Nutzer, bis beide dasselbe Verständnis haben. Er arbeitet den Entscheidungsbaum Ast für Ast ab.
 
 - Fragen in Runden: alle Fragen, deren Voraussetzungen geklärt sind, nummeriert und mit empfohlener Antwort (frühere Fassung: eine Frage auf einmal).
 
@@ -419,7 +419,7 @@ Sehr kurz und gerade deshalb wirksam: Der Skill kehrt die Richtung um – nicht 
 
 Hinweis (Stand 6. Dez. 2026): grill-me besteht nur noch aus dem Aufruf von „grilling“ desselben Autors. Laut CHANGELOG des Repositories wurde „grilling“ von einer Frage pro Schritt auf Fragerunden umgestellt.
 
-Übertragbar: Ein Skill darf Verhalten ändern statt Wissen zu liefern – wenige Zeilen mit klarer Haltung reichen.
+Übertragbar: Nach Einschätzung des Handbuchs darf ein Skill Verhalten ändern statt Wissen zu liefern – eine klare Haltung zählt mehr als Umfang.
 
 ### frontend-design
 
@@ -487,7 +487,7 @@ Eine Verbotsliste typischer KI-Phrasen – laut README u. a. Floskel-Einstiege, 
 
 Einschätzung des Handbuchs: Alle haben einen eng umrissenen Zweck und eine Description mit konkreten Auslösern. Allgemeinwissen, das Claude ohnehin hat, wiederholen sie kaum. Umfangreiches Detailwissen lagern die grösseren in eigene Dateien aus, statt es in SKILL.md zu packen.
 
-Quellen der Analyse: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion-Rangliste](https://skillselion.com/leaderboard)
+Quellen der Analyse: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion-Rangliste](https://skillselion.com/leaderboard)
 
 Abb. 17.1 · Acht Muster, die in den Bestsellern immer wiederkehren
 
@@ -703,7 +703,7 @@ Ergebnis des Interviews
 
 - Fertiger Skill-Ordner: SKILL.md mit regelkonformem Frontmatter, references/, scripts/ für deterministische Schritte.
 
-- evals/evals.json: 5 Anfragen, die auslösen sollen, 5 Beinahe-Treffer, die es nicht sollen, und 2–3 Testaufgaben mit Abnahmeprüfung.
+- evals/evals.json: 5 Anfragen, die auslösen sollen, 5 Beinahe-Treffer, die es nicht sollen, und mindestens 3 Testaufgaben mit Abnahmeprüfung.
 
 - Prüfbericht aus Validierungsskript und Qualitäts-Checkliste (M1–M8, Sicherheit, Unslop).
 
@@ -816,7 +816,7 @@ Produkte ändern sich schnell. Prüfen Sie Detailangaben vor dem Einsatz in der 
 
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 
-- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
+- [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
 [← Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de-ch/teil5)[Weiter: Teil 7 · Technikkatalog](https://claudebuch.pages.dev/de-ch/teil7)
 

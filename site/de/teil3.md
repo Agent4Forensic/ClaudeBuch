@@ -330,7 +330,7 @@ Wer macht was?
 
 Opus / Fable
 
-Architektur, Modellwahl, Bewertung der Ergebnisse, Fehleranalyse.
+Architektur, Modellwahl, Bewertung der Ergebnisse, Fehleranalyse (bei vertraulichen Daten nur anhand von Kennzahlen und freigegebenen Beispielen).
 
 Sonnet
 
@@ -338,7 +338,7 @@ Trainings-, Eval- und Paketierungs-Code schreiben, Tests, Doku.
 
 Haiku
 
-Daten vorsortieren, Labels vorschlagen (vom Menschen geprüft).
+Daten vorsortieren, Labels vorschlagen (vom Menschen geprüft) – nur bei Daten, die die Umgebung verlassen dürfen; sonst übernimmt das der Mensch oder das lokale Modell.
 
 Lokales Modell
 

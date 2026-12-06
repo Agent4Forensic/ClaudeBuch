@@ -330,7 +330,7 @@ Qui fait quoi ?
 
 Opus / Fable
 
-Architecture, choix du modèle, évaluation des résultats, analyse des erreurs.
+Architecture, choix du modèle, évaluation des résultats, analyse des erreurs (avec des données confidentielles, uniquement à partir d'indicateurs et d'exemples autorisés).
 
 Sonnet
 
@@ -338,7 +338,7 @@ Sonnet
 
 Haiku
 
-Pré-trier les données, proposer des étiquettes (vérifiées par des humains).
+Pré-trier les données, proposer des étiquettes (vérifiées par des humains) – uniquement pour des données qui peuvent quitter l'environnement ; sinon, un humain ou le modèle local s'en charge.
 
 Modèle local
 

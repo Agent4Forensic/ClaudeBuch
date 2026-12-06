@@ -409,7 +409,7 @@ Adopt: Give the agent a decision procedure with measurable criteria instead of a
 
 Stance
 
-Very short, and effective precisely for that reason: the skill reverses the direction – you don't question the AI, it questions you until you share the same understanding. It works through the decision tree branch by branch.
+The skill reverses the direction – you don't question the AI, it questions you until you share the same understanding. It works through the decision tree branch by branch.
 
 - Questions in rounds: all questions whose prerequisites are settled, numbered and with a recommended answer (earlier version: one question at a time).
 
@@ -419,7 +419,7 @@ Very short, and effective precisely for that reason: the skill reverses the dire
 
 Note (as of 6 Dec. 2026): grill-me now consists only of the call to “grilling” by the same author. According to the repository’s CHANGELOG, “grilling” was reworked from one question at a time to rounds of questions.
 
-Adopt: A skill may change behaviour rather than deliver knowledge – a few lines with a clear stance are enough.
+Adopt: In the handbook's assessment, a skill may change behaviour rather than deliver knowledge – a clear stance matters more than length.
 
 ### frontend-design
 
@@ -487,7 +487,7 @@ Adopt: For style questions, concrete examples work better than adjectives like �
 
 The handbook's assessment: all of them have a narrowly defined purpose and a description with concrete triggers. They rarely repeat general knowledge Claude already has. The larger ones move extensive detail into separate files instead of packing it into SKILL.md.
 
-Sources of the analysis: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion leaderboard](https://skillselion.com/leaderboard)
+Sources of the analysis: [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Skillselion leaderboard](https://skillselion.com/leaderboard)
 
 Fig. 17.1 · Eight patterns that recur in the most-installed skills
 
@@ -703,7 +703,7 @@ Result of the interview
 
 - Finished skill folder: SKILL.md with compliant frontmatter, references/, scripts/ for deterministic steps.
 
-- evals/evals.json: 5 requests that should trigger, 5 near misses that shouldn't, and 2–3 test tasks with acceptance checks.
+- evals/evals.json: 5 requests that should trigger, 5 near misses that shouldn't, and at least 3 test tasks with acceptance checks.
 
 - Check report from the validation script and quality checklist (M1–M8, security, Unslop).
 
@@ -816,7 +816,7 @@ Products change quickly. Check details in the current documentation before using
 
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 
-- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
+- [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
 [← Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)[Next: Part 7 · Technique catalogue](https://claudebuch.pages.dev/en/teil7)
 

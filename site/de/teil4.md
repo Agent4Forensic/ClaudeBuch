@@ -470,13 +470,13 @@ Korrekturen, Rückfragen, Fehler notieren
 
 Claude schlägt Änderung an SKILL.md / CLAUDE.md als Diff vor
 
-4 · Eval
+4 · Freigabe & Eval
 
-Testfälle ausführen: besser und ohne Regressionen?
+Nach Ihrer Freigabe anwenden, Testfälle ausführen: besser und ohne Regressionen?
 
-5 · Freigabe
+5 · Übernahme
 
-Sie übernehmen, Version in Git
+Besser: Version in Git. Sonst verwerfen.
 
 ```
 Am Ende der Aufgabe: Was musste ich korrigieren

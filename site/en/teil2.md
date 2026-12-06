@@ -407,8 +407,10 @@ Non-goals: [what is explicitly out of scope]
 1. Don't build anything yet. Ask me questions
    (multiple choice is fine) until you could
    write a specification.
-   Write it to SPEC.md and stop; I start a fresh
-   session for the plan and the build.
+   Write it, together with this way of working
+   (points 2–5) and <done_when>, to SPEC.md and stop;
+   I start the plan and the build in a fresh session
+   based on SPEC.md.
 2. Then: a plan with steps, affected
    files and risks. Wait for approval.
 3. Small steps. After each step

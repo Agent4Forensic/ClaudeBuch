@@ -21,7 +21,7 @@ Report each item as PASS, FIXED or OPEN. Do not deliver with OPEN items in secti
 - [ ] **M5 Negative catalogue:** concrete examples of what to avoid (phrases, layouts, shortcuts), not adjectives.
 - [ ] **M6 Index + details:** lean SKILL.md (well under 500 lines), knowledge in references/, references one level deep, descriptive file names, TOC in long files.
 - [ ] **M7 Composition:** related skills / connectors named where the skill hands over or builds on them.
-- [ ] **M8 Tested:** evals/ with 5 should-trigger, 5 should-not-trigger prompts and 2–3 test tasks with acceptance checks.
+- [ ] **M8 Tested:** evals/ with 5 should-trigger, 5 should-not-trigger prompts and at least 3 test tasks with acceptance checks.
 
 ## 3. Content
 

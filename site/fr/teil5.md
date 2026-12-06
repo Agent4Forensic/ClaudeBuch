@@ -1070,7 +1070,7 @@ Garde-fous
 
 - PostToolUse avec le matcher Edit|Write : formate chaque fichier modifié, p. ex. avec Prettier (nécessite jq).
 
-- Fichiers protégés comme .env, les lockfiles ou .git/ : un script PreToolUse qui bloque Edit et Write avec le code de sortie 2.
+- Fichiers protégés comme .env, les lockfiles ou .git/ : un script PreToolUse qui bloque Edit et Write avec le code de sortie 2 intercepte les modifications accidentelles. Il ne s'applique pas aux commandes Bash ; comme limite stricte, ajoutez en plus une règle deny (chapitre 12).
 
 - Plus contraignant qu’un prompt : /goal fixe une condition qu’un modèle séparé vérifie après chaque tour – selon la doc, surtout utile pour les longues exécutions en arrière-plan. Il ne juge que d’après la conversation ; la condition devrait donc exiger une sortie de commande visible.
 

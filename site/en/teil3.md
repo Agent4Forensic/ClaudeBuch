@@ -330,7 +330,7 @@ Who does what?
 
 Opus / Fable
 
-Architecture, model choice, evaluation of results, error analysis.
+Architecture, model choice, evaluation of results, error analysis (with confidential data only on the basis of metrics and released examples).
 
 Sonnet
 
@@ -338,7 +338,7 @@ Writing training, eval and packaging code, tests, docs.
 
 Haiku
 
-Pre-sorting data, suggesting labels (checked by humans).
+Pre-sorting data, suggesting labels (checked by humans) – only for data that may leave the environment; otherwise a human or the local model does this.
 
 Local model
 

@@ -76,7 +76,7 @@ Usually followed by: <other-skill>. Uses: <connector / MCP server>, if any.
 
 ## evals/evals.json
 
-Write JSON exactly in this shape (5 + 5 prompts, 2–3 tasks):
+Write JSON exactly in this shape (5 + 5 prompts, at least 3 tasks):
 
 ```json
 {

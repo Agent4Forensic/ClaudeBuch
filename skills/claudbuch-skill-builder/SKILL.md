@@ -4,7 +4,7 @@ description: Builds one new Agent Skill via a short interview, writing SKILL.md,
 license: CC-BY-NC-ND-4.0 (see LICENSE.txt)
 metadata:
   author: ClaudeBuch (Agent4Forensic)
-  version: "1.0.3"
+  version: "1.0.4"
   source: https://github.com/Agent4Forensic/ClaudeBuch
 ---
 
@@ -117,7 +117,7 @@ Start from [references/skill-template.md](references/skill-template.md) (the han
    - Body well under 500 lines: stance, ordered workflow with gates, rules *with reasons*, a short negative catalogue, pointers to references, one example.
 3. **references/**: knowledge Claude does not already have (conventions, formats, pitfalls, rule files by priority). One level deep, descriptive file names, table of contents for files over ~100 lines.
 4. **scripts/**: every step that must run identically each time (parse, validate, convert, compute). Prefer the standard library; document dependencies at the top; helpful error messages; non-zero exit on failure; read-only on originals.
-5. **evals/**: `evals.json` with 5 should-trigger prompts, 5 should-not-trigger prompts (near misses, not random topics) and 2–3 test tasks with expected outcome / acceptance checks.
+5. **evals/**: `evals.json` with 5 should-trigger prompts, 5 should-not-trigger prompts (near misses, not random topics) and at least 3 test tasks with expected outcome / acceptance checks.
 6. **Install guide** for the user's environment, taken from [references/install.md](references/install.md).
 
 Write files directly if you have file tools; otherwise output each file in its own code block with its path as heading. Use consistent terms: one word per concept throughout the skill.

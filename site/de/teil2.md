@@ -407,8 +407,10 @@ Nicht-Ziele: [was ausdrücklich nicht dazugehört]
 1. Bau noch nichts. Stell mir Rückfragen
    (gern als Auswahlfragen), bis du eine
    Spezifikation schreiben könntest.
-   Schreib sie nach SPEC.md und halte an; für Plan
-   und Bau starte ich eine frische Sitzung.
+   Schreib sie mit dieser Arbeitsweise (Punkte 2–5)
+   und <fertig_wenn> nach SPEC.md und halte an; Plan
+   und Bau starte ich in einer frischen Sitzung
+   mit SPEC.md als Grundlage.
 2. Dann: Plan mit Schritten, betroffenen
    Dateien und Risiken. Warte auf Freigabe.
 3. Kleine Schritte. Nach jedem Schritt

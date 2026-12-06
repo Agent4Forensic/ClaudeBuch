@@ -409,7 +409,7 @@ Au lieu d'improviser, le skill fait passer chaque question « comment faire X ? 
 
 Posture
 
-Très court et efficace précisément pour cette raison : le skill inverse les rôles – ce n'est pas vous qui interrogez l'IA, c'est elle qui vous interroge jusqu'à une compréhension commune. Il parcourt l'arbre de décision branche par branche.
+Le skill inverse les rôles – ce n'est pas vous qui interrogez l'IA, c'est elle qui vous interroge jusqu'à une compréhension commune. Il parcourt l'arbre de décision branche par branche.
 
 - Questions par séries : toutes les questions dont les préalables sont réglés, numérotées et accompagnées d'une réponse recommandée (version antérieure : une question à la fois).
 
@@ -419,7 +419,7 @@ Très court et efficace précisément pour cette raison : le skill inverse les r
 
 Remarque (état au 6 déc. 2026) : grill-me ne contient plus que l'appel à « grilling » du même auteur. D'après le CHANGELOG du dépôt, « grilling » est passé d'une question à la fois à des séries de questions.
 
-À reprendre : un skill peut changer un comportement plutôt que fournir du savoir – quelques lignes avec une posture claire suffisent.
+À reprendre : selon l'appréciation du manuel, un skill peut changer un comportement plutôt que fournir du savoir – une posture claire compte plus que la longueur.
 
 ### frontend-design
 
@@ -487,7 +487,7 @@ Une liste noire de formules typiques de l'IA – selon le README notamment intro
 
 Appréciation du manuel : tous ont un objectif étroitement délimité et une description avec des déclencheurs concrets. Ils répètent rarement des connaissances générales que Claude possède déjà. Les plus grands placent le savoir détaillé dans des fichiers séparés au lieu de tout mettre dans SKILL.md.
 
-Sources de l'analyse : [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Classement Skillselion](https://skillselion.com/leaderboard)
+Sources de l'analyse : [vercel-labs/skills](https://github.com/vercel-labs/skills) · [mattpocock/skills](https://github.com/mattpocock/skills) · [anthropics/skills](https://github.com/anthropics/skills) · [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices) · [obra/superpowers](https://github.com/obra/superpowers) · [claude.com/plugins/superpowers](https://claude.com/plugins/superpowers) · [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) · [Classement Skillselion](https://skillselion.com/leaderboard)
 
 Fig. 17.1 · Huit motifs récurrents chez les best-sellers
 
@@ -703,7 +703,7 @@ Résultat de l'entretien
 
 - Dossier de skill prêt : SKILL.md avec un frontmatter conforme aux règles, references/, scripts/ pour les étapes déterministes.
 
-- evals/evals.json: 5 requêtes qui doivent déclencher, 5 quasi-correspondances qui ne doivent pas, et 2–3 tâches de test avec contrôles d'acceptation.
+- evals/evals.json: 5 requêtes qui doivent déclencher, 5 quasi-correspondances qui ne doivent pas, et au moins 3 tâches de test avec contrôles d'acceptation.
 
 - Rapport de vérification issu du script de validation et de la liste de contrôle qualité (M1–M8, sécurité, Unslop).
 
@@ -816,7 +816,7 @@ Les produits évoluent rapidement. Vérifiez les détails dans la documentation 
 
 - [mattpocock/skills](https://github.com/mattpocock/skills)
 
-- [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)
+- [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
 [← Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)[Suite : Partie 7 · Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
 

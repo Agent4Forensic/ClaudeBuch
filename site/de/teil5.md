@@ -1070,7 +1070,7 @@ Leitplanken
 
 - PostToolUse mit Matcher Edit|Write: formatiert jede bearbeitete Datei, z. B. mit Prettier (braucht jq).
 
-- Geschützte Dateien wie .env, Lockfiles oder .git/: ein PreToolUse-Skript, das mit Exit-Code 2 Edit und Write blockiert.
+- Geschützte Dateien wie .env, Lockfiles oder .git/: ein PreToolUse-Skript, das mit Exit-Code 2 Edit und Write blockiert, fängt versehentliche Änderungen ab. Es greift nicht bei Bash-Befehlen; als harte Grenze zusätzlich eine Deny-Regel setzen (Kapitel 12).
 
 - Verbindlicher als ein Prompt: /goal setzt eine Bedingung, die ein separates Modell nach jedem Turn prüft – laut Doku vor allem für lange Hintergrundläufe wichtig. Es urteilt nur nach dem Gesprächsverlauf; die Bedingung sollte daher eine sichtbare Befehlsausgabe verlangen.
 

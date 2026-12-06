@@ -470,13 +470,13 @@ Noter corrections, questions, erreurs
 
 Claude propose une modification de SKILL.md / CLAUDE.md sous forme de diff
 
-4 · Éval
+4 · Validation & éval
 
-Faire tourner les cas de test : mieux et rien de cassé ?
+Appliquer après votre validation, faire tourner les cas de test : mieux et rien de cassé ?
 
-5 · Validation
+5 · Adoption
 
-Adoption par vous, versionnement dans Git
+Mieux : version dans Git. Sinon, abandonner.
 
 ```
 À la fin de la tâche : qu'ai-je dû corriger
