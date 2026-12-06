@@ -94,6 +94,7 @@ SOURCES.md            Alle Quellen
 CHANGELOG.md          Änderungshistorie
 CLAUDE.md             Arbeitsanweisungen für Claude Code
 MAINTENANCE.md        Pflegeanleitung und Aktualitätsprüfung
+DEPLOY.md             Deploy-Checkliste (Cloudflare Pages, Smoke-Tests, Rollback)
 ```
 
 ## Pflege & Aktualität
