@@ -64,6 +64,20 @@ MODÈLE 04
 
 Journaliser la consommation de tokens par exécution de workflow et optimiser d'abord l'étape la plus coûteuse.
 
+Fig. 11.2 · Cascade – pré-tri grossier, finition fine (modèle 01)
+
+10 000 entrées · toutes les données brutes
+
+↓ du code ou un petit modèle filtre – peu coûteux, rapide
+
+50 entrées · candidats
+
+↓ le grand modèle regarde de près – seulement ici
+
+Résultat · vérifié
+
+Schématique, pas à l’échelle. Plus la première étape écarte d’entrées, moins le grand modèle a besoin de tokens.
+
 Sources : [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
 
 12 — Sécurité & isolation
@@ -717,6 +731,26 @@ Le modèle est une compilation propre. Sources : [Prompting best practices](http
 ## Comment dire à Claude quel problème résoudre au mieux et comment
 
 Huit étapes, dans cet ordre. Pour les petites tâches, les étapes 1 à 3 suffisent. Plus la tâche est grande, coûteuse ou délicate, plus tu ajoutes d'étapes.
+
+Fig. 14.1 · Huit étapes en un coup d’œil
+
+chaque tâche en plus, plus la tâche est grande, coûteuse ou délicate
+
+01Le problème en une phrase
+
+02Décrire un bon résultatchap. 04
+
+03Matériel et contextechap. 01
+
+04Classer le type de tâchetableau ci-dessous
+
+05Imposer la démarche ou la laisser libre
+
+06Fixer des limiteschap. 12
+
+07Faire vérifierchap. 10
+
+08Retenir ce qui a marchéchap. 06
 
 01
 

@@ -64,6 +64,20 @@ PATTERN 04
 
 Log token usage per workflow run and optimise the most expensive step first.
 
+Fig. 11.2 · Cascade – rough pre-sort, fine finishing (pattern 01)
+
+10,000 entries · all raw data
+
+↓ code or a small model filters – cheap, fast
+
+50 entries · candidates
+
+↓ the large model takes a close look – only here
+
+Result · checked
+
+Schematic, not to scale. The more the first stage filters out, the fewer tokens the large model needs.
+
 Sources: [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
 
 12 — Security & isolation
@@ -717,6 +731,26 @@ Template is our own compilation. Sources: [Prompting best practices](https://pla
 ## How to tell Claude which problem is best solved how
 
 Eight steps, in this order. For small tasks, steps 1–3 are enough. The bigger, more expensive or more delicate the task, the more steps you add.
+
+Fig. 14.1 · Eight steps at a glance
+
+every task add these the bigger, more expensive or more delicate it is
+
+01Problem in one sentence
+
+02Describe a good resultCh. 04
+
+03Material & backgroundCh. 01
+
+04Classify the type of tasktable below
+
+05Set the path or leave it open
+
+06Set limitsCh. 12
+
+07Have it checkedCh. 10
+
+08Keep what workedCh. 06
 
 01
 

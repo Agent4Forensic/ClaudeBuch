@@ -64,6 +64,20 @@ MUSTER 04
 
 Token-Verbrauch pro Workflow-Lauf protokollieren und den teuersten Schritt zuerst optimieren.
 
+Abb. 11.2 · Kaskade – grob vorsortieren, fein nacharbeiten (Muster 01)
+
+10.000 Einträge · alle Rohdaten
+
+↓ Code oder kleines Modell filtert – günstig, schnell
+
+50 Einträge · Kandidaten
+
+↓ grosses Modell schaut genau hin – nur noch hier
+
+Ergebnis · geprüft
+
+Schematisch, nicht massstäblich. Je mehr die erste Stufe aussortiert, desto weniger Tokens braucht das grosse Modell.
+
 Quellen: [Advanced tool use](https://www.anthropic.com/engineering/advanced-tool-use) · [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp)
 
 12 — Sicherheit & Isolation
@@ -717,6 +731,26 @@ Vorlage ist eigene Zusammenstellung. Quellen: [Prompting best practices](https:/
 ## So sagst du Claude, welches Problem wie am besten zu lösen ist
 
 Acht Schritte, in dieser Reihenfolge. Für kleine Aufgaben reichen die Schritte 1–3. Je grösser, teurer oder heikler die Aufgabe, desto mehr Schritte nimmst du dazu.
+
+Abb. 14.1 · Acht Schritte auf einen Blick
+
+jede Aufgabe dazu, je grösser, teurer oder heikler
+
+01Problem in einem Satz
+
+02Gutes Ergebnis beschreibenKap. 04
+
+03Material & HintergrundKap. 01
+
+04Art der Aufgabe einordnenTabelle unten
+
+05Weg vorgeben oder frei lassen
+
+06Grenzen setzenKap. 12
+
+07Prüfen lassenKap. 10
+
+08Festhalten, was funktioniertKap. 06
 
 01
 

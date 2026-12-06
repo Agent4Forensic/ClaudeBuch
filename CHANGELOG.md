@@ -2,6 +2,32 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.3.0] – 2026-12-06
+
+### Hinzugefügt
+- Teil 5, Abb. 11.2 „Kaskade – grob vorsortieren, fein nacharbeiten“: Trichter von 10.000 Einträgen über 50 Kandidaten zum geprüften Ergebnis (veranschaulicht Muster 01, schematisch, nicht maßstäblich).
+- Teil 5, Abb. 14.1 „Acht Schritte auf einen Blick“: alle acht Schritte als Übersicht; Schritte 1–3 als Pflicht für jede Aufgabe hervorgehoben, 4–8 als Zusatz je nach Größe, Kosten und Risiko, mit Verweis auf die zugehörigen Kapitel.
+- Beide Diagramme in allen vier Sprachen, reines CSS, mit dezentem Hover-Effekt (abgeschaltet bei `prefers-reduced-motion`). Keine neuen Aussagen, nur Darstellung vorhandener Inhalte.
+
+## [1.2.0] – 2026-12-06
+
+### Hinzugefügt
+- Logo und Schriftzug „ClaudeBuch“ oben links verlinken auf jeder Seite zur Startseite der jeweiligen Sprache (Teil 1), mit Hover- und Fokus-Hervorhebung.
+- `SECURITY.md` (Deutsch/Englisch): Meldeweg für Schwachstellen, Geltungsbereich, umgesetzte Schutzmaßnahmen, empfohlene GitHub-Einstellungen.
+- README in allen Sprachen: `README.md` (Deutsch), `README.de-CH.md` (erzeugt mit `--sync-de-ch`, geprüft in Prüfung f), `README.en.md`, `README.fr.md`, mit Sprachumschalter.
+- `.github/dependabot.yml`: monatliche Aktualisierung der GitHub Actions.
+
+### Geändert
+- README ohne Hosting-Details (Cloudflare) und ohne Online-Link; Projektstruktur aktualisiert (7 Seiten je Sprache, neue Dateien).
+- Repository-Name überall auf `Agent4Forensic/ClaudeBuch` aktualisiert (Links, `CITATION.cff`, `site_meta.py`, `npx skills add`, 404-Seite); die Ausnahme in `CLAUDE.md` gilt nur noch für den Skill-Namen.
+- `.gitignore` ergänzt: `__pycache__`, `.env`, Schlüsseldateien, lokale Einstellungen.
+- Hosting-Anbieter wird nur noch auf der Seite „Rechtliches & Datenschutz“ genannt (Datenschutzhinweis). `DEPLOY.md` entfernt; README, `CLAUDE.md`, `MAINTENANCE.md`, `SECURITY.md`, Workflows, Code-Kommentare, `_headers` und `robots.txt` ohne Hosting-Angaben. Neue Regel in `CLAUDE.md`.
+
+### Behoben
+- Eingecheckte Python-Cache-Datei (`scripts/__pycache__/…pyc`) entfernt; sie enthielt einen lokalen Dateipfad.
+- `scripts/serve.ps1`: Pfadprüfung vergleicht jetzt mit Trennzeichen, Nachbarordner wie `site-alt` werden nicht mehr ausgeliefert.
+- Veraltete Angaben in `CLAUDE.md` (nicht vorhandenes `build/export_site.py`) und `MAINTENANCE.md` (24 statt 28 Footer).
+
 ## [1.1.1] – 2026-12-06
 
 ### Behoben
@@ -25,25 +51,6 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - „Jetzt starten“ springt direkt zum folgenden Abschnitt „Grundgesetz“ (Anker `#grundgesetz`).
 - „Zehn Techniken“: Hover-Effekt auf den Karten (Karte hebt sich mit größerem Schatten, Akzentleiste oben, Titel in Akzentfarbe, übrige Karten treten zurück); auf breiten Bildschirmen 2 × 5 statt 4 + 4 + 2 Karten.
 - Footer ohne die Links „Rechtliches & Datenschutz“ und „Quellcode auf GitHub“. „Rechtliches & Datenschutz“ steht jetzt als letzter Eintrag im Burger-Menü, damit die Seite mit einem Klick erreichbar bleibt. Der Repository-Link bleibt in README, `llms.txt` und den strukturierten Daten.
-
-## [1.2.0] – 2026-12-06
-
-### Hinzugefügt
-- Logo und Schriftzug „ClaudeBuch“ oben links verlinken auf jeder Seite zur Startseite der jeweiligen Sprache (Teil 1), mit Hover- und Fokus-Hervorhebung.
-- `SECURITY.md` (Deutsch/Englisch): Meldeweg für Schwachstellen, Geltungsbereich, umgesetzte Schutzmaßnahmen, empfohlene GitHub-Einstellungen.
-- README in allen Sprachen: `README.md` (Deutsch), `README.de-CH.md` (erzeugt mit `--sync-de-ch`, geprüft in Prüfung f), `README.en.md`, `README.fr.md`, mit Sprachumschalter.
-- `.github/dependabot.yml`: monatliche Aktualisierung der GitHub Actions.
-
-### Geändert
-- README ohne Hosting-Details (Cloudflare) und ohne Online-Link; Projektstruktur aktualisiert (7 Seiten je Sprache, neue Dateien).
-- Repository-Name überall auf `Agent4Forensic/ClaudeBuch` aktualisiert (Links, `CITATION.cff`, `site_meta.py`, `npx skills add`, 404-Seite); die Ausnahme in `CLAUDE.md` gilt nur noch für den Skill-Namen.
-- `.gitignore` ergänzt: `__pycache__`, `.env`, Schlüsseldateien, lokale Einstellungen.
-- Hosting-Anbieter wird nur noch auf der Seite „Rechtliches & Datenschutz“ genannt (Datenschutzhinweis). `DEPLOY.md` entfernt; README, `CLAUDE.md`, `MAINTENANCE.md`, `SECURITY.md`, Workflows, Code-Kommentare, `_headers` und `robots.txt` ohne Hosting-Angaben. Neue Regel in `CLAUDE.md`.
-
-### Behoben
-- Eingecheckte Python-Cache-Datei (`scripts/__pycache__/…pyc`) entfernt; sie enthielt einen lokalen Dateipfad.
-- `scripts/serve.ps1`: Pfadprüfung vergleicht jetzt mit Trennzeichen, Nachbarordner wie `site-alt` werden nicht mehr ausgeliefert.
-- Veraltete Angaben in `CLAUDE.md` (nicht vorhandenes `build/export_site.py`) und `MAINTENANCE.md` (24 statt 28 Footer).
 
 ## [1.1.0] – 2026-12-06
 
