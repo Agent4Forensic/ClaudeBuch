@@ -2,6 +2,21 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.8.1] – 2026-12-06
+
+### Geändert
+- Teil 7 nach unabhängiger Gegenprüfung gegen die Doku korrigiert (alle vier Sprachen):
+  - Kapitel 21, Beispielanfrage und A-09: Der Cache-Haltepunkt steht jetzt ausdrücklich am stabilen System-Block; automatisches Caching setzt ihn auf den letzten Block und eignet sich für wachsende Gespräche, nicht für eine wechselnde letzte Nachricht.
+  - A-03: Structured Outputs sind bei `stop_reason` `refusal` oder `max_tokens` nicht garantiert schema-gültig. A-06: durchgesetzte Grenze bleibt `max_tokens`. A-08: 128.000 Ausgabe-Tokens gelten für die 1-Mio.-Modelle. A-23: Sandbox bei Anthropic oder selbst gehostet. A-24: Höchstzahl der Durchläufe (Standard 3, höchstens 20).
+  - Statusangaben ergänzt: MCP Connector, Tool Runner und serverseitiger Fallback (Beta), Fast Mode (bei einzelnen Modellen Research Preview), Agent View (Research Preview), Projects (öffentliche Beta), Computer Use in der CLI (Team/Enterprise: öffentliche Beta).
+  - P-10: vier statt drei Hebel; P-19: Zitate müssen an Search-Result-Blöcken aktiviert sein; A-12: Prüfhinweis als Empfehlung des Handbuchs gekennzeichnet; C-09: MCP-Werkzeug als Handler ohne Modell; C-15: der Prüfer von `/goal` führt selbst nichts aus.
+  - Kapitel 23: Zuordnungen berichtigt (Fast Mode nur bei Wartezeit, CLAUDE.md/Rules statt Output Styles, Rechte und Sandbox bei unbeaufsichtigter Arbeit).
+  - Französische Fassung sprachlich geschärft (P-03, P-05, P-19, P-21, A-02, C-04, C-09).
+- Teil 4 und 5: „Headless“ heißt wie in der aktuellen Doku „nicht-interaktiver Modus“ (frühere Bezeichnung in Klammern).
+
+### Behoben
+- Teil 7: Die letzte Schaltfläche der Fußzeile verwies auf die Seite selbst; sie führt jetzt zum Anfang.
+
 ## [1.8.0] – 2026-12-06
 
 ### Hinzugefügt

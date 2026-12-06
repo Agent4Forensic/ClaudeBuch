@@ -76,7 +76,7 @@ P-10
 
 ### Control the output format
 
-Three levers per the docs: say what Claude should do (instead of what not to do); specify format tags; write the prompt in the style you want, because the prompt’s style rubs off on the answer. For guaranteed valid JSON: structured outputs (A-03).
+Four levers per the docs: say what Claude should do (instead of what not to do); specify format tags; write the prompt in the style you want, because the prompt’s style rubs off on the answer; give detailed instructions for specific formatting preferences. For guaranteed valid JSON: structured outputs (A-03).
 
 P-11
 
@@ -132,7 +132,7 @@ P-19
 
 ### Retrieval (RAG) and embeddings
 
-If the material does not fit in the context, an upstream step finds the relevant passages and passes only those. Per the docs Anthropic offers no embedding model of its own and points to providers such as Voyage AI. Pass the passages as search result blocks so Claude can cite them (A-18).
+If the material does not fit in the context, an upstream step finds the relevant passages and passes only those. Per the docs Anthropic offers no embedding model of its own and points to providers such as Voyage AI. Pass the passages as search result blocks with citations enabled (citations.enabled) so Claude can cite them (A-18).
 
 P-20
 
@@ -192,7 +192,7 @@ A-03
 
 ### Structured outputs
 
-A JSON schema in output_config.format (type: "json_schema") forces the response into that shape: output is constrained to the schema while it is generated (constrained decoding) and is therefore always valid and parseable. Some limitations apply compared with full JSON Schema. The shape is guaranteed, not the correctness of the content. Cannot be combined with citations.
+A JSON schema in output_config.format (type: "json_schema") forces the response into that shape: output is constrained to the schema while it is generated (constrained decoding) and is therefore valid and parseable – unless the response ends with stop_reason refusal or max_tokens (A-05). Some limitations apply compared with full JSON Schema. The shape is guaranteed, not the correctness of the content. Cannot be combined with citations.
 
 A-04
 
@@ -204,19 +204,19 @@ A-05
 
 ### Stop reasons and refusals
 
-Every response states in stop_reason why it ended: end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal or model_context_window_exceeded. Always check this value first, then read the content. A decline by safety classifiers arrives as a normal response, not an error; server-side and client-side fallbacks exist for retrying on another model.
+Every response states in stop_reason why it ended: end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal or model_context_window_exceeded. Always check this value first, then read the content. A decline by safety classifiers arrives as a normal response, not an error; server-side (beta) and client-side fallbacks exist for retrying on another model.
 
 A-06
 
 ### Task budgets (beta)
 
-A task budget tells Claude how many tokens are available for a whole agentic loop (thinking, tool calls, results, output). The model sees a running countdown and paces its work. The budget is guidance for the model, not a hard cap; the API response contains no remaining figure.
+A task budget tells Claude how many tokens are available for a whole agentic loop (thinking, tool calls, results, output). The model sees a running countdown and paces its work. The budget is guidance for the model, not a hard cap – the enforced limit remains max_tokens; the API response contains no remaining figure.
 
 A-07
 
 ### Fast mode
 
-The same model with up to 2.5 times faster output, at a higher price and only on certain models and platforms. Useful for interactive work where waiting hurts; for bulk runs without time pressure, batch is the better fit (A-14).
+The same model with up to 2.5 times faster output, at a higher price and only on certain models and platforms (research preview on some models). Useful for interactive work where waiting hurts; for bulk runs without time pressure, batch is the better fit (A-14).
 
 Context and cost
 
@@ -224,13 +224,13 @@ A-08
 
 ### Context window
 
-The context window is everything the model can refer to when answering, including the answer itself: system prompt, messages, tool definitions and results, images, documents, thinking. Current models (Fable 5.x, Opus from 4.6, Sonnet from 4.6, Haiku 5.5) have 1M tokens, others 200k; one response can be up to 128k tokens long. More context is not automatically better: accuracy and recall degrade as it grows (“context rot”).
+The context window is everything the model can refer to when answering, including the answer itself: system prompt, messages, tool definitions and results, images, documents, thinking. Current models (Fable 5.x, Opus from 4.6, Sonnet from 4.6, Haiku 5.5) have 1M tokens, others 200k; on the 1M models one response can be up to 128k tokens long. More context is not automatically better: accuracy and recall degrade as it grows (“context rot”).
 
 A-09
 
 ### Prompt caching
 
-An unchanged start of the prompt is cached and read more cheaply and quickly on the next request. The cache covers the prefix in the order tools → system → messages; if anything in it changes, everything after counts as new. Hence: stable content first, changing content last. Lifetime is 5 minutes (refreshed on each use) or 1 hour; automatic via a top-level cache_control or with explicit breakpoints. Verify with usage.cache_read_input_tokens and cache diagnostics.
+An unchanged start of the prompt is cached and read more cheaply and quickly on the next request. The cache covers the prefix in the order tools → system → messages; if anything in it changes, everything after counts as new. Hence: stable content first, changing content last. Lifetime is 5 minutes (refreshed on each use) or 1 hour; automatic via a top-level cache_control (the breakpoint moves with the last block – suited to growing conversations) or with explicit breakpoints at the end of the stable part (required when only the last message changes). Verify with usage.cache_read_input_tokens and cache diagnostics.
 
 A-10
 
@@ -248,7 +248,7 @@ A-12
 
 ### Memory tool
 
-Claude stores information in files under /memories and reads it back in later conversations. The tool works client-side: Claude requests file operations, your application runs them and decides where and for how long data is kept. Memory content is data that should be checked before it is relied on.
+Claude stores information in files under /memories and reads it back in later conversations. The tool works client-side: Claude requests file operations, your application runs them and decides where and for how long data is kept. Handbook recommendation: treat memory content as data and check it before relying on it.
 
 A-13
 
@@ -298,7 +298,7 @@ A-20
 
 ### MCP connector and skills in the API
 
-The MCP connector links Claude to remote MCP servers straight from the API, without an MCP client of your own; MCP tunnels reach servers in a private network over an outbound-only connection. Agent Skills are also available in the API: pre-built skills for PowerPoint, Excel, Word and PDF, plus custom skills uploaded to the workspace. Basics: Chapters 06 and 07.
+The MCP connector (beta) links Claude to remote MCP servers straight from the API, without an MCP client of your own; MCP tunnels reach servers in a private network over an outbound-only connection. Agent Skills are also available in the API: pre-built skills for PowerPoint, Excel, Word and PDF, plus custom skills uploaded to the workspace. Basics: Chapters 06 and 07.
 
 A-21
 
@@ -312,19 +312,19 @@ A-22
 
 ### Four ways to an agent
 
-(1) Your own loop on the Messages API: full control, everything built yourself. (2) The SDKs’ tool runner: the SDK runs the loop, you supply the tools. (3) Claude Agent SDK: Claude Code as a library in Python and TypeScript, with built-in tools, on your infrastructure. (4) Claude Managed Agents (beta): Anthropic runs the loop and the sandbox. The routes differ in who provides the loop and who provides the runtime environment.
+(1) Your own loop on the Messages API: full control, everything built yourself. (2) The SDKs’ tool runner (beta): the SDK runs the loop, you supply the tools. (3) Claude Agent SDK: Claude Code as a library in Python and TypeScript, with built-in tools, on your infrastructure. (4) Claude Managed Agents (beta): Anthropic runs the loop and the sandbox. The routes differ in who provides the loop and who provides the runtime environment.
 
 A-23
 
 ### Managed Agents: configuration and session
 
-An agent configuration bundles model, system prompt, tools, MCP servers and skills under version control; each session runs such a configuration in an isolated Linux container. Sessions are stateful: transcripts are kept until you delete them. Suited to long-running and asynchronous work.
+An agent configuration bundles model, system prompt, tools, MCP servers and skills under version control; each session runs such a configuration in a sandbox: an isolated Linux container at Anthropic or a self-hosted sandbox on your own infrastructure. Sessions are stateful: transcripts are kept until you delete them. Suited to long-running and asynchronous work.
 
 A-24
 
 ### Outcomes: a goal with a grader
 
-An outcome describes the target result of a session together with a rubric. A separate grader checks the agent’s work against it until the target is met. This is the generator–evaluator pattern from Chapter 09 as a platform feature; quality depends on the rubric.
+An outcome describes the target result of a session together with a rubric. A separate grader checks the agent’s work against it; the agent revises until the target is met or the maximum number of iterations (default 3, at most 20) is used up. This is the generator–evaluator pattern from Chapter 09 as a platform feature; quality depends on the rubric.
 
 A-25
 
@@ -338,7 +338,6 @@ EXAMPLE · Several building blocks in one requestPOST /v1/messages
 {
 "model": "claude-opus-5-5",
 "max_tokens": 16000,
-"cache_control": {"type": "ephemeral"},
 "thinking": {"type": "adaptive", "display": "summarized"},
 "output_config": {
 "effort": "high",
@@ -355,7 +354,11 @@ EXAMPLE · Several building blocks in one requestPOST /v1/messages
 }
 }
 },
-"system": "[stable instructions and material – these get cached]",
+"system": [
+{"type": "text",
+"text": "[stable instructions and material – these get cached]",
+"cache_control": {"type": "ephemeral"}}
+],
 "messages": [{"role": "user", "content": "[the changing question]"}]
 }
 ```
@@ -428,7 +431,7 @@ C-09
 
 ### Hooks
 
-A hook runs automatically at a fixed point in the lifecycle, for example before a tool call, after a file edit or at session start. It consists of event, matcher and handler; handlers can be a shell command, HTTP endpoint, MCP tool, LLM prompt or subagent. The timing is fixed; only a handler without a model (command, HTTP) gives a result free of model judgement. In depth: Chapters 09 and 15.
+A hook runs automatically at a fixed point in the lifecycle, for example before a tool call, after a file edit or at session start. It consists of event, matcher and handler; handlers can be a shell command, HTTP endpoint, MCP tool, LLM prompt or subagent. The timing is fixed; only a handler without a model (command, HTTP, MCP tool) gives a result free of model judgement. In depth: Chapters 09 and 15.
 
 C-10
 
@@ -460,13 +463,13 @@ C-14
 
 ### Five ways to work in parallel
 
-The docs name five: subagents (inside one session), agent view (claude agents: one screen for background sessions), agent teams (several sessions with a team lead, shared task list and direct messaging; experimental, off by default), dynamic workflows (a script that drives many subagents) and Projects (parallel cloud sessions from one conversation). Git worktrees (-w) give each session its own working copy. In depth: Chapters 15 and 16.
+The docs name five: subagents (inside one session), agent view (claude agents: one screen for background sessions; research preview), agent teams (several sessions with a team lead, shared task list and direct messaging; experimental, off by default), dynamic workflows (a script that drives many subagents) and Projects (parallel sessions called threads from one conversation, in the cloud or on your computer through Remote Control; public beta). Git worktrees (-w) give each session its own working copy. In depth: Chapters 15 and 16.
 
 C-15
 
 ### Verification loop and /goal
 
-A verification loop gives Claude a runnable check (tests, build, screenshot comparison) to work against until it passes. /goal builds on that: you state a completion condition, after each turn a model judges whether it holds, and otherwise Claude keeps working. The goal ends when the condition is met, is judged impossible, or an error needs you to step in. Without a verifiable condition, only appearance decides.
+A verification loop gives Claude a runnable check (tests, build, screenshot comparison) to work against until it passes. /goal builds on that: you state a completion condition, after each turn a model judges whether it holds, and otherwise Claude keeps working. The evaluator runs no commands and reads no files itself; it judges from what is visible in the conversation. The goal ends when the condition is met, is judged impossible, or an error needs you to step in. Without a verifiable condition, only appearance decides.
 
 Automating and working remotely
 
@@ -492,7 +495,7 @@ C-19
 
 ### Browser and screen
 
-Through the “Claude in Chrome” extension, Claude Code tests web apps in the visible browser and shares its login state – it can reach everything you are signed in to. Computer use in the CLI (macOS) lets Claude open apps, click, type and see the screen. Use both only for tasks that neither an API nor a CLI can solve, and not in accounts with high privileges.
+Through the “Claude in Chrome” extension, Claude Code tests web apps in the visible browser and shares its login state – it can reach everything you are signed in to. Computer use in the CLI (macOS; public beta on Team and Enterprise plans) lets Claude open apps, click, type and see the screen. Use both only for tasks that neither an API nor a CLI can solve, and not in accounts with high privileges.
 
 Quality, model and convenience
 
@@ -544,13 +547,13 @@ Sources: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Ex
 
 The table maps observed problems to the techniques in this catalogue. It is a handbook recommendation, not a vendor statement. Work from top to bottom: most problems originate in the brief or the context, not in the model.
 
-ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](https://claudebuch.pages.dev/en/#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](https://claudebuch.pages.dev/en/#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](https://claudebuch.pages.dev/en/teil4#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](https://claudebuch.pages.dev/en/teil3#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-14, A-07, A-21[Chapter 11](https://claudebuch.pages.dev/en/teil5#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14, A-22[Chapter 09](https://claudebuch.pages.dev/en/teil4#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](https://claudebuch.pages.dev/en/teil5#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-08, C-11, C-12, A-20[Chapter 06](https://claudebuch.pages.dev/en/teil2#s6) Work should run unattendedCheck, limits and stop condition not definedC-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15)
+ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](https://claudebuch.pages.dev/en/#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](https://claudebuch.pages.dev/en/#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](https://claudebuch.pages.dev/en/teil4#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](https://claudebuch.pages.dev/en/teil3#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-14, A-21; waiting time only: A-07[Chapter 11](https://claudebuch.pages.dev/en/teil5#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14, A-22[Chapter 09](https://claudebuch.pages.dev/en/teil4#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](https://claudebuch.pages.dev/en/teil5#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-02, C-08, C-11, A-20[Chapter 06](https://claudebuch.pages.dev/en/teil2#s6) Work should run unattendedCheck, limits and stop condition not definedC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15)
 
 Handbook recommendation: If a technique does not help, re-diagnose the cause first instead of stacking a second technique on top. Layered countermeasures make prompts long and contradictory – and therefore less reliable.
 
 Sources: [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
-[← Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)[Next: Part 7 · Technique catalogue](https://claudebuch.pages.dev/en/teil7)
+[← Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)[Back to the start](https://claudebuch.pages.dev/en/)
 
 MADE IN SWITZERLAND ClaudeBuch · Sheet 7 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil7#s20)
 

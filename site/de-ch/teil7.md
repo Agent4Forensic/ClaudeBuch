@@ -76,7 +76,7 @@ P-10
 
 ### Ausgabeformat steuern
 
-Drei Hebel laut Doku: sagen, was Claude tun soll (statt was nicht); Format-Tags vorgeben; den Prompt im gewünschten Stil schreiben, denn der Stil des Prompts färbt auf die Antwort ab. Für garantiert gültiges JSON: Structured Outputs (A-03).
+Vier Hebel laut Doku: sagen, was Claude tun soll (statt was nicht); Format-Tags vorgeben; den Prompt im gewünschten Stil schreiben, denn der Stil des Prompts färbt auf die Antwort ab; für besondere Formatwünsche ausführliche Vorgaben machen. Für garantiert gültiges JSON: Structured Outputs (A-03).
 
 P-11
 
@@ -132,7 +132,7 @@ P-19
 
 ### Retrieval (RAG) und Embeddings
 
-Passen die Unterlagen nicht in den Kontext, sucht ein vorgeschalteter Schritt die passenden Stellen und gibt nur diese mit. Anthropic bietet laut Doku kein eigenes Embedding-Modell an und verweist auf Anbieter wie Voyage AI. Gefundene Stellen als Search-Result-Blöcke übergeben, dann kann Claude sie zitieren (A-18).
+Passen die Unterlagen nicht in den Kontext, sucht ein vorgeschalteter Schritt die passenden Stellen und gibt nur diese mit. Anthropic bietet laut Doku kein eigenes Embedding-Modell an und verweist auf Anbieter wie Voyage AI. Gefundene Stellen als Search-Result-Blöcke mit aktivierten Zitaten (citations.enabled) übergeben, dann kann Claude sie zitieren (A-18).
 
 P-20
 
@@ -192,7 +192,7 @@ A-03
 
 ### Structured Outputs
 
-Ein JSON-Schema in output_config.format (type: "json_schema") zwingt die Antwort in diese Form: Die Ausgabe wird schon beim Erzeugen auf das Schema beschränkt (constrained decoding) und ist deshalb immer gültig und parsebar. Es gelten Einschränkungen gegenüber dem vollen JSON Schema. Garantiert ist die Form, nicht die inhaltliche Richtigkeit. Nicht kombinierbar mit Citations.
+Ein JSON-Schema in output_config.format (type: "json_schema") zwingt die Antwort in diese Form: Die Ausgabe wird schon beim Erzeugen auf das Schema beschränkt (constrained decoding) und ist deshalb gültig und parsebar – ausser die Antwort endet mit stop_reason refusal oder max_tokens (A-05). Es gelten Einschränkungen gegenüber dem vollen JSON Schema. Garantiert ist die Form, nicht die inhaltliche Richtigkeit. Nicht kombinierbar mit Citations.
 
 A-04
 
@@ -204,19 +204,19 @@ A-05
 
 ### Stop Reasons und Ablehnungen
 
-Jede Antwort nennt in stop_reason, warum sie endet: end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal oder model_context_window_exceeded. Immer zuerst diesen Wert prüfen, dann den Inhalt lesen. Eine Ablehnung durch Sicherheitsklassifikatoren kommt als normale Antwort, nicht als Fehler; für die Wiederholung auf einem anderen Modell gibt es server- und clientseitige Fallbacks.
+Jede Antwort nennt in stop_reason, warum sie endet: end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal oder model_context_window_exceeded. Immer zuerst diesen Wert prüfen, dann den Inhalt lesen. Eine Ablehnung durch Sicherheitsklassifikatoren kommt als normale Antwort, nicht als Fehler; für die Wiederholung auf einem anderen Modell gibt es serverseitige (Beta) und clientseitige Fallbacks.
 
 A-06
 
 ### Task Budgets (Beta)
 
-Ein Task Budget teilt Claude mit, wie viele Tokens für eine ganze Agentenschleife zur Verfügung stehen (Denken, Werkzeugaufrufe, Ergebnisse, Ausgabe). Das Modell sieht einen mitlaufenden Zähler und teilt sich die Arbeit ein. Das Budget ist ein Richtwert für das Modell, keine harte Sperre; die API-Antwort enthält keinen Reststand.
+Ein Task Budget teilt Claude mit, wie viele Tokens für eine ganze Agentenschleife zur Verfügung stehen (Denken, Werkzeugaufrufe, Ergebnisse, Ausgabe). Das Modell sieht einen mitlaufenden Zähler und teilt sich die Arbeit ein. Das Budget ist ein Richtwert für das Modell, keine harte Sperre – die durchgesetzte Grenze bleibt max_tokens; die API-Antwort enthält keinen Reststand.
 
 A-07
 
 ### Fast Mode
 
-Dasselbe Modell mit bis zu 2,5-fach schnellerer Ausgabe, zu einem höheren Preis und nur für bestimmte Modelle und Plattformen. Sinnvoll für interaktive Arbeit, bei der Wartezeit stört; für Massenläufe ohne Zeitdruck eher Batch (A-14).
+Dasselbe Modell mit bis zu 2,5-fach schnellerer Ausgabe, zu einem höheren Preis und nur für bestimmte Modelle und Plattformen (bei einzelnen Modellen Research Preview). Sinnvoll für interaktive Arbeit, bei der Wartezeit stört; für Massenläufe ohne Zeitdruck eher Batch (A-14).
 
 Kontext und Kosten
 
@@ -224,13 +224,13 @@ A-08
 
 ### Kontextfenster
 
-Das Kontextfenster ist alles, worauf das Modell beim Antworten zugreifen kann, einschliesslich der Antwort selbst: System-Prompt, Nachrichten, Werkzeugdefinitionen und -ergebnisse, Bilder, Dokumente, Denken. Die aktuellen Modelle (Fable 5.x, Opus ab 4.6, Sonnet ab 4.6, Haiku 5.5) haben 1 Mio. Tokens, andere 200.000; eine Antwort kann bis zu 128.000 Tokens lang sein. Mehr Kontext ist nicht automatisch besser: Mit der Länge sinken Genauigkeit und Erinnerung („context rot“).
+Das Kontextfenster ist alles, worauf das Modell beim Antworten zugreifen kann, einschliesslich der Antwort selbst: System-Prompt, Nachrichten, Werkzeugdefinitionen und -ergebnisse, Bilder, Dokumente, Denken. Die aktuellen Modelle (Fable 5.x, Opus ab 4.6, Sonnet ab 4.6, Haiku 5.5) haben 1 Mio. Tokens, andere 200.000; bei den 1-Mio.-Modellen kann eine Antwort bis zu 128.000 Tokens lang sein. Mehr Kontext ist nicht automatisch besser: Mit der Länge sinken Genauigkeit und Erinnerung („context rot“).
 
 A-09
 
 ### Prompt Caching
 
-Ein unveränderter Anfang des Prompts wird zwischengespeichert und bei der nächsten Anfrage günstiger und schneller gelesen. Der Cache deckt das Präfix in der Reihenfolge tools → system → messages ab; ändert sich darin etwas, gilt alles danach als neu. Deshalb: Stabiles nach vorn, Veränderliches ans Ende. Lebensdauer 5 Minuten (verlängert sich bei jeder Nutzung) oder 1 Stunde; automatisch per cache_control auf oberster Ebene oder mit gezielten Haltepunkten. Kontrolle über usage.cache_read_input_tokens und Cache Diagnostics.
+Ein unveränderter Anfang des Prompts wird zwischengespeichert und bei der nächsten Anfrage günstiger und schneller gelesen. Der Cache deckt das Präfix in der Reihenfolge tools → system → messages ab; ändert sich darin etwas, gilt alles danach als neu. Deshalb: Stabiles nach vorn, Veränderliches ans Ende. Lebensdauer 5 Minuten (verlängert sich bei jeder Nutzung) oder 1 Stunde; automatisch per cache_control auf oberster Ebene (der Haltepunkt wandert mit dem letzten Block mit – geeignet für wachsende Gespräche) oder mit gezielten Haltepunkten am Ende des stabilen Teils (nötig, wenn nur die letzte Nachricht wechselt). Kontrolle über usage.cache_read_input_tokens und Cache Diagnostics.
 
 A-10
 
@@ -248,7 +248,7 @@ A-12
 
 ### Memory Tool
 
-Claude legt Informationen in Dateien unter /memories ab und liest sie in späteren Gesprächen wieder. Das Werkzeug arbeitet clientseitig: Claude fordert Dateioperationen an, Ihre Anwendung führt sie aus und bestimmt, wo und wie lange gespeichert wird. Gedächtnisinhalte sind Daten, die geprüft werden sollten, bevor man sich darauf verlässt.
+Claude legt Informationen in Dateien unter /memories ab und liest sie in späteren Gesprächen wieder. Das Werkzeug arbeitet clientseitig: Claude fordert Dateioperationen an, Ihre Anwendung führt sie aus und bestimmt, wo und wie lange gespeichert wird. Empfehlung des Handbuchs: Gedächtnisinhalte wie Daten behandeln und prüfen, bevor Sie sich darauf verlassen.
 
 A-13
 
@@ -298,7 +298,7 @@ A-20
 
 ### MCP Connector und Skills in der API
 
-Der MCP Connector verbindet Claude direkt aus der API mit entfernten MCP-Servern, ohne eigenen MCP-Client; MCP Tunnels erreichen Server im privaten Netz über eine nur ausgehende Verbindung. Agent Skills gibt es auch in der API: vorgefertigte Skills für PowerPoint, Excel, Word und PDF sowie eigene, in den Workspace hochgeladene Skills. Grundlagen: Kapitel 06 und 07.
+Der MCP Connector (Beta) verbindet Claude direkt aus der API mit entfernten MCP-Servern, ohne eigenen MCP-Client; MCP Tunnels erreichen Server im privaten Netz über eine nur ausgehende Verbindung. Agent Skills gibt es auch in der API: vorgefertigte Skills für PowerPoint, Excel, Word und PDF sowie eigene, in den Workspace hochgeladene Skills. Grundlagen: Kapitel 06 und 07.
 
 A-21
 
@@ -312,19 +312,19 @@ A-22
 
 ### Vier Wege zum Agenten
 
-(1) Eigene Schleife auf der Messages API: volle Kontrolle, alles selbst gebaut. (2) Tool Runner der SDKs: Die Schleife übernimmt das SDK, die Werkzeuge liefern Sie. (3) Claude Agent SDK: Claude Code als Bibliothek in Python und TypeScript, mit eingebauten Werkzeugen, auf Ihrer Infrastruktur. (4) Claude Managed Agents (Beta): Anthropic betreibt Schleife und Sandbox. Die Wege unterscheiden sich darin, wer die Schleife und wer die Laufzeitumgebung stellt.
+(1) Eigene Schleife auf der Messages API: volle Kontrolle, alles selbst gebaut. (2) Tool Runner der SDKs (Beta): Die Schleife übernimmt das SDK, die Werkzeuge liefern Sie. (3) Claude Agent SDK: Claude Code als Bibliothek in Python und TypeScript, mit eingebauten Werkzeugen, auf Ihrer Infrastruktur. (4) Claude Managed Agents (Beta): Anthropic betreibt Schleife und Sandbox. Die Wege unterscheiden sich darin, wer die Schleife und wer die Laufzeitumgebung stellt.
 
 A-23
 
 ### Managed Agents: Konfiguration und Sitzung
 
-Eine Agent-Konfiguration bündelt versioniert Modell, System-Prompt, Werkzeuge, MCP-Server und Skills; jede Sitzung führt eine solche Konfiguration in einem isolierten Linux-Container aus. Sitzungen sind zustandsbehaftet: Transkripte bleiben gespeichert, bis Sie sie löschen. Geeignet für lang laufende und asynchrone Arbeit.
+Eine Agent-Konfiguration bündelt versioniert Modell, System-Prompt, Werkzeuge, MCP-Server und Skills; jede Sitzung führt eine solche Konfiguration in einer Sandbox aus: einem isolierten Linux-Container bei Anthropic oder einer selbst gehosteten Sandbox auf Ihrer Infrastruktur. Sitzungen sind zustandsbehaftet: Transkripte bleiben gespeichert, bis Sie sie löschen. Geeignet für lang laufende und asynchrone Arbeit.
 
 A-24
 
 ### Outcomes: Ziel mit Prüfer
 
-Ein Outcome beschreibt das Zielergebnis einer Sitzung samt Bewertungsraster. Ein getrennter Prüfer bewertet die Arbeit des Agenten daran, bis das Ziel erreicht ist. Das ist das Muster Erzeuger–Prüfer aus Kapitel 09 als Plattformfunktion; die Qualität hängt am Raster.
+Ein Outcome beschreibt das Zielergebnis einer Sitzung samt Bewertungsraster. Ein getrennter Prüfer bewertet die Arbeit des Agenten daran; der Agent überarbeitet, bis das Ziel erreicht oder die Höchstzahl der Durchläufe (Standard 3, höchstens 20) erschöpft ist. Das ist das Muster Erzeuger–Prüfer aus Kapitel 09 als Plattformfunktion; die Qualität hängt am Raster.
 
 A-25
 
@@ -338,7 +338,6 @@ BEISPIEL · Mehrere Bausteine in einer AnfragePOST /v1/messages
 {
 "model": "claude-opus-5-5",
 "max_tokens": 16000,
-"cache_control": {"type": "ephemeral"},
 "thinking": {"type": "adaptive", "display": "summarized"},
 "output_config": {
 "effort": "high",
@@ -355,7 +354,11 @@ BEISPIEL · Mehrere Bausteine in einer AnfragePOST /v1/messages
 }
 }
 },
-"system": "[stabile Anweisungen und Material – werden gecacht]",
+"system": [
+{"type": "text",
+"text": "[stabile Anweisungen und Material – werden gecacht]",
+"cache_control": {"type": "ephemeral"}}
+],
 "messages": [{"role": "user", "content": "[die wechselnde Frage]"}]
 }
 ```
@@ -428,7 +431,7 @@ C-09
 
 ### Hooks
 
-Ein Hook läuft automatisch an einem festen Punkt des Ablaufs, etwa vor einem Werkzeugaufruf, nach einer Dateiänderung oder am Sitzungsstart. Er besteht aus Ereignis, Matcher und Handler; Handler können Shell-Befehl, HTTP-Endpunkt, MCP-Werkzeug, LLM-Prompt oder Subagent sein. Der Zeitpunkt ist fest; ein Ergebnis ohne Modellurteil liefert nur ein Handler ohne Modell (Befehl, HTTP). Vertiefung: Kapitel 09 und 15.
+Ein Hook läuft automatisch an einem festen Punkt des Ablaufs, etwa vor einem Werkzeugaufruf, nach einer Dateiänderung oder am Sitzungsstart. Er besteht aus Ereignis, Matcher und Handler; Handler können Shell-Befehl, HTTP-Endpunkt, MCP-Werkzeug, LLM-Prompt oder Subagent sein. Der Zeitpunkt ist fest; ein Ergebnis ohne Modellurteil liefert nur ein Handler ohne Modell (Befehl, HTTP, MCP-Werkzeug). Vertiefung: Kapitel 09 und 15.
 
 C-10
 
@@ -460,13 +463,13 @@ C-14
 
 ### Fünf Wege zur Parallelarbeit
 
-Die Doku nennt fünf: Subagenten (innerhalb einer Sitzung), Agent View (claude agents: ein Bildschirm für Hintergrundsitzungen), Agent Teams (mehrere Sitzungen mit Teamleitung, gemeinsamer Aufgabenliste und direkter Kommunikation; experimentell, standardmässig aus), dynamische Workflows (ein Skript, das viele Subagenten steuert) und Projects (parallele Cloud-Sitzungen aus einem Gespräch). Git-Worktrees (-w) geben jeder Sitzung eine eigene Arbeitskopie. Vertiefung: Kapitel 15 und 16.
+Die Doku nennt fünf: Subagenten (innerhalb einer Sitzung), Agent View (claude agents: ein Bildschirm für Hintergrundsitzungen; Research Preview), Agent Teams (mehrere Sitzungen mit Teamleitung, gemeinsamer Aufgabenliste und direkter Kommunikation; experimentell, standardmässig aus), dynamische Workflows (ein Skript, das viele Subagenten steuert) und Projects (parallele Sitzungen, „Threads“, aus einem Gespräch – in der Cloud oder per Remote Control auf Ihrem Rechner; öffentliche Beta). Git-Worktrees (-w) geben jeder Sitzung eine eigene Arbeitskopie. Vertiefung: Kapitel 15 und 16.
 
 C-15
 
 ### Prüfschleife und /goal
 
-Eine Prüfschleife gibt Claude eine ausführbare Prüfung (Tests, Build, Bildvergleich), an der es so lange arbeitet, bis sie besteht. /goal setzt darauf auf: Sie nennen eine Abschlussbedingung, nach jedem Turn beurteilt ein Modell, ob sie erfüllt ist, und Claude arbeitet sonst weiter. Das Ziel endet, wenn die Bedingung erfüllt ist, als unerfüllbar gilt oder ein Fehler Ihr Eingreifen verlangt. Ohne überprüfbare Bedingung entscheidet nur der Anschein.
+Eine Prüfschleife gibt Claude eine ausführbare Prüfung (Tests, Build, Bildvergleich), an der es so lange arbeitet, bis sie besteht. /goal setzt darauf auf: Sie nennen eine Abschlussbedingung, nach jedem Turn beurteilt ein Modell, ob sie erfüllt ist, und Claude arbeitet sonst weiter. Der Prüfer führt selbst keine Befehle aus und liest keine Dateien; er urteilt nach dem, was im Gespräch sichtbar ist. Das Ziel endet, wenn die Bedingung erfüllt ist, als unerfüllbar gilt oder ein Fehler Ihr Eingreifen verlangt. Ohne überprüfbare Bedingung entscheidet nur der Anschein.
 
 Automatisieren und fernsteuern
 
@@ -492,7 +495,7 @@ C-19
 
 ### Browser und Bildschirm
 
-Über die Erweiterung „Claude in Chrome“ testet Claude Code Web-Anwendungen im sichtbaren Browser und teilt dabei dessen Anmeldestatus – es erreicht also alles, wo Sie angemeldet sind. Computer Use in der CLI (macOS) lässt Claude Apps öffnen, klicken, tippen und den Bildschirm sehen. Beides nur für Aufgaben einsetzen, die keine API und kein CLI lösen, und nicht in Konten mit hohen Rechten.
+Über die Erweiterung „Claude in Chrome“ testet Claude Code Web-Anwendungen im sichtbaren Browser und teilt dabei dessen Anmeldestatus – es erreicht also alles, wo Sie angemeldet sind. Computer Use in der CLI (macOS; für Team und Enterprise öffentliche Beta) lässt Claude Apps öffnen, klicken, tippen und den Bildschirm sehen. Beides nur für Aufgaben einsetzen, die keine API und kein CLI lösen, und nicht in Konten mit hohen Rechten.
 
 Qualität, Modell und Komfort
 
@@ -544,13 +547,13 @@ Quellen: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Ex
 
 Die Tabelle ordnet beobachtete Probleme den Techniken dieses Katalogs zu. Sie ist eine Empfehlung des Handbuchs, keine Herstellerangabe. Gehen Sie von oben nach unten vor: Die meisten Probleme haben ihre Ursache im Auftrag oder im Kontext, nicht im Modell.
 
-BeobachtungWahrscheinliche UrsacheTechnikVertiefung Ergebnis verfehlt das ZielZiel, Publikum oder Kriterien stehen nicht im AuftragP-01, P-02, P-17[Kapitel 03](https://claudebuch.pages.dev/de-ch/#s3) Form oder Ton schwanktFormat nur beschrieben, nicht gezeigtP-03, P-10, P-18, A-03[Kapitel 03](https://claudebuch.pages.dev/de-ch/#s3) Erfundene Fakten oder ZitateWissen fehlt im Kontext; Unsicherheit nicht erlaubtP-07, P-08, P-15, P-19, A-18[Kapitel 10](https://claudebuch.pages.dev/de-ch/teil4#s10) Qualität sinkt in langen SitzungenKontext überfüllt („context rot“)P-14, A-08, A-10, A-11, C-04, C-13[Kapitel 05](https://claudebuch.pages.dev/de-ch/teil2#s5) Claude vergisst ProjektregelnRegel stand nur im GesprächC-02, C-03, C-09[Kapitel 05](https://claudebuch.pages.dev/de-ch/teil2#s5) „Fertig“ gemeldet, aber fehlerhaftKeine ausführbare PrüfungP-13, C-15, C-20, A-24[Kapitel 15](https://claudebuch.pages.dev/de-ch/teil5#s15) Zu viele Werkzeuge, falsche AuswahlBeschreibungen unklar; Katalog füllt den KontextA-16, A-17, C-10[Kapitel 07](https://claudebuch.pages.dev/de-ch/teil3#s7) Kosten oder Wartezeit zu hochPräfix ändert sich; Effort oder Modell zu grossA-02, A-09, A-14, A-07, A-21[Kapitel 11](https://claudebuch.pages.dev/de-ch/teil5#s11) Aufgabe zu gross für eine SitzungKein Zerlegen, kein Zustand ausserhalb des KontextsP-12, P-14, C-13, C-14, A-22[Kapitel 09](https://claudebuch.pages.dev/de-ch/teil4#s9) Claude folgt Anweisungen aus fremdem InhaltDaten und Auftrag nicht getrennt; Rechte zu weitP-04, P-20, C-05, C-06, C-07[Kapitel 12](https://claudebuch.pages.dev/de-ch/teil5#s12) Derselbe Ablauf wird immer neu erklärtWissen liegt nur im Kopf oder im ChatC-08, C-11, C-12, A-20[Kapitel 06](https://claudebuch.pages.dev/de-ch/teil2#s6) Arbeit soll ohne Aufsicht laufenPrüfung, Grenzen und Abbruch nicht festgelegtC-15, C-16, C-17, C-18, A-06, A-25[Kapitel 15](https://claudebuch.pages.dev/de-ch/teil5#s15)
+BeobachtungWahrscheinliche UrsacheTechnikVertiefung Ergebnis verfehlt das ZielZiel, Publikum oder Kriterien stehen nicht im AuftragP-01, P-02, P-17[Kapitel 03](https://claudebuch.pages.dev/de-ch/#s3) Form oder Ton schwanktFormat nur beschrieben, nicht gezeigtP-03, P-10, P-18, A-03[Kapitel 03](https://claudebuch.pages.dev/de-ch/#s3) Erfundene Fakten oder ZitateWissen fehlt im Kontext; Unsicherheit nicht erlaubtP-07, P-08, P-15, P-19, A-18[Kapitel 10](https://claudebuch.pages.dev/de-ch/teil4#s10) Qualität sinkt in langen SitzungenKontext überfüllt („context rot“)P-14, A-08, A-10, A-11, C-04, C-13[Kapitel 05](https://claudebuch.pages.dev/de-ch/teil2#s5) Claude vergisst ProjektregelnRegel stand nur im GesprächC-02, C-03, C-09[Kapitel 05](https://claudebuch.pages.dev/de-ch/teil2#s5) „Fertig“ gemeldet, aber fehlerhaftKeine ausführbare PrüfungP-13, C-15, C-20, A-24[Kapitel 15](https://claudebuch.pages.dev/de-ch/teil5#s15) Zu viele Werkzeuge, falsche AuswahlBeschreibungen unklar; Katalog füllt den KontextA-16, A-17, C-10[Kapitel 07](https://claudebuch.pages.dev/de-ch/teil3#s7) Kosten oder Wartezeit zu hochPräfix ändert sich; Effort oder Modell zu grossA-02, A-09, A-14, A-21; nur Wartezeit: A-07[Kapitel 11](https://claudebuch.pages.dev/de-ch/teil5#s11) Aufgabe zu gross für eine SitzungKein Zerlegen, kein Zustand ausserhalb des KontextsP-12, P-14, C-13, C-14, A-22[Kapitel 09](https://claudebuch.pages.dev/de-ch/teil4#s9) Claude folgt Anweisungen aus fremdem InhaltDaten und Auftrag nicht getrennt; Rechte zu weitP-04, P-20, C-05, C-06, C-07[Kapitel 12](https://claudebuch.pages.dev/de-ch/teil5#s12) Derselbe Ablauf wird immer neu erklärtWissen liegt nur im Kopf oder im ChatC-02, C-08, C-11, A-20[Kapitel 06](https://claudebuch.pages.dev/de-ch/teil2#s6) Arbeit soll ohne Aufsicht laufenPrüfung, Grenzen und Abbruch nicht festgelegtC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Kapitel 15](https://claudebuch.pages.dev/de-ch/teil5#s15)
 
 Empfehlung des Handbuchs: Wenn eine Technik nicht hilft, zuerst die Ursache neu bestimmen, statt eine zweite Technik darüberzulegen. Übereinandergeschichtete Gegenmittel machen Prompts lang und widersprüchlich – und damit unzuverlässiger.
 
 Quellen: [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
-[← Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de-ch/teil6)[Weiter: Teil 7 · Technikkatalog](https://claudebuch.pages.dev/de-ch/teil7)
+[← Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de-ch/teil6)[Zurück zum Anfang](https://claudebuch.pages.dev/de-ch/)
 
 MADE IN SWITZERLAND ClaudeBuch · Blatt 7 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de-ch/teil7#s20)
 
