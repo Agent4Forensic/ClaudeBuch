@@ -111,7 +111,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <div style="flex: 1 1 560px; min-width: 0">
 <p class="mono" style="font-size: 16px; font-weight: 600; color: #A8481F">TEIL 3</p>
 <h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(44px, 6vw, 80px); line-height: .98; letter-spacing: -0.03em; font-weight: 700">Werkzeuge &amp; Code</h1>
-<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">Wie Claude mit Software spricht, wann Code das bessere Werkzeug ist, welches Modell passt – und wie eine eigene, offline laufende KI entsteht.</p>
+<p style="font-size: 19px; line-height: 1.6; margin-top: 20px; max-width: 640px; color: #3A3832">Wie Claude mit Software interagiert, wann Code das bessere Werkzeug ist, welches Modell passt – und wie eine eigene, offline laufende KI entsteht.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="#s7" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">07 Anbindung</a><a href="#s8" class="box" style="text-decoration: none; color: #1B1B19; font-size: 13px; padding: 8px 12px">08 Code · Agent · Modell</a></div>
 </div>
@@ -120,10 +120,10 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <section id="s7" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">07 — Anbindung: MCP &amp; Software</span><span class="dim"></span></div>
 <h2>Claude mit Software <br>arbeiten lassen</h2>
-<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Claude handelt über Werkzeuge. Je strukturierter die Schnittstelle, desto schneller, günstiger und verlässlicher die Arbeit. Empfehlung des Handbuchs: Wähle die oberste Stufe der Leiter (① ist die oberste), die die Software anbietet.</p>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Claude handelt über Werkzeuge. Je strukturierter die Schnittstelle, desto schneller, günstiger und verlässlicher die Arbeit. Empfehlung des Handbuchs: die oberste Stufe der Leiter wählen (① ist die oberste), die die Software anbietet.</p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
-<span class="lbl">Abb. 7.1 · Die Schnittstellen-Leiter – von verlässlich zu notfalls</span>
+<span class="lbl">Abb. 7.1 · Die Schnittstellen-Leiter – von verlässlich bis Notlösung</span>
 <div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap"><div style="width: 100%; max-width: 560px; background: #D97757; border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; box-sizing: border-box; display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 600">① MCP-Server / API</span><span class="mono" style="font-size: 12px">typisiert · schnell</span></div><p style="flex: 1 1 260px; font-size: 14px; line-height: 1.5">Eigene Funktionen mit klaren Parametern. Erste Wahl für Datenbanken, Fachanwendungen, interne Dienste.</p></div>
 <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap"><div style="width: 100%; max-width: 560px; background: #FBE9E0; border: 1.5px solid #1B1B19; box-shadow: 4px 4px 0 #1B1B19; padding: 12px 16px; box-sizing: border-box; display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 600">② Kommandozeile / Skripte</span><span class="mono" style="font-size: 12px">flexibel</span></div><p style="flex: 1 1 260px; font-size: 14px; line-height: 1.5">Claude Code führt Shell-Befehle aus. Jedes Tool mit CLI ist sofort nutzbar – Befehle in CLAUDE.md dokumentieren.</p></div>
@@ -144,7 +144,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <span class="ar" aria-hidden="true">↓</span>
 <div style="border: 1.5px dashed #1B1B19; padding: 14px; background: #F3F1EA"><p style="font-size: 14px">Datenbank, Dateien, Dienst</p></div>
 </div>
-<ul class="l" style="margin-top: 22px; font-size: 14px"><li><b>Tools:</b> Funktionen, die Claude aufruft (z. B. <span class="mono" style="font-size: 13px">query_db</span>).</li><li><b>Ressourcen:</b> lesbare Daten, die der Server bereitstellt.</li><li><b>Prompts:</b> vordefinierte Prompt-Vorlagen, ebenfalls vom Server.</li><li><b>Lokal</b> per stdio (Prozess auf deinem Rechner) oder <b>entfernt</b> per HTTP.</li></ul>
+<ul class="l" style="margin-top: 22px; font-size: 14px"><li><b>Tools:</b> Funktionen, die Claude aufruft (z. B. <span class="mono" style="font-size: 13px">query_db</span>).</li><li><b>Ressourcen:</b> lesbare Daten, die der Server bereitstellt.</li><li><b>Prompts:</b> vordefinierte Prompt-Vorlagen, ebenfalls vom Server.</li><li><b>Lokal</b> per stdio (Prozess auf dem eigenen Rechner) oder <b>entfernt</b> per HTTP.</li></ul>
 </div>
 <div class="card" style="padding: 0; overflow: hidden">
 <div style="padding: 14px 22px; border-bottom: 1.5px solid #1B1B19; background: #1B1B19; color: #F3F1EA; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px"><span class="mono" style="font-size: 13px; font-weight: 600">server.py · minimaler MCP-Server</span><span class="mono" style="font-size: 12px; color: #E8A285">Python-SDK</span></div>
@@ -172,9 +172,9 @@ claude mcp add sqlite-tools -- python server.py
 
 <h3 style="margin-top: 56px; font-size: 26px">Werkzeuge so bauen, dass Claude sie richtig nutzt</h3>
 <div class="auto" style="margin-top: 24px">
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-01</p><h3 style="margin-top: 8px; font-size: 17px">Beschreibung = Prompt</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Name, Beschreibung (Docstring) und Parameterschema mit Typen sind alles, was Claude vom Tool sieht. Erkläre wann, wozu und mit welchen Grenzen – wie für eine neue Kollegin.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-01</p><h3 style="margin-top: 8px; font-size: 17px">Beschreibung = Prompt</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Name, Beschreibung (Docstring) und Parameterschema mit Typen sind alles, was Claude vom Tool sieht. Sie sollte erklären, wann, wozu und mit welchen Grenzen das Tool einzusetzen ist – so ausführlich wie für neue Teammitglieder.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-02</p><h3 style="margin-top: 8px; font-size: 17px">Wenige, starke Werkzeuge</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Lieber <span class="mono" style="font-size: 13px">find_messages(chat, zeitraum)</span> als zehn Low-Level-Aufrufe. Jede Tool-Definition kostet Kontext.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-03</p><h3 style="margin-top: 8px; font-size: 17px">Knappe, sinnvolle Rückgaben</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Nur relevante Felder, paginiert, lesbare IDs. Kein 5-MB-JSON in den Kontext kippen.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-03</p><h3 style="margin-top: 8px; font-size: 17px">Knappe, sinnvolle Rückgaben</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Nur relevante Felder, paginiert, lesbare IDs. Keine 5-MB-JSON-Antworten in den Kontext laden.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-04</p><h3 style="margin-top: 8px; font-size: 17px">Hilfreiche Fehlermeldungen</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">„Datum muss ISO-8601 sein, z. B. 2026-12-06“ statt „Error 400“. Claude korrigiert sich dann selbst.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-05</p><h3 style="margin-top: 8px; font-size: 17px">Lesen und Schreiben trennen</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Read-only-Tools frei geben, schreibende Tools einzeln freigeben lassen.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A8481F; font-weight: 600">TOOL-06</p><h3 style="margin-top: 8px; font-size: 17px">Software im Prompt benennen</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">„Nutze für Abfragen das Tool query_db, nicht Python.“ Oder in CLAUDE.md: Befehle, Pfade, Konventionen.</p></div>
@@ -185,7 +185,7 @@ claude mcp add sqlite-tools -- python server.py
 <section id="s8" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">08 — Code, Agent oder eigenes Modell</span><span class="dim"></span></div>
 <h2>Das richtige Werkzeug <br>für jeden Arbeitsschritt</h2>
-<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Ein Sprachmodell ist das teuerste und am wenigsten deterministische Werkzeug in deinem Kasten. Die Grundregel: <b>Code, wo es geht. Ein einzelner Modellaufruf, wo Sprachverständnis nötig ist. Ein Agent nur, wo Schritte nicht vorhersehbar sind.</b></p>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Ein Sprachmodell ist das teuerste und am wenigsten deterministische der verfügbaren Werkzeuge. Die Grundregel: <b>Code, wo es geht. Ein einzelner Modellaufruf, wo Sprachverständnis nötig ist. Ein Agent nur, wo Schritte nicht vorhersehbar sind.</b></p>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
 <span class="lbl">Abb. 8.1 · Entscheidungsbaum pro Arbeitsschritt</span>
@@ -251,7 +251,7 @@ Vorgehen:
 </div>
 
 <h3 style="margin-top: 64px; font-size: 26px">Eine eigene KI bauen lassen – offline, in einer VM</h3>
-<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, lässt du Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS, Google Cloud oder Microsoft Azure. Claude <b>baut</b> die Lösung, das lokale Modell <b>betreibt</b> sie ohne Verbindung nach außen.</p>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Wenn Daten die Umgebung nicht verlassen dürfen oder eine sehr spezifische Aufgabe millionenfach anfällt, kann Claude ein eigenes, lokal laufendes Modell entwickeln. Wichtig: Claude selbst läuft nicht lokal, sondern braucht eine Verbindung zur Cloud – zu Anthropic oder einem Cloud-Anbieter wie AWS, Google Cloud oder Microsoft Azure. Claude <b>baut</b> die Lösung, das lokale Modell <b>betreibt</b> sie ohne Verbindung nach außen.</p>
 <div class="card" style="margin-top: 24px; padding: 28px">
 <span class="lbl">Abb. 8.2 · Pipeline vom Problem zum eingebundenen lokalen Modell</span>
 <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px">
@@ -299,7 +299,7 @@ Frag nach, bevor du Trainingsdaten veränderst.
 <div style="display: flex; gap: 12px"><span class="box" style="background: #FBE9E0; align-self: flex-start">Lokales Modell</span><p style="font-size: 14px; line-height: 1.5">Die eigentliche Aufgabe im Betrieb – offline, reproduzierbar, versioniert.</p></div>
 <div style="display: flex; gap: 12px"><span class="box" style="background: #1B1B19; color: #F3F1EA; align-self: flex-start">Mensch</span><p style="font-size: 14px; line-height: 1.5">Ziel, Eval-Labels, Freigabe für den Einsatz.</p></div>
 </div>
-<div style="margin-top: 20px; border-top: 1.5px dashed #9C978A; padding-top: 16px"><p style="font-size: 14px; line-height: 1.55"><b>Warnsignal:</b> Wenn du das Eval-Set nicht definieren kannst, ist das Problem noch nicht reif für ein eigenes Modell – zurück zu Kapitel 04.</p></div>
+<div style="margin-top: 20px; border-top: 1.5px dashed #9C978A; padding-top: 16px"><p style="font-size: 14px; line-height: 1.55"><b>Warnsignal:</b> Lässt sich das Eval-Set nicht definieren, ist das Problem noch nicht reif für ein eigenes Modell – zurück zu Kapitel 04.</p></div>
 </div>
 </div>
 <p style="font-size: 12px; line-height: 2.1; margin-top: 24px; color: #55524A">Quellen: <a rel="noopener" href="https://www.anthropic.com/news/claude-fable-and-mythos-5-2">Claude Fable 5.2 &amp; Mythos 5.2 (Modellempfehlung, Schutzmechanismen)</a> · <a rel="noopener" href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model">Choosing the right model</a> · <a rel="noopener" href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a></p>

@@ -4,7 +4,7 @@ PARTIE 6
 
 # Cutting edge
 
-L'état actuel de la technique, les skills les plus utilisés en détail, ton propre Skill-Builder – et les sources primaires pour aller plus loin.
+L'état actuel de la technique, les skills les plus utilisés en détail, votre propre Skill-Builder – et les sources primaires pour aller plus loin.
 
 [16 Cutting edge](https://claudebuch.pages.dev/fr/teil6#s16)[17 Skills disséqués](https://claudebuch.pages.dev/fr/teil6#s17)[18 Skill-Builder](https://claudebuch.pages.dev/fr/teil6#s18)[19 Sources](https://claudebuch.pages.dev/fr/teil6#s19)
 
@@ -12,7 +12,7 @@ L'état actuel de la technique, les skills les plus utilisés en détail, ton pr
 
 ## Ce que les meilleurs projets font différemment aujourd'hui
 
-Vérifié par rapport à la documentation et au blog technique d'Anthropic (état décembre 2026). Des évolutions clés qui font la différence entre « ça marche » et « ça marche de façon fiable et économique pendant des heures ».
+Vérifié par rapport à la documentation et au blog technique d'Anthropic (état décembre 2026). Des évolutions clés qui distinguent une solution qui fonctionne d'une solution qui fonctionne de façon fiable et économique pendant des heures.
 
 Radar 1 · Context engineering plutôt que simple prompting
 
@@ -38,13 +38,13 @@ Supprime automatiquement les anciens résultats d'outils et blocs de réflexion 
 
 Memory Tool
 
-Mémoire à base de fichiers sur ta propre infrastructure. Combinée au context editing, +39 % par rapport à la baseline dans le test d'Anthropic.
+Mémoire à base de fichiers sur votre propre infrastructure. Combinée au context editing, +39 % par rapport à la baseline dans le test d'Anthropic.
 
 Sources : [Anthropic – Managing context](https://claude.com/blog/context-management) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
 Radar 2 · Advanced Tool Use
 
-Beaucoup d'outils sans inonder le contexte – trois briques de l'API Claude :
+De nombreux outils sans surcharger le contexte – trois briques de l'API Claude :
 
 Tool Search
 
@@ -68,7 +68,7 @@ direct : 150 000 tokens
 
 en code : 2 000 tokens
 
-Exemple tiré de l'article d'Anthropic (−98,7 %). Le prix : le code d'agent exige une sandbox sécurisée avec limites et surveillance (chapitre 12).
+Exemple tiré de l'article d'Anthropic (−98,7 %). Contrepartie : le code d'agent exige une sandbox sécurisée avec limites et surveillance (chapitre 12).
 
 Source : [Anthropic Engineering – Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
@@ -129,7 +129,7 @@ Vérifié par rapport à la documentation et au changelog de Claude Code, aux no
 
 Radar 7 · Handoff – quatre significations, un objectif
 
-Dans Claude Code, « handoff » n'est pas une commande intégrée – la référence officielle des commandes ne contient aucun /handoff. Le terme apparaît avec quatre significations attestées. Point commun à toutes : le travail change de lieu, la mémoire ne suit que dans la mesure où tu la transmets.
+Dans Claude Code, « handoff » n'est pas une commande intégrée – la référence officielle des commandes ne contient aucun /handoff. Le terme apparaît avec quatre significations attestées. Point commun à toutes : le travail change de lieu, la mémoire ne suit que dans la mesure où vous la transmettez.
 
 A · TRANSFÉRER LA SESSION
 
@@ -143,13 +143,13 @@ La même session change d'interface. Le changelog qualifie expressément de « h
 
 - Terminal → app de bureau : /desktop (alias /app).
 
-- Continuer en local, piloter depuis le mobile : /remote-control (/rc). Le code et les fichiers restent sur ta machine.
+- Continuer en local, piloter depuis le mobile : /remote-control (/rc). Le code et les fichiers restent sur votre machine.
 
 B · DOCUMENT DE PASSATION
 
 Un agent neuf prend le relais via un fichier. Anthropic décrit cela pour les longues exécutions comme « structured handoff » : état et prochaines étapes dans un artefact (voir Radar 4).
 
-Tout prêt dans le skill handoff de Matt Pocock (dépôt mattpocock/skills). Selon SKILL.md :
+Disponible clé en main dans le skill handoff de Matt Pocock (dépôt mattpocock/skills). Selon SKILL.md :
 
 - écrit dans le dossier temporaire ($TMPDIR, /tmp, %TEMP%), pas dans le projet,
 
@@ -163,7 +163,7 @@ Invocable uniquement à la main (disable-model-invocation: true): /handoff but d
 
 C · TRANSMETTRE UN CONSTAT
 
-Cross-Session Messaging : Claude trouve tes autres sessions (ListAgents) et leur envoie du texte (SendMessage). La documentation cite comme cas d'usage « Hand over a finding ».
+Cross-Session Messaging : Claude trouve vos autres sessions (ListAgents) et leur envoie du texte (SendMessage). La documentation cite comme cas d'usage « Hand over a finding ».
 
 - Seul du texte est transmis, jamais l'historique ni les fichiers.
 
@@ -187,9 +187,9 @@ CE QUI SE PERD LORS DU TRANSFERT
 
 RÈGLES EMPIRIQUES DE CE MANUEL
 
-- Contexte presque plein, tâche pas terminée : faire écrire un document de passation, le vérifier, puis /clear. Ainsi, tu décides toi-même de ce qui survit. Avec /compact, c'est le résumé qui décide.
+- Contexte presque plein, tâche pas terminée : faire écrire un document de passation, le vérifier, puis /clear. Vous décidez ainsi vous-même de ce qui est conservé. Avec /compact, c'est le résumé qui décide.
 
-- Longue exécution, le terminal doit se libérer : /background. La machine reste allumée, tu veux intervenir depuis le mobile : /remote-control.
+- Longue exécution, le terminal doit se libérer : /background. La machine reste allumée et vous souhaitez intervenir depuis le mobile : /remote-control.
 
 - Travail recevable en justice : ne pas laisser le document de passation seulement dans le dossier temporaire, mais le versionner avec horodatage dans le dossier de l'affaire et vérifier les informations par rapport à l'état réel avant de poursuivre le travail.
 
@@ -201,7 +201,7 @@ Sources : [Commands](https://code.claude.com/docs/en/commands) · [Agent view](h
 
 Radar 8 · Dynamic Workflows
 
-Claude écrit un script JavaScript qui orchestre de nombreux sous-agents. Le runtime l'exécute en arrière-plan, ta session reste utilisable. La différence avec les sous-agents : c'est le script qui tient le plan, pas Claude coup par coup. Les résultats intermédiaires se trouvent dans des variables plutôt que dans la fenêtre de contexte.
+Claude écrit un script JavaScript qui orchestre de nombreux sous-agents. Le runtime l'exécute en arrière-plan, votre session reste utilisable. La différence avec les sous-agents : c'est le script qui tient le plan, pas Claude étape par étape. Les résultats intermédiaires se trouvent dans des variables plutôt que dans la fenêtre de contexte.
 
 - Quand : audits à l'échelle du dépôt, migrations sur des centaines de fichiers, recherche avec des sources recoupées, plans sous plusieurs angles.
 
@@ -209,7 +209,7 @@ Claude écrit un script JavaScript qui orchestre de nombreux sous-agents. Le run
 
 - Inclus : /deep-research <question> – recouper les sources, les confronter, rapport avec preuves.
 
-- Observer : /workflows (pause p, arrêt x, enregistrer s dans .claude/workflows/ dans le projet ou ~/.claude/workflows/ pour toi seul).
+- Observer : /workflows (pause p, arrêt x, enregistrer s dans .claude/workflows/ dans le projet ou ~/.claude/workflows/ pour vous seul).
 
 - Limites : par défaut jusqu'à 16 agents simultanés (moins avec peu de CPU), 1 000 appels agent() par exécution, pas de questions en cours d'exécution. L'avertissement « Large workflow » apparaît au-delà de 25 agents ou de 1,5 million de tokens estimés (pas avec ultracode actif) ; il ne freine pas l'exécution.
 
@@ -227,7 +227,7 @@ Tâche annexe dans son propre contexte, seul le résumé revient.
 
 Agent View
 
-claude agents, claude --bg "tâche". Les sessions en arrière-plan continuent même si tu fermes le terminal. Avant la première modification, la session passe dans son propre worktree sous .claude/worktrees/. Research Preview.
+claude agents, claude --bg "tâche". Les sessions en arrière-plan continuent même si vous fermez le terminal. Avant la première modification, la session passe dans son propre worktree sous .claude/worktrees/. Research Preview.
 
 Agent Teams
 
@@ -239,7 +239,7 @@ Un script tient le plan (Radar 8).
 
 Projects
 
-Une conversation continue sur claude.ai/code ou dans l'app de bureau. Claude lance un fil par tâche, qui tourne dans le cloud ou, si tu le souhaites, sur ta machine via Remote Control. Bêta publique (Pro, Max, Ultra, Team, Enterprise).
+Une conversation continue sur claude.ai/code ou dans l'app de bureau. Claude lance un fil par tâche, qui tourne dans le cloud ou, si vous le souhaitez, sur votre machine via Remote Control. Bêta publique (Pro, Max, Ultra, Team, Enterprise).
 
 Règle empirique : selon la documentation, commencer les équipes avec 3–5 coéquipiers, de préférence d'abord pour la recherche et la revue plutôt que pour l'implémentation en parallèle. Chaque session parallèle consomme ses propres tokens.
 
@@ -249,15 +249,15 @@ Radar 10 · Skills : nouvelles voies et nouveaux outils
 
 - Skills via MCP (bêta depuis le 24 novembre 2026) : les serveurs MCP fournissent leurs propres skills. Dans Claude et dans Claude Code à partir de v2.1.331. Activé par défaut pour Pro, Max et Ultra, pour Team et Enterprise seulement après validation par un Owner. Des champs comme allowed-tools, hooks ou paths sont ignorés ici par Claude Code, les commandes ! ne s'exécutent pas.
 
-- Faire le ménage avec /skill-doctor: affiche le coût en contexte et l'utilisation de chaque skill. Chaque skill listé coûte du contexte à chaque tour, même inutilisé.
+- Faire le tri avec /skill-doctor: affiche le coût en contexte et l'utilisation de chaque skill. Chaque skill listé coûte du contexte à chaque tour, même inutilisé.
 
-- Skills en arrière-plan : Avec context: fork, un skill tourne comme sous-agent, par défaut en arrière-plan. background: false attend le résultat. Depuis v2.1.337, un skill en cours peut être basculé après coup en arrière-plan dans les sessions de bureau, cloud et Remote Control.
+- Skills en arrière-plan : avec context: fork, un skill tourne comme sous-agent, par défaut en arrière-plan. background: false attend le résultat. Depuis v2.1.337, un skill en cours peut être basculé après coup en arrière-plan dans les sessions de bureau, cloud et Remote Control.
 
 - Empiler : /skill-a /skill-b texte charge jusqu'à six skills à la fois (uniquement au prompt du terminal).
 
 - API : Agent Skills et Skills API (/v1/skills) sont utilisables sans en-tête bêta depuis le 19 août 2026.
 
-Recommandation : traiter les skills de serveurs MCP tiers comme des plugins – les lire avant la première validation. En mode auto, un classificateur décide sans lire le skill. En mode manuel et en mode acceptEdits, Claude Code demande ; « Allow this version » vaut jusqu'à ce que le serveur modifie les fichiers du skill. Si tu veux être interrogé à chaque fois, définis une règle ask comme Skill(mcp__docs__*).
+Recommandation : traiter les skills de serveurs MCP tiers comme des plugins – les lire avant la première validation. En mode auto, un classificateur décide sans lire le skill. En mode manuel et en mode acceptEdits, Claude Code demande ; « Allow this version » vaut jusqu'à ce que le serveur modifie les fichiers du skill. Si vous souhaitez être interrogé à chaque fois, définissez une règle ask comme Skill(mcp__docs__*).
 
 Sources : [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
 
@@ -283,7 +283,7 @@ Transposé à Claude Code (recommandation) : CLAUDE.md et MEMORY.md constituent 
 
 Sources : [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) · [New in Claude Managed Agents](https://claude.com/blog/new-in-claude-managed-agents)
 
-Radar 12 · Claude API & plateforme : ce qui a changé pour tes propres pipelines
+Radar 12 · Claude API & plateforme : ce qui a changé pour vos propres pipelines
 
 REPLI EN CAS DE REFUS
 
@@ -301,7 +301,7 @@ MODÈLES & SDK
 
 Opus 5.5 (22 sept.), Sonnet 5.5 (28 sept.), Haiku 5.5 avec 1 million de tokens de contexte (7 oct.), Fable/Mythos 5.2 (9 nov.). Le 21 octobre 2026 sont arrivées la version d'API 2026-10-21 et de nouvelles versions majeures des SDK (p. ex. Python 2.0.0, TypeScript 1.0.0).
 
-Recommandation pour le travail de forensique et de sécurité : selon la documentation, la catégorie cyber peut aussi toucher du travail de sécurité inoffensif (« Benign cybersecurity work can also trigger this category. », source : Refusals and fallback). Au lieu d'intercepter les refus à la main, configurer un repli vers un modèle qui traite la tâche – et consigner dans le journal quel modèle a produit chaque réponse (champ model). Avant de passer aux nouvelles versions majeures des SDK, tester tes propres scripts. Dans Claude Code, tu actives l'approche conseiller (chapitre 04) avec /advisor fable|opus|sonnet et tu la désactives avec /advisor off .
+Recommandation pour le travail de forensique et de sécurité : selon la documentation, la catégorie cyber peut aussi toucher du travail de sécurité inoffensif (« Benign cybersecurity work can also trigger this category. », source : Refusals and fallback). Au lieu d'intercepter les refus à la main, configurer un repli vers un modèle qui traite la tâche – et consigner dans le journal quel modèle a produit chaque réponse (champ model). Avant de passer aux nouvelles versions majeures des SDK, tester vos propres scripts. Dans Claude Code, vous activez l'approche conseiller (chapitre 04) avec /advisor fable|opus|sonnet et vous la désactivez avec /advisor off .
 
 Sources : [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Claude Code commands](https://code.claude.com/docs/en/commands)
 
@@ -335,7 +335,7 @@ grill-me
 
 Matt Pocock
 
-T'interroge sur un plan ou un design jusqu'à ce que tout soit clair
+Vous interroge sur un plan ou un design jusqu'à ce que tout soit clair
 
 1,5 M (skills.sh, déc. 2026 ; non vérifié)
 
@@ -389,7 +389,7 @@ Supprime les formules creuses typiques de l'IA dans les textes
 
 N° 1 de la catégorie documentation (claudemarketplaces.com, nov. 2026)
 
-À noter : selon une analyse de Skillselion (juillet 2026), les dix skills les plus installés provenaient de seulement trois auteurs – Matt Pocock (5), Vercel Labs (4) et Anthropic (1). La confiance dans l'éditeur fait les installations. La popularité ne remplace pas pour autant la vérification : lire le SKILL.md et les scripts avant d'installer.
+À noter : selon une analyse de Skillselion (juillet 2026), les dix skills les plus installés provenaient de seulement trois auteurs – Matt Pocock (5), Vercel Labs (4) et Anthropic (1). La confiance dans l'éditeur détermine largement le nombre d'installations. La popularité ne remplace pas pour autant la vérification : lire le SKILL.md et les scripts avant d'installer.
 
 ### Disséqué : quelle technique se cache derrière ?
 
@@ -403,13 +403,13 @@ Au lieu d'improviser, le skill fait passer chaque question « comment faire X ? 
 
 - Un humain décide avant chaque installation.
 
-À reprendre : Donne à l'agent une procédure de décision avec des critères mesurables plutôt qu'un vague « choisis le meilleur ».
+À reprendre : donner à l'agent une procédure de décision avec des critères mesurables plutôt qu'un vague « choisis le meilleur ».
 
 ### grill-me
 
 Posture
 
-Minuscule et justement pour cela puissant : le skill inverse le sens – ce n'est pas toi qui interroges l'IA, c'est elle qui t'interroge jusqu'à une compréhension commune. Il parcourt l'arbre de décision branche par branche.
+Très court et efficace précisément pour cette raison : le skill inverse les rôles – ce n'est pas vous qui interrogez l'IA, c'est elle qui vous interroge jusqu'à une compréhension commune. Il parcourt l'arbre de décision branche par branche.
 
 - Une question à la fois.
 
@@ -419,7 +419,7 @@ Minuscule et justement pour cela puissant : le skill inverse le sens – ce n'es
 
 Remarque : la version actuelle de grill-me appelle désormais le skill « grilling » du même auteur ; les règles décrites proviennent de la version largement diffusée que de nombreux projets ont reprise.
 
-À reprendre : Un skill peut changer un comportement plutôt que fournir du savoir – quelques lignes avec une posture claire suffisent.
+À reprendre : un skill peut changer un comportement plutôt que fournir du savoir – quelques lignes avec une posture claire suffisent.
 
 ### frontend-design
 
@@ -431,7 +431,7 @@ Nomme concrètement les clichés qui trahissent les interfaces générées et ex
 
 - Autocritique avant et après la construction.
 
-À reprendre : Note quelle solution standard tu ne veux pas – cela oriente plus fortement que n'importe quelle liste de souhaits.
+À reprendre : indiquer quelle solution standard on ne veut pas – cela oriente plus nettement que toute liste de souhaits.
 
 ### vercel-react-best-practices
 
@@ -443,7 +443,7 @@ Catalogue de règles
 
 - Priorité explicite : l'important d'abord.
 
-À reprendre : Le savoir spécialisé sous forme de règles individuelles priorisées avec exemple avant/après – idéal pour les conventions de ton équipe.
+À reprendre : le savoir spécialisé sous forme de règles individuelles priorisées avec exemple avant/après – idéal pour les conventions de votre équipe.
 
 ### skill-creator
 
@@ -455,7 +455,7 @@ Guide à travers entretien, brouillon, requêtes de test et évaluation. Mesure 
 
 - Optimisation du déclenchement comme étape à part entière.
 
-À reprendre : Traite les skills comme du code – avec cas de test, mesure et versions.
+À reprendre : traiter les skills comme du code – avec cas de test, mesure et versions.
 
 ### Superpowers
 
@@ -469,7 +469,7 @@ Toute une méthode de travail sous forme de skills enchaînés : brainstorming �
 
 - Skills obligatoires : un skill d'entrée exige de vérifier les skills adaptés avant chaque réponse.
 
-À reprendre : Là où la discipline compte, formule les portes comme un ordre non négociable – avec justification.
+À reprendre : là où la discipline compte, formuler les portes comme un ordre non négociable – avec justification.
 
 ### stop-slop
 
@@ -481,7 +481,7 @@ Une liste noire de formules typiques de l'IA – selon le README notamment intro
 
 - Fichier de référence garde le SKILL.md léger.
 
-À reprendre : Pour les questions de style, des exemples concrets fonctionnent mieux que des adjectifs comme « naturel » ou « concis ».
+À reprendre : pour les questions de style, des exemples concrets fonctionnent mieux que des adjectifs comme « naturel » ou « concis ».
 
 ### Ce qu'aucun best-seller ne fait
 
@@ -523,7 +523,7 @@ M8 · TESTÉ
 
 Tests de déclenchement, evals, tests sous pression avec des sous-agents.
 
-MODÈLE · Plan best-seller pour tes propres skillsles huit motifs
+MODÈLE · Plan best-seller pour vos propres skillsles huit motifs
 
 ```
 ---
@@ -560,9 +560,9 @@ evals/ : 5 requêtes qui doivent déclencher, 5 qui ne doivent pas.
 
 18 — Le Skill-Builder ClaudeBuch
 
-## Ton skill, construit par entretien : le Skill-Builder
+## Construire un skill par entretien : le Skill-Builder
 
-Tout ce manuel dans un skill installable : claudbuch-skill-builder te guide à travers un court entretien et construit exactement le skill dont tu as vraiment besoin – avec déclencheurs, déroulement, portes, scripts, cas de test et instructions d'installation. Ou il te dit honnêtement qu'un skill n'est pas du tout le bon outil.
+L'ensemble de ce manuel sous forme de skill installable : claudbuch-skill-builder vous guide à travers un court entretien et construit exactement le skill dont vous avez besoin – avec déclencheurs, déroulement, portes, scripts, cas de test et instructions d'installation. Le cas échéant, il indique qu'un skill n'est pas l'outil approprié.
 
 Fig. 18.1 · Les phases du Skill-Builder
 
@@ -580,7 +580,7 @@ D'abord lire les fichiers, le code, l'historique et les skills existants, puis p
 
 3 · SKILL-BRIEF · PORTE
 
-Fiche signalétique à confirmer. Sans ton oui, rien n'est construit.
+Fiche signalétique à confirmer. Sans votre accord, rien n'est construit.
 
 4 · GÉNÉRER
 
@@ -592,27 +592,27 @@ Le script de validation et la liste de contrôle qualité doivent passer.
 
 6 · LIVRER
 
-Fichiers, ZIP, instructions d'installation pour ton environnement.
+Fichiers, ZIP, instructions d'installation pour votre environnement.
 
 Blocs de questions A Problème & objectifB DéclencheursC Déroulement & degré de libertéD Connaissances & matérielE Outils, code, modèleF Qualité & styleG Sécurité & limitesH Environnement
 
-Chaque étape du déroulement généré reçoit une étiquette : FIXED (s'exécute exactement ainsi, p. ex. quand la valeur probante compte), FREE (seulement des principes, Claude choisit le chemin) ou APPROVAL (s'arrêter et attendre ta validation). Cela met en œuvre la règle empirique du chapitre 04 : imposer le chemin là où c'est fragile ; sinon des principes.
+Chaque étape du déroulement généré reçoit une étiquette : FIXED (s'exécute exactement ainsi, p. ex. quand la valeur probante compte), FREE (seulement des principes, Claude choisit le chemin) ou APPROVAL (s'arrêter et attendre votre validation). Cela met en œuvre la règle empirique du chapitre 04 : imposer le chemin là où c'est fragile ; sinon des principes.
 
 Quatre langues
 
 DE · DeutschDE-CH · Schweizer HochdeutschEN · EnglishFR · Français
 
-Le skill détecte ta langue et mène l'entretien et rédige le skill généré dans cette langue. Pour l'allemand standard suisse, il écrit systématiquement « ss » au lieu de « ß ». Si la langue n'est pas claire, il demande une fois. Les questions se trouvent dans references/questions.md en allemand, anglais et français.
+Le skill détecte votre langue et mène l'entretien et rédige le skill généré dans cette langue. Pour l'allemand standard suisse, il écrit systématiquement « ss » au lieu de « ß ». Si la langue n'est pas claire, il demande une fois. Les questions se trouvent dans references/questions.md en allemand, anglais et français.
 
 Télécharger
 
 [Télécharger claudbuch-skill-builder.zip](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [Voir le dossier source sur GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
 
-ZIP avec le dossier claudbuch-skill-builder/ au niveau supérieur – comme claude.ai l'attend pour le téléversement. Lis SKILL.md et les deux scripts Python avant l'installation ; tous deux n'utilisent que la bibliothèque standard et ne modifient pas le dossier vérifié.
+ZIP avec le dossier claudbuch-skill-builder/ au niveau supérieur – comme claude.ai l'attend pour le téléversement. Lisez SKILL.md et les deux scripts Python avant l'installation ; tous deux n'utilisent que la bibliothèque standard et ne modifient pas le dossier vérifié.
 
 ### Installer
 
-Selon Anthropic, les skills personnalisés ne se synchronisent pas entre claude.ai et l'API. Claude Code (à partir de v2.1.273, connecté avec le même compte Claude) télécharge toutefois automatiquement les skills activés dans claude.ai vers ~/.claude/skills/synced/ – uniquement dans ce sens, pas en cas de connexion par clé API ni chez des fournisseurs cloud comme Amazon Bedrock. Installe donc le skill là où tu l'utilises.
+Selon Anthropic, les skills personnalisés ne se synchronisent pas entre claude.ai et l'API. Claude Code (à partir de v2.1.273, connecté avec le même compte Claude) télécharge toutefois automatiquement les skills activés dans claude.ai vers ~/.claude/skills/synced/ – uniquement dans ce sens, pas en cas de connexion par clé API ni chez des fournisseurs cloud comme Amazon Bedrock. Installez donc le skill là où vous l'utilisez.
 
 A · claude.ai / application de bureauTéléverser le ZIP
 
@@ -626,7 +626,7 @@ A · claude.ai / application de bureauTéléverser le ZIP
 
 Forfaits : le Help Center cite Free, Pro, Max, Ultra, Team et Enterprise ; la documentation de la plateforme cite pour les skills personnalisés Pro, Max, Ultra, Team et Enterprise. Pour Team et Enterprise, les Owners peuvent désactiver les skills personnalisés. Pour les téléversements, le Help Center indique une description de 200 caractères max., le guide plus récent sur claude.com/docs 1 024 caractères (comme la spécification Agent Skills). Par précaution, le Skill-Builder s'en tient à 200.
 
-B · Claude Code, personneltous tes projets
+B · Claude Code, personneltous vos projets
 
 ```
 # Linux / macOS – dans le dossier contenant le ZIP
@@ -644,7 +644,7 @@ Claude Code détecte les nouveaux skills dans la session en cours ; s'il n'appar
 C · Claude Code, dans le projetpour toute l'équipe
 
 ```
-# dans le dossier racine de ton dépôt
+# dans le dossier racine de votre dépôt
 mkdir -p .claude/skills
 unzip claudbuch-skill-builder.zip -d .claude/skills/
 git add .claude/skills/claudbuch-skill-builder
@@ -671,7 +671,7 @@ Sources : [Use skills in Claude (Help Center)](https://support.claude.com/en/art
 
 ### Comment l'utiliser
 
-Une phrase sur le problème suffit. Idéalement juste après une session dans laquelle tu as résolu la tâche avec Claude – le Skill-Builder distille alors le skill à partir du déroulement réel (astuce 04 du chapitre 06). Fournis tout de suite fichiers, modèles et exemples de résultats : ce qu'il peut lire lui-même, il ne le demande pas.
+Une phrase sur le problème suffit. Idéalement juste après une session dans laquelle vous avez résolu la tâche avec Claude – le Skill-Builder distille alors le skill à partir du déroulement réel (astuce 04 du chapitre 06). Fournissez d'emblée fichiers, modèles et exemples de résultats : ce qu'il peut lire lui-même, il ne le demande pas.
 
 PHRASES DE DÉPART · en quatre langues
 
@@ -693,11 +693,11 @@ d'intervention selon notre modèle (ci-joint).
 Claude Code, directement :   /claudbuch-skill-builder
 ```
 
-### Ce que tu obtiens
+### Résultats obtenus
 
 Résultat de l'entretien
 
-- Examen préalable honnête : recommandation de prompt, préférences, CLAUDE.md, serveur MCP, sous-agent, hook ou script, si cela convient mieux.
+- Examen préalable objectif : recommandation de prompt, préférences, CLAUDE.md, serveur MCP, sous-agent, hook ou script, si cela convient mieux.
 
 - Skill-Brief à confirmer : but, non-objectifs, déclencheurs, étapes avec FIXED / FREE / APPROVAL, critères d'acceptation, limites, hypothèses.
 
@@ -707,7 +707,7 @@ Résultat de l'entretien
 
 - Rapport de vérification issu du script de validation et de la liste de contrôle qualité (M1–M8, sécurité, Unslop).
 
-- Instructions d'installation pour ton environnement, pour claude.ai avec le ZIP.
+- Instructions d'installation pour votre environnement, pour claude.ai avec le ZIP.
 
 Contenu du dossier du skill
 
@@ -727,7 +727,7 @@ claudbuch-skill-builder/
 └── evals.json           ← tests de déclenchement propres
 ```
 
-Recommandation : Tester le skill généré dans une session neuve qui ne connaît pas l'entretien (astuce 08 du chapitre 06), et le versionner comme du code.
+Recommandation : tester le skill généré dans une session neuve qui ne connaît pas l'entretien (astuce 08 du chapitre 06), et le versionner comme du code.
 
 Règles pour name et description dans le script de validation : [Agent Skills Specification](https://agentskills.io/specification) · [Agent Skills overview (mots réservés, pas de balises XML)](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills (Help Center : 200 caractères pour les téléversements)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [Create custom skills (claude.com/docs : 1 024 caractères)](https://claude.com/docs/skills/how-to). Le déroulement de l'entretien, la banque de questions et la liste de contrôle sont des recommandations de ce manuel.
 
@@ -735,7 +735,7 @@ Règles pour name et description dans le script de validation : [Agent Skills Sp
 
 ## Sources primaires pour approfondir
 
-Les produits évoluent vite. Vérifie les détails dans la documentation actuelle avant de les utiliser.
+Les produits évoluent rapidement. Vérifiez les détails dans la documentation actuelle avant de les utiliser.
 
 ### Prompting & contexte
 

@@ -4,15 +4,15 @@ PART 5
 
 # Operations & Practice
 
-Economical and secure in everyday use – plus a cheat sheet and a simple step-by-step guide to take away – and a software project with Claude Code from repo to release.
+Economical and secure in everyday use – plus a quick reference and a step-by-step guide – and a software project with Claude Code from repo to release.
 
-[11 Efficiency](https://claudebuch.pages.dev/en/teil5#s11)[12 Security](https://claudebuch.pages.dev/en/teil5#s12)[13 Cheat sheet](https://claudebuch.pages.dev/en/teil5#s13)[14 Guide](https://claudebuch.pages.dev/en/teil5#s14)[15 Software project](https://claudebuch.pages.dev/en/teil5#s15)
+[11 Efficiency](https://claudebuch.pages.dev/en/teil5#s11)[12 Security](https://claudebuch.pages.dev/en/teil5#s12)[13 Quick reference](https://claudebuch.pages.dev/en/teil5#s13)[14 Guide](https://claudebuch.pages.dev/en/teil5#s14)[15 Software project](https://claudebuch.pages.dev/en/teil5#s15)
 
 11 — Efficiency & tokens
 
 ## More result per token: efficient design
 
-Tokens cost money, time and the model's attention. Efficient doesn't mean stingy, but: every token in the context contributes to the task. The biggest levers lie in the design of the workflow, not in shortening prompts.
+Tokens cost money, time and the model's attention. Efficiency does not mean economising at any price, but ensuring that every token in the context contributes to the task. The biggest levers lie in the design of the workflow, not in shortening prompts.
 
 Fig. 11.1 · Where tokens flow – and the matching lever
 
@@ -26,7 +26,7 @@ Only for broad tasks: every subagent has its own context. Smaller models for wor
 
 Long sessions
 
-Cut: new task, new context. State in files instead of in the history. Condense before it gets tight.
+Cut: new task, new context. State in files instead of in the history. Condense before the context runs short.
 
 Fixed instructions
 
@@ -34,23 +34,23 @@ Prompt Caching (API): stable parts first, variables at the end. Rarely needed co
 
 Tool definitions
 
-Clear out: enable only the MCP servers you need. Every tool description takes up context, even unused.
+Reduce: enable only the MCP servers you need. Every tool description takes up context, even unused.
 
 Output
 
-Define the format: structured, without repetition. Dose thinking depth (thinking/effort) to the difficulty.
+Define the format: structured, without repetition. Match thinking depth (thinking/effort) to the difficulty.
 
 PATTERN 01
 
 ### Rough pre-sort, fine finishing
 
-Code or a small model filters, e.g., 10,000 entries down to 50; only then does the large model take a look (cascade, Chapter 04).
+Code or a small model filters, e.g., 10,000 entries down to 50; only then does the large model process them (cascade, Chapter 04).
 
 PATTERN 02
 
 ### Batch for volume
 
-Many uniform requests asynchronously via the Batch API – cheaper when it doesn't have to be immediate.
+Many uniform requests asynchronously via the Batch API – cheaper when results are not needed immediately.
 
 PATTERN 03
 
@@ -72,7 +72,7 @@ Fig. 11.2 · Cascade – rough pre-sort, fine finishing (pattern 01)
 
 50 entries · candidates
 
-↓ the large model takes a close look – only here
+↓ the large model analyses in detail – only here
 
 Result · checked
 
@@ -271,7 +271,7 @@ EXAMPLE
 
 COUNTERMEASURE
 
-Recommendation: ask questions neutrally, demand a counter-hypothesis and evidence for each claim, have findings checked by a second agent without your prior assumption.
+Recommendation: ask questions neutrally, request a counter-hypothesis and evidence for each claim, have findings checked by a second agent without your prior assumption.
 
 Sources: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA: publication entry (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
 
@@ -455,9 +455,9 @@ It follows: plan as if an injection will succeed at some point. What matters the
 
 Sources: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing)
 
-13 — Cheat sheet
+13 — Quick reference
 
-## Sixteen rules to take away
+## Sixteen core rules
 
 01
 
@@ -521,7 +521,7 @@ Minimal permissions, suitable isolation, approval before anything irreversible.
 
 16
 
-Demand evidence – and check it yourself.
+Require evidence – and check it yourself.
 
 UNIVERSAL TEMPLATE · copy-readySingle task · with plan and verification: best-result prompt below
 
@@ -554,15 +554,15 @@ UNIVERSAL TEMPLATE · copy-readySingle task · with plan and verification: best-
 Ask me questions first if anything essential is missing.
 ```
 
-### Always the best possible result – playbook for Claude, Claude Code and skills
+### Consistently strong results – playbook for Claude, Claude Code and skills
 
-The previous chapters explain the building blocks individually; Chapter 14 walks through a task in eight simple steps. Here the same loop appears in compact form for advanced users, to be repeated for every task – whether in chat, in the terminal or as a skill. The core according to Anthropic: tell Claude what it can't see for itself, and give it a check that answers with “pass” or “fail”.
+The previous chapters explain the building blocks individually; Chapter 14 walks through a task in eight steps. Here the same loop appears in compact form for advanced users, to be repeated for every task – whether in chat, in the terminal or as a skill. The core according to Anthropic: tell Claude what it can't see for itself, and give it a check that answers with “pass” or “fail”.
 
 Fig. 13.1 · The best-result loop – seven steps, step 6 leads back
 
 01 · SHARPEN THE GOAL
 
-What is “done”? Testable criteria, scope, audience. Unclear? Let Claude interview you.
+What is “done”? Testable criteria, scope, audience. If unclear, have Claude interview you.
 
 02 · PROVIDE CONTEXT
 
@@ -578,7 +578,7 @@ Watch the first minute. Choose the thinking depth (effort) to match the difficul
 
 05 · VERIFY
 
-Against the criteria from 01: test, build, screenshot, independent reviewer. Demand evidence.
+Against the criteria from 01: test, build, screenshot, independent reviewer. Require evidence.
 
 06 · REFINE
 
@@ -614,15 +614,15 @@ Claude Code
 
 - Plan first, then implement (recommendation): Separate research and planning from implementation. Plan mode with Shift+Tab or /plan before a prompt: Claude reads and plans, but doesn't edit until you approve the plan.
 
-- Provide a check: test, build exit code, linter, fixture diff or browser screenshot next to the mockup. Stricter: /goal, a Stop hook, or /code-review in a fresh subagent. Always demand evidence: command plus output.
+- Provide a check: test, build exit code, linter, fixture diff or browser screenshot next to the mockup. Stricter: /goal, a Stop hook, or /code-review in a fresh subagent. Always require evidence: command plus output.
 
 - Prompt specifically: Name the file, describe the symptom, say what “fixed” looks like. Reference files via @path, paste screenshots. For the full scope: “be ambitious”.
 
-- Steer early: Esc stops and keeps the current state; /rewind (or press twice Esc) rolls back code and/or conversation. Checkpoints don't replace git – Bash changes are not restored.
+- Steer early: Esc stops and keeps the current state; /rewind (or press Esc twice) rolls back code and/or conversation. Checkpoints don't replace git – Bash changes are not restored.
 
 - /clear between tasks; restarting after failed attempts: see Mistake 2 below.
 
-- Targeted subagents: for parallel work, long outputs and independent reviews (e.g. a reviewer with only Read, Grep, Glob). A subagent doesn't give a smarter answer, just fresh eyes.
+- Targeted subagents: for parallel work, long outputs and independent reviews (e.g. a reviewer with only Read, Grep, Glob). A subagent doesn't give a smarter answer, only an unbiased perspective.
 
 - Keep CLAUDE.md short: what belongs in it is covered in Chapter 05. Start with /init, then trim (recommended: under 200 lines). Whatever must apply without exception: hook or deny rule.
 
@@ -638,7 +638,7 @@ Skills
 
 - Evaluations first: at least three test tasks (evaluations) before you write a lot of documentation; for triggering, additionally 5 matching and 5 non-matching requests each (Chapter 06). With the skill-creator plugin: isolated runs, grading, comparison with/without the skill.
 
-- Test triggering: The description says what the skill does and when (third person, main use case first). Test in a fresh session – leftovers from writing hide gaps. Doesn't trigger: add keywords; triggers too often: narrow the description or disable-model-invocation: true.
+- Test triggering: The description says what the skill does and when (third person, main use case first). Test in a fresh session – residual context from writing it conceals gaps. Doesn't trigger: add keywords; triggers too often: narrow the description or disable-model-invocation: true.
 
 - Keep SKILL.md lean: under 500 lines, details in reference files (Chapter 06).
 
@@ -656,13 +656,13 @@ Common mistakes that worsen the result
 
 Unrelated tasks fill the context with irrelevant material. → /clear or a new chat.
 
-2 · Correcting again and again
+2 · Repeated corrections
 
 Failed attempts stay in the context and are read along. → After two corrections, start over with a better prompt.
 
 3 · “Done” without a check
 
-Plausible code that misses edge cases. “All tests green” alone says little. → Provide a check, demand the output as evidence.
+Plausible code that misses edge cases. “All tests green” alone says little. → Provide a check, require the output as evidence.
 
 4 · Bloated CLAUDE.md, ALL CAPS
 
@@ -672,9 +672,9 @@ Long files let rules get lost; emphasis tends to lead to over-application. → T
 
 An unbounded “take a look into it” reads many files. → Limit the scope or use a subagent.
 
-6 · Magic words instead of settings
+6 · Trigger phrases instead of settings
 
-“think harder”, “be thorough”, “don't be lazy” are normal text, don't increase thinking depth and can trigger overwork. → /effort, for a single turn ultrathink; instead of “keep going”, a check.
+“think harder”, “be thorough”, “don't be lazy” are normal text, don't increase thinking depth and can lead to excessive work. → /effort, for a single turn ultrathink; instead of “keep going”, a check.
 
 7 · Implementing every review finding
 
@@ -726,9 +726,9 @@ Recommendation: in Claude Code, enforce the “plan” step with plan mode inste
 
 Template is our own compilation. Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
-14 — Guide in simple steps
+14 — Step-by-step guide
 
-## How to tell Claude which problem is best solved how
+## How to tell Claude how a problem is best solved
 
 Eight steps, in this order. For small tasks, steps 1–3 are enough. The bigger, more expensive or more delicate the task, the more steps you add.
 
@@ -804,7 +804,7 @@ What must not happen? Which data is off-limits, what needs your approval, in whi
 
 ### Have it checked before you adopt it
 
-Demand evidence, run tests, and for important work have a fresh instance check it against a rubric (Chapter 10).
+Require evidence, run tests, and for important work have a fresh instance check it against a rubric (Chapter 10).
 
 “Check against the criteria”
 
@@ -866,7 +866,7 @@ Comes up again and again
 
 Skill (Chapter 06), Workflow (Chapter 09)
 
-UNSURE? · Let Claude interview youalways works
+UNSURE? · Have Claude interview yousuitable for any task
 
 ```
 I have the following problem: [one sentence].
@@ -919,7 +919,7 @@ Commit, update PROGRESS.md, /clear, next slice.
 
 Cycle as a synthesis of the sources (own illustration). Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 
-Getting started
+Orientation
 
 ### Getting into an existing codebase
 
@@ -933,7 +933,7 @@ Getting started
 
 - Code intelligence plugin for your language: definitions and callers via the language server instead of searching files.
 
-PROMPTS · Getting started
+PROMPTS · Orientation
 
 ```
 give me an overview of this codebase
@@ -954,7 +954,7 @@ Tests
 
 - Existing patterns: Claude follows the style, framework and assertions of your existing tests. Say exactly which behaviour to verify and ask for edge cases you might have missed: error conditions, boundary values, unexpected inputs.
 
-- Don't let tests be weakened (recommendation): if a test looks wrong, Claude should report it rather than change it. Protect test files with a hook if needed.
+- Do not allow tests to be weakened (recommendation): if a test looks wrong, Claude should report it rather than change it. Protect test files with a hook if needed.
 
 PROMPT · Fix a bug, test-driven
 
@@ -979,7 +979,7 @@ Bugs
 
 - Tests green, app still wrong: /verify has Claude build and run the app and look at the result.
 
-- Stuck: after two failed corrections, start over with a better prompt (Chapter 13, mistake 2).
+- No progress: after two failed corrections, start over with a better prompt (Chapter 13, mistake 2).
 
 Refactoring
 

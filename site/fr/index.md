@@ -8,15 +8,15 @@ Un manuel en six parties et dix-neuf chapitres : comment Claude traite le contex
 
 RÈGLE DE BASE
 
-Claude ne sait que ce qui figure dans son contexte. Chaque bonne technique de cette page en est une variante : le bon contexte, au bon moment, dans la bonne quantité – à fournir.
+Claude ne sait que ce qui figure dans son contexte. Toutes les techniques présentées sur cette page en sont des applications : fournir le bon contexte, au bon moment, dans la bonne quantité.
 
 01 — Comprendre le modèle
 
-## Ce qui se passe dans la tête de Claude
+## Ce qui se passe dans Claude
 
-Claude est un modèle de langage doté d'une mémoire de travail limitée – la fenêtre de contexte. Tout ce qui influence une réponse doit y entrer : instructions système, ton prompt, fichiers, résultats d'outils, historique.
+Claude est un modèle de langage doté d'une mémoire de travail limitée – la fenêtre de contexte. Tout ce qui influence une réponse doit y entrer : instructions système, votre prompt, fichiers, résultats d'outils, historique.
 
-Fig. 1.1 · Anatomie de la fenêtre de contexte← limitée · tout se dispute la place →
+Fig. 1.1 · Anatomie de la fenêtre de contexte← limitée · tous les éléments partagent l’espace →
 
 Système
 
@@ -24,7 +24,7 @@ Mémoire · CLAUDE.md
 
 Métadonnées des skills
 
-Historique · tes prompts
+Historique · vos prompts
 
 Fichiers · résultats d'outils
 
@@ -32,11 +32,11 @@ libre pour la réflexion + la réponse
 
 CONSÉQUENCE 1
 
-Ce qui n'est pas dans le contexte n'existe pas. Claude ne connaît ton projet, tes conventions et ton objectif que si tu les fournis.
+Ce qui n'est pas dans le contexte n'existe pas. Claude ne connaît votre projet, vos conventions et votre objectif que si vous les lui fournissez.
 
 CONSÉQUENCE 2
 
-Plus n'est pas mieux. L'inutile dilue l'attention – les longues sessions deviennent moins précises.
+Davantage de contexte n'est pas forcément mieux. Les informations superflues diluent l'attention – les longues sessions perdent en précision.
 
 CONSÉQUENCE 3
 
@@ -44,7 +44,7 @@ Chaque nouvelle session démarre vide. Le savoir récurrent va dans la mémoire,
 
 CONSÉQUENCE 4
 
-Le savoir intégré s'arrête à la date d'entraînement. Pour le présent : recherche web, connecteurs ou tes fichiers.
+Le savoir intégré s'arrête à la date d'entraînement. Pour le présent : recherche web, connecteurs ou vos propres fichiers.
 
 Forces
 - Lire et condenser de longs documents et bases de code
@@ -77,9 +77,9 @@ Sources : [Effective context engineering for AI agents](https://www.anthropic.co
 
 02 — La boîte à outils
 
-## Où tu travailles avec Claude – et pour quoi
+## Où travailler avec Claude – et pour quelles tâches
 
-Le même modèle, trois postes de travail. Choisis selon la tâche, pas par habitude.
+Un même modèle, trois environnements de travail. Le choix dépend de la tâche, non de l’habitude.
 
 ### Claude App
 
@@ -101,7 +101,7 @@ Pour réfléchir, écrire, rechercher et obtenir des résultats finis.
 
 TERMINAL · IDE · WEB
 
-Travail agentique directement dans ton dépôt.
+Travail agentique directement dans votre dépôt.
 
 - CLAUDE.md – mémoire du projet, chargée automatiquement
 
@@ -117,11 +117,11 @@ Travail agentique directement dans ton dépôt.
 
 ### API & Agent SDK
 
-TES PROPRES APPLICATIONS
+VOS PROPRES APPLICATIONS
 
-Intégrer Claude dans tes logiciels et pipelines.
+Intégrer Claude dans vos logiciels et pipelines.
 
-- Tool Use – Claude appelle tes fonctions
+- Tool Use – Claude appelle vos fonctions
 
 - Prompt Caching – longs préfixes fixes à moindre coût
 
@@ -137,9 +137,9 @@ Sources : [Extend Claude Code](https://code.claude.com/docs/en/features-overview
 
 03 — Communication
 
-## Comment parler à Claude pour qu'il réponde avec précision
+## Communiquer avec Claude pour obtenir des réponses précises
 
-Traite Claude comme une brillante nouvelle collègue à son premier jour : très compétente, mais sans aucune connaissance préalable de toi, de ton projet et de tes exigences. Plus le briefing est clair, meilleur est le résultat.
+Considérez Claude comme une nouvelle collègue très compétente à son premier jour : qualifiée, mais sans aucune connaissance préalable de vous, de votre projet ni de vos exigences. Plus le briefing est clair, meilleur est le résultat.
 
 Fig. 3.1 · Anatomie d'un prompt solide
 
@@ -210,17 +210,17 @@ Si une information manque, écris [MANQUANT]
 au lieu d'estimer.
 ```
 
-### Dix techniques qui marchent vraiment
+### Dix techniques éprouvées
 
 T-01 · CLARTÉ
 
-### Sois explicite
+### Être explicite
 
-Qui veut plus doit demander plus. « Construis un tableau de bord complet avec toutes les fonctions utiles » plutôt que « un tableau de bord ».
+Pour obtenir davantage, il faut le demander explicitement. « Construis un tableau de bord complet avec toutes les fonctions utiles » plutôt que « un tableau de bord ».
 
 T-02 · MOTIVATION
 
-### Explique le pourquoi
+### Expliquer la raison
 
 « Pas d'abréviations, car le texte sera lu à voix haute » se généralise mieux que « pas d'abréviations ».
 
@@ -228,7 +228,7 @@ T-03 · STRUCTURE
 
 ### Balises XML
 
-Sépare instructions, données et exemples avec des balises comme <document>, <exemple>. Réduit le risque que Claude confonde instructions et données – mais ne protège pas seul contre la manipulation (chapitre 12).
+Séparez les instructions, les données et les exemples à l'aide de balises comme <document>, <exemple>. Réduit le risque que Claude confonde instructions et données – mais ne protège pas seul contre la manipulation (chapitre 12).
 
 T-04 · EXEMPLES
 
@@ -240,7 +240,7 @@ T-05 · RÉFLEXION
 
 ### De la place pour réfléchir
 
-Pour les tâches complexes, utilise la réflexion adaptative ou un effort plus élevé ou demande « réfléchis d'abord, puis réponds ».
+Pour les tâches complexes, utilisez la réflexion adaptative ou un niveau d'effort plus élevé, ou demandez « réfléchis d'abord, puis réponds ».
 
 T-06 · ORDRE
 
@@ -262,21 +262,21 @@ Le dire explicitement : nommer l'incertitude vaut mieux que deviner. Selon la do
 
 T-09 · STYLE
 
-### Le style déteint
+### Le style du prompt se transmet
 
-Un prompt en texte suivi produit plutôt du texte suivi, un prompt en Markdown plutôt du Markdown. Écris comme tu veux la réponse.
+Un prompt en texte suivi produit plutôt du texte suivi, un prompt en Markdown plutôt du Markdown. Rédigez le prompt dans le style attendu pour la réponse.
 
 T-10 · ITÉRATION
 
 ### Corriger de façon ciblée plutôt que recommencer
 
-Dis concrètement ce qui ne va pas (« Section 2 trop technique, public de non-spécialistes »). En cas d'impasse : nouvelle session avec un meilleur briefing.
+Indiquez concrètement ce qui ne convient pas (« Section 2 trop technique, public de non-spécialistes »). En cas d'impasse : nouvelle session avec un meilleur briefing.
 
 Comment Claude communique
 
-### Ce que tu peux attendre – et exiger
+### Ce que l'on peut attendre – et exiger
 
-Claude est conçu pour répondre de façon directe et honnête, nommer l'incertitude et poser des questions en cas de réelle ambiguïté. Tu contrôles le ton, la profondeur et la forme – durablement via les préférences ou la mémoire, ponctuellement dans le prompt.
+Claude est conçu pour répondre de façon directe et honnête, nommer l'incertitude et poser des questions en cas de réelle ambiguïté. Vous contrôlez le ton, la profondeur et la forme – durablement via les préférences ou la mémoire, ponctuellement dans le prompt.
 
 - Autoriser les questions : « Pose-moi d'abord jusqu'à 3 questions si quelque chose n'est pas clair. »
 

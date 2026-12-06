@@ -33,7 +33,7 @@ ClaudeBuch has six parts with 19 chapters, each available in German, German (Swi
 | 2 · Planning & Knowledge | 04 Goals & approaches (incl. role and leadership models) · 05 Context & memory (incl. project start) · 06 Skills |
 | 3 · Tools & Code | 07 Integration: MCP & software · 08 Code, agent or your own model |
 | 4 · Automation & Quality | 09 Orchestration & workflows · 10 Quality: unslop, review, self-improvement |
-| 5 · Operations & Practice | 11 Efficiency & tokens · 12 Security & isolation (incl. manipulation techniques) · 13 Cheat sheet (incl. best-result playbook) · 14 Guide in simple steps · 15 Software project with Claude Code: from repo to release |
+| 5 · Operations & Practice | 11 Efficiency & tokens · 12 Security & isolation (incl. manipulation techniques) · 13 Quick reference (incl. best-result playbook) · 14 Step-by-step guide · 15 Software project with Claude Code: from repo to release |
 | 6 · Cutting Edge | 16 Cutting edge · 17 The most-used skills, dissected · 18 The ClaudeBuch Skill Builder · 19 Sources & further reading |
 
 ### Quality standards
@@ -69,7 +69,7 @@ The browser opens **http://127.0.0.1:8080** automatically. If not, enter the add
 
 **3. Stop** – press **Ctrl+C** in the server window or close the window.
 
-**Other port**, if 8080 is taken: `scripts\start.bat 9000` or `sh scripts/start.sh 9000`, then open http://127.0.0.1:9000.
+**Port taken:** `start.sh` automatically switches to the next free port and prints it. Fixed port: `scripts\start.bat 9000` or `sh scripts/start.sh 9000`, then open http://127.0.0.1:9000.
 
 **Without a server:** double-click `site/index.html` (or `site/en/index.html`) to open it in the browser. Content, graphics and fonts work this way too.
 

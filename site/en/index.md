@@ -4,7 +4,7 @@
 
 A handbook in six parts and nineteen chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates and primary sources.
 
-[Get started](https://claudebuch.pages.dev/en/#grundgesetz)
+[Start with Part 1](https://claudebuch.pages.dev/en/#grundgesetz)
 
 GROUND RULE
 
@@ -58,7 +58,7 @@ Strengths
 Know the weaknesses (the handbook's assessment)
 - Can sound confident and still be wrong
 
-- Exact mental arithmetic – better to have code run it
+- Exact arithmetic without tools – delegate it to code
 
 - Unclear requests get filled in plausibly but wrongly
 
@@ -67,7 +67,7 @@ Know the weaknesses (the handbook's assessment)
 What follows
 - Always state the goal and success criterion explicitly
 
-- Demand evidence and sources
+- Require evidence and sources
 
 - Delegate calculations and checks to tools
 
@@ -139,7 +139,7 @@ Sources: [Extend Claude Code](https://code.claude.com/docs/en/features-overview)
 
 ## How to talk to Claude so it answers precisely
 
-Treat Claude like a brilliant new colleague on their first day: highly competent, but with no prior knowledge of you, your project or your standards. The clearer the briefing, the better the result.
+Brief Claude as you would brief a highly qualified new colleague: competent, but without prior knowledge of you, your project or your standards. The clearer the briefing, the better the result.
 
 Fig. 3.1 · Anatomy of a strong prompt
 
@@ -210,7 +210,7 @@ If a piece of information is missing, write [MISSING]
 instead of estimating.
 ```
 
-### Ten techniques that really work
+### Ten proven techniques
 
 T-01 · CLARITY
 
@@ -262,7 +262,7 @@ Say it explicitly: naming uncertainty is better than guessing. According to Anth
 
 T-09 · STYLE
 
-### Style rubs off
+### Style carries over
 
 A prompt in prose tends to produce prose, Markdown prompts tend to produce Markdown. Write the way you want the answer.
 
@@ -270,11 +270,11 @@ T-10 · ITERATION
 
 ### Correct precisely instead of restarting
 
-Say concretely what doesn't fit (“Section 2 too technical, audience is lay people”). If stuck: a new session with a better briefing.
+Say concretely what doesn't fit (“Section 2 too technical, audience is lay people”). If that does not help: a new session with a better briefing.
 
 How Claude communicates
 
-### What you can expect – and demand
+### What you can expect and request
 
 Claude is designed to answer directly and honestly, to name uncertainty and to ask when something is genuinely ambiguous. You control tone, depth and form – permanently via preferences or memory, situationally in the prompt.
 
@@ -286,7 +286,7 @@ Claude is designed to answer directly and honestly, to name uncertainty and to a
 
 - Control length: “Answer in 3 sentences” is clearer than “be brief”.
 
-- Set it permanently: Style wishes in preferences / project instructions.
+- Set it permanently: Style requirements in preferences / project instructions.
 
 Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 

@@ -6,7 +6,7 @@ Autor: Jan (Agent4Forensic) (https://github.com/Agent4Forensic). Lizenz: CC BY-N
 
 ## Deutsch
 
-- [ClaudeBuch – Teil 1: Grundlagen](https://claudebuch.pages.dev/de/index.md): Teil 1: Was in Claude passiert, wo du mit Claude arbeitest und wie du so mit Claude sprichst, dass es präzise antwortet – Grundlagen mit Primärquellen.
+- [ClaudeBuch – Teil 1: Grundlagen](https://claudebuch.pages.dev/de/index.md): Teil 1: Was in Claude passiert, wo Sie mit Claude arbeiten und wie Sie Aufträge so formulieren, dass Claude präzise antwortet – Grundlagen mit Primärquellen.
 - [ClaudeBuch – Teil 2: Planen & Wissen](https://claudebuch.pages.dev/de/teil2.md): Teil 2: Ziel und Lösungsweg getrennt vorgeben, Rollenmodelle und Projektstart, Wissen an der richtigen Stelle ablegen und Skills schreiben, die Claude bei Bedarf lädt.
 - [ClaudeBuch – Teil 3: Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3.md): Teil 3: Claude mit Software arbeiten lassen – Werkzeuge, MCP und Computer Use – und für jeden Arbeitsschritt das passende Werkzeug wählen, Code statt Agent wo möglich.
 - [ClaudeBuch – Teil 4: Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4.md): Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.
@@ -20,7 +20,7 @@ Autor: Jan (Agent4Forensic) (https://github.com/Agent4Forensic). Lizenz: CC BY-N
 - [ClaudeBuch – Part 3: Tools & Code](https://claudebuch.pages.dev/en/teil3.md): Part 3: Let Claude work with software – tools, MCP and computer use – and pick the right tool for every step, preferring code over agents where possible.
 - [ClaudeBuch – Part 4: Automation & Quality](https://claudebuch.pages.dev/en/teil4.md): Part 4: Distribute tasks with multi-agent and orchestration patterns, secure results through reviews and keep improving answers and workflows.
 - [ClaudeBuch – Part 5: Operations & Practice](https://claudebuch.pages.dev/en/teil5.md): Part 5: Efficient design per token, working securely locally, in containers, VMs or air-gapped, defending against manipulation, sixteen rules, a step-by-step guide and a software project with Claude Code from repo to release.
-- [ClaudeBuch – Part 6: Cutting Edge](https://claudebuch.pages.dev/en/teil6.md): Part 6: What the best projects and most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.
+- [ClaudeBuch – Part 6: Cutting Edge](https://claudebuch.pages.dev/en/teil6.md): Part 6: What leading projects and the most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.
 
 ## Français
 
@@ -35,7 +35,7 @@ Autor: Jan (Agent4Forensic) (https://github.com/Agent4Forensic). Lizenz: CC BY-N
 
 Entspricht der deutschen Fassung mit „ss“ statt „ß“.
 
-- [ClaudeBuch – Teil 1: Grundlagen](https://claudebuch.pages.dev/de-ch/index.md): Teil 1: Was in Claude passiert, wo du mit Claude arbeitest und wie du so mit Claude sprichst, dass es präzise antwortet – Grundlagen mit Primärquellen.
+- [ClaudeBuch – Teil 1: Grundlagen](https://claudebuch.pages.dev/de-ch/index.md): Teil 1: Was in Claude passiert, wo Sie mit Claude arbeiten und wie Sie Aufträge so formulieren, dass Claude präzise antwortet – Grundlagen mit Primärquellen.
 - [ClaudeBuch – Teil 2: Planen & Wissen](https://claudebuch.pages.dev/de-ch/teil2.md): Teil 2: Ziel und Lösungsweg getrennt vorgeben, Rollenmodelle und Projektstart, Wissen an der richtigen Stelle ablegen und Skills schreiben, die Claude bei Bedarf lädt.
 - [ClaudeBuch – Teil 3: Werkzeuge & Code](https://claudebuch.pages.dev/de-ch/teil3.md): Teil 3: Claude mit Software arbeiten lassen – Werkzeuge, MCP und Computer Use – und für jeden Arbeitsschritt das passende Werkzeug wählen, Code statt Agent wo möglich.
 - [ClaudeBuch – Teil 4: Automatisieren & Qualität](https://claudebuch.pages.dev/de-ch/teil4.md): Teil 4: Aufgaben gezielt verteilen mit Mustern für Multi-Agenten-Arbeit und Orchestrierung, Ergebnisse durch Reviews sichern und Antworten wie Workflows verbessern.

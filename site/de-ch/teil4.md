@@ -12,7 +12,7 @@ Aufgaben auf mehrere Agenten verteilen, wiederholbare Workflows bauen und die Qu
 
 ## Aufgaben gezielt verteilen: Muster für Multi-Agenten-Arbeit
 
-Orchestrierung heisst: Claude zerlegt eine grosse Aufgabe und verteilt Teile auf spezialisierte Durchläufe oder Subagenten mit jeweils eigenem, sauberem Kontext. Fang immer mit dem einfachsten Muster an, das funktioniert.
+Orchestrierung heisst: Claude zerlegt eine grosse Aufgabe und verteilt Teile auf spezialisierte Durchläufe oder Subagenten mit jeweils eigenem, sauberem Kontext. Beginnen Sie stets mit dem einfachsten Muster, das funktioniert.
 
 ### A · Verkettung
 
@@ -42,7 +42,7 @@ Teil 1Teil 2Teil 3
 
 ⇉Zusammenführen
 
-Unabhängige Teile gleichzeitig. Oder dieselbe Aufgabe mehrfach und abstimmen lassen. Wann: Breite, Tempo, Zweitmeinung.
+Unabhängige Teile gleichzeitig. Alternativ dieselbe Aufgabe mehrfach bearbeiten und abstimmen lassen. Wann: Breite, Tempo, Zweitmeinung.
 
 ### D · Orchestrator–Worker
 
@@ -60,7 +60,7 @@ EVALUATOR-OPTIMIZER
 
 Erzeuger→ Entwurf →Prüfer↺ Feedback
 
-Einer erstellt, ein anderer bewertet gegen klare Kriterien, bis es passt. Wann: messbare Qualitätskriterien existieren.
+Ein Agent erstellt, ein anderer bewertet gegen klare Kriterien, bis das Ergebnis sie erfüllt. Wann: messbare Qualitätskriterien existieren.
 
 ### Entscheidungshilfe
 
@@ -70,11 +70,11 @@ KOSTEN / NUTZEN
 
 - Lohnt sich bei breiten, parallelisierbaren Aufgaben, kaum bei eng verzahnten.
 
-- Ein guter Einzelprompt schlägt einen schlecht gebrieften Agentenschwarm.
+- Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten.
 
 Abb. 9.1 · Ein guter Teilauftrag – was jeder Worker mitbekommen muss
 
-Subagenten starten ohne deinen Gesprächsverlauf. Sie wissen nur, was im Auftrag steht. Darum braucht jeder Teilauftrag die gleiche Sorgfalt wie dein eigener Prompt.
+Subagenten starten ohne Ihren Gesprächsverlauf. Sie wissen nur, was im Auftrag steht. Darum braucht jeder Teilauftrag die gleiche Sorgfalt wie Ihr eigener Prompt.
 
 ZIEL
 
@@ -86,7 +86,7 @@ Pfade, Quellen, Vorwissen, Zweck.
 
 GRENZEN
 
-Was nicht anfassen? Wo aufhören?
+Was bleibt unberührt? Wo endet die Aufgabe?
 
 WERKZEUGE
 
@@ -100,13 +100,13 @@ HEBEL 01
 
 ### Plan zuerst
 
-Plan-Modus oder „erst planen, dann auf Freigabe warten“. Fehler im Plan sind billig, Fehler im Code teuer.
+Plan-Modus oder „erst planen, dann auf Freigabe warten“. Fehler im Plan kosten wenig, Fehler im Code viel.
 
 HEBEL 02
 
 ### Aufgabenliste sichtbar
 
-Eine Todo-Liste hält lange Läufe auf Kurs und zeigt dir den Fortschritt. Je nach Version und Modell zeigt Claude Code sie erst, wenn du darum bittest.
+Eine Todo-Liste hält lange Läufe auf Kurs und zeigt Ihnen den Fortschritt. Je nach Version und Modell zeigt Claude Code sie erst auf Anfrage.
 
 HEBEL 03
 
@@ -162,7 +162,7 @@ Erfinde keine Probleme; wenn alles passt, sag es.
 
 ### Vom Einzellauf zum wiederholbaren Workflow
 
-Ein Workflow ist ein festgehaltener Ablauf, der ohne neues Briefing gleich gut läuft. Baue ihn aus einer erfolgreichen Sitzung heraus und lege fest, welche Schritte Code, welche Modell und wo Menschen entscheiden.
+Ein Workflow ist ein festgehaltener Ablauf, der ohne neues Briefing gleich gut läuft. Leiten Sie ihn aus einer erfolgreichen Sitzung ab und legen Sie fest, welche Schritte Code übernimmt, welche das Modell und wo Menschen entscheiden.
 
 Abb. 9.2 · Bauplan eines Workflows
 
@@ -172,7 +172,7 @@ Befehl, Zeitplan, Datei-Eingang, Hook
 
 EINGABE
 
-Was genau kommt rein, validiert
+Genau definiert und validiert
 
 CODE-SCHRITTE
 
@@ -198,7 +198,7 @@ Quellen: [Building effective agents](https://www.anthropic.com/research/building
 
 ## Gute Ergebnisse sichern – und besser werden lassen
 
-Qualität entsteht aus drei Bausteinen: klare Stilvorgaben gegen generischen KI-Text, prüfbare Bewertungsraster und Schleifen, in denen Antworten und Workflows sich anhand dieser Raster verbessern. Das Urteil bleibt bei dir.
+Qualität entsteht aus drei Bausteinen: klare Stilvorgaben gegen generischen KI-Text, prüfbare Bewertungsraster und Schleifen, in denen Antworten und Workflows sich anhand dieser Raster verbessern. Das Urteil bleibt bei Ihnen.
 
 ### Unslop: generischen KI-Text vermeiden
 
@@ -252,7 +252,7 @@ Ergebnis mit Belegen
 
 2 · AUSFÜHREN
 
-Tests, Code, Rechnung laufen lassen
+Tests, Code und Berechnungen ausführen
 
 →
 
@@ -345,11 +345,11 @@ Claude schlägt Änderung an SKILL.md / CLAUDE.md als Diff vor
 
 4 · Eval
 
-Testfälle laufen lassen: besser und nichts kaputt?
+Testfälle ausführen: besser und ohne Regressionen?
 
 5 · Freigabe
 
-Du übernimmst, Version im Git
+Sie übernehmen, Version in Git
 
 ```
 Am Ende der Aufgabe: Was musste ich korrigieren
@@ -360,7 +360,7 @@ ohne meine Freigabe. Lass danach evals/ laufen.
 
 LEITPLANKEN
 
-Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei optimiert das System auf das falsche Ziel, wird immer länger, oder es schleichen sich Fehler ein.
+Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und menschliche Freigabe. Ohne diese drei Elemente optimiert das System auf das falsche Ziel, wird immer umfangreicher, oder es schleichen sich Fehler ein.
 
 Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 

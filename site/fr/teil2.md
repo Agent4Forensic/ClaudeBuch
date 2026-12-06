@@ -4,7 +4,7 @@ PARTIE 2
 
 # Planifier & savoir
 
-Avant que Claude se lance : un objectif clair, le bon contexte et des skills qui regroupent le savoir récurrent.
+Avant que Claude ne commence : un objectif clair, le bon contexte et des skills qui regroupent le savoir récurrent.
 
 [04 Objectifs](https://claudebuch.pages.dev/fr/teil2#s4)[05 Contexte](https://claudebuch.pages.dev/fr/teil2#s5)[06 Skills](https://claudebuch.pages.dev/fr/teil2#s6)
 
@@ -12,7 +12,7 @@ Avant que Claude se lance : un objectif clair, le bon contexte et des skills qui
 
 ## Fixer le quoi et le comment séparément
 
-La plupart des résultats faibles ne viennent pas d'une mauvaise formulation, mais d'un objectif flou. Décris d'abord à quoi on reconnaît un résultat terminé – puis décide consciemment quelle part de la démarche tu imposes.
+La plupart des résultats faibles ne viennent pas d'une mauvaise formulation, mais d'un objectif flou. Décrivez d'abord à quoi l'on reconnaît un résultat terminé – puis décidez délibérément quelle part de la démarche vous imposez.
 
 Fig. 4.1 · Objectif × chemin – quatre modes de travail
 
@@ -111,7 +111,7 @@ Règle empirique fragile · réglementé · recevable en justice → imposer le 
 
 ### Modèles de rôles et de direction : comment déléguer
 
-Deux questions déterminent la qualité de la délégation à Claude : quel rôle donnes-tu à Claude – et quel rôle prends-tu toi-même ? Plus Claude assume de responsabilités, moins tu as besoin de consignes étape par étape, mais plus l'objectif, les critères d'acceptation et les points de contrôle deviennent importants.
+Deux questions déterminent la qualité de la délégation à Claude : quel rôle attribuez-vous à Claude – et quel rôle assumez-vous vous-même ? Plus Claude assume de responsabilités, moins vous avez besoin de consignes étape par étape, mais plus l'objectif, les critères d'acceptation et les points de contrôle deviennent importants.
 
 Fig. 4.2 · L'escalier de la délégation – de l'outil au mode PDG (modèle de ce manuel)
 
@@ -119,7 +119,7 @@ NIVEAU 1
 
 ### Outil
 
-Tu donnes des instructions exactes, Claude exécute.
+Vous donnez des instructions exactes, Claude exécute.
 
 NIVEAU 2
 
@@ -143,13 +143,13 @@ NIVEAU 5
 
 ### Mode PDG
 
-Tu fixes la vision, le budget, les garde-fous et l'acceptation. Claude planifie et pilote une équipe d'agents sur une longue durée.
+Vous fixez la vision, le budget, les garde-fous et l'acceptation. Claude planifie et pilote une équipe d'agents sur une longue durée.
 
-← plus de consignes étape par étape de ta partplus d'autonomie, plus de critères d'acceptation, plus d'isolation →
+← davantage de consignes étape par étape de votre partplus d'autonomie, plus de critères d'acceptation, plus d'isolation →
 
 ### Donner un rôle à Claude – ce que cela apporte et ce que cela n'apporte pas
 
-- Anthropic : un rôle dans le prompt système oriente le comportement et le ton vers ton cas d'usage ; une seule phrase fait déjà une différence.
+- Anthropic : un rôle dans le prompt système oriente le comportement et le ton vers votre cas d'usage ; une seule phrase fait déjà une différence.
 
 - Recherche : une étude portant sur 162 rôles et 2 410 questions factuelles (EMNLP 2024) a constaté que les personas dans le prompt système n'améliorent pas en moyenne la précision sur des questions objectives ; l'effet de chaque rôle était largement aléatoire.
 
@@ -220,11 +220,11 @@ Outil / junior
 
 le chemin est fixé, des règles s'appliquent ou la valeur probante compte
 
-tu ne connais pas toi-même le meilleur chemin
+vous ne connaissez pas vous-même le meilleur chemin
 
 Senior / expert métier
 
-l'objectif est clair, le chemin ouvert et tu veux des contre-arguments
+l'objectif est clair, le chemin ouvert et vous souhaitez des contre-arguments
 
 il n'existe pas de critères vérifiables
 
@@ -272,7 +272,7 @@ EXEMPLE
 
 Préférences / mémoire
 
-Qui tu es, comment tu veux les réponses
+Qui vous êtes, quel type de réponses vous souhaitez
 
 à chaque session
 
@@ -332,9 +332,9 @@ Pour les longs projets, faire consigner l'avancement dans un fichier de notes �
 
 Sources : [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
-### Démarrage de projet : ce que tu dis à Claude au début, ce que tu crées et comment tu structures
+### Démarrage de projet : instructions initiales, éléments à créer, structure
 
-La première heure d'un projet détermine combien de fois tu devras réexpliquer la même chose plus tard. Objectif du démarrage : Claude connaît l'objectif et les critères d'acceptation, dispose d'un emplacement fixe pour le savoir durable (instructions de projet ou CLAUDE.md), de limites claires grâce aux droits et d'une vérification à l'aune de laquelle il peut mesurer son travail. Cela vaut pour les projets dans l'app Claude comme pour les dépôts avec Claude Code.
+La première heure d'un projet détermine combien de fois vous devrez réexpliquer la même chose plus tard. Objectif du démarrage : Claude connaît l'objectif et les critères d'acceptation, dispose d'un emplacement fixe pour le savoir durable (instructions de projet ou CLAUDE.md), de limites claires grâce aux droits et d'une vérification à l'aune de laquelle il peut mesurer son travail. Cela vaut pour les projets dans l'app Claude comme pour les dépôts avec Claude Code.
 
 Fig. · Démarrage de projet en six étapes (recommandation)
 
@@ -378,7 +378,7 @@ Corrigé deux fois → CLAUDE.md. Processus → skills.
 
 Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
-### Ce que tu dis au début
+### Instructions initiales
 
 MODÈLE · Prompt de lancementpremier message
 
@@ -435,7 +435,7 @@ Le plan avant le code. En mode plan, Claude lit des fichiers, explore et écrit 
 
 3
 
-Fournir un contrôle. Sans quelque chose que Claude peut exécuter, il s'arrête quand le travail « a l'air terminé ». Selon la doc, c'est alors toi qui sers de suite de tests. Exige des preuves : commande exécutée et sortie.
+Fournir un contrôle. Sans quelque chose que Claude peut exécuter, il s'arrête quand le travail « a l'air terminé ». Selon la doc, c'est alors vous qui servez de suite de tests. Exigez des preuves : commande exécutée et sortie.
 
 4
 
@@ -447,7 +447,7 @@ L'état dans des fichiers, pas dans l'historique. Le harness d'Anthropic pour le
 
 Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
-### Ce que tu crées
+### Éléments à créer
 
 APP CLAUDE · PROJETS
 
@@ -455,7 +455,7 @@ APP CLAUDE · PROJETS
 
 Selon Anthropic, les projets sont des espaces de travail autonomes avec leurs propres historiques de chat et bases de connaissances.
 
-- Créer : « Projects » → « + New Project ». Le nom et la description, Claude ne les voit pas, ils ne sont que pour toi.
+- Créer : « Projects » → « + New Project ». Le nom et la description, Claude ne les voit pas, ils ne servent qu'à vous.
 
 - « Set project instructions » : règles durables pour chaque chat du projet, p. ex. rôle, ton, format de sortie, obligation de preuve.
 
@@ -469,7 +469,7 @@ Règle empirique : Dans les instructions va ce qui vaut pour chaque question (co
 
 Sources : [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) · [How can I create and manage projects?](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)
 
-CLAUDE CODE · Squelette de dépôtseulement ce dont tu as besoin
+CLAUDE CODE · Squelette de dépôtseulement ce dont vous avez besoin
 
 ```
 mon-projet/
@@ -495,7 +495,7 @@ mon-projet/
 
 - Selon la doc, la plupart ne modifient que CLAUDE.md et settings.json. Les skills, les règles et les sous-agents sont optionnels et s'ajoutent au besoin.
 
-- settings.local.json est écrit par Claude Code lui-même lorsque tu choisis « Yes, and don't ask again », et il le garde hors de Git.
+- settings.local.json est écrit par Claude Code lui-même lorsque vous choisissez « Yes, and don't ask again », et il le garde hors de Git.
 
 Sources : [Explore the .claude directory](https://code.claude.com/docs/en/claude-directory) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Best practices](https://code.claude.com/docs/en/best-practices) · [Settings files and precedence](https://code.claude.com/docs/en/settings)
 
@@ -519,15 +519,15 @@ Autorisations & sécurité dès le départ
 
 - deny s'applique dans tous les modes, y compris en mode auto et en bypassPermissions. Selon la documentation, les nouvelles sessions interactives dans le terminal et dans VS Code démarrent en mode auto (à partir de Claude Code v2.1.283 ; si le mode auto n'est pas disponible, par exemple parce qu'il est désactivé par un paramètre ou non pris en charge par le modèle, la session démarre en mode manuel).
 
-- Connaître les limites : Une règle Read ne s'applique pas lorsqu'un script ouvre le fichier. Pour une limite au niveau du système d'exploitation, active en plus la sandbox (/sandbox).
+- Connaître les limites : Une règle Read ne s'applique pas lorsqu'un script ouvre le fichier. Pour une limite au niveau du système d'exploitation, activez en plus la sandbox (/sandbox).
 
-- L'équipe vs. toi : deny et ask du fichier commité s'appliquent immédiatement, les règles allow seulement lorsque la personne fait confiance au dossier.
+- L'équipe et l'individu : deny et ask du fichier commité s'appliquent immédiatement, les règles allow seulement lorsque la personne fait confiance au dossier.
 
 - Rester concis : Anthropic conseille de garder les règles appliquées peu nombreuses. Quarante règles sont le plus souvent des préférences que Claude pourrait peser lui-même.
 
 Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Settings files and precedence](https://code.claude.com/docs/en/settings) · [How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
-### Comment tu structures
+### Structurer
 
 MODÈLE · CLAUDE.mdObjectif : moins de 200 lignes
 
@@ -563,7 +563,7 @@ Règles pour le contenu
 
 - Test avant chaque ligne : Claude pourrait-il trouver cela en lisant le code, et irait-il vérifier ? Si les deux sont oui : supprimer.
 
-- Y ont leur place : les commandes exactes de test, de typecheck et de lint, les endroits trompeurs du code, les décisions qui ne figurent pas dans le dépôt, et tout ce que tu as déjà corrigé deux fois.
+- Y ont leur place : les commandes exactes de test, de typecheck et de lint, les endroits trompeurs du code, les décisions qui ne figurent pas dans le dépôt, et tout ce que vous avez déjà dû corriger deux fois.
 
 - Concret plutôt que vague : « Run npm test before committing » plutôt que « Test your changes » (exemples tirés de la doc).
 
@@ -583,15 +583,15 @@ CLAUDE.md distribué par l'IT, p. ex. /etc/claude-code/CLAUDE.md (Linux). Standa
 
 Utilisateur (tous les projets)
 
-~/.claude/CLAUDE.md: tes préférences partout, p. ex. style de réponse, format de commit.
+~/.claude/CLAUDE.md : vos préférences pour tous les projets, p. ex. style de réponse, format de commit.
 
 Projet (équipe, Git)
 
 ./CLAUDE.md ou ./.claude/CLAUDE.md, plus .claude/rules/ (optionnel avec paths:, ne se charge alors que pour les fichiers correspondants).
 
-En local (toi seul, ici)
+En local (vous seul, ici)
 
-./CLAUDE.local.md, dans .gitignore: URL de sandbox, tes propres données de test.
+./CLAUDE.local.md, dans .gitignore: URL de sandbox, vos propres données de test.
 
 Auto-Memory (Claude écrit)
 
@@ -633,7 +633,7 @@ Checklist : compilation personnelle sur la base de [Best practices for Claude Co
 
 ## Skills : un savoir spécialisé que Claude charge lui-même au besoin
 
-Un skill est un dossier contenant un SKILL.md – des instructions, éventuellement complétées par des scripts, des références et des modèles. Au lieu d'expliquer chaque fois la même chose, tu l'écris une fois. Claude reconnaît lui-même quand le skill convient.
+Un skill est un dossier contenant un SKILL.md – des instructions, éventuellement complétées par des scripts, des références et des modèles. Au lieu d'expliquer chaque fois la même chose, vous la rédigez une seule fois. Claude reconnaît lui-même quand le skill convient.
 
 Fig. 6.1 · Progressive disclosure – trois niveaux de chargement
 
@@ -711,7 +711,7 @@ Entrée : msgstore.db → sortie : voir assets/exemple.md
 
 ② DESCRIPTION = DÉCLENCHEUR
 
-Le champ le plus important. Ce que fait le skill et quand il doit s'appliquer – avec les mots que les utilisateurs emploient vraiment. À la troisième personne. 1 024 caractères max. selon le standard ; l'article d'aide de claude.ai indique 200 pour les skills téléversés. Avec 200 caractères au plus, tu es tranquille partout.
+Le champ le plus important. Ce que fait le skill et quand il doit s'appliquer – avec les mots que les utilisateurs emploient vraiment. À la troisième personne. 1 024 caractères max. selon le standard ; l'article d'aide de claude.ai indique 200 pour les skills téléversés. Une limite de 200 caractères garantit la compatibilité partout.
 
 ③ CHECKLIST
 
@@ -725,11 +725,11 @@ Tout ce qui doit toujours se dérouler de la même façon va dans du code – pa
 
 Justifier brièvement – Claude applique alors la règle intelligemment, même dans les cas limites.
 
-### Trucs & astuces pour écrire des skills
+### Recommandations pour la rédaction de skills
 
 ASTUCE 01
 
-### Rédiger la description de façon un peu « insistante »
+### Formuler la description de manière affirmée
 
 Les skills se déclenchent plutôt trop rarement que trop souvent. Nommer des déclencheurs concrets : types de fichiers, termes, situations.
 
@@ -737,19 +737,19 @@ ASTUCE 02
 
 ### N'écrire que ce que Claude ne sait pas
 
-Pas de manuel sur SQLite. Uniquement tes conventions, pièges, formats internes et exigences de qualité.
+Pas de manuel sur SQLite. Uniquement vos conventions, pièges, formats internes et exigences de qualité.
 
 ASTUCE 03
 
 ### Choisir consciemment le degré de liberté
 
-Déroulements fragiles : commandes exactes. Tâches créatives : principes (règle empirique du chapitre 04). Pont étroit – garde-fous ; champ ouvert – direction.
+Déroulements fragiles : commandes exactes. Tâches créatives : principes (règle empirique du chapitre 04). Chemin étroit : des garde-fous ; terrain ouvert : une direction.
 
 ASTUCE 04
 
 ### Distiller à partir du vrai travail
 
-D'abord résoudre une tâche avec Claude, puis : « Fais-en un skill. » Ce que tu as dû expliquer plusieurs fois y a sa place.
+D'abord résoudre une tâche avec Claude, puis : « Fais-en un skill. » Ce que vous avez dû expliquer plusieurs fois y a sa place.
 
 ASTUCE 05
 
@@ -761,7 +761,7 @@ ASTUCE 06
 
 ### Un skill, un objectif
 
-Plutôt plusieurs skills ciblés qu'un touche-à-tout – Claude peut en combiner plusieurs.
+Plutôt plusieurs skills ciblés qu'un skill généraliste – Claude peut en combiner plusieurs.
 
 ASTUCE 07
 
@@ -773,13 +773,13 @@ ASTUCE 08
 
 ### Tester avec une instance neuve
 
-Une session écrit le skill, une nouvelle l'utilise. C'est seulement ainsi que tu vois ce qui manque sans tes connaissances préalables.
+Une session écrit le skill, une nouvelle l'utilise. C'est le seul moyen de voir ce qui manque sans vos connaissances préalables.
 
 ASTUCE 09
 
 ### Des termes cohérents
 
-Un mot par concept. Si tu alternes entre « extraction », « image » et « acquisition », Claude doit deviner avec toi.
+Un mot par concept. Si vous alternez entre « extraction », « image » et « acquisition », Claude doit deviner ce que vous entendez.
 
 ANTI-PATTERNS
 

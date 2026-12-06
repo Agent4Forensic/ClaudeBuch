@@ -120,7 +120,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <section id="s9" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">09 — Orchestration &amp; workflows</span><span class="dim"></span></div>
 <h2>Répartir les tâches de façon ciblée : <br>des modèles pour le travail multi-agents</h2>
-<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Orchestrer signifie : Claude décompose une grande tâche et en répartit les parties entre des passes ou des sous-agents spécialisés, chacun avec son propre contexte propre. Commence toujours par le modèle le plus simple qui fonctionne.</p>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">Orchestrer signifie : Claude décompose une grande tâche et en répartit les parties entre des passes ou des sous-agents spécialisés, chacun avec son propre contexte. Commencez toujours par le modèle le plus simple qui fonctionne.</p>
 
 <div class="auto2" style="margin-top: 40px">
 <div class="card" style="padding: 24px">
@@ -136,7 +136,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <div class="card" style="padding: 24px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>C · Parallélisation</h3><span class="mono" style="font-size: 11px; color: #55524A">FAN-OUT / FAN-IN</span></div>
 <div style="margin: 22px 0; display: flex; align-items: center; gap: 12px"><span class="box">Tâche</span><span class="ar" aria-hidden="true">⇉</span><div style="display: flex; flex-direction: column; gap: 6px"><span class="box">Partie 1</span><span class="box">Partie 2</span><span class="box">Partie 3</span></div><span class="ar" aria-hidden="true">⇉</span><span class="box" style="background: #FBE9E0">Fusionner</span></div>
-<p style="font-size: 14px; line-height: 1.55">Des parties indépendantes en même temps. Ou la même tâche plusieurs fois, puis un vote. <b>Quand :</b> Ampleur, rapidité, second avis.</p>
+<p style="font-size: 14px; line-height: 1.55">Des parties indépendantes en même temps. Ou la même tâche plusieurs fois, puis un vote. <b>Quand :</b> ampleur, rapidité, second avis.</p>
 </div>
 <div class="card" style="padding: 24px; box-shadow: 5px 5px 0 #D97757">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>D · Orchestrateur–workers</h3><span class="mono" style="font-size: 11px; color: #55524A">DYNAMIQUE</span></div>
@@ -146,17 +146,17 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 <div class="card" style="padding: 24px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>E · Générateur–évaluateur</h3><span class="mono" style="font-size: 11px; color: #55524A">EVALUATOR-OPTIMIZER</span></div>
 <div style="margin: 22px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap"><span class="box">Générateur</span><span class="ar">→ brouillon →</span><span class="box" style="background: #FBE9E0">Évaluateur</span><span class="ar">↺ Feedback</span></div>
-<p style="font-size: 14px; line-height: 1.55">L'un produit, l'autre évalue selon des critères clairs, jusqu'à ce que ce soit bon. <b>Quand :</b> des critères de qualité mesurables existent.</p>
+<p style="font-size: 14px; line-height: 1.55">L'un produit, l'autre évalue selon des critères clairs, jusqu'à ce que le résultat satisfasse ces critères. <b>Quand :</b> des critères de qualité mesurables existent.</p>
 </div>
 <div class="card" style="padding: 24px; background: #EDE9DF">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px"><h3>Aide à la décision</h3><span class="mono" style="font-size: 11px; color: #55524A">COÛT / BÉNÉFICE</span></div>
-<ul class="l" style="margin-top: 16px; font-size: 14px"><li>Chaque agent coûte ses propres tokens : selon Anthropic, les agents consomment environ 4 fois et les systèmes multi-agents environ 15 fois plus de tokens qu'un chat (mesure dans le propre système de recherche d'Anthropic, juin 2025).</li><li>Rentable pour les tâches <b>larges</b> et parallélisables, rarement pour les tâches très imbriquées.</li><li>Un bon prompt unique bat un essaim d'agents mal briefé.</li></ul>
+<ul class="l" style="margin-top: 16px; font-size: 14px"><li>Chaque agent coûte ses propres tokens : selon Anthropic, les agents consomment environ 4 fois et les systèmes multi-agents environ 15 fois plus de tokens qu'un chat (mesure dans le propre système de recherche d'Anthropic, juin 2025).</li><li>Rentable pour les tâches <b>larges</b> et parallélisables, rarement pour les tâches très imbriquées.</li><li>Un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés.</li></ul>
 </div>
 </div>
 
 <div class="card" style="margin-top: 40px; padding: 28px">
 <span class="lbl">Fig. 9.1 · Une bonne sous-tâche – ce que chaque worker doit recevoir</span>
-<p style="font-size: 15px; line-height: 1.6; margin-top: 12px; max-width: 820px; color: #3A3832">Les sous-agents démarrent <b>sans</b> ton historique de conversation. Ils ne savent que ce qui figure dans la mission. C'est pourquoi chaque sous-tâche demande le même soin que ton propre prompt.</p>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 12px; max-width: 820px; color: #3A3832">Les sous-agents démarrent <b>sans</b> votre historique de conversation. Ils ne connaissent que ce qui figure dans la mission. C'est pourquoi chaque sous-tâche demande le même soin que votre propre prompt.</p>
 <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 14px">
 <div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">OBJECTIF</p><p style="font-size: 14px; margin-top: 6px; line-height: 1.5">Que doit-il en sortir exactement ?</p></div>
 <div style="border: 1.5px solid #1B1B19; padding: 14px; background: #FFFDF8"><p class="mono" style="font-size: 12px; font-weight: 600; color: #A8481F">CONTEXTE</p><p style="font-size: 14px; margin-top: 6px; line-height: 1.5">Chemins, sources, connaissances préalables, but.</p></div>
@@ -168,7 +168,7 @@ ul.l{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-
 
 <div class="auto" style="margin-top: 32px">
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 01</p><h3 style="margin-top: 8px; font-size: 17px">D'abord le plan</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Mode plan ou « planifie d'abord, puis attends la validation ». Les erreurs dans le plan coûtent peu, les erreurs dans le code coûtent cher.</p></div>
-<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 02</p><h3 style="margin-top: 8px; font-size: 17px">Liste de tâches visible</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Une to-do list garde les longues sessions sur la bonne voie et te montre l'avancement. Selon la version et le modèle, Claude Code ne l'affiche que si tu le demandes.</p></div>
+<div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 02</p><h3 style="margin-top: 8px; font-size: 17px">Liste de tâches visible</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Une liste de tâches maintient les longues sessions sur la bonne voie et rend l'avancement visible. Selon la version et le modèle, Claude Code ne l'affiche que sur demande.</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 03</p><h3 style="margin-top: 8px; font-size: 17px">Les hooks comme garde-fous</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px">Formateur après chaque modification, blocage des commandes dangereuses – avec les hooks de commande, de façon déterministe plutôt que par prompt (types de hooks : chapitre 16).</p></div>
 <div class="card" style="padding: 22px"><p class="mono" style="font-size: 12px; color: #A84532F; font-weight: 600">LEVIER 04</p><h3 style="margin-top: 8px; font-size: 17px">Headless &amp; planifié</h3><p style="font-size: 14px; line-height: 1.55; margin-top: 8px"><span class="mono" style="font-size: 13px">claude -p "…"</span> dans des scripts/CI ou des tâches planifiées pour les exécutions récurrentes.</p></div>
 </div>
@@ -213,7 +213,7 @@ N'invente pas de problèmes ; si tout va bien, dis-le.</pre>
 
 
 <h3 style="margin-top: 64px; font-size: 26px">Du passage unique au workflow répétable</h3>
-<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Un workflow est un déroulement consigné qui fonctionne aussi bien sans nouveau briefing. Construis-le à partir d'une session réussie et définis quelles étapes relèvent du code, lesquelles du modèle et où les humains décident.</p>
+<p style="font-size: 15px; line-height: 1.6; margin-top: 10px; max-width: 820px; color: #3A3832">Un workflow est un déroulement consigné qui fonctionne aussi bien sans nouveau briefing. Construisez-le à partir d'une session réussie et définissez quelles étapes relèvent du code, lesquelles du modèle et où les humains décident.</p>
 <div class="card" style="margin-top: 24px; padding: 28px">
 <span class="lbl">Fig. 9.2 · Plan d'un workflow</span>
 <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px">
@@ -235,7 +235,7 @@ N'invente pas de problèmes ; si tout va bien, dis-le.</pre>
 <section id="s10" class="sec">
 <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px"><span class="lbl">10 — Qualité : unslop, revue, auto-amélioration</span><span class="dim"></span></div>
 <h2>Garantir de bons résultats – <br>et les faire progresser</h2>
-<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">La qualité repose sur trois piliers : des règles de style claires contre le texte d'IA générique, des grilles d'évaluation vérifiables et des boucles où réponses et workflows s'améliorent selon ces grilles. Le jugement reste le tien.</p>
+<p style="font-size: 18px; line-height: 1.6; max-width: 780px; margin-top: 18px; color: #3A3832">La qualité repose sur trois piliers : des règles de style claires contre le texte d'IA générique, des grilles d'évaluation vérifiables et des boucles où réponses et workflows s'améliorent selon ces grilles. Le jugement final vous appartient.</p>
 
 <h3 style="margin-top: 48px; font-size: 26px">Unslop : éviter le texte d'IA générique</h3>
 <div class="auto2" style="margin-top: 24px">
@@ -327,7 +327,7 @@ Donne la version finale et la dernière évaluation.</pre>
 <div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px">2 · Journal</span><p style="font-size: 13px; line-height: 1.45">Noter corrections, questions, erreurs</p></div>
 <div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px; background: #FBE9E0">3 · Proposition</span><p style="font-size: 13px; line-height: 1.45">Claude propose une modification de SKILL.md / CLAUDE.md sous forme de diff</p></div>
 <div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px">4 · Éval</span><p style="font-size: 13px; line-height: 1.45">Faire tourner les cas de test : mieux et rien de cassé ?</p></div>
-<div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px; background: #1B1B19; color: #F3F1EA">5 · Validation</span><p style="font-size: 13px; line-height: 1.45">Tu adoptes, version dans Git</p></div>
+<div style="display: flex; gap: 10px; align-items: center"><span class="box" style="min-width: 128px; background: #1B1B19; color: #F3F1EA">5 · Validation</span><p style="font-size: 13px; line-height: 1.45">Adoption par vous, versionnement dans Git</p></div>
 </div>
 <pre style="margin-top: 20px; font-size: 13px; border-top: 1.5px dashed #9C978A; padding-top: 16px">À la fin de la tâche : qu'ai-je dû corriger
 ou demander ? Propose pour cela des modifications minimales

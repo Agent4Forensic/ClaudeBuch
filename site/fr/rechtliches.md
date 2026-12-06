@@ -14,11 +14,11 @@ Le ClaudeBuch est un projet d'apprentissage gratuit, privé et non commercial. S
 
 ### Commandes, scripts et configurations
 
-Lis les commandes, scripts et configurations avant de les exécuter et teste-les d'abord dans un environnement de test, par exemple une VM ou un conteneur. Cela vaut aussi pour le Skill-Builder à télécharger.
+Lisez les commandes, scripts et configurations avant de les exécuter et testez-les d'abord dans un environnement de test, par exemple une VM ou un conteneur. Cela vaut aussi pour le Skill-Builder à télécharger.
 
 ### Pages liées
 
-Les exploitants des pages liées sont responsables de leur contenu. Signale tout contenu erroné ou illicite via [une demande de correction sur GitHub](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md) ; les signalements sont vérifiés rapidement et le contenu corrigé ou retiré. La responsabilité légale pour faute intentionnelle et négligence grave reste inchangée.
+Les exploitants des pages liées sont responsables de leur contenu. Veuillez signaler tout contenu erroné ou illicite via [une demande de correction sur GitHub](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md) ; les signalements sont vérifiés rapidement et le contenu corrigé ou retiré. La responsabilité légale pour faute intentionnelle et négligence grave reste inchangée.
 
 ## Protection des données
 
@@ -32,7 +32,7 @@ Le site est diffusé via Cloudflare Pages. Cloudflare traite les données de con
 
 ### Base légale et droits
 
-Pour les visiteurs de l'UE, la base légale est l'intérêt légitime à une mise à disposition sûre et gratuite (art. 6, par. 1, point f, RGPD) ; pour les visiteurs de Suisse, c'est la loi fédérale sur la protection des données (LPD) qui s'applique, laquelle n'exige pas de base légale pour ce traitement. Tu disposes des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition (art. 21 RGPD), ainsi que du droit d'introduire une réclamation auprès d'une autorité de contrôle – en Suisse, le Préposé fédéral à la protection des données et à la transparence (PFPDT). Pour la visite du dépôt sur GitHub, la [déclaration de confidentialité de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) s'applique.
+Pour les visiteurs de l'UE, la base légale est l'intérêt légitime à une mise à disposition sûre et gratuite (art. 6, par. 1, point f, RGPD) ; pour les visiteurs de Suisse, c'est la loi fédérale sur la protection des données (LPD) qui s'applique, laquelle n'exige pas de base légale pour ce traitement. Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition (art. 21 RGPD), ainsi que du droit d'introduire une réclamation auprès d'une autorité de contrôle – en Suisse, le Préposé fédéral à la protection des données et à la transparence (PFPDT). Pour la visite du dépôt sur GitHub, la [déclaration de confidentialité de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) s'applique.
 
 ## Usage de l'IA
 
@@ -44,7 +44,7 @@ Les textes de ce manuel ont été rédigés avec l'aide de Claude (Anthropic). I
 
 ### Licence
 
-Les textes, graphiques et la mise en page sont sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) : © 2026 Jan (Agent4Forensic). Partage de copies non modifiées avec attribution (« ClaudeBuch, Jan (Agent4Forensic) » et lien) à des fins non commerciales autorisé ; diffusion de versions modifiées et usage commercial uniquement avec accord. Cela vaut aussi pour le Skill Builder. Les skills que tu crées avec lui pour toi sont ton propre contenu. Les polices Space Grotesk, Inter et JetBrains Mono sont sous SIL Open Font License 1.1 (textes de licence dans le dossier fonts, p. ex. [OFL-inter.txt](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
+Les textes, graphiques et la mise en page sont sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) : © 2026 Jan (Agent4Forensic). Partage de copies non modifiées avec attribution (« ClaudeBuch, Jan (Agent4Forensic) » et lien) à des fins non commerciales autorisé ; diffusion de versions modifiées et usage commercial uniquement avec accord. Cela vaut aussi pour le Skill Builder. Les skills que vous créez avec lui pour votre propre usage constituent votre propre contenu. Les polices Space Grotesk, Inter et JetBrains Mono sont sous SIL Open Font License 1.1 (textes de licence dans le dossier fonts, p. ex. [OFL-inter.txt](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
 
 ### Marques
 

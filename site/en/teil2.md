@@ -4,7 +4,7 @@ PART 2
 
 # Planning & Knowledge
 
-Before Claude gets going: a clear goal, the right context and skills that bundle recurring knowledge.
+Before Claude starts work: a clear goal, the right context and skills that bundle recurring knowledge.
 
 [04 Goals](https://claudebuch.pages.dev/en/teil2#s4)[05 Context](https://claudebuch.pages.dev/en/teil2#s5)[06 Skills](https://claudebuch.pages.dev/en/teil2#s6)
 
@@ -12,7 +12,7 @@ Before Claude gets going: a clear goal, the right context and skills that bundle
 
 ## Specify the what and the how separately
 
-Most weak results don't come from poor wording but from a fuzzy goal. First describe how to recognise a finished result – then decide deliberately how much of the approach you prescribe.
+Weak results are usually caused less by poor wording than by an unclear goal. First describe how to recognise a finished result – then decide deliberately how much of the approach you prescribe.
 
 Fig. 4.1 · Goal × path – four working modes
 
@@ -38,7 +38,7 @@ Fixed exploration steps, e.g. interview, data review.
 
 ### Clarify first
 
-Questions, prototype, options – don't build yet.
+Questions, prototype, options – no implementation yet.
 
 A good goal is …
 
@@ -192,7 +192,7 @@ large model↓ ↓ ↓
 
 smallsmallsmall
 
-The large model breaks the work down and distributes it; other (often smaller) models do the legwork. Best for: broad tasks whose sub-steps are unclear in advance.
+The large model breaks the work down and distributes it; other (often smaller) models carry out the individual steps. Best for: broad tasks whose sub-steps are unclear in advance.
 
 ADVISOR · SMALL LEADS
 
@@ -250,7 +250,7 @@ Large + small
 
 cost matters and difficulty varies widely
 
-every decision is hard – then use the large model straight away
+every decision is hard – then use the large model from the outset
 
 Role-based agent “companies” with a CEO, CTO, programmer and tester have been studied in research (ChatDev, MetaGPT). MetaGPT improved coherence mainly through defined workflows (SOPs) between the roles – the titles alone are not the lever, clear handovers and checks are.
 
@@ -435,7 +435,7 @@ Plan before code. In plan mode, Claude reads files, explores and writes a plan, 
 
 3
 
-Provide a check. Without something Claude can run, it stops when the work “looks done”. According to the docs, you then become the test suite yourself. Demand evidence: the command that was run and its output.
+Provide a check. Without something Claude can run, it stops when the work “looks done”. According to the docs, you then become the test suite yourself. Require evidence: the command that was run and its output.
 
 4
 
@@ -443,7 +443,7 @@ Status in files, not in the conversation history. Anthropic's harness for long a
 
 5
 
-“Never without approval” is only a wish. A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in deny rules or hooks (see below).
+“Never without approval” is only a request. A sentence in the conversation can get lost during compaction. Whatever must truly never happen belongs in deny rules or hooks (see below).
 
 Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Permission modes](https://code.claude.com/docs/en/permission-modes) · [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 
@@ -599,7 +599,7 @@ Auto memory (Claude writes)
 
 Task (ephemeral)
 
-SPEC.md, PROGRESS.md, prompt in the chat. Archive after completion, not dump into CLAUDE.md (recommendation).
+SPEC.md, PROGRESS.md, prompt in the chat. Archive after completion; do not move it into CLAUDE.md (recommendation).
 
 The files don't override each other; they are concatenated, from the filesystem root down to the working directory. Whatever is closer to the starting folder, Claude reads last. According to the docs, multi-step workflows or knowledge for only part of the code belong in a skill or a path-scoped rule rather than in CLAUDE.md. If the repo contains only an AGENTS.md and no CLAUDE.md, Claude Code reads that instead.
 
@@ -715,7 +715,7 @@ The most important field. What the skill does and when it should apply – using
 
 ③ CHECKLIST
 
-Multi-step workflows as a tickable list – then Claude won't skip steps.
+Multi-step workflows as a tickable list – so that Claude does not skip any steps.
 
 ④ SCRIPTS
 
@@ -725,61 +725,61 @@ Anything that must always run the same way belongs in code – not in prose.
 
 Give a short reason – then Claude applies the rule sensibly in edge cases too.
 
-### Tips & tricks for writing skills
+### Guidelines for writing skills
 
-TRICK 01
+TIP 01
 
 ### Write the description a little “pushy”
 
 Skills tend to trigger too rarely rather than too often. Name concrete triggers: file types, terms, situations.
 
-TRICK 02
+TIP 02
 
 ### Only write what Claude doesn't know
 
 No textbook on SQLite. Only your conventions, pitfalls, internal formats and quality standards.
 
-TRICK 03
+TIP 03
 
 ### Choose the degree of freedom deliberately
 
 Fragile processes: exact commands. Creative tasks: principles (rule of thumb from Chapter 04). Narrow bridge – railings; open field – direction.
 
-TRICK 04
+TIP 04
 
 ### Distil from real work
 
 First solve a task with Claude, then: “Turn this into a skill.” Whatever you had to explain repeatedly belongs in it.
 
-TRICK 05
+TIP 05
 
 ### Build in feedback loops
 
-“Run validation script → fix errors → check again.” Self-checking makes results stable.
+“Run validation script → fix errors → check again.” Self-checking makes results more reliable.
 
-TRICK 06
+TIP 06
 
 ### One skill, one purpose
 
 Several focused skills rather than one all-rounder – Claude can combine several.
 
-TRICK 07
+TIP 07
 
 ### Test cases for triggering
 
 5 requests each that should trigger, and 5 that should not trigger. Sharpen the description until both are right.
 
-TRICK 08
+TIP 08
 
 ### Test with a fresh instance
 
 One session writes the skill, a new one uses it. Only then do you see what's missing without your prior knowledge.
 
-TRICK 09
+TIP 09
 
 ### Consistent terms
 
-One word per concept. If you switch between “extraction”, “image” and “acquisition”, Claude has to guess along.
+One word per concept. If you switch between “extraction”, “image” and “acquisition”, Claude has to guess what is meant.
 
 ANTI-PATTERNS
 
