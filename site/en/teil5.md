@@ -221,7 +221,7 @@ Falsified summaries, findings or recommendations that seem plausible to you.
 
 OWASP distinguishes between direct injection (via the prompt itself) and indirect injection (via external content such as web pages or files), and notes that injections do not need to be human-readable as long as the model processes them. The MCP specification requires clients to treat tool annotations as untrusted unless they come from trusted servers.
 
-Sources: [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+Sources: [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
 CATALOGUE A · Attacks via contentWhat · Example · Countermeasure
 
@@ -325,7 +325,7 @@ COUNTERMEASURE
 
 Read suggested commands before approving them (Anthropic). Cross-checking and human oversight (OWASP LLM09). Recommendation: the more urgent the justification, the closer you look.
 
-Sources: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Sources: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
 
 Fig. 12.3 · Defence in layers – each layer catches what the previous one lets through
 
@@ -369,7 +369,7 @@ Log tool calls (MCP specification, OWASP LLM06); in Claude Code via OpenTelemetr
 
 Recommendation: one agent reads untrusted content without write or network permissions and delivers structured results; a second one with write permissions sees only those results, never the raw content.
 
-Sources: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+Sources: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Checklist before installing
 

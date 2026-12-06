@@ -252,7 +252,7 @@ Kosten zählen und die Schwierigkeit stark schwankt
 
 jede Entscheidung schwer ist – dann direkt das große Modell
 
-Rollenbasierte „Firmen“ aus Agenten mit CEO, CTO, Programmierer und Tester wurden in der Forschung untersucht (ChatDev, MetaGPT). MetaGPT verbesserte die Kohärenz vor allem durch festgelegte Arbeitsabläufe (SOPs) zwischen den Rollen – die Titel allein sind nicht der Hebel, sondern klare Übergaben und Prüfungen.
+Rollenbasierte „Firmen“ aus Agenten wurden in der Forschung untersucht – mit Rollen wie CEO, CTO, Programmierer und Tester (ChatDev) oder Produktmanager, Architekt, Entwickler und QA (MetaGPT). MetaGPT legt Arbeitsabläufe (SOPs) zwischen den Rollen fest und berichtet kohärentere Lösungen als frühere chatbasierte Mehragentensysteme. Einschätzung des Handbuchs: Nicht die Titel sind der Hebel, sondern klare Übergaben und Prüfungen.
 
 Quellen: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 

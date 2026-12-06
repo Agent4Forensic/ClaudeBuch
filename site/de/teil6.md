@@ -309,7 +309,7 @@ Quellen: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## Was die Bestseller anders machen
 
-Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Momentaufnahme von Skillselion (Juli 2026) lagen find-skills, frontend-design und grill-me vorn. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Zahlen, die sich nicht in einer Primärquelle nachprüfen ließen, sind als „nicht verifiziert“ markiert.
+Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Rangliste von Skillselion (abgerufen am 6. Dez. 2026) lag find-skills auf Platz 1, grill-me auf Platz 6 und frontend-design auf Platz 14. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Alle Zahlen sind Momentaufnahmen mit Datum und ändern sich laufend.
 
 SKILL
 
@@ -327,7 +327,7 @@ Vercel Labs
 
 Findet, prüft und installiert andere Skills
 
-2 438 642 (Skillselion, Juli 2026)
+4 698 790 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -337,7 +337,7 @@ Matt Pocock
 
 Befragt den Nutzer zu Plan oder Design, bis alles geklärt ist
 
-1,5 Mio. (skills.sh, Dez. 2026; nicht verifiziert)
+1 670 915 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -347,7 +347,7 @@ Anthropic
 
 Eigenständiges UI-Design statt KI-Einheitslook
 
-649 620 (Skillselion, Juli 2026)
+1 216 263 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -357,7 +357,7 @@ Vercel
 
 Priorisiertes Regelwerk für React und Next.js
 
-ca. 625 000 (Medium-Artikel, 2026; nicht verifiziert)
+965 089 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -367,7 +367,7 @@ Anthropic
 
 Skills entwerfen, testen und verbessern
 
-309 452 (Skillselion, Juli 2026)
+452 755 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -389,7 +389,7 @@ Entfernt typische KI-Floskeln aus Texten
 
 Platz 1 der Kategorie Dokumentation (claudemarketplaces.com, Nov. 2026)
 
-Auffällig: Laut einer Auswertung von Skillselion (Juli 2026) stammten die zehn meistinstallierten Skills von nur drei Autoren – Matt Pocock (5), Vercel Labs (4) und Anthropic (1). Vertrauen in den Absender fördert Installationen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
+Auffällig: In der Rangliste von Skillselion vom 6. Dez. 2026 stammten die zehn meistinstallierten Skills von nur drei Absendern – HeyGen (4), Matt Pocock (4) und Vercel Labs (2). Vertrauen in den Absender fördert Installationen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
 
 ### Seziert: welche Technik steckt dahinter?
 
@@ -411,13 +411,13 @@ Haltung
 
 Sehr kurz und gerade deshalb wirksam: Der Skill kehrt die Richtung um – nicht der Nutzer befragt die KI, sondern die KI den Nutzer, bis beide dasselbe Verständnis haben. Er arbeitet den Entscheidungsbaum Ast für Ast ab.
 
-- Eine Frage auf einmal.
+- Fragen in Runden: alle Fragen, deren Voraussetzungen geklärt sind, nummeriert und mit empfohlener Antwort (frühere Fassung: eine Frage auf einmal).
 
-- Erst selbst nachsehen: Lässt sich eine Frage aus dem Code beantworten, liest der Agent den Code statt zu fragen.
+- Erst selbst nachsehen: Fakten aus der Umgebung klärt der Agent selbst, in der aktuellen Fassung über einen Subagenten; Entscheidungen bleiben beim Nutzer.
 
-- Einprägsamer Auslöser: „grill me“.
+- Auslöser: grill-me wird nur von Hand aufgerufen und ruft den Skill „grilling“ auf.
 
-Hinweis: Die aktuelle Fassung von grill-me ruft inzwischen den Skill „grilling“ desselben Autors auf; die beschriebenen Regeln stammen aus der weit verbreiteten Fassung, die viele Projekte übernommen haben.
+Hinweis (Stand 6. Dez. 2026): grill-me besteht nur noch aus dem Aufruf von „grilling“ desselben Autors. Laut CHANGELOG des Repositories wurde „grilling“ von einer Frage pro Schritt auf Fragerunden umgestellt.
 
 Übertragbar: Ein Skill darf Verhalten ändern statt Wissen zu liefern – wenige Zeilen mit klarer Haltung reichen.
 

@@ -252,7 +252,7 @@ les coûts comptent et la difficulté varie fortement
 
 chaque décision est difficile – alors directement le grand modèle
 
-Des « entreprises » d'agents avec PDG, CTO, programmeur et testeur ont été étudiées par la recherche (ChatDev, MetaGPT). MetaGPT a amélioré la cohérence surtout grâce à des procédures définies (SOP) entre les rôles – les titres seuls ne sont pas le levier, mais des passations et des vérifications claires.
+Des « entreprises » d'agents ont été étudiées par la recherche – avec des rôles tels que PDG, CTO, programmeur et testeur (ChatDev) ou chef de produit, architecte, ingénieur et QA (MetaGPT). MetaGPT fixe des procédures (SOP) entre les rôles et rapporte des solutions plus cohérentes que les systèmes multi-agents antérieurs fondés sur le chat. Appréciation du manuel : le levier, ce ne sont pas les titres, mais des passations et des vérifications claires.
 
 Sources : [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 

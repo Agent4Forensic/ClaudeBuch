@@ -73,7 +73,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Doku Permissions](https://code.claude.com/docs/en/permissions)
 - [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing)
 - [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
-- [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+- [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 - [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173)
 - [CISPA: Publikationseintrag (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection)
 - [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715)

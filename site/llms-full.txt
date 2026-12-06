@@ -558,7 +558,7 @@ Kosten zählen und die Schwierigkeit stark schwankt
 
 jede Entscheidung schwer ist – dann direkt das große Modell
 
-Rollenbasierte „Firmen“ aus Agenten mit CEO, CTO, Programmierer und Tester wurden in der Forschung untersucht (ChatDev, MetaGPT). MetaGPT verbesserte die Kohärenz vor allem durch festgelegte Arbeitsabläufe (SOPs) zwischen den Rollen – die Titel allein sind nicht der Hebel, sondern klare Übergaben und Prüfungen.
+Rollenbasierte „Firmen“ aus Agenten wurden in der Forschung untersucht – mit Rollen wie CEO, CTO, Programmierer und Tester (ChatDev) oder Produktmanager, Architekt, Entwickler und QA (MetaGPT). MetaGPT legt Arbeitsabläufe (SOPs) zwischen den Rollen fest und berichtet kohärentere Lösungen als frühere chatbasierte Mehragentensysteme. Einschätzung des Handbuchs: Nicht die Titel sind der Hebel, sondern klare Übergaben und Prüfungen.
 
 Quellen: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
@@ -2252,7 +2252,7 @@ Verfälschte Zusammenfassungen, Befunde oder Empfehlungen, die plausibel erschei
 
 OWASP unterscheidet direkte Injection (über den Prompt selbst) und indirekte (über externe Inhalte wie Webseiten oder Dateien) und hält fest, dass Injections nicht für Menschen lesbar sein müssen, solange das Modell sie verarbeitet. Die MCP-Spezifikation verlangt, dass Clients Tool-Annotationen als nicht vertrauenswürdig behandeln, sofern sie nicht von vertrauenswürdigen Servern stammen.
 
-Quellen: [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+Quellen: [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
 KATALOG A · Angriffe über InhalteWas · Beispiel · Gegenmittel
 
@@ -2356,7 +2356,7 @@ GEGENMITTEL
 
 Vorgeschlagene Befehle vor der Freigabe lesen (Anthropic). Kreuzprüfung und menschliche Kontrolle (OWASP LLM09). Empfehlung: Je dringlicher die Begründung, desto genauer hinsehen.
 
-Quellen: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Quellen: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
 
 Abb. 12.3 · Verteidigung in Schichten – jede Schicht fängt ab, was die vorige durchlässt
 
@@ -2400,7 +2400,7 @@ Tool-Aufrufe protokollieren (MCP-Spezifikation, OWASP LLM06); in Claude Code üb
 
 Empfehlung: Ein Agent liest Fremdinhalt ohne Schreib- und Netzrechte und liefert strukturierte Ergebnisse; ein zweiter mit Schreibrechten sieht nur diese Ergebnisse, nie den Rohinhalt.
 
-Quellen: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+Quellen: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Prüfliste vor dem Installieren
 
@@ -3621,7 +3621,7 @@ Quellen: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## Was die Bestseller anders machen
 
-Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Momentaufnahme von Skillselion (Juli 2026) lagen find-skills, frontend-design und grill-me vorn. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Zahlen, die sich nicht in einer Primärquelle nachprüfen ließen, sind als „nicht verifiziert“ markiert.
+Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Rangliste von Skillselion (abgerufen am 6. Dez. 2026) lag find-skills auf Platz 1, grill-me auf Platz 6 und frontend-design auf Platz 14. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Alle Zahlen sind Momentaufnahmen mit Datum und ändern sich laufend.
 
 SKILL
 
@@ -3639,7 +3639,7 @@ Vercel Labs
 
 Findet, prüft und installiert andere Skills
 
-2 438 642 (Skillselion, Juli 2026)
+4 698 790 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -3649,7 +3649,7 @@ Matt Pocock
 
 Befragt den Nutzer zu Plan oder Design, bis alles geklärt ist
 
-1,5 Mio. (skills.sh, Dez. 2026; nicht verifiziert)
+1 670 915 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -3659,7 +3659,7 @@ Anthropic
 
 Eigenständiges UI-Design statt KI-Einheitslook
 
-649 620 (Skillselion, Juli 2026)
+1 216 263 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -3669,7 +3669,7 @@ Vercel
 
 Priorisiertes Regelwerk für React und Next.js
 
-ca. 625 000 (Medium-Artikel, 2026; nicht verifiziert)
+965 089 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -3679,7 +3679,7 @@ Anthropic
 
 Skills entwerfen, testen und verbessern
 
-309 452 (Skillselion, Juli 2026)
+452 755 (skills.sh, 6. Dez. 2026)
 
 •
 
@@ -3701,7 +3701,7 @@ Entfernt typische KI-Floskeln aus Texten
 
 Platz 1 der Kategorie Dokumentation (claudemarketplaces.com, Nov. 2026)
 
-Auffällig: Laut einer Auswertung von Skillselion (Juli 2026) stammten die zehn meistinstallierten Skills von nur drei Autoren – Matt Pocock (5), Vercel Labs (4) und Anthropic (1). Vertrauen in den Absender fördert Installationen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
+Auffällig: In der Rangliste von Skillselion vom 6. Dez. 2026 stammten die zehn meistinstallierten Skills von nur drei Absendern – HeyGen (4), Matt Pocock (4) und Vercel Labs (2). Vertrauen in den Absender fördert Installationen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
 
 ### Seziert: welche Technik steckt dahinter?
 
@@ -3723,13 +3723,13 @@ Haltung
 
 Sehr kurz und gerade deshalb wirksam: Der Skill kehrt die Richtung um – nicht der Nutzer befragt die KI, sondern die KI den Nutzer, bis beide dasselbe Verständnis haben. Er arbeitet den Entscheidungsbaum Ast für Ast ab.
 
-- Eine Frage auf einmal.
+- Fragen in Runden: alle Fragen, deren Voraussetzungen geklärt sind, nummeriert und mit empfohlener Antwort (frühere Fassung: eine Frage auf einmal).
 
-- Erst selbst nachsehen: Lässt sich eine Frage aus dem Code beantworten, liest der Agent den Code statt zu fragen.
+- Erst selbst nachsehen: Fakten aus der Umgebung klärt der Agent selbst, in der aktuellen Fassung über einen Subagenten; Entscheidungen bleiben beim Nutzer.
 
-- Einprägsamer Auslöser: „grill me“.
+- Auslöser: grill-me wird nur von Hand aufgerufen und ruft den Skill „grilling“ auf.
 
-Hinweis: Die aktuelle Fassung von grill-me ruft inzwischen den Skill „grilling“ desselben Autors auf; die beschriebenen Regeln stammen aus der weit verbreiteten Fassung, die viele Projekte übernommen haben.
+Hinweis (Stand 6. Dez. 2026): grill-me besteht nur noch aus dem Aufruf von „grilling“ desselben Autors. Laut CHANGELOG des Repositories wurde „grilling“ von einer Frage pro Schritt auf Fragerunden umgestellt.
 
 Übertragbar: Ein Skill darf Verhalten ändern statt Wissen zu liefern – wenige Zeilen mit klarer Haltung reichen.
 
@@ -5469,7 +5469,7 @@ cost matters and difficulty varies widely
 
 every decision is hard – then use the large model from the outset
 
-Role-based agent “companies” with a CEO, CTO, programmer and tester have been studied in research (ChatDev, MetaGPT). MetaGPT improved coherence mainly through defined workflows (SOPs) between the roles – the titles alone are not the lever, clear handovers and checks are.
+Role-based agent “companies” have been studied in research – with roles such as CEO, CTO, programmer and tester (ChatDev) or product manager, architect, engineer and QA (MetaGPT). MetaGPT defines workflows (SOPs) between the roles and reports more coherent solutions than earlier chat-based multi-agent systems. The handbook's assessment: the titles are not the lever, clear handovers and checks are.
 
 Sources: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
@@ -7163,7 +7163,7 @@ Falsified summaries, findings or recommendations that seem plausible to you.
 
 OWASP distinguishes between direct injection (via the prompt itself) and indirect injection (via external content such as web pages or files), and notes that injections do not need to be human-readable as long as the model processes them. The MCP specification requires clients to treat tool annotations as untrusted unless they come from trusted servers.
 
-Sources: [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+Sources: [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
 CATALOGUE A · Attacks via contentWhat · Example · Countermeasure
 
@@ -7267,7 +7267,7 @@ COUNTERMEASURE
 
 Read suggested commands before approving them (Anthropic). Cross-checking and human oversight (OWASP LLM09). Recommendation: the more urgent the justification, the closer you look.
 
-Sources: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Sources: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
 
 Fig. 12.3 · Defence in layers – each layer catches what the previous one lets through
 
@@ -7311,7 +7311,7 @@ Log tool calls (MCP specification, OWASP LLM06); in Claude Code via OpenTelemetr
 
 Recommendation: one agent reads untrusted content without write or network permissions and delivers structured results; a second one with write permissions sees only those results, never the raw content.
 
-Sources: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+Sources: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Checklist before installing
 
@@ -8532,7 +8532,7 @@ Sources: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## What the most-installed skills do differently
 
-We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me ranked highest. Skillselion is a third-party ranking and therefore a secondary source. Figures that could not be checked against a primary source are marked “not verified”.
+We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's ranking (retrieved on 6 Dec. 2026), find-skills was in first place, grill-me in sixth and frontend-design in fourteenth. Skillselion is a third-party ranking and therefore a secondary source. All figures are dated snapshots and change constantly.
 
 SKILL
 
@@ -8550,7 +8550,7 @@ Vercel Labs
 
 Finds, vets and installs other skills
 
-2,438,642 (Skillselion, July 2026)
+4,698,790 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -8560,7 +8560,7 @@ Matt Pocock
 
 Questions you about a plan or design until everything is clear
 
-1.5 M (skills.sh, Dec. 2026; not verified)
+1,670,915 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -8570,7 +8570,7 @@ Anthropic
 
 Distinctive UI design instead of the generic AI look
 
-649,620 (Skillselion, July 2026)
+1,216,263 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -8580,7 +8580,7 @@ Vercel
 
 Prioritised rule set for React and Next.js
 
-approx. 625,000 (Medium article, 2026; not verified)
+965,089 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -8590,7 +8590,7 @@ Anthropic
 
 Design, test and improve skills
 
-309,452 (Skillselion, July 2026)
+452,755 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -8612,7 +8612,7 @@ Removes typical AI filler phrases from texts
 
 No. 1 in the documentation category (claudemarketplaces.com, Nov. 2026)
 
-Notable: according to an analysis by Skillselion (July 2026), the ten most-installed skills came from just three authors – Matt Pocock (5), Vercel Labs (4) and Anthropic (1). Trust in the publisher drives installs. Popularity is still no substitute for review: read the SKILL.md and scripts before installing.
+Notable: in Skillselion's ranking of 6 Dec. 2026, the ten most-installed skills came from just three publishers – HeyGen (4), Matt Pocock (4) and Vercel Labs (2). Trust in the publisher drives installs. Popularity is still no substitute for review: read the SKILL.md and scripts before installing.
 
 ### Dissected: which technique is behind it?
 
@@ -8634,13 +8634,13 @@ Stance
 
 Very short, and effective precisely for that reason: the skill reverses the direction – you don't question the AI, it questions you until you share the same understanding. It works through the decision tree branch by branch.
 
-- One question at a time.
+- Questions in rounds: all questions whose prerequisites are settled, numbered and with a recommended answer (earlier version: one question at a time).
 
-- Look it up first: if a question can be answered from the code, the agent reads the code instead of asking.
+- Look first: the agent finds facts about the environment itself, in the current version through a subagent; decisions stay with the user.
 
-- Memorable trigger: “grill me”.
+- Trigger: grill-me is invoked only by hand and calls the “grilling” skill.
 
-Note: the current version of grill-me now calls the “grilling” skill by the same author; the rules described come from the widely used version that many projects have adopted.
+Note (as of 6 Dec. 2026): grill-me now consists only of the call to “grilling” by the same author. According to the repository’s CHANGELOG, “grilling” was reworked from one question at a time to rounds of questions.
 
 Adopt: A skill may change behaviour rather than deliver knowledge – a few lines with a clear stance are enough.
 
@@ -10380,7 +10380,7 @@ les coûts comptent et la difficulté varie fortement
 
 chaque décision est difficile – alors directement le grand modèle
 
-Des « entreprises » d'agents avec PDG, CTO, programmeur et testeur ont été étudiées par la recherche (ChatDev, MetaGPT). MetaGPT a amélioré la cohérence surtout grâce à des procédures définies (SOP) entre les rôles – les titres seuls ne sont pas le levier, mais des passations et des vérifications claires.
+Des « entreprises » d'agents ont été étudiées par la recherche – avec des rôles tels que PDG, CTO, programmeur et testeur (ChatDev) ou chef de produit, architecte, ingénieur et QA (MetaGPT). MetaGPT fixe des procédures (SOP) entre les rôles et rapporte des solutions plus cohérentes que les systèmes multi-agents antérieurs fondés sur le chat. Appréciation du manuel : le levier, ce ne sont pas les titres, mais des passations et des vérifications claires.
 
 Sources : [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
@@ -12074,7 +12074,7 @@ Résumés, constats ou recommandations falsifiés qui vous paraissent plausibles
 
 L'OWASP distingue l'injection directe (via le prompt lui-même) et indirecte (via des contenus externes comme des pages web ou des fichiers) et note que les injections n'ont pas besoin d'être lisibles par des humains, tant que le modèle les traite. La spécification MCP exige que les clients traitent les annotations d'outils comme non fiables, sauf si elles proviennent de serveurs de confiance.
 
-Sources : [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+Sources : [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
 CATALOGUE A · Attaques via les contenusQuoi · Exemple · Parade
 
@@ -12178,7 +12178,7 @@ PARADE
 
 Lire les commandes proposées avant de les valider (Anthropic). Vérification croisée et contrôle humain (OWASP LLM09). Recommandation : plus la justification est pressante, plus il faut y regarder de près.
 
-Sources : [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Sources : [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
 
 Fig. 12.3 · Défense en couches – chaque couche intercepte ce que la précédente laisse passer
 
@@ -12222,7 +12222,7 @@ Journaliser les appels d'outils (spécification MCP, OWASP LLM06) ; dans Claude 
 
 Recommandation : un agent lit le contenu tiers sans droits d'écriture ni réseau et livre des résultats structurés ; un second, doté de droits d'écriture, ne voit que ces résultats, jamais le contenu brut.
 
-Sources : [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+Sources : [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Liste de contrôle avant l'installation
 
@@ -13443,7 +13443,7 @@ Sources : [Refusals and fallback](https://platform.claude.com/docs/en/build-with
 
 ## Ce que les best-sellers font différemment
 
-Nous avons examiné des skills fréquemment installés du registre ouvert skills.sh et un plugin de skills très utilisé pour Claude Code. Les chiffres proviennent de différents annuaires et dates (indiqués à chaque fois). Ils donnent des ordres de grandeur, pas un classement. Dans l'instantané de Skillselion (juillet 2026), find-skills, frontend-design et grill-me étaient en tête. Skillselion est un classement tiers, donc une source secondaire. Les chiffres qui n'ont pas pu être vérifiés dans une source primaire sont marqués « non vérifié ».
+Nous avons examiné des skills fréquemment installés du registre ouvert skills.sh et un plugin de skills très utilisé pour Claude Code. Les chiffres proviennent de différents annuaires et dates (indiqués à chaque fois). Ils donnent des ordres de grandeur, pas un classement. Dans le classement de Skillselion (consulté le 6 déc. 2026), find-skills occupait la 1re place, grill-me la 6e et frontend-design la 14e. Skillselion est un classement tiers, donc une source secondaire. Tous les chiffres sont des instantanés datés et évoluent en permanence.
 
 SKILL
 
@@ -13461,7 +13461,7 @@ Vercel Labs
 
 Trouve, vérifie et installe d'autres skills
 
-2 438 642 (Skillselion, juillet 2026)
+4 698 790 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -13471,7 +13471,7 @@ Matt Pocock
 
 Vous interroge sur un plan ou un design jusqu'à ce que tout soit clair
 
-1,5 M (skills.sh, déc. 2026 ; non vérifié)
+1 670 915 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -13481,7 +13481,7 @@ Anthropic
 
 Un design d'interface original plutôt que le look IA uniforme
 
-649 620 (Skillselion, juillet 2026)
+1 216 263 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -13491,7 +13491,7 @@ Vercel
 
 Jeu de règles priorisé pour React et Next.js
 
-env. 625 000 (article Medium, 2026 ; non vérifié)
+965 089 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -13501,7 +13501,7 @@ Anthropic
 
 Concevoir, tester et améliorer des skills
 
-309 452 (Skillselion, juillet 2026)
+452 755 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -13523,7 +13523,7 @@ Supprime les formules creuses typiques de l'IA dans les textes
 
 N° 1 de la catégorie documentation (claudemarketplaces.com, nov. 2026)
 
-À noter : selon une analyse de Skillselion (juillet 2026), les dix skills les plus installés provenaient de seulement trois auteurs – Matt Pocock (5), Vercel Labs (4) et Anthropic (1). La confiance dans l'éditeur détermine largement le nombre d'installations. La popularité ne remplace pas pour autant la vérification : lire le SKILL.md et les scripts avant d'installer.
+À noter : dans le classement de Skillselion du 6 déc. 2026, les dix skills les plus installés provenaient de seulement trois éditeurs – HeyGen (4), Matt Pocock (4) et Vercel Labs (2). La confiance dans l'éditeur détermine largement le nombre d'installations. La popularité ne remplace pas pour autant la vérification : lire le SKILL.md et les scripts avant d'installer.
 
 ### Disséqué : quelle technique se cache derrière ?
 
@@ -13545,13 +13545,13 @@ Posture
 
 Très court et efficace précisément pour cette raison : le skill inverse les rôles – ce n'est pas vous qui interrogez l'IA, c'est elle qui vous interroge jusqu'à une compréhension commune. Il parcourt l'arbre de décision branche par branche.
 
-- Une question à la fois.
+- Questions par séries : toutes les questions dont les préalables sont réglés, numérotées et accompagnées d'une réponse recommandée (version antérieure : une question à la fois).
 
-- D'abord vérifier soi-même : si une question trouve sa réponse dans le code, l'agent lit le code au lieu de demander.
+- D'abord vérifier soi-même : l'agent établit lui-même les faits de l'environnement, dans la version actuelle via un sous-agent ; les décisions restent à l'utilisateur.
 
-- Déclencheur mémorable : « grill me ».
+- Déclencheur : grill-me ne s'appelle qu'à la main et appelle le skill « grilling ».
 
-Remarque : la version actuelle de grill-me appelle désormais le skill « grilling » du même auteur ; les règles décrites proviennent de la version largement diffusée que de nombreux projets ont reprise.
+Remarque (état au 6 déc. 2026) : grill-me ne contient plus que l'appel à « grilling » du même auteur. D'après le CHANGELOG du dépôt, « grilling » est passé d'une question à la fois à des séries de questions.
 
 À reprendre : un skill peut changer un comportement plutôt que fournir du savoir – quelques lignes avec une posture claire suffisent.
 

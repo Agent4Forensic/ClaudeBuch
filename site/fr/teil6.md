@@ -309,7 +309,7 @@ Sources : [Refusals and fallback](https://platform.claude.com/docs/en/build-with
 
 ## Ce que les best-sellers font différemment
 
-Nous avons examiné des skills fréquemment installés du registre ouvert skills.sh et un plugin de skills très utilisé pour Claude Code. Les chiffres proviennent de différents annuaires et dates (indiqués à chaque fois). Ils donnent des ordres de grandeur, pas un classement. Dans l'instantané de Skillselion (juillet 2026), find-skills, frontend-design et grill-me étaient en tête. Skillselion est un classement tiers, donc une source secondaire. Les chiffres qui n'ont pas pu être vérifiés dans une source primaire sont marqués « non vérifié ».
+Nous avons examiné des skills fréquemment installés du registre ouvert skills.sh et un plugin de skills très utilisé pour Claude Code. Les chiffres proviennent de différents annuaires et dates (indiqués à chaque fois). Ils donnent des ordres de grandeur, pas un classement. Dans le classement de Skillselion (consulté le 6 déc. 2026), find-skills occupait la 1re place, grill-me la 6e et frontend-design la 14e. Skillselion est un classement tiers, donc une source secondaire. Tous les chiffres sont des instantanés datés et évoluent en permanence.
 
 SKILL
 
@@ -327,7 +327,7 @@ Vercel Labs
 
 Trouve, vérifie et installe d'autres skills
 
-2 438 642 (Skillselion, juillet 2026)
+4 698 790 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -337,7 +337,7 @@ Matt Pocock
 
 Vous interroge sur un plan ou un design jusqu'à ce que tout soit clair
 
-1,5 M (skills.sh, déc. 2026 ; non vérifié)
+1 670 915 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -347,7 +347,7 @@ Anthropic
 
 Un design d'interface original plutôt que le look IA uniforme
 
-649 620 (Skillselion, juillet 2026)
+1 216 263 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -357,7 +357,7 @@ Vercel
 
 Jeu de règles priorisé pour React et Next.js
 
-env. 625 000 (article Medium, 2026 ; non vérifié)
+965 089 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -367,7 +367,7 @@ Anthropic
 
 Concevoir, tester et améliorer des skills
 
-309 452 (Skillselion, juillet 2026)
+452 755 (skills.sh, 6 déc. 2026)
 
 •
 
@@ -389,7 +389,7 @@ Supprime les formules creuses typiques de l'IA dans les textes
 
 N° 1 de la catégorie documentation (claudemarketplaces.com, nov. 2026)
 
-À noter : selon une analyse de Skillselion (juillet 2026), les dix skills les plus installés provenaient de seulement trois auteurs – Matt Pocock (5), Vercel Labs (4) et Anthropic (1). La confiance dans l'éditeur détermine largement le nombre d'installations. La popularité ne remplace pas pour autant la vérification : lire le SKILL.md et les scripts avant d'installer.
+À noter : dans le classement de Skillselion du 6 déc. 2026, les dix skills les plus installés provenaient de seulement trois éditeurs – HeyGen (4), Matt Pocock (4) et Vercel Labs (2). La confiance dans l'éditeur détermine largement le nombre d'installations. La popularité ne remplace pas pour autant la vérification : lire le SKILL.md et les scripts avant d'installer.
 
 ### Disséqué : quelle technique se cache derrière ?
 
@@ -411,13 +411,13 @@ Posture
 
 Très court et efficace précisément pour cette raison : le skill inverse les rôles – ce n'est pas vous qui interrogez l'IA, c'est elle qui vous interroge jusqu'à une compréhension commune. Il parcourt l'arbre de décision branche par branche.
 
-- Une question à la fois.
+- Questions par séries : toutes les questions dont les préalables sont réglés, numérotées et accompagnées d'une réponse recommandée (version antérieure : une question à la fois).
 
-- D'abord vérifier soi-même : si une question trouve sa réponse dans le code, l'agent lit le code au lieu de demander.
+- D'abord vérifier soi-même : l'agent établit lui-même les faits de l'environnement, dans la version actuelle via un sous-agent ; les décisions restent à l'utilisateur.
 
-- Déclencheur mémorable : « grill me ».
+- Déclencheur : grill-me ne s'appelle qu'à la main et appelle le skill « grilling ».
 
-Remarque : la version actuelle de grill-me appelle désormais le skill « grilling » du même auteur ; les règles décrites proviennent de la version largement diffusée que de nombreux projets ont reprise.
+Remarque (état au 6 déc. 2026) : grill-me ne contient plus que l'appel à « grilling » du même auteur. D'après le CHANGELOG du dépôt, « grilling » est passé d'une question à la fois à des séries de questions.
 
 À reprendre : un skill peut changer un comportement plutôt que fournir du savoir – quelques lignes avec une posture claire suffisent.
 

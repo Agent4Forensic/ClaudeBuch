@@ -252,7 +252,7 @@ cost matters and difficulty varies widely
 
 every decision is hard – then use the large model from the outset
 
-Role-based agent “companies” with a CEO, CTO, programmer and tester have been studied in research (ChatDev, MetaGPT). MetaGPT improved coherence mainly through defined workflows (SOPs) between the roles – the titles alone are not the lever, clear handovers and checks are.
+Role-based agent “companies” have been studied in research – with roles such as CEO, CTO, programmer and tester (ChatDev) or product manager, architect, engineer and QA (MetaGPT). MetaGPT defines workflows (SOPs) between the roles and reports more coherent solutions than earlier chat-based multi-agent systems. The handbook's assessment: the titles are not the lever, clear handovers and checks are.
 
 Sources: [ChatDev (Qian et al.)](https://arxiv.org/abs/2307.07924) · [MetaGPT (Hong et al., ICLR 2024)](https://arxiv.org/abs/2308.00352) · [Harness design for long-running apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 

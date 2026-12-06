@@ -18,7 +18,9 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 
 ### Geprüft
 - Kapitel 01 bis 19 vollständig (nicht mehr nur stichprobenartig) gegen die am 2026-12-06 abgerufene Anthropic-Doku gelesen; Korrekturen siehe 1.8.1.
-- Nicht gegenprüfbar (Hosts aus der Prüfumgebung nicht erreichbar, Stand 2026-12-06, Aussagen unverändert): OWASP (genai.owasp.org, cheatsheetseries.owasp.org), MCP-Spezifikation (modelcontextprotocol.io), arxiv.org, aclanthology.org, research.google, agentskills.io, skills.sh, skillselion.com sowie die GitHub-Seiten der in Kapitel 17 und 18 genannten Skills.
+- Drittquellen am 2026-12-06 abgerufen und gegengeprüft: OWASP LLM01/LLM06/LLM09 und MCP Security Cheat Sheet, MCP-Spezifikation (Tools, Security Best Practices; aktuelle Version 2026-07-28), Greshake et al., ChatDev, MetaGPT, Zheng et al. (EMNLP 2024), Google Research (Kaskaden), Agent-Skills-Spezifikation, skills.sh, Skillselion sowie die Repositories vercel-labs/skills, mattpocock/skills, anthropics/skills, obra/superpowers und hardikpandya/stop-slop. Alle wörtlichen Zitate stimmen zeichengenau.
+- Daraus geändert: Kapitel 17 mit aktuellen Installationszahlen von skills.sh und aktueller Skillselion-Rangliste (Stand 6. Dez. 2026), Beschreibung von grill-me an die aktuelle Fassung angepasst; Kapitel 04 ordnet die Rollen ChatDev und MetaGPT getrennt zu und kennzeichnet die Schlussfolgerung als Einschätzung des Handbuchs; Kapitel 12 verlinkt die MCP-Tools-Seite der aktuellen Spezifikation.
+- Nicht gegenprüfbar (Hosts nicht erreichbar, Stand 2026-12-06, Aussagen unverändert): AgentPoison (neurips.cc), Sharma et al. (proceedings.iclr.cc), Tagungsangabe „AISec 2023“ zu Greshake et al. (cispa.de), Rang von stop-slop (claudemarketplaces.com) sowie die Regeldateien von vercel-react-best-practices im Repository vercel-labs/agent-skills (geprüft wurde die Fassung auf skills.sh).
 
 ## [1.8.1] – 2026-12-06
 

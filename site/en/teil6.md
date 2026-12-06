@@ -309,7 +309,7 @@ Sources: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## What the most-installed skills do differently
 
-We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's snapshot (July 2026), find-skills, frontend-design and grill-me ranked highest. Skillselion is a third-party ranking and therefore a secondary source. Figures that could not be checked against a primary source are marked “not verified”.
+We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's ranking (retrieved on 6 Dec. 2026), find-skills was in first place, grill-me in sixth and frontend-design in fourteenth. Skillselion is a third-party ranking and therefore a secondary source. All figures are dated snapshots and change constantly.
 
 SKILL
 
@@ -327,7 +327,7 @@ Vercel Labs
 
 Finds, vets and installs other skills
 
-2,438,642 (Skillselion, July 2026)
+4,698,790 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -337,7 +337,7 @@ Matt Pocock
 
 Questions you about a plan or design until everything is clear
 
-1.5 M (skills.sh, Dec. 2026; not verified)
+1,670,915 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -347,7 +347,7 @@ Anthropic
 
 Distinctive UI design instead of the generic AI look
 
-649,620 (Skillselion, July 2026)
+1,216,263 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -357,7 +357,7 @@ Vercel
 
 Prioritised rule set for React and Next.js
 
-approx. 625,000 (Medium article, 2026; not verified)
+965,089 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -367,7 +367,7 @@ Anthropic
 
 Design, test and improve skills
 
-309,452 (Skillselion, July 2026)
+452,755 (skills.sh, 6 Dec. 2026)
 
 •
 
@@ -389,7 +389,7 @@ Removes typical AI filler phrases from texts
 
 No. 1 in the documentation category (claudemarketplaces.com, Nov. 2026)
 
-Notable: according to an analysis by Skillselion (July 2026), the ten most-installed skills came from just three authors – Matt Pocock (5), Vercel Labs (4) and Anthropic (1). Trust in the publisher drives installs. Popularity is still no substitute for review: read the SKILL.md and scripts before installing.
+Notable: in Skillselion's ranking of 6 Dec. 2026, the ten most-installed skills came from just three publishers – HeyGen (4), Matt Pocock (4) and Vercel Labs (2). Trust in the publisher drives installs. Popularity is still no substitute for review: read the SKILL.md and scripts before installing.
 
 ### Dissected: which technique is behind it?
 
@@ -411,13 +411,13 @@ Stance
 
 Very short, and effective precisely for that reason: the skill reverses the direction – you don't question the AI, it questions you until you share the same understanding. It works through the decision tree branch by branch.
 
-- One question at a time.
+- Questions in rounds: all questions whose prerequisites are settled, numbered and with a recommended answer (earlier version: one question at a time).
 
-- Look it up first: if a question can be answered from the code, the agent reads the code instead of asking.
+- Look first: the agent finds facts about the environment itself, in the current version through a subagent; decisions stay with the user.
 
-- Memorable trigger: “grill me”.
+- Trigger: grill-me is invoked only by hand and calls the “grilling” skill.
 
-Note: the current version of grill-me now calls the “grilling” skill by the same author; the rules described come from the widely used version that many projects have adopted.
+Note (as of 6 Dec. 2026): grill-me now consists only of the call to “grilling” by the same author. According to the repository’s CHANGELOG, “grilling” was reworked from one question at a time to rounds of questions.
 
 Adopt: A skill may change behaviour rather than deliver knowledge – a few lines with a clear stance are enough.
 
