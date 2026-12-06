@@ -17,7 +17,7 @@ site/downloads/           Downloads, z. B. claudbuch-skill-builder.zip (falls vo
 skills/claudbuch-skill-builder/   Quellordner des Skills (falls vorhanden)
 scripts/check_site.py     Konsistenzprüfung (vor jedem Commit)
 scripts/site_meta.py      Metadaten im <head> (zwischen <!-- claudbuch:meta -->-Markern), Sprunglink, <main>,
-                          Repo-Link im Footer, Markdown-Fassungen, llms.txt, Sitemap, robots.txt, _headers
+                          Link „Rechtliches“ im Burger-Menü, Sprachumschalter im Footer, Markdown-Fassungen, llms.txt, Sitemap, robots.txt, _headers
 SOURCES.md                alle externen Quellen, aus site/de erzeugt
 CHANGELOG.md              Änderungshistorie (Keep a Changelog)
 MAINTENANCE.md            Pflegeanleitung, Aktualitätsprüfung, Checkliste

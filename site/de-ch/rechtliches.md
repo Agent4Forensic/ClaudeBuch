@@ -52,6 +52,6 @@ Claude ist eine Marke von Anthropic. Das ClaudeBuch ist nicht von Anthropic erst
 
 [← Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de-ch/teil6)[Zurück zum Anfang](https://claudebuch.pages.dev/de-ch/)
 
-MADE IN SWITZERLAND ClaudeBuch · Anhang [Rechtliches & Datenschutz](https://claudebuch.pages.dev/de-ch/rechtliches) [Quellcode auf GitHub](https://github.com/Agent4Forensic/ClaudBuch) [↑ Zum Anfang dieser Seite](https://claudebuch.pages.dev/de-ch/rechtliches#rechtliches)
+MADE IN SWITZERLAND ClaudeBuch · Anhang [↑ Zum Anfang dieser Seite](https://claudebuch.pages.dev/de-ch/rechtliches#rechtliches)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

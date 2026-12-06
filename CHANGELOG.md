@@ -23,6 +23,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Überschrift ruhiger und kleiner, neu formuliert („Mit Claude arbeiten – vom ersten Prompt bis zum Agenten-Team.“), Einleitung gestrafft; Grundgesetz-Zitat etwas kleiner. In allen Sprachen.
 - „Jetzt starten“ springt direkt zum folgenden Abschnitt „Grundgesetz“ (Anker `#grundgesetz`).
 - „Zehn Techniken“: Hover-Effekt auf den Karten (Karte hebt sich mit größerem Schatten, Akzentleiste oben, Titel in Akzentfarbe, übrige Karten treten zurück); auf breiten Bildschirmen 2 × 5 statt 4 + 4 + 2 Karten.
+- Footer ohne die Links „Rechtliches & Datenschutz“ und „Quellcode auf GitHub“. „Rechtliches & Datenschutz“ steht jetzt als letzter Eintrag im Burger-Menü, damit die Seite mit einem Klick erreichbar bleibt. Der Repository-Link bleibt in README, `llms.txt` und den strukturierten Daten.
 
 ## [1.1.0] – 2026-12-06
 
