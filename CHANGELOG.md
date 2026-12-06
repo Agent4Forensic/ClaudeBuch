@@ -22,6 +22,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Titelbereich neu aufgeteilt: zwei gleich breite Spalten (Text | Turm), auf schmalen Bildschirmen untereinander.
 - Überschrift ruhiger und kleiner, neu formuliert („Mit Claude arbeiten – vom ersten Prompt bis zum Agenten-Team.“), Einleitung gestrafft; Grundgesetz-Zitat etwas kleiner. In allen Sprachen.
 - „Jetzt starten“ springt direkt zum folgenden Abschnitt „Grundgesetz“ (Anker `#grundgesetz`).
+- „Zehn Techniken“: Hover-Effekt auf den Karten (Karte hebt sich mit größerem Schatten, Akzentleiste oben, Titel in Akzentfarbe, übrige Karten treten zurück); auf breiten Bildschirmen 2 × 5 statt 4 + 4 + 2 Karten.
 
 ## [1.1.0] – 2026-12-06
 
