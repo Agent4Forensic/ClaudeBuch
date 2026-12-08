@@ -50,6 +50,20 @@ Products around Claude change quickly. If you spot outdated or incorrect informa
 
 The site is plain static HTML: no build, no packages to install, no internet connection needed. Fonts (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) are in `site/fonts/`; the site loads nothing from outside.
 
+### Offline edition: download, double-click, read
+
+The easiest way: download the package for your system from the [latest release](https://github.com/Agent4Forensic/ClaudeBuch/releases/latest), extract it and double-click the starter. Nothing needs to be installed beforehand; the pages are shown locally and nothing is loaded from the internet.
+
+| System | File | Start (double-click) | Install / remove |
+|---|---|---|---|
+| Windows 10/11 | `ClaudeBuch-<version>-windows.zip` | `Start ClaudeBuch.cmd` | `Install.cmd` (desktop and Start menu shortcuts) · remove via Settings › Apps or `Uninstall.cmd` |
+| macOS | `ClaudeBuch-<version>-macos.zip` | `Start ClaudeBuch.command` | `Install.command` (app in `~/Applications`) · `Uninstall.command` |
+| Linux | `ClaudeBuch-<version>-linux.tar.gz` | `./start-claudebuch.sh` | `./install.sh` (application menu) · `~/.local/share/claudebuch/uninstall.sh` |
+
+Installation is for the current user only and needs no administrator rights; uninstalling removes the program folder, shortcuts and (on Windows) the entry under Settings › Apps completely. The scripts are not signed: Windows may show "Windows protected your PC" (→ "More info" › "Run anyway"), macOS may refuse the first start (macOS 14 and older: right-click › Open; macOS 15 and newer: System Settings › Privacy & Security › Open Anyway). Details are in `README.txt` in the package; checksums in `SHA256SUMS.txt`.
+
+### From the repository
+
 **1. Get the files** – either way:
 
 - Without Git: on GitHub **Code → Download ZIP**, then unzip.
@@ -64,7 +78,7 @@ The site is plain static HTML: no build, no packages to install, no internet con
 | System | How | Requirement |
 |---|---|---|
 | Windows | double-click `scripts\start.bat` (or in the command prompt: `scripts\start.bat`) | none – uses Python if installed, otherwise PowerShell (`scripts\serve.ps1`) |
-| macOS / Linux | in the terminal: `sh scripts/start.sh` | Python 3 (preinstalled on macOS and most Linux systems) |
+| macOS / Linux | in the terminal: `sh scripts/start.sh` | Python 3 (on macOS via the Xcode Command Line Tools, preinstalled on most Linux systems); without it the script opens the pages directly as files |
 
 The browser opens **http://127.0.0.1:8080** automatically. If not, enter the address by hand (with `http://`, not `https://`). The start page redirects to the browser's language (choose without redirect: `/?wahl`); at the top right and in the footer of every page you can pick DE, DE-CH, EN or FR.
 
@@ -122,6 +136,7 @@ site/                     website (static HTML, output directory)
 └── 404.html, favicon.svg
 functions/_middleware.js  geo-restriction (test: scripts/test_middleware.mjs)
 skills/                   Skill Builder (incl. validator and packer) and work guide (Agent Skills)
+packaging/                build_release.py, windows/, macos/, linux/   offline packages with installer and uninstaller
 scripts/                  start.sh, start.bat, serve.ps1   local web server
                           check_site.py                    consistency check (before every commit)
                           site_meta.py                     metadata, Markdown, sitemap, headers
@@ -129,7 +144,8 @@ scripts/                  start.sh, start.bat, serve.ps1   local web server
                           test_skill_scripts.py            test of the Skill Builder scripts
 .github/                  workflows/ci.yml           checks on push to main and on pull requests
                           workflows/maintenance.yml  weekly check (site and external links)
-                          workflows/release.yml      release with notes, skill ZIP and checksum
+                          workflows/packages.yml     builds and tests the offline packages on Windows, macOS, Linux
+                          workflows/release.yml      release with notes, offline packages, skill ZIP and checksums
                           workflows/pages.yml        optional GitHub Pages deployment, manual only
                           dependabot.yml             updates for GitHub Actions
                           ISSUE_TEMPLATE/            template for corrections

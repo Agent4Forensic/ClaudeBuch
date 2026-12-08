@@ -2,6 +2,18 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.10.0] – 2026-12-08
+
+### Hinzugefügt
+- Offline-Ausgabe für Windows, macOS und Linux als Release-Anhang: `ClaudeBuch-<Version>-windows.zip`, `-macos.zip` und `-linux.tar.gz`. Herunterladen, entpacken, Starter doppelklicken (`Start ClaudeBuch.cmd`, `Start ClaudeBuch.command`, `./start-claudebuch.sh`) – ohne vorherige Installation; die Seiten werden lokal angezeigt.
+- Jedes Paket enthält ein Installationsskript (nur für den aktuellen Benutzer, ohne Administratorrechte) und ein Deinstallationsskript, das alles wieder entfernt: Windows mit Verknüpfungen auf Desktop und im Startmenü und Eintrag unter Einstellungen › Apps; macOS als App unter `~/Applications`; Linux mit Eintrag im Anwendungsmenü. Kurzanleitung `LIESMICH.txt`/`README.txt` im Paket, auch zu den Warnungen bei nicht signierten Skripten.
+- `packaging/build_release.py` baut die Pakete reproduzierbar samt `SHA256SUMS.txt`; neuer Workflow `.github/workflows/packages.yml` testet sie auf Windows, macOS und Linux (Start ohne Installation, Installation, Start der installierten Fassung, Deinstallation ohne Rückstände). Der Release-Workflow hängt die Pakete nur an, wenn alle Tests bestehen.
+
+### Geändert
+- `scripts/start.sh`: Ohne Python 3 öffnet das Skript die Seiten direkt als Datei im Browser; unter macOS wird der Platzhalter `/usr/bin/python3` ohne Command Line Tools nicht aufgerufen (er würde eine Installation anbieten).
+- `scripts/serve.ps1`: weicht wie `start.sh` auf den nächsten freien Port aus, lässt sich mit Strg+C beenden, liefert auch Verzeichnis-URLs (`/de/`) und Markdown-Fassungen aus; Schalter `-NoBrowser` für Tests.
+- READMEs (alle Sprachen), `MAINTENANCE.md` (Release, Offline-Pakete) und `SECURITY.md` (Schutzmaßnahmen und Geltungsbereich) ergänzt.
+
 ## [1.9.1] – 2026-12-06
 
 ### Geprüft

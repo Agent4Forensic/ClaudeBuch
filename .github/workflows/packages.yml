@@ -1,0 +1,211 @@
+name: Pakete
+
+# Baut die Offline-Pakete für Windows, macOS und Linux (packaging/build_release.py) und
+# testet sie auf dem jeweiligen System: Start ohne Installation, Installation, Start der
+# installierten Fassung, Deinstallation ohne Rückstände. Wird auch vom Release-Workflow aufgerufen.
+
+on:
+  push:
+    paths:
+      - "packaging/**"
+      - "scripts/start.sh"
+      - "scripts/serve.ps1"
+      - ".github/workflows/packages.yml"
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      version:
+        description: "Version, z. B. 1.10.0 oder v1.10.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Version bestimmen
+        id: v
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          V="${INPUT_VERSION#v}"
+          # ohne Vorgabe: neueste Version aus CHANGELOG.md
+          [ -n "$V" ] || V="$(sed -n 's/^## \[\([0-9][0-9.]*\)\].*/\1/p' CHANGELOG.md | head -n 1)"
+          printf '%s' "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Ungültige Version: $V"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Pakete bauen
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: python3 packaging/build_release.py --version "$VERSION" --out dist
+
+      - name: Reproduzierbarkeit prüfen
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          python3 packaging/build_release.py --version "$VERSION" --out "$RUNNER_TEMP/again" >/dev/null
+          cmp dist/SHA256SUMS.txt "$RUNNER_TEMP/again/SHA256SUMS.txt"
+
+      - name: Pakete ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: claudebuch-packages
+          path: dist/
+          if-no-files-found: error
+
+  test-linux:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: claudebuch-packages
+          path: dist
+      - name: Desktop-Werkzeuge
+        run: sudo apt-get install -y --no-install-recommends desktop-file-utils >/dev/null
+      - name: Start, Installation, Deinstallation
+        env:
+          NO_BROWSER: "1"
+        run: |
+          set -eu
+          export HOME="$RUNNER_TEMP/home"; mkdir -p "$HOME"
+          mkdir -p "$RUNNER_TEMP/x" && tar -xzf dist/ClaudeBuch-*-linux.tar.gz -C "$RUNNER_TEMP/x"
+          P="$RUNNER_TEMP/x/ClaudeBuch"
+          test -x "$P/start-claudebuch.sh" && test -x "$P/install.sh" && test -x "$P/uninstall.sh"
+
+          "$P/start-claudebuch.sh" 8091 & sleep 3
+          curl -fsS -o /dev/null http://127.0.0.1:8091/de/teil3.html
+          # zweiter Start: weicht auf den nächsten Port aus
+          "$P/start-claudebuch.sh" 8091 & sleep 3
+          curl -fsS -o /dev/null http://127.0.0.1:8092/en/index.html
+          pkill -f "http.server 809" || true
+
+          "$P/install.sh"
+          D="$HOME/.local/share/claudebuch"
+          test -f "$D/site/de/index.html"
+          desktop-file-validate "$HOME/.local/share/applications/claudebuch.desktop"
+          sh "$D/start-claudebuch.sh" 8093 & sleep 3
+          curl -fsS -o /dev/null http://127.0.0.1:8093/fr/teil7.html
+          pkill -f "http.server 809" || true
+
+          sh "$D/uninstall.sh"
+          test ! -e "$D"
+          test ! -e "$HOME/.local/share/applications/claudebuch.desktop"
+          echo "Linux: alles OK"
+
+  test-macos:
+    needs: build
+    runs-on: macos-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: claudebuch-packages
+          path: dist
+      - name: Start, Installation, Deinstallation
+        env:
+          NO_BROWSER: "1"
+        run: |
+          set -eu
+          # ditto entpackt wie das Archivprogramm im Finder (Dateirechte bleiben erhalten)
+          ditto -xk dist/ClaudeBuch-*-macos.zip "$RUNNER_TEMP/x"
+          P="$RUNNER_TEMP/x/ClaudeBuch"
+          test -x "$P/Start ClaudeBuch.command" && test -x "$P/Install.command" && test -x "$P/Uninstall.command"
+
+          "$P/Start ClaudeBuch.command" 8091 & sleep 3
+          curl -fsS -o /dev/null http://127.0.0.1:8091/de/teil3.html
+          pkill -f "http.server 809" || true
+
+          "$P/Install.command"
+          A="$HOME/Applications/ClaudeBuch.app"
+          test -x "$A/Contents/MacOS/ClaudeBuch"
+          plutil -lint "$A/Contents/Info.plist"
+          test -f "$A/Contents/Resources/site/de/index.html"
+          sips -g pixelWidth "$A/Contents/Resources/claudebuch.icns"
+          "$A/Contents/Resources/Start ClaudeBuch.command" 8092 & sleep 3
+          curl -fsS -o /dev/null http://127.0.0.1:8092/en/teil5.html
+          pkill -f "http.server 809" || true
+
+          "$A/Contents/Resources/Uninstall.command"
+          test ! -e "$A"
+          echo "macOS: alles OK"
+
+  test-windows:
+    needs: build
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell   # Windows PowerShell 5.1, wie auf Rechnern der Nutzer
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: claudebuch-packages
+          path: dist
+      - name: Start, Installation, Deinstallation
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = (Get-ChildItem dist\ClaudeBuch-*-windows.zip).FullName
+          Expand-Archive $zip -DestinationPath "$env:RUNNER_TEMP\x"
+          $pkg = "$env:RUNNER_TEMP\x\ClaudeBuch"
+          $enter = "$env:RUNNER_TEMP\enter.txt"; Set-Content $enter "`r`n"
+
+          function Get-Status($url) {
+            try { return (Invoke-WebRequest $url -UseBasicParsing -TimeoutSec 10).StatusCode }
+            catch [System.Net.WebException] { if ($_.Exception.Response) { return [int]$_.Exception.Response.StatusCode } else { throw } }
+          }
+          function Assert-Ok($url) { $s = Get-Status $url; if ($s -ne 200) { throw "$url -> $s" } }
+          function Stop-Servers { Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*serve.ps1*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force } }
+
+          # 1. Ohne Installation: Starter per Doppelklick-Aufruf (cmd), zweiter Start weicht auf Folgeport aus
+          Start-Process -FilePath "$pkg\Start ClaudeBuch.cmd" -ArgumentList '-NoBrowser', '-Port', '8091' -WindowStyle Hidden
+          Start-Sleep 6
+          Assert-Ok 'http://localhost:8091/de/teil3.html'
+          Start-Process -FilePath "$pkg\Start ClaudeBuch.cmd" -ArgumentList '-NoBrowser', '-Port', '8091' -WindowStyle Hidden
+          Start-Sleep 6
+          Assert-Ok 'http://localhost:8092/en/index.html'
+          # nur Dateien innerhalb von site\ werden ausgeliefert
+          foreach ($u in 'http://localhost:8091/..%5Cscripts%5Cserve.ps1', 'http://localhost:8091/..%2F..%2FVERSION.txt', 'http://localhost:8091/fehlt.html') {
+            $s = Get-Status $u; if ($s -eq 200) { throw "$u wurde ausgeliefert" }; Write-Host "$u -> $s"
+          }
+          Stop-Servers
+
+          # 2. Installation (wie Doppelklick auf Install.cmd)
+          $p = Start-Process -FilePath "$pkg\Install.cmd" -RedirectStandardInput $enter -NoNewWindow -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Install.cmd: Exit-Code $($p.ExitCode)" }
+          $dest = "$env:LOCALAPPDATA\Programs\ClaudeBuch"
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ClaudeBuch'
+          if (-not (Test-Path "$dest\site\de\index.html")) { throw 'Programmordner fehlt' }
+          $reg = Get-ItemProperty $key
+          Write-Host "Apps-Eintrag: $($reg.DisplayName) $($reg.DisplayVersion) -> $($reg.UninstallString)"
+          $sh = New-Object -ComObject WScript.Shell
+          foreach ($dir in [Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Desktop')) {
+            $lnk = Join-Path $dir 'ClaudeBuch.lnk'
+            if (-not (Test-Path $lnk)) { throw "Verknüpfung fehlt: $lnk" }
+            if ($sh.CreateShortcut($lnk).TargetPath -ne "$dest\Start ClaudeBuch.cmd") { throw "Falsches Ziel: $lnk" }
+          }
+
+          # 3. Installierte Fassung starten
+          Start-Process -FilePath "$dest\Start ClaudeBuch.cmd" -ArgumentList '-NoBrowser', '-Port', '8095' -WindowStyle Hidden
+          Start-Sleep 6
+          Assert-Ok 'http://localhost:8095/fr/teil7.html'
+          Stop-Servers
+
+          # 4. Deinstallation wie über Einstellungen > Apps (UninstallString)
+          $p = Start-Process -FilePath "$dest\Uninstall.cmd" -RedirectStandardInput $enter -NoNewWindow -Wait -PassThru
+          Start-Sleep 8
+          if (Test-Path $dest) { Get-ChildItem $dest -Recurse | Select-Object -First 10 | Out-String | Write-Host; throw 'Programmordner nicht entfernt' }
+          if (Test-Path $key) { throw 'Apps-Eintrag nicht entfernt' }
+          foreach ($dir in [Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Desktop')) {
+            if (Test-Path (Join-Path $dir 'ClaudeBuch.lnk')) { throw "Verknüpfung nicht entfernt in $dir" }
+          }
+          Write-Host 'Windows: alles OK'

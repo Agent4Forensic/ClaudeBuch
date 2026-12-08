@@ -127,6 +127,15 @@ Mit Claude Code genügt: „Bearbeite Issue #<Nummer> nach MAINTENANCE.md, Absch
    oder auf GitHub unter **Actions → Release → Run workflow** die Version (ohne `v`) eintragen.
 3. Vorher `version` und `date-released` in `CITATION.cff` anpassen.
 4. Der Workflow prüft Seite und Skill, legt Tag und Release an und hängt `claudbuch-skill-builder.zip` und `claudbuch-work-guide.zip` samt SHA-256-Prüfsummen an.
+5. Außerdem baut er über `.github/workflows/packages.yml` die Offline-Pakete `ClaudeBuch-<Version>-windows.zip`, `-macos.zip` und `-linux.tar.gz` (`packaging/build_release.py`), testet sie auf Windows, macOS und Linux (Start ohne Installation, Installation, Start der installierten Fassung, Deinstallation ohne Rückstände) und hängt sie mit `SHA256SUMS.txt` an. Schlägt ein Test fehl, entsteht kein Release.
+
+### Offline-Pakete lokal bauen und prüfen
+
+```
+python3 packaging/build_release.py --version X.Y.Z --out dist   # Pakete und SHA256SUMS.txt in dist/
+```
+
+Die Pakete enthalten `site/` unverändert, den Starter (`Start ClaudeBuch.cmd` bzw. `.command` bzw. `start-claudebuch.sh`), `Install`/`Uninstall` und `LIESMICH.txt`/`README.txt`. Installiert wird nur im Benutzerprofil (Windows: `%LOCALAPPDATA%\Programs\ClaudeBuch` plus Verknüpfungen und Eintrag unter Einstellungen › Apps; macOS: `~/Applications/ClaudeBuch.app`; Linux: `~/.local/share/claudebuch` plus Menüeintrag). Änderungen an `packaging/`, `scripts/start.sh` oder `scripts/serve.ps1` lösen den Workflow „Pakete“ auch ohne Release aus.
 
 ## Veröffentlichung
 

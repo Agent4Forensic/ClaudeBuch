@@ -14,7 +14,14 @@ permissions:
   contents: write
 
 jobs:
+  packages:
+    # Offline-Pakete für Windows, macOS und Linux bauen und auf dem jeweiligen System testen
+    uses: ./.github/workflows/packages.yml
+    with:
+      version: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+
   release:
+    needs: packages
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
@@ -56,6 +63,18 @@ jobs:
           if not match:
               sys.exit(f"Version {version} fehlt in CHANGELOG.md")
           notes = match.group(1).strip()
+          notes += (
+              "\n\n## Offline lesen · Read offline\n\n"
+              "| System | Datei · File | Start |\n|---|---|---|\n"
+              f"| Windows 10/11 | `ClaudeBuch-{version}-windows.zip` | entpacken, `Start ClaudeBuch.cmd` · extract, double-click `Start ClaudeBuch.cmd` |\n"
+              f"| macOS | `ClaudeBuch-{version}-macos.zip` | `Start ClaudeBuch.command` |\n"
+              f"| Linux | `ClaudeBuch-{version}-linux.tar.gz` | `./start-claudebuch.sh` |\n\n"
+              "Dauerhaft installieren: `Install` im entpackten Ordner; vollständig entfernen: `Uninstall` "
+              "(Windows auch über Einstellungen › Apps). Anleitung in `LIESMICH.txt`.\n"
+              "Install permanently: run `Install` in the extracted folder; remove completely with `Uninstall` "
+              "(on Windows also via Settings › Apps). Instructions in `README.txt`.\n"
+              "Prüfsummen · checksums: `SHA256SUMS.txt`\n"
+          )
           open("release-notes.md", "w", encoding="utf-8").write(notes + "\n")
           PY
 
@@ -67,6 +86,20 @@ jobs:
             cat "$s.zip.sha256"
           done
 
+      - name: Offline-Pakete holen
+        uses: actions/download-artifact@v4
+        with:
+          name: claudebuch-packages
+          path: dist
+
+      - name: Paketversion prüfen
+        run: |
+          V="${TAG#v}"
+          for f in windows.zip macos.zip linux.tar.gz; do
+            test -f "dist/ClaudeBuch-$V-$f" || { echo "::error::dist/ClaudeBuch-$V-$f fehlt"; exit 1; }
+          done
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+
       - name: Create release
         uses: softprops/action-gh-release@v2
         with:
@@ -75,6 +108,10 @@ jobs:
           name: ClaudeBuch ${{ env.TAG }}
           body_path: release-notes.md
           files: |
+            dist/ClaudeBuch-*-windows.zip
+            dist/ClaudeBuch-*-macos.zip
+            dist/ClaudeBuch-*-linux.tar.gz
+            dist/SHA256SUMS.txt
             site/downloads/claudbuch-skill-builder.zip
             site/downloads/claudbuch-skill-builder.zip.sha256
             site/downloads/claudbuch-work-guide.zip

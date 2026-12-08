@@ -50,6 +50,20 @@ Produkte rund um Claude ändern sich schnell. Wenn dir eine veraltete oder falsc
 
 Die Website ist reines statisches HTML: kein Build, keine Installation von Paketen, keine Internetverbindung nötig. Schriften (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) liegen in `site/fonts/`; die Seite lädt nichts von außen.
 
+### Offline-Ausgabe: herunterladen, Doppelklick, lesen
+
+Am einfachsten: im [neuesten Release](https://github.com/Agent4Forensic/ClaudeBuch/releases/latest) das Paket für dein System herunterladen, entpacken und den Starter doppelklicken. Vorher muss nichts installiert werden; die Seiten werden lokal angezeigt, aus dem Internet wird nichts geladen.
+
+| System | Datei | Start (Doppelklick) | Installieren / entfernen |
+|---|---|---|---|
+| Windows 10/11 | `ClaudeBuch-<Version>-windows.zip` | `Start ClaudeBuch.cmd` | `Install.cmd` (Verknüpfung auf Desktop und im Startmenü) · entfernen über Einstellungen › Apps oder `Uninstall.cmd` |
+| macOS | `ClaudeBuch-<Version>-macos.zip` | `Start ClaudeBuch.command` | `Install.command` (App unter `~/Applications`) · `Uninstall.command` |
+| Linux | `ClaudeBuch-<Version>-linux.tar.gz` | `./start-claudebuch.sh` | `./install.sh` (Anwendungsmenü) · `~/.local/share/claudebuch/uninstall.sh` |
+
+Installiert wird nur für den aktuellen Benutzer, ohne Administratorrechte; die Deinstallation entfernt Programmordner, Verknüpfungen und (unter Windows) den Eintrag unter Einstellungen › Apps vollständig. Die Skripte sind nicht signiert: Windows meldet unter Umständen „Der Computer wurde durch Windows geschützt“ (→ „Weitere Informationen“ › „Trotzdem ausführen“), macOS verweigert eventuell den ersten Start (macOS 14 und älter: Rechtsklick › Öffnen; ab macOS 15: Systemeinstellungen › Datenschutz & Sicherheit › Dennoch öffnen). Einzelheiten stehen in `LIESMICH.txt` im Paket, Prüfsummen in `SHA256SUMS.txt`.
+
+### Aus dem Repository
+
 **1. Dateien holen** – eine der beiden Varianten:
 
 - Ohne Git: auf GitHub **Code → Download ZIP**, ZIP entpacken.
@@ -64,7 +78,7 @@ Die Website ist reines statisches HTML: kein Build, keine Installation von Paket
 | System | So geht's | Voraussetzung |
 |---|---|---|
 | Windows | Doppelklick auf `scripts\start.bat` (oder in der Eingabeaufforderung: `scripts\start.bat`) | keine – nutzt Python, falls installiert, sonst PowerShell (`scripts\serve.ps1`) |
-| macOS / Linux | im Terminal: `sh scripts/start.sh` | Python 3 (unter macOS und den meisten Linux-Systemen vorhanden) |
+| macOS / Linux | im Terminal: `sh scripts/start.sh` | Python 3 (unter macOS über die Xcode Command Line Tools, bei den meisten Linux-Systemen vorinstalliert); ohne Python öffnet das Skript die Seiten direkt als Datei |
 
 Der Browser öffnet sich automatisch mit **http://127.0.0.1:8080**. Falls nicht, die Adresse von Hand aufrufen (mit `http://`, nicht `https://`). Die Startseite leitet in die Sprache des Browsers weiter (Auswahl ohne Weiterleitung: `/?wahl`); oben rechts und im Footer jeder Seite lässt sich DE, DE-CH, EN oder FR wählen.
 
@@ -122,6 +136,7 @@ site/                     Website (statisches HTML, Ausgabeverzeichnis)
 └── 404.html, favicon.svg
 functions/_middleware.js  Ländersperre (Test: scripts/test_middleware.mjs)
 skills/                   Skill-Builder (inkl. Validator und Packer) und Arbeitsleitfaden (Agent Skills)
+packaging/                build_release.py, windows/, macos/, linux/   Offline-Pakete mit Installation und Deinstallation
 scripts/                  start.sh, start.bat, serve.ps1   lokaler Webserver
                           check_site.py                    Konsistenzprüfung (vor jedem Commit)
                           site_meta.py                     Metadaten, Markdown, Sitemap, Header
@@ -129,7 +144,8 @@ scripts/                  start.sh, start.bat, serve.ps1   lokaler Webserver
                           test_skill_scripts.py            Test der Skill-Builder-Skripte
 .github/                  workflows/ci.yml           Prüfungen bei Push auf main und bei Pull Requests
                           workflows/maintenance.yml  wöchentliche Prüfung (Seite und externe Links)
-                          workflows/release.yml      Release mit Notizen, Skill-ZIP und Prüfsumme
+                          workflows/packages.yml     baut und testet die Offline-Pakete unter Windows, macOS, Linux
+                          workflows/release.yml      Release mit Notizen, Offline-Paketen, Skill-ZIP und Prüfsummen
                           workflows/pages.yml        optionales GitHub-Pages-Deployment, nur manuell
                           dependabot.yml             Aktualisierung der GitHub Actions
                           ISSUE_TEMPLATE/            Vorlage für Korrekturen

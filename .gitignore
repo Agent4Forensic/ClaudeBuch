@@ -15,3 +15,5 @@ node_modules/
 .claude/settings.local.json
 .wrangler/
 .dev.vars
+# Release-Pakete (packaging/build_release.py)
+dist/

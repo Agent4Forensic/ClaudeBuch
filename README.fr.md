@@ -50,6 +50,20 @@ Les produits autour de Claude évoluent vite. Si tu remarques une information ob
 
 Le site est du HTML statique : pas de build, aucun paquet à installer, aucune connexion Internet nécessaire. Les polices (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) se trouvent dans `site/fonts/` ; le site ne charge rien de l’extérieur.
 
+### Édition hors ligne : télécharger, double-cliquer, lire
+
+Le plus simple : télécharger le paquet pour ton système dans la [dernière version publiée](https://github.com/Agent4Forensic/ClaudeBuch/releases/latest), le décompresser et double-cliquer sur le lanceur. Rien n'est à installer au préalable ; les pages s'affichent en local et rien n'est chargé depuis Internet.
+
+| Système | Fichier | Démarrer (double-clic) | Installer / désinstaller |
+|---|---|---|---|
+| Windows 10/11 | `ClaudeBuch-<version>-windows.zip` | `Start ClaudeBuch.cmd` | `Install.cmd` (raccourcis sur le bureau et dans le menu Démarrer) · désinstaller via Paramètres › Applications ou `Uninstall.cmd` |
+| macOS | `ClaudeBuch-<version>-macos.zip` | `Start ClaudeBuch.command` | `Install.command` (app dans `~/Applications`) · `Uninstall.command` |
+| Linux | `ClaudeBuch-<version>-linux.tar.gz` | `./start-claudebuch.sh` | `./install.sh` (menu des applications) · `~/.local/share/claudebuch/uninstall.sh` |
+
+L'installation concerne uniquement l'utilisateur courant et ne demande pas de droits d'administrateur ; la désinstallation supprime entièrement le dossier du programme, les raccourcis et (sous Windows) l'entrée dans Paramètres › Applications. Les scripts ne sont pas signés : Windows peut afficher « Windows a protégé votre ordinateur » (→ « Informations complémentaires » › « Exécuter quand même »), macOS peut refuser le premier démarrage (macOS 14 et antérieur : clic droit › Ouvrir ; à partir de macOS 15 : Réglages Système › Confidentialité et sécurité › Ouvrir quand même). Détails dans `README.txt` du paquet (anglais ; `LIESMICH.txt` en allemand), sommes de contrôle dans `SHA256SUMS.txt`.
+
+### Depuis le dépôt
+
 **1. Récupérer les fichiers** – au choix :
 
 - Sans Git : sur GitHub **Code → Download ZIP**, puis décompresser.
@@ -64,7 +78,7 @@ Le site est du HTML statique : pas de build, aucun paquet à installer, aucune c
 | Système | Comment | Prérequis |
 |---|---|---|
 | Windows | double-clic sur `scripts\start.bat` (ou dans l’invite de commandes : `scripts\start.bat`) | aucun – utilise Python s’il est installé, sinon PowerShell (`scripts\serve.ps1`) |
-| macOS / Linux | dans le terminal : `sh scripts/start.sh` | Python 3 (présent sur macOS et la plupart des systèmes Linux) |
+| macOS / Linux | dans le terminal : `sh scripts/start.sh` | Python 3 (sous macOS via les Xcode Command Line Tools, préinstallé sur la plupart des systèmes Linux) ; sans Python, le script ouvre directement les pages comme fichiers |
 
 Le navigateur ouvre automatiquement **http://127.0.0.1:8080**. Sinon, saisir l’adresse à la main (avec `http://`, pas `https://`). La page d’accueil redirige vers la langue du navigateur (choix sans redirection : `/?wahl`) ; en haut à droite et dans le pied de chaque page, on peut choisir DE, DE-CH, EN ou FR.
 
@@ -122,6 +136,7 @@ site/                     site web (HTML statique, répertoire de sortie)
 └── 404.html, favicon.svg
 functions/_middleware.js  restriction géographique (test : scripts/test_middleware.mjs)
 skills/                   Skill Builder (avec validateur et empaqueteur) et guide de travail (Agent Skills)
+packaging/                build_release.py, windows/, macos/, linux/   paquets hors ligne avec installation et désinstallation
 scripts/                  start.sh, start.bat, serve.ps1   serveur web local
                           check_site.py                    contrôle de cohérence (avant chaque commit)
                           site_meta.py                     métadonnées, Markdown, sitemap, en-têtes
@@ -129,7 +144,8 @@ scripts/                  start.sh, start.bat, serve.ps1   serveur web local
                           test_skill_scripts.py            test des scripts du Skill Builder
 .github/                  workflows/ci.yml           contrôles lors d’un push sur main et des pull requests
                           workflows/maintenance.yml  contrôle hebdomadaire (site et liens externes)
-                          workflows/release.yml      release avec notes, ZIP du skill et somme de contrôle
+                          workflows/packages.yml     construit et teste les paquets hors ligne sous Windows, macOS, Linux
+                          workflows/release.yml      release avec notes, paquets hors ligne, ZIP du skill et sommes de contrôle
                           workflows/pages.yml        déploiement GitHub Pages optionnel, manuel uniquement
                           dependabot.yml             mises à jour des GitHub Actions
                           ISSUE_TEMPLATE/            modèle pour les corrections
