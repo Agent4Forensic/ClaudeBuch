@@ -4924,6 +4924,1373 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 ---
 
+<!-- Quelle: https://claudebuch.pages.dev/de/skills · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+ANHANG
+
+# Skill-Katalog
+
+Die empfehlenswertesten Skill-Sammlungen auf GitHub, nach Einsatzgebiet gruppiert – mit kurzer Einschätzung, Sternzahl und direktem Link. Darunter der Bedarfsfinder: Gebiet wählen, Auswahl ansehen, als Anweisung an Claude Code oder als Terminal-Befehl übernehmen.
+
+[24 Katalog](https://claudebuch.pages.dev/de/skills#s24)[25 Bedarfsfinder](https://claudebuch.pages.dev/de/skills#s25)[26 Installieren & nutzen](https://claudebuch.pages.dev/de/skills#s26)
+
+24 — Skill-Katalog
+
+## Die besten Skills nach Einsatzgebiet
+
+Ausgewählt nach Einschätzung des Handbuchs: Herausgeber (offizielle Teams zuerst), Verbreitung und ob die Skills eine klar umrissene Aufgabe gut lösen. Je Karte: was die Sammlung gut kann, einige enthaltene Skills und die Zahl der GitHub-Sterne. Sterne messen Beliebtheit, nicht Qualität oder Sicherheit – vor jeder Installation SKILL.md und Skripte lesen (Abschnitt 26).
+
+Sterne: GitHub, abgerufen am 11. Dez. 2026; gerundet, wie GitHub sie anzeigt.
+
+Offiziell von Anthropic
+
+anthropics
+
+★ 206,9 Tsd.
+
+### skills
+
+Die offiziellen Beispiel-Skills: Word-, PDF-, PowerPoint- und Excel-Dateien lesen und erzeugen, eigene Skills bauen und messen, MCP-Server entwerfen, Web-Apps mit Playwright testen.
+
+Enthält u. a.:
+
+docxpdfpptxxlsxskill-creatormcp-builderwebapp-testingfrontend-design
+
+[Auf GitHub ansehen →](https://github.com/anthropics/skills)
+
+anthropics
+
+★ 37,9 Tsd.
+
+### knowledge-work-plugins
+
+Rollen-Plugins für Wissensarbeit, laut Beschreibung vor allem für Cowork: u. a. Daten (Analyse, SQL, Statistik, Visualisierung), Engineering, Finanzen, Recht, Vertrieb und Marketing.
+
+Enthält u. a.:
+
+dataengineeringfinancelegalmarketingsales
+
+[Auf GitHub ansehen →](https://github.com/anthropics/knowledge-work-plugins)
+
+Arbeitsmethodik & Code-Qualität
+
+mattpocock
+
+★ 344,6 Tsd.
+
+### skills
+
+Skills aus der Praxis von Matt Pocock: Pläne im Interview schärfen (grill-me, Kapitel 17), Übergaben an neue Sitzungen, Git-Schutz per Hook, Pre-Commit-Prüfungen, Recherche in Primärquellen.
+
+Enthält u. a.:
+
+grill-mehandoffgit-guardrails-claude-codesetup-pre-commitwizardresearch
+
+[Auf GitHub ansehen →](https://github.com/mattpocock/skills)
+
+obra
+
+★ 336,1 Tsd.
+
+### superpowers
+
+Eine ganze Entwicklungsmethodik als verkettete Skills: Brainstorming, Plan, Umsetzung mit Subagenten, testgetriebene Entwicklung, systematisches Debugging und Prüfung vor dem „fertig“ (Kapitel 17).
+
+Enthält u. a.:
+
+brainstormingwriting-planstest-driven-developmentsystematic-debuggingverification-before-completionrequesting-code-review
+
+[Auf GitHub ansehen →](https://github.com/obra/superpowers)
+
+garrytan
+
+★ 143,5 Tsd.
+
+### gstack
+
+Werkzeugkasten, um agentisch geschriebenem Code vertrauen zu können: Review, QA, Schutz vor zerstörerischen Befehlen und Pull Requests (laut Repository-Beschreibung).
+
+Enthält u. a.:
+
+carefulguarddesign-reviewbenchmarkci-audit
+
+[Auf GitHub ansehen →](https://github.com/garrytan/gstack)
+
+wshobson
+
+★ 43,4 Tsd.
+
+### agents
+
+Große Sammlung von Plugins mit Agenten, Skills und Befehlen: Backend, Frontend, Tests, Shell-Skripte, Dokumentation, Git-Workflows und mehr.
+
+Enthält u. a.:
+
+bash-defensive-patternsbats-testing-patternsshellcheck-configurationpython-packaging
+
+[Auf GitHub ansehen →](https://github.com/wshobson/agents)
+
+jeffallan
+
+★ 12,7 Tsd.
+
+### claude-skills
+
+Laut Repository 72 Spezialisten-Skills für Full-Stack-Entwicklung: von Sprachen und Frameworks über CLI-Werkzeuge bis zu API-Design und Code-Review.
+
+Enthält u. a.:
+
+cli-developercode-reviewerdebugging-wizardapi-designer
+
+[Auf GitHub ansehen →](https://github.com/jeffallan/claude-skills)
+
+getsentry
+
+★ 1,2 Tsd.
+
+### skills
+
+Die Skills des Sentry-Teams für den Entwickleralltag: Code-Review, Fehlersuche, Commits und PR-Texte, Sicherheits-Review, Prüfung von GitHub-Actions-Workflows.
+
+Enthält u. a.:
+
+code-reviewfind-bugscommitpr-writersecurity-review
+
+[Auf GitHub ansehen →](https://github.com/getsentry/skills)
+
+Web, Frontend & Design
+
+nextlevelbuilder
+
+★ 162,3 Tsd.
+
+### ui-ux-pro-max-skill
+
+Design-Wissen für professionelle Oberflächen auf mehreren Plattformen: Stile, Farben, Typografie und Designsysteme.
+
+Enthält u. a.:
+
+ui-ux-pro-maxdesign-systemui-styling
+
+[Auf GitHub ansehen →](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+
+pbakaus
+
+★ 125,2 Tsd.
+
+### impeccable
+
+Design-Vokabular für Coding-Agenten: steuert und prüft Oberflächen und erkennt den KI-typischen Einheitslook.
+
+Enthält u. a.:
+
+impeccableaudit
+
+[Auf GitHub ansehen →](https://github.com/pbakaus/impeccable)
+
+vercel-labs
+
+★ 35,8 Tsd.
+
+### agent-skills
+
+Vercels offizielle Skills: priorisierte Regeln für React und Next.js (Kapitel 17), Prüfung gegen Web-Interface-Richtlinien inklusive Barrierefreiheit, Deployment auf Vercel.
+
+Enthält u. a.:
+
+vercel-react-best-practicesweb-design-guidelinesdeploy-to-vercel
+
+[Auf GitHub ansehen →](https://github.com/vercel-labs/agent-skills)
+
+stripe
+
+★ 2,1 Tsd.
+
+### ai
+
+Offizielle Stripe-Skills: Zahlungen nach Best Practices planen und integrieren, in der Stripe-Doku nachschlagen.
+
+Enthält u. a.:
+
+stripe-best-practicesstripe-docsstripe-implementation-planner
+
+[Auf GitHub ansehen →](https://github.com/stripe/ai)
+
+Mobile Apps
+
+expo
+
+★ 4,4 Tsd.
+
+### skills
+
+Offizielle Expo-Skills für React-Native-Apps: Routing, native Oberflächen, Upgrades, Updates und Builds über EAS.
+
+Enthält u. a.:
+
+expo-routerexpo-native-uiexpo-upgradeeas-update
+
+[Auf GitHub ansehen →](https://github.com/expo/skills)
+
+callstackincubator
+
+★ 1,7 Tsd.
+
+### agent-skills
+
+React-Native-Skills von Callstack: Best Practices, Upgrades, Tests und Migration bestehender Apps.
+
+Enthält u. a.:
+
+react-native-best-practicesupgrading-react-nativereact-native-testing
+
+[Auf GitHub ansehen →](https://github.com/callstackincubator/agent-skills)
+
+Cloud, Infrastruktur & Datenbanken
+
+cloudflare
+
+★ 3,7 Tsd.
+
+### skills
+
+Offizielle Cloudflare-Skills: Workers, Durable Objects, Agents SDK und das Kommandozeilenwerkzeug Wrangler.
+
+Enthält u. a.:
+
+workers-best-practiceswranglerdurable-objectsagents-sdk
+
+[Auf GitHub ansehen →](https://github.com/cloudflare/skills)
+
+microsoft
+
+★ 3,3 Tsd.
+
+### skills
+
+Skills von Microsoft für die Azure-SDKs (Python, .NET, TypeScript, Java) und Azure-Dienste; per --list die passenden auswählen.
+
+Enthält u. a.:
+
+azure-ai-projects-pyazure-advisoraks-troubleshooting
+
+[Auf GitHub ansehen →](https://github.com/microsoft/skills)
+
+supabase
+
+★ 3,2 Tsd.
+
+### agent-skills
+
+Supabase-Skills, darunter Postgres-Best-Practices, die laut Beschreibung für Postgres überall gelten, nicht nur bei Supabase.
+
+Enthält u. a.:
+
+supabase-postgres-best-practicessupabase
+
+[Auf GitHub ansehen →](https://github.com/supabase/agent-skills)
+
+hashicorp
+
+★ 956
+
+### agent-skills
+
+HashiCorp-Skills für Terraform (Stil, Tests, Module, Provider-Entwicklung) und für Images mit Packer.
+
+Enthält u. a.:
+
+terraform-style-guideterraform-testrefactor-modulenew-terraform-provider
+
+[Auf GitHub ansehen →](https://github.com/hashicorp/agent-skills)
+
+Daten & Analyse
+
+dbt-labs
+
+★ 785
+
+### dbt-agent-skills
+
+Skills von dbt Labs für Analytics Engineering: Modelle bauen, dbt-Befehle ausführen, Unit-Tests, Semantic Layer und Migrationen.
+
+Enthält u. a.:
+
+using-dbt-for-analytics-engineeringrunning-dbt-commandsadding-dbt-unit-test
+
+[Auf GitHub ansehen →](https://github.com/dbt-labs/dbt-agent-skills)
+
+duckdb
+
+★ 631
+
+### duckdb-skills
+
+Offizielle DuckDB-Skills: Datendateien lesen, per SQL abfragen und umwandeln, Datenbanken anhängen – ohne Datenbankserver.
+
+Enthält u. a.:
+
+read-filequeryconvert-fileattach-db
+
+[Auf GitHub ansehen →](https://github.com/duckdb/duckdb-skills)
+
+posit-dev
+
+★ 587
+
+### skills
+
+Skills von Posit für R und Python: Tidyverse-Stil, Pakete und Tests, Quarto-Dokumente und Shiny-Apps.
+
+Enthält u. a.:
+
+r-tidyverse-stylequarto-authoringr-testthatshiny-bslib
+
+[Auf GitHub ansehen →](https://github.com/posit-dev/skills)
+
+astronomer
+
+★ 466
+
+### agents
+
+Data Engineering mit Apache Airflow: DAGs schreiben, testen und debuggen, Datenherkunft (Lineage) verfolgen, auf Airflow 3 migrieren.
+
+Enthält u. a.:
+
+authoring-dagstesting-dagsdebugging-dagsmigrating-airflow-2-to-3
+
+[Auf GitHub ansehen →](https://github.com/astronomer/agents)
+
+Forschung & KI-Modelle
+
+K-Dense-AI
+
+★ 60,2 Tsd.
+
+### claude-scientific-skills
+
+Laut Repository 177 geprüfte Skills für die Forschung: Datenanalyse, Statistik, Machine Learning, Bioinformatik, Chemie und Literaturrecherche, mit über 100 Fachdatenbanken.
+
+Enthält u. a.:
+
+exploratory-data-analysisstatistical-analysisscikit-learnpolarsliterature-review
+
+[Auf GitHub ansehen →](https://github.com/K-Dense-AI/claude-scientific-skills)
+
+huggingface
+
+★ 11,5 Tsd.
+
+### skills
+
+Offizielle Hugging-Face-Skills: Modelle, Datensätze und Spaces nutzen, Modelle trainieren und bereitstellen.
+
+Enthält u. a.:
+
+hf-clihuggingface-datasetstrl-trainingtransformers-js
+
+[Auf GitHub ansehen →](https://github.com/huggingface/skills)
+
+langchain-ai
+
+★ 1,4 Tsd.
+
+### langchain-skills
+
+Skills zu LangChain, LangGraph und Deep Agents: Agenten bauen, RAG, Auswertung und Tracing.
+
+Enthält u. a.:
+
+langchain-fundamentalslanggraph-fundamentalslangchain-rag
+
+[Auf GitHub ansehen →](https://github.com/langchain-ai/langchain-skills)
+
+Sicherheit
+
+trailofbits
+
+★ 8,8 Tsd.
+
+### skills
+
+Skills der Sicherheitsfirma Trail of Bits: Sicherheitsforschung, Schwachstellensuche (u. a. CodeQL, Fuzzing) und Audit-Abläufe.
+
+Enthält u. a.:
+
+differential-reviewcodeqlentry-point-analyzeraudit-context-building
+
+[Auf GitHub ansehen →](https://github.com/trailofbits/skills)
+
+Schreiben, Wissen & Marketing
+
+blader
+
+★ 79,3 Tsd.
+
+### humanizer
+
+Entfernt Merkmale KI-generierter Texte, damit sie natürlicher klingen.
+
+Enthält u. a.:
+
+humanizer
+
+[Auf GitHub ansehen →](https://github.com/blader/humanizer)
+
+coreyhaines31
+
+★ 65,7 Tsd.
+
+### marketingskills
+
+Marketing-Skills: Werbetexte, SEO, Conversion-Optimierung, Analytics und Wachstum.
+
+Enthält u. a.:
+
+copywritingai-seocroanalytics
+
+[Auf GitHub ansehen →](https://github.com/coreyhaines31/marketingskills)
+
+kepano
+
+★ 58,0 Tsd.
+
+### obsidian-skills
+
+Skills vom Obsidian-Gründer: Obsidian-Markdown, Bases, JSON Canvas, die Obsidian-CLI und sauberes Markdown aus Webseiten.
+
+Enthält u. a.:
+
+obsidian-markdownobsidian-basesjson-canvasobsidian-clidefuddle
+
+[Auf GitHub ansehen →](https://github.com/kepano/obsidian-skills)
+
+hardikpandya
+
+★ 19,6 Tsd.
+
+### stop-slop
+
+Entfernt typische KI-Floskeln aus Texten (in Kapitel 17 seziert).
+
+Enthält u. a.:
+
+stop-slop
+
+[Auf GitHub ansehen →](https://github.com/hardikpandya/stop-slop)
+
+Automatisierung, Web-Daten & Video
+
+heygen-com
+
+★ 98,5 Tsd.
+
+### hyperframes
+
+Videos aus HTML erzeugen und eigenes Material schneiden, gesteuert aus Claude Code (Open Source von HeyGen).
+
+Enthält u. a.:
+
+hyperframeshyperframes-cli
+
+[Auf GitHub ansehen →](https://github.com/heygen-com/hyperframes)
+
+remotion-dev
+
+★ 9,1 Tsd.
+
+### skills
+
+Videos mit React programmieren und rendern (Remotion).
+
+Enthält u. a.:
+
+remotion-best-practicesremotion-render
+
+[Auf GitHub ansehen →](https://github.com/remotion-dev/skills)
+
+czlonkowski
+
+★ 6,8 Tsd.
+
+### n8n-skills
+
+n8n-Workflows bauen und prüfen: Muster, Knoten, Ausdrücke und Validierung, zusammen mit dem n8n-MCP-Server.
+
+Enthält u. a.:
+
+n8n-workflow-patternsn8n-node-configurationn8n-expression-syntaxn8n-validation-expert
+
+[Auf GitHub ansehen →](https://github.com/czlonkowski/n8n-skills)
+
+firecrawl
+
+★ 709
+
+### cli
+
+Websuche, Scraping und Crawling aus dem Terminal über den Dienst Firecrawl.
+
+Enthält u. a.:
+
+firecrawl-searchfirecrawl-scrapefirecrawl-crawl
+
+[Auf GitHub ansehen →](https://github.com/firecrawl/cli)
+
+Verzeichnisse zum Weitersuchen
+
+ComposioHQ
+
+★ 81,4 Tsd.
+
+### awesome-claude-skills
+
+Kuratierte Liste von Claude-Skills, Ressourcen und Werkzeugen.
+
+[Auf GitHub ansehen →](https://github.com/ComposioHQ/awesome-claude-skills)
+
+anthropics
+
+★ 49,6 Tsd.
+
+### claude-plugins-official
+
+Offizielles, von Anthropic gepflegtes Verzeichnis von Claude-Code-Plugins; viele Sammlungen dieser Seite sind dort als Plugin enthalten (316 Einträge, Stand 11.12.2026).
+
+Enthält u. a.:
+
+superpowersexpocloudflareduckdb-skills
+
+[Auf GitHub ansehen →](https://github.com/anthropics/claude-plugins-official)
+
+vercel-labs
+
+★ 43,2 Tsd.
+
+### skills
+
+Das Skills-CLI (npx skills), mit dem diese Seite installiert, und der Skill find-skills, der passende Skills sucht (Kapitel 17).
+
+Enthält u. a.:
+
+find-skills
+
+[Auf GitHub ansehen →](https://github.com/vercel-labs/skills)
+
+VoltAgent
+
+★ 38,0 Tsd.
+
+### awesome-agent-skills
+
+Kuratierte Sammlung von laut Beschreibung über 1000 Skills offizieller Entwicklerteams und der Community.
+
+[Auf GitHub ansehen →](https://github.com/VoltAgent/awesome-agent-skills)
+
+travisvn
+
+★ 16,1 Tsd.
+
+### awesome-claude-skills
+
+Kuratierte Liste von Claude-Skills und Werkzeugen, mit Schwerpunkt Claude Code.
+
+[Auf GitHub ansehen →](https://github.com/travisvn/awesome-claude-skills)
+
+Quellen: die verlinkten GitHub-Repositories (Inhalt und Sterne abgerufen am 11.12.2026) · [Verzeichnis claude-plugins-official (marketplace.json)](https://github.com/anthropics/claude-plugins-official/blob/main/.claude-plugin/marketplace.json)
+
+25 — Bedarfsfinder
+
+## Welche Skills brauche ich wofür?
+
+Wählen Sie ein Einsatzgebiet. Sie sehen die empfohlene Auswahl als Liste, eine fertige Anweisung für Claude Code und den gleichwertigen Terminal-Befehl. Die Auswahl ist eine Empfehlung des Handbuchs; sie installiert nur die genannten Skills, nicht ganze Sammlungen.
+
+[01 · 5 Skills Einstieg für alle](https://claudebuch.pages.dev/de/skills#p-start) [02 · 8 Skills Kommandozeile & Skripte (CMD, PowerShell, Bash, CLI-Tools)](https://claudebuch.pages.dev/de/skills#p-cli) [03 · 16 Skills Software-Entwicklung](https://claudebuch.pages.dev/de/skills#p-software) [04 · 6 Skills Web & Frontend](https://claudebuch.pages.dev/de/skills#p-web) [05 · 7 Skills Mobile Apps](https://claudebuch.pages.dev/de/skills#p-mobile) [06 · 6 Skills Cloud & Infrastruktur](https://claudebuch.pages.dev/de/skills#p-cloud) [07 · 13 Skills Datenanalyse](https://claudebuch.pages.dev/de/skills#p-data) [08 · 9 Skills Data Engineering & Pipelines](https://claudebuch.pages.dev/de/skills#p-dataeng) [09 · 9 Skills Forschung & KI-Modelle](https://claudebuch.pages.dev/de/skills#p-science) [10 · 7 Skills Sicherheit](https://claudebuch.pages.dev/de/skills#p-security) [11 · 10 Skills Dokumente & Schreiben](https://claudebuch.pages.dev/de/skills#p-docs) [12 · 8 Skills Marketing, Video & Automatisierung](https://claudebuch.pages.dev/de/skills#p-marketing)
+
+Noch kein Gebiet gewählt – oben auf eine Karte klicken.
+
+01 · Auswahl
+
+### Einstieg für alle
+
+Eine kleine Grundausstattung, die in fast jedem Projekt hilft: passende Skills finden, eigene bauen, Pläne klären, Ergebnisse prüfen.
+
+[vercel-labs/skills](https://github.com/vercel-labs/skills) ★ 43,2 Tsd.
+
+Wofür: weitere Skills finden
+
+find-skills
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 Tsd.
+
+Wofür: eigene Skills bauen und messen
+
+skill-creator
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344,6 Tsd.
+
+Wofür: Pläne im Interview klären
+
+grill-megrilling
+
+[obra/superpowers](https://github.com/obra/superpowers) ★ 336,1 Tsd.
+
+Wofür: erst prüfen, dann „fertig“
+
+verification-before-completion
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add vercel-labs/skills --skill find-skills -g -a claude-code -y
+   npx skills add anthropics/skills --skill skill-creator -g -a claude-code -y
+   npx skills add mattpocock/skills --skill grill-me --skill grilling -g -a claude-code -y
+   npx skills add obra/superpowers --skill verification-before-completion -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- vercel-labs/skills: find-skills (weitere Skills finden)
+- anthropics/skills: skill-creator (eigene Skills bauen und messen)
+- mattpocock/skills: grill-me, grilling (Pläne im Interview klären)
+- obra/superpowers: verification-before-completion (erst prüfen, dann „fertig“)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add vercel-labs/skills --skill find-skills -g -a claude-code -y
+npx skills add anthropics/skills --skill skill-creator -g -a claude-code -y
+npx skills add mattpocock/skills --skill grill-me --skill grilling -g -a claude-code -y
+npx skills add obra/superpowers --skill verification-before-completion -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global find-skills skill-creator grill-me grilling verification-before-completion -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+02 · Auswahl
+
+### Kommandozeile & Skripte (CMD, PowerShell, Bash, CLI-Tools)
+
+Für Shell-Skripte und Kommandozeilenprogramme. Hinweis (Stand 11.12.2026): In den hier geprüften Sammlungen fand sich kein eigener Skill für CMD oder PowerShell; die Auswahl deckt Bash, CLI-Design, Tests und Debugging ab. Für Windows-Skripte lohnt ein eigener Skill mit dem Skill-Builder (Kapitel 18).
+
+[wshobson/agents](https://github.com/wshobson/agents) ★ 43,4 Tsd.
+
+Wofür: robuste Bash-Skripte, Tests, ShellCheck
+
+bash-defensive-patternsbats-testing-patternsshellcheck-configuration
+
+[jeffallan/claude-skills](https://github.com/jeffallan/claude-skills) ★ 12,7 Tsd.
+
+Wofür: CLI-Design, Argumente, Shell-Vervollständigung
+
+cli-developer
+
+[obra/superpowers](https://github.com/obra/superpowers) ★ 336,1 Tsd.
+
+Wofür: testgetrieben entwickeln, Fehler systematisch suchen
+
+test-driven-developmentsystematic-debugging
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344,6 Tsd.
+
+Wofür: gefährliche Git-Befehle blockieren, interaktive Bash-Assistenten
+
+git-guardrails-claude-codewizard
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add wshobson/agents --skill bash-defensive-patterns --skill bats-testing-patterns --skill shellcheck-configuration -g -a claude-code -y
+   npx skills add jeffallan/claude-skills --skill cli-developer -g -a claude-code -y
+   npx skills add obra/superpowers --skill test-driven-development --skill systematic-debugging -g -a claude-code -y
+   npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wizard -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- wshobson/agents: bash-defensive-patterns, bats-testing-patterns, shellcheck-configuration (robuste Bash-Skripte, Tests, ShellCheck)
+- jeffallan/claude-skills: cli-developer (CLI-Design, Argumente, Shell-Vervollständigung)
+- obra/superpowers: test-driven-development, systematic-debugging (testgetrieben entwickeln, Fehler systematisch suchen)
+- mattpocock/skills: git-guardrails-claude-code, wizard (gefährliche Git-Befehle blockieren, interaktive Bash-Assistenten)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add wshobson/agents --skill bash-defensive-patterns --skill bats-testing-patterns --skill shellcheck-configuration -g -a claude-code -y
+npx skills add jeffallan/claude-skills --skill cli-developer -g -a claude-code -y
+npx skills add obra/superpowers --skill test-driven-development --skill systematic-debugging -g -a claude-code -y
+npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wizard -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global bash-defensive-patterns bats-testing-patterns shellcheck-configuration cli-developer test-driven-development systematic-debugging git-guardrails-claude-code wizard -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+03 · Auswahl
+
+### Software-Entwicklung
+
+Methodik von der Idee bis zum Merge: klären, planen, testgetrieben bauen, prüfen, Review und saubere Commits.
+
+[obra/superpowers](https://github.com/obra/superpowers) ★ 336,1 Tsd.
+
+Wofür: durchgängige Methodik mit harten Prüfpunkten
+
+brainstormingwriting-plansexecuting-planstest-driven-developmentsystematic-debuggingrequesting-code-reviewverification-before-completion
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344,6 Tsd.
+
+Wofür: Anforderungen klären, Übergaben, Pre-Commit-Prüfungen
+
+grill-megrillinghandoffsetup-pre-commit
+
+[getsentry/skills](https://github.com/getsentry/skills) ★ 1,2 Tsd.
+
+Wofür: Review, Fehlersuche, Commits und PR-Texte
+
+code-reviewfind-bugscommitpr-writer
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 Tsd.
+
+Wofür: eigene MCP-Server entwerfen
+
+mcp-builder
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add obra/superpowers --skill brainstorming --skill writing-plans --skill executing-plans --skill test-driven-development --skill systematic-debugging --skill requesting-code-review --skill verification-before-completion -g -a claude-code -y
+   npx skills add mattpocock/skills --skill grill-me --skill grilling --skill handoff --skill setup-pre-commit -g -a claude-code -y
+   npx skills add getsentry/skills --skill code-review --skill find-bugs --skill commit --skill pr-writer -g -a claude-code -y
+   npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- obra/superpowers: brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, requesting-code-review, verification-before-completion (durchgängige Methodik mit harten Prüfpunkten)
+- mattpocock/skills: grill-me, grilling, handoff, setup-pre-commit (Anforderungen klären, Übergaben, Pre-Commit-Prüfungen)
+- getsentry/skills: code-review, find-bugs, commit, pr-writer (Review, Fehlersuche, Commits und PR-Texte)
+- anthropics/skills: mcp-builder (eigene MCP-Server entwerfen)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add obra/superpowers --skill brainstorming --skill writing-plans --skill executing-plans --skill test-driven-development --skill systematic-debugging --skill requesting-code-review --skill verification-before-completion -g -a claude-code -y
+npx skills add mattpocock/skills --skill grill-me --skill grilling --skill handoff --skill setup-pre-commit -g -a claude-code -y
+npx skills add getsentry/skills --skill code-review --skill find-bugs --skill commit --skill pr-writer -g -a claude-code -y
+npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global brainstorming writing-plans executing-plans test-driven-development systematic-debugging requesting-code-review verification-before-completion grill-me grilling handoff setup-pre-commit code-review find-bugs commit pr-writer mcp-builder -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+04 · Auswahl
+
+### Web & Frontend
+
+Für Websites und Web-Apps: eigenständiges Design statt Einheitslook, React-Regeln, Barrierefreiheit und Tests im Browser.
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 Tsd.
+
+Wofür: Design-Richtung, Tests mit Playwright
+
+frontend-designwebapp-testing
+
+[vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) ★ 35,8 Tsd.
+
+Wofür: React/Next.js-Regeln, UI- und Barrierefreiheits-Review
+
+vercel-react-best-practicesweb-design-guidelines
+
+[pbakaus/impeccable](https://github.com/pbakaus/impeccable) ★ 125,2 Tsd.
+
+Wofür: Design prüfen, KI-Einheitslook vermeiden
+
+impeccable
+
+[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) ★ 162,3 Tsd.
+
+Wofür: Stile, Farben, Typografie
+
+ui-ux-pro-max
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add anthropics/skills --skill frontend-design --skill webapp-testing -g -a claude-code -y
+   npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill web-design-guidelines -g -a claude-code -y
+   npx skills add pbakaus/impeccable --skill impeccable -g -a claude-code -y
+   npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- anthropics/skills: frontend-design, webapp-testing (Design-Richtung, Tests mit Playwright)
+- vercel-labs/agent-skills: vercel-react-best-practices, web-design-guidelines (React/Next.js-Regeln, UI- und Barrierefreiheits-Review)
+- pbakaus/impeccable: impeccable (Design prüfen, KI-Einheitslook vermeiden)
+- nextlevelbuilder/ui-ux-pro-max-skill: ui-ux-pro-max (Stile, Farben, Typografie)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add anthropics/skills --skill frontend-design --skill webapp-testing -g -a claude-code -y
+npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill web-design-guidelines -g -a claude-code -y
+npx skills add pbakaus/impeccable --skill impeccable -g -a claude-code -y
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global frontend-design webapp-testing vercel-react-best-practices web-design-guidelines impeccable ui-ux-pro-max -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+05 · Auswahl
+
+### Mobile Apps
+
+Für Apps mit React Native und Expo: Navigation, native Oberflächen, Upgrades, Tests und Auslieferung.
+
+[expo/skills](https://github.com/expo/skills) ★ 4,4 Tsd.
+
+Wofür: Expo-Routing, native UI, Upgrades, Updates
+
+expo-routerexpo-native-uiexpo-upgradeeas-update
+
+[callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) ★ 1,7 Tsd.
+
+Wofür: React-Native-Regeln, Upgrades, Tests
+
+react-native-best-practicesupgrading-react-nativereact-native-testing
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add expo/skills --skill expo-router --skill expo-native-ui --skill expo-upgrade --skill eas-update -g -a claude-code -y
+   npx skills add callstackincubator/agent-skills --skill react-native-best-practices --skill upgrading-react-native --skill react-native-testing -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- expo/skills: expo-router, expo-native-ui, expo-upgrade, eas-update (Expo-Routing, native UI, Upgrades, Updates)
+- callstackincubator/agent-skills: react-native-best-practices, upgrading-react-native, react-native-testing (React-Native-Regeln, Upgrades, Tests)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add expo/skills --skill expo-router --skill expo-native-ui --skill expo-upgrade --skill eas-update -g -a claude-code -y
+npx skills add callstackincubator/agent-skills --skill react-native-best-practices --skill upgrading-react-native --skill react-native-testing -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global expo-router expo-native-ui expo-upgrade eas-update react-native-best-practices upgrading-react-native react-native-testing -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+06 · Auswahl
+
+### Cloud & Infrastruktur
+
+Für Infrastruktur als Code und Serverless: Terraform, Cloudflare Workers und Postgres.
+
+[hashicorp/agent-skills](https://github.com/hashicorp/agent-skills) ★ 956
+
+Wofür: Terraform-Stil, Tests, Module
+
+terraform-style-guideterraform-testrefactor-module
+
+[cloudflare/skills](https://github.com/cloudflare/skills) ★ 3,7 Tsd.
+
+Wofür: Workers und Wrangler
+
+workers-best-practiceswrangler
+
+[supabase/agent-skills](https://github.com/supabase/agent-skills) ★ 3,2 Tsd.
+
+Wofür: Postgres-Schema, Abfragen, Indizes
+
+supabase-postgres-best-practices
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add hashicorp/agent-skills --skill terraform-style-guide --skill terraform-test --skill refactor-module -g -a claude-code -y
+   npx skills add cloudflare/skills --skill workers-best-practices --skill wrangler -g -a claude-code -y
+   npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- hashicorp/agent-skills: terraform-style-guide, terraform-test, refactor-module (Terraform-Stil, Tests, Module)
+- cloudflare/skills: workers-best-practices, wrangler (Workers und Wrangler)
+- supabase/agent-skills: supabase-postgres-best-practices (Postgres-Schema, Abfragen, Indizes)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add hashicorp/agent-skills --skill terraform-style-guide --skill terraform-test --skill refactor-module -g -a claude-code -y
+npx skills add cloudflare/skills --skill workers-best-practices --skill wrangler -g -a claude-code -y
+npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global terraform-style-guide terraform-test refactor-module workers-best-practices wrangler supabase-postgres-best-practices -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+07 · Auswahl
+
+### Datenanalyse
+
+Für Auswertungen von Tabellen und Datendateien: erkunden, abfragen, Statistik, Visualisierung und Excel.
+
+[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) ★ 37,9 Tsd.
+
+Wofür: Daten erkunden, SQL, Statistik, Diagramme, Plausibilität
+
+explore-dataanalyzesql-queriesstatistical-analysisdata-visualizationvalidate-data
+
+[duckdb/duckdb-skills](https://github.com/duckdb/duckdb-skills) ★ 631
+
+Wofür: CSV, Parquet und Co. direkt abfragen
+
+read-filequeryconvert-file
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 Tsd.
+
+Wofür: Excel-Dateien lesen und erzeugen
+
+xlsx
+
+[K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) ★ 60,2 Tsd.
+
+Wofür: explorative Analyse mit Python
+
+exploratory-data-analysispolarsseaborn
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add anthropics/knowledge-work-plugins --skill explore-data --skill analyze --skill sql-queries --skill statistical-analysis --skill data-visualization --skill validate-data -g -a claude-code -y
+   npx skills add duckdb/duckdb-skills --skill read-file --skill query --skill convert-file -g -a claude-code -y
+   npx skills add anthropics/skills --skill xlsx -g -a claude-code -y
+   npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-analysis --skill polars --skill seaborn -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- anthropics/knowledge-work-plugins: explore-data, analyze, sql-queries, statistical-analysis, data-visualization, validate-data (Daten erkunden, SQL, Statistik, Diagramme, Plausibilität)
+- duckdb/duckdb-skills: read-file, query, convert-file (CSV, Parquet und Co. direkt abfragen)
+- anthropics/skills: xlsx (Excel-Dateien lesen und erzeugen)
+- K-Dense-AI/claude-scientific-skills: exploratory-data-analysis, polars, seaborn (explorative Analyse mit Python)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add anthropics/knowledge-work-plugins --skill explore-data --skill analyze --skill sql-queries --skill statistical-analysis --skill data-visualization --skill validate-data -g -a claude-code -y
+npx skills add duckdb/duckdb-skills --skill read-file --skill query --skill convert-file -g -a claude-code -y
+npx skills add anthropics/skills --skill xlsx -g -a claude-code -y
+npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-analysis --skill polars --skill seaborn -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global explore-data analyze sql-queries statistical-analysis data-visualization validate-data read-file query convert-file xlsx exploratory-data-analysis polars seaborn -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+08 · Auswahl
+
+### Data Engineering & Pipelines
+
+Für Datenmodelle und Pipelines: dbt, Apache Airflow, Postgres und DuckDB.
+
+[dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills) ★ 785
+
+Wofür: dbt-Modelle, Befehle, Unit-Tests
+
+using-dbt-for-analytics-engineeringrunning-dbt-commandsadding-dbt-unit-test
+
+[astronomer/agents](https://github.com/astronomer/agents) ★ 466
+
+Wofür: Airflow-DAGs schreiben, testen, debuggen
+
+authoring-dagstesting-dagsdebugging-dags
+
+[supabase/agent-skills](https://github.com/supabase/agent-skills) ★ 3,2 Tsd.
+
+Wofür: Postgres-Best-Practices
+
+supabase-postgres-best-practices
+
+[duckdb/duckdb-skills](https://github.com/duckdb/duckdb-skills) ★ 631
+
+Wofür: lokale Analyse-Datenbank
+
+queryattach-db
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add dbt-labs/dbt-agent-skills --skill using-dbt-for-analytics-engineering --skill running-dbt-commands --skill adding-dbt-unit-test -g -a claude-code -y
+   npx skills add astronomer/agents --skill authoring-dags --skill testing-dags --skill debugging-dags -g -a claude-code -y
+   npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+   npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- dbt-labs/dbt-agent-skills: using-dbt-for-analytics-engineering, running-dbt-commands, adding-dbt-unit-test (dbt-Modelle, Befehle, Unit-Tests)
+- astronomer/agents: authoring-dags, testing-dags, debugging-dags (Airflow-DAGs schreiben, testen, debuggen)
+- supabase/agent-skills: supabase-postgres-best-practices (Postgres-Best-Practices)
+- duckdb/duckdb-skills: query, attach-db (lokale Analyse-Datenbank)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add dbt-labs/dbt-agent-skills --skill using-dbt-for-analytics-engineering --skill running-dbt-commands --skill adding-dbt-unit-test -g -a claude-code -y
+npx skills add astronomer/agents --skill authoring-dags --skill testing-dags --skill debugging-dags -g -a claude-code -y
+npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global using-dbt-for-analytics-engineering running-dbt-commands adding-dbt-unit-test authoring-dags testing-dags debugging-dags supabase-postgres-best-practices query attach-db -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+09 · Auswahl
+
+### Forschung & KI-Modelle
+
+Für wissenschaftliches Arbeiten und eigene KI-Anwendungen: Literatur, Statistik, Machine Learning, Modelle trainieren, Agenten bauen.
+
+[K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) ★ 60,2 Tsd.
+
+Wofür: Literatur, Schreiben, Statistik, ML
+
+literature-reviewscientific-writingstatistical-analysisscikit-learn
+
+[huggingface/skills](https://github.com/huggingface/skills) ★ 11,5 Tsd.
+
+Wofür: Hugging Face nutzen, Modelle trainieren
+
+hf-clihuggingface-datasetstrl-training
+
+[langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) ★ 1,4 Tsd.
+
+Wofür: Agenten mit LangChain und LangGraph
+
+langchain-fundamentalslanggraph-fundamentals
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add K-Dense-AI/claude-scientific-skills --skill literature-review --skill scientific-writing --skill statistical-analysis --skill scikit-learn -g -a claude-code -y
+   npx skills add huggingface/skills --skill hf-cli --skill huggingface-datasets --skill trl-training -g -a claude-code -y
+   npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --skill langgraph-fundamentals -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- K-Dense-AI/claude-scientific-skills: literature-review, scientific-writing, statistical-analysis, scikit-learn (Literatur, Schreiben, Statistik, ML)
+- huggingface/skills: hf-cli, huggingface-datasets, trl-training (Hugging Face nutzen, Modelle trainieren)
+- langchain-ai/langchain-skills: langchain-fundamentals, langgraph-fundamentals (Agenten mit LangChain und LangGraph)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add K-Dense-AI/claude-scientific-skills --skill literature-review --skill scientific-writing --skill statistical-analysis --skill scikit-learn -g -a claude-code -y
+npx skills add huggingface/skills --skill hf-cli --skill huggingface-datasets --skill trl-training -g -a claude-code -y
+npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --skill langgraph-fundamentals -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global literature-review scientific-writing statistical-analysis scikit-learn hf-cli huggingface-datasets trl-training langchain-fundamentals langgraph-fundamentals -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+10 · Auswahl
+
+### Sicherheit
+
+Für Sicherheitsprüfungen von Code und Abläufen: Audits, Änderungs-Reviews, CodeQL, GitHub Actions und Schutz vor gefährlichen Befehlen.
+
+[trailofbits/skills](https://github.com/trailofbits/skills) ★ 8,8 Tsd.
+
+Wofür: Audit, Änderungs-Review, CodeQL
+
+differential-reviewcodeqlentry-point-analyzeraudit-context-building
+
+[getsentry/skills](https://github.com/getsentry/skills) ★ 1,2 Tsd.
+
+Wofür: Sicherheits-Review, GitHub-Actions-Prüfung
+
+security-reviewgha-security-review
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344,6 Tsd.
+
+Wofür: gefährliche Git-Befehle blockieren
+
+git-guardrails-claude-code
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add trailofbits/skills --skill differential-review --skill codeql --skill entry-point-analyzer --skill audit-context-building -g -a claude-code -y
+   npx skills add getsentry/skills --skill security-review --skill gha-security-review -g -a claude-code -y
+   npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- trailofbits/skills: differential-review, codeql, entry-point-analyzer, audit-context-building (Audit, Änderungs-Review, CodeQL)
+- getsentry/skills: security-review, gha-security-review (Sicherheits-Review, GitHub-Actions-Prüfung)
+- mattpocock/skills: git-guardrails-claude-code (gefährliche Git-Befehle blockieren)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add trailofbits/skills --skill differential-review --skill codeql --skill entry-point-analyzer --skill audit-context-building -g -a claude-code -y
+npx skills add getsentry/skills --skill security-review --skill gha-security-review -g -a claude-code -y
+npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global differential-review codeql entry-point-analyzer audit-context-building security-review gha-security-review git-guardrails-claude-code -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+11 · Auswahl
+
+### Dokumente & Schreiben
+
+Für Büroarbeit und Texte: Word, PDF, PowerPoint, Excel, gemeinsames Schreiben, natürlichere Texte und Notizen in Obsidian.
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 Tsd.
+
+Wofür: Office-Dateien und PDF, gemeinsames Schreiben
+
+docxpdfpptxxlsxdoc-coauthoring
+
+[blader/humanizer](https://github.com/blader/humanizer) ★ 79,3 Tsd.
+
+Wofür: KI-Merkmale aus Texten entfernen
+
+humanizer
+
+[hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) ★ 19,6 Tsd.
+
+Wofür: KI-Floskeln streichen
+
+stop-slop
+
+[kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) ★ 58,0 Tsd.
+
+Wofür: Notizen in Obsidian
+
+obsidian-markdownobsidian-basesjson-canvas
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx --skill doc-coauthoring -g -a claude-code -y
+   npx skills add blader/humanizer --skill humanizer -g -a claude-code -y
+   npx skills add hardikpandya/stop-slop --skill stop-slop -g -a claude-code -y
+   npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian-bases --skill json-canvas -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- anthropics/skills: docx, pdf, pptx, xlsx, doc-coauthoring (Office-Dateien und PDF, gemeinsames Schreiben)
+- blader/humanizer: humanizer (KI-Merkmale aus Texten entfernen)
+- hardikpandya/stop-slop: stop-slop (KI-Floskeln streichen)
+- kepano/obsidian-skills: obsidian-markdown, obsidian-bases, json-canvas (Notizen in Obsidian)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx --skill doc-coauthoring -g -a claude-code -y
+npx skills add blader/humanizer --skill humanizer -g -a claude-code -y
+npx skills add hardikpandya/stop-slop --skill stop-slop -g -a claude-code -y
+npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian-bases --skill json-canvas -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global docx pdf pptx xlsx doc-coauthoring humanizer stop-slop obsidian-markdown obsidian-bases json-canvas -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+12 · Auswahl
+
+### Marketing, Video & Automatisierung
+
+Für Inhalte und Abläufe: Texte und SEO, Videos aus Code, Workflows in n8n und Webdaten.
+
+[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) ★ 65,7 Tsd.
+
+Wofür: Texte, SEO, Conversion
+
+copywritingai-seocro
+
+[remotion-dev/skills](https://github.com/remotion-dev/skills) ★ 9,1 Tsd.
+
+Wofür: Videos mit React
+
+remotion-best-practices
+
+[czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) ★ 6,8 Tsd.
+
+Wofür: n8n-Workflows
+
+n8n-workflow-patternsn8n-node-configuration
+
+[firecrawl/cli](https://github.com/firecrawl/cli) ★ 709
+
+Wofür: Webrecherche und Scraping
+
+firecrawl-searchfirecrawl-scrape
+
+Anweisung für Claude Code (kopieren und einfügen)
+
+```
+Installiere mir die folgenden Agent Skills für Claude Code, damit du sie künftig automatisch nutzt, wenn sie zur Aufgabe passen.
+
+1. Prüfe, ob Node.js mit npx verfügbar ist. Wenn nicht: sag es mir und brich ab.
+2. Lies vor der Installation je Skill die SKILL.md und mitgelieferte Skripte im GitHub-Repository. Fasse je Skill in einem Satz zusammen, was er tut und ob er Befehle ausführt oder ins Netz geht. Warte dann auf meine Freigabe.
+3. Installiere nach Freigabe benutzerweit (gilt in allen Projekten):
+   npx skills add coreyhaines31/marketingskills --skill copywriting --skill ai-seo --skill cro -g -a claude-code -y
+   npx skills add remotion-dev/skills --skill remotion-best-practices -g -a claude-code -y
+   npx skills add czlonkowski/n8n-skills --skill n8n-workflow-patterns --skill n8n-node-configuration -g -a claude-code -y
+   npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -g -a claude-code -y
+4. Prüfe, dass die Skills unter ~/.claude/skills/ liegen, und nenne mir je Skill eine typische Bitte, bei der du ihn von selbst verwendest.
+
+Auswahl:
+- coreyhaines31/marketingskills: copywriting, ai-seo, cro (Texte, SEO, Conversion)
+- remotion-dev/skills: remotion-best-practices (Videos mit React)
+- czlonkowski/n8n-skills: n8n-workflow-patterns, n8n-node-configuration (n8n-Workflows)
+- firecrawl/cli: firecrawl-search, firecrawl-scrape (Webrecherche und Scraping)
+```
+
+Oder im Terminal (Node.js nötig)
+
+```
+# Installiert benutzerweit nach ~/.claude/skills/ (gilt in allen Projekten)
+npx skills add coreyhaines31/marketingskills --skill copywriting --skill ai-seo --skill cro -g -a claude-code -y
+npx skills add remotion-dev/skills --skill remotion-best-practices -g -a claude-code -y
+npx skills add czlonkowski/n8n-skills --skill n8n-workflow-patterns --skill n8n-node-configuration -g -a claude-code -y
+npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -g -a claude-code -y
+
+# Wieder entfernen:
+npx skills remove --global copywriting ai-seo cro remotion-best-practices n8n-workflow-patterns n8n-node-configuration firecrawl-search firecrawl-scrape -a claude-code
+```
+
+[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+
+Quellen: [Skills-CLI: Befehle](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [Claude Code: Skills](https://code.claude.com/docs/en/skills)
+
+26 — Installieren & automatisch nutzen
+
+## Installieren, prüfen, wieder entfernen
+
+### Automatisch genutzt
+
+Installierte Skills muss niemand aufrufen. Laut Doku: „Claude uses skills when relevant, or you can invoke one directly with /skill-name.“ (Claude nutzt Skills, wenn sie passen; von Hand per /skill-name.) Entscheidend ist die description im Frontmatter.
+
+### Benutzerweit installieren
+
+Der Schalter -g des Skills-CLI legt die Skills unter ~/.claude/skills/ ab. Laut Doku: „Personal skills are available across all your projects.“ (Persönliche Skills gelten in allen Projekten.) Ohne -g landen sie im Projekt unter .claude/skills/.
+
+### Vorher prüfen
+
+Skills können Skripte mitbringen, Plugins zusätzlich Hooks und MCP-Server. Empfehlung des Handbuchs: SKILL.md und Skripte vor der Installation lesen – die Anweisung oben lässt Claude genau das tun und auf Ihre Freigabe warten (siehe Kapitel 12 und 17).
+
+### Wieder entfernen
+
+Einzelne Skills: npx skills remove --global <name> -a claude-code. Plugins aus einem Marketplace entfernt /plugin uninstall in Claude Code. Danach eine neue Sitzung starten.
+
+Alternative ohne Node.js: Viele Sammlungen sind auch als Plugin im offiziellen Verzeichnis claude-plugins-official enthalten (z. B. superpowers, mattpocock-skills, expo, cloudflare, duckdb-skills, huggingface-skills). Dann genügt im Terminal claude plugin install superpowers@claude-plugins-official – das installiert die ganze Sammlung, nicht nur eine Auswahl.
+
+Quellen: [Claude Code: Skills](https://code.claude.com/docs/en/skills) · [Claude Code: Discover plugins](https://code.claude.com/docs/en/discover-plugins) · [Skills-CLI: Befehle](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+
+[← Teil 7 · Technikkatalog](https://claudebuch.pages.dev/de/teil7)[Zurück zum Anfang](https://claudebuch.pages.dev/de/)
+
+MADE IN SWITZERLAND ClaudeBuch · Anhang Skill-Katalog [↑ Zum Anfang dieser Seite](https://claudebuch.pages.dev/de/skills#s24)
+
+Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
+
+---
+
 <!-- Quelle: https://claudebuch.pages.dev/en/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 # Working with Claude – from your first prompt to a team of agents.
@@ -9844,6 +11211,1373 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 ---
 
+<!-- Quelle: https://claudebuch.pages.dev/en/skills · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+APPENDIX
+
+# Skill Catalogue
+
+The most recommendable skill collections on GitHub, grouped by area – each with a short assessment, star count and direct link. Below it, the needs finder: pick an area, review the selection, and take it as an instruction for Claude Code or as a terminal command.
+
+[24 Catalogue](https://claudebuch.pages.dev/en/skills#s24)[25 Needs finder](https://claudebuch.pages.dev/en/skills#s25)[26 Install & use](https://claudebuch.pages.dev/en/skills#s26)
+
+24 — Skill catalogue
+
+## The best skills by area
+
+Selected in this handbook's assessment: publisher (official teams first), adoption, and whether the skills solve a clearly defined task well. Each card shows what the collection does well, some of the skills it contains and its number of GitHub stars. Stars measure popularity, not quality or safety – read SKILL.md and any scripts before installing (section 26).
+
+Stars: GitHub, retrieved on 11 Dec 2026; rounded as GitHub displays them.
+
+Official from Anthropic
+
+anthropics
+
+★ 206.9k
+
+### skills
+
+The official example skills: read and create Word, PDF, PowerPoint and Excel files, build and measure your own skills, design MCP servers, test web apps with Playwright.
+
+Includes:
+
+docxpdfpptxxlsxskill-creatormcp-builderwebapp-testingfrontend-design
+
+[View on GitHub →](https://github.com/anthropics/skills)
+
+anthropics
+
+★ 37.9k
+
+### knowledge-work-plugins
+
+Role plugins for knowledge work, mainly for Cowork according to the description: including data (analysis, SQL, statistics, visualisation), engineering, finance, legal, sales and marketing.
+
+Includes:
+
+dataengineeringfinancelegalmarketingsales
+
+[View on GitHub →](https://github.com/anthropics/knowledge-work-plugins)
+
+Working method & code quality
+
+mattpocock
+
+★ 344.6k
+
+### skills
+
+Skills from Matt Pocock’s practice: sharpen plans through interviews (grill-me, chapter 17), hand-offs to new sessions, git protection via hooks, pre-commit checks, research in primary sources.
+
+Includes:
+
+grill-mehandoffgit-guardrails-claude-codesetup-pre-commitwizardresearch
+
+[View on GitHub →](https://github.com/mattpocock/skills)
+
+obra
+
+★ 336.1k
+
+### superpowers
+
+A complete development method as chained skills: brainstorming, plan, implementation with subagents, test-driven development, systematic debugging and verification before “done” (chapter 17).
+
+Includes:
+
+brainstormingwriting-planstest-driven-developmentsystematic-debuggingverification-before-completionrequesting-code-review
+
+[View on GitHub →](https://github.com/obra/superpowers)
+
+garrytan
+
+★ 143.5k
+
+### gstack
+
+A toolkit for being able to trust agent-written code: review, QA, a guard against destructive commands, and pull requests (according to the repository description).
+
+Includes:
+
+carefulguarddesign-reviewbenchmarkci-audit
+
+[View on GitHub →](https://github.com/garrytan/gstack)
+
+wshobson
+
+★ 43.4k
+
+### agents
+
+A large collection of plugins with agents, skills and commands: backend, frontend, testing, shell scripts, documentation, git workflows and more.
+
+Includes:
+
+bash-defensive-patternsbats-testing-patternsshellcheck-configurationpython-packaging
+
+[View on GitHub →](https://github.com/wshobson/agents)
+
+jeffallan
+
+★ 12.7k
+
+### claude-skills
+
+72 specialist skills for full-stack development according to the repository: from languages and frameworks to CLI tools, API design and code review.
+
+Includes:
+
+cli-developercode-reviewerdebugging-wizardapi-designer
+
+[View on GitHub →](https://github.com/jeffallan/claude-skills)
+
+getsentry
+
+★ 1.2k
+
+### skills
+
+The Sentry team’s skills for everyday development: code review, bug finding, commits and PR descriptions, security review, review of GitHub Actions workflows.
+
+Includes:
+
+code-reviewfind-bugscommitpr-writersecurity-review
+
+[View on GitHub →](https://github.com/getsentry/skills)
+
+Web, frontend & design
+
+nextlevelbuilder
+
+★ 162.3k
+
+### ui-ux-pro-max-skill
+
+Design knowledge for professional interfaces across platforms: styles, colours, typography and design systems.
+
+Includes:
+
+ui-ux-pro-maxdesign-systemui-styling
+
+[View on GitHub →](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+
+pbakaus
+
+★ 125.2k
+
+### impeccable
+
+A design vocabulary for coding agents: steers and reviews interfaces and detects the typical AI look.
+
+Includes:
+
+impeccableaudit
+
+[View on GitHub →](https://github.com/pbakaus/impeccable)
+
+vercel-labs
+
+★ 35.8k
+
+### agent-skills
+
+Vercel’s official skills: prioritised rules for React and Next.js (chapter 17), review against web interface guidelines including accessibility, deployment to Vercel.
+
+Includes:
+
+vercel-react-best-practicesweb-design-guidelinesdeploy-to-vercel
+
+[View on GitHub →](https://github.com/vercel-labs/agent-skills)
+
+stripe
+
+★ 2.1k
+
+### ai
+
+Official Stripe skills: plan and integrate payments following best practices, look things up in the Stripe docs.
+
+Includes:
+
+stripe-best-practicesstripe-docsstripe-implementation-planner
+
+[View on GitHub →](https://github.com/stripe/ai)
+
+Mobile apps
+
+expo
+
+★ 4.4k
+
+### skills
+
+Official Expo skills for React Native apps: routing, native UI, upgrades, updates and builds via EAS.
+
+Includes:
+
+expo-routerexpo-native-uiexpo-upgradeeas-update
+
+[View on GitHub →](https://github.com/expo/skills)
+
+callstackincubator
+
+★ 1.7k
+
+### agent-skills
+
+React Native skills from Callstack: best practices, upgrades, testing and migration of existing apps.
+
+Includes:
+
+react-native-best-practicesupgrading-react-nativereact-native-testing
+
+[View on GitHub →](https://github.com/callstackincubator/agent-skills)
+
+Cloud, infrastructure & databases
+
+cloudflare
+
+★ 3.7k
+
+### skills
+
+Official Cloudflare skills: Workers, Durable Objects, the Agents SDK and the Wrangler command-line tool.
+
+Includes:
+
+workers-best-practiceswranglerdurable-objectsagents-sdk
+
+[View on GitHub →](https://github.com/cloudflare/skills)
+
+microsoft
+
+★ 3.3k
+
+### skills
+
+Skills from Microsoft for the Azure SDKs (Python, .NET, TypeScript, Java) and Azure services; pick the right ones with --list.
+
+Includes:
+
+azure-ai-projects-pyazure-advisoraks-troubleshooting
+
+[View on GitHub →](https://github.com/microsoft/skills)
+
+supabase
+
+★ 3.2k
+
+### agent-skills
+
+Supabase skills, including Postgres best practices that, according to the description, apply to Postgres anywhere, not just on Supabase.
+
+Includes:
+
+supabase-postgres-best-practicessupabase
+
+[View on GitHub →](https://github.com/supabase/agent-skills)
+
+hashicorp
+
+★ 956
+
+### agent-skills
+
+HashiCorp skills for Terraform (style, tests, modules, provider development) and for images with Packer.
+
+Includes:
+
+terraform-style-guideterraform-testrefactor-modulenew-terraform-provider
+
+[View on GitHub →](https://github.com/hashicorp/agent-skills)
+
+Data & analysis
+
+dbt-labs
+
+★ 785
+
+### dbt-agent-skills
+
+Skills from dbt Labs for analytics engineering: build models, run dbt commands, unit tests, semantic layer and migrations.
+
+Includes:
+
+using-dbt-for-analytics-engineeringrunning-dbt-commandsadding-dbt-unit-test
+
+[View on GitHub →](https://github.com/dbt-labs/dbt-agent-skills)
+
+duckdb
+
+★ 631
+
+### duckdb-skills
+
+Official DuckDB skills: read data files, query and convert them with SQL, attach databases – without a database server.
+
+Includes:
+
+read-filequeryconvert-fileattach-db
+
+[View on GitHub →](https://github.com/duckdb/duckdb-skills)
+
+posit-dev
+
+★ 587
+
+### skills
+
+Skills from Posit for R and Python: tidyverse style, packages and tests, Quarto documents and Shiny apps.
+
+Includes:
+
+r-tidyverse-stylequarto-authoringr-testthatshiny-bslib
+
+[View on GitHub →](https://github.com/posit-dev/skills)
+
+astronomer
+
+★ 466
+
+### agents
+
+Data engineering with Apache Airflow: write, test and debug DAGs, trace lineage, migrate to Airflow 3.
+
+Includes:
+
+authoring-dagstesting-dagsdebugging-dagsmigrating-airflow-2-to-3
+
+[View on GitHub →](https://github.com/astronomer/agents)
+
+Research & AI models
+
+K-Dense-AI
+
+★ 60.2k
+
+### claude-scientific-skills
+
+177 validated skills for research according to the repository: data analysis, statistics, machine learning, bioinformatics, chemistry and literature search, with over 100 scientific databases.
+
+Includes:
+
+exploratory-data-analysisstatistical-analysisscikit-learnpolarsliterature-review
+
+[View on GitHub →](https://github.com/K-Dense-AI/claude-scientific-skills)
+
+huggingface
+
+★ 11.5k
+
+### skills
+
+Official Hugging Face skills: use models, datasets and Spaces, train and deploy models.
+
+Includes:
+
+hf-clihuggingface-datasetstrl-trainingtransformers-js
+
+[View on GitHub →](https://github.com/huggingface/skills)
+
+langchain-ai
+
+★ 1.4k
+
+### langchain-skills
+
+Skills for LangChain, LangGraph and Deep Agents: build agents, RAG, evaluation and tracing.
+
+Includes:
+
+langchain-fundamentalslanggraph-fundamentalslangchain-rag
+
+[View on GitHub →](https://github.com/langchain-ai/langchain-skills)
+
+Security
+
+trailofbits
+
+★ 8.8k
+
+### skills
+
+Skills from the security firm Trail of Bits: security research, vulnerability detection (including CodeQL and fuzzing) and audit workflows.
+
+Includes:
+
+differential-reviewcodeqlentry-point-analyzeraudit-context-building
+
+[View on GitHub →](https://github.com/trailofbits/skills)
+
+Writing, knowledge & marketing
+
+blader
+
+★ 79.3k
+
+### humanizer
+
+Removes signs of AI-generated writing so that texts read more naturally.
+
+Includes:
+
+humanizer
+
+[View on GitHub →](https://github.com/blader/humanizer)
+
+coreyhaines31
+
+★ 65.7k
+
+### marketingskills
+
+Marketing skills: copywriting, SEO, conversion rate optimisation, analytics and growth.
+
+Includes:
+
+copywritingai-seocroanalytics
+
+[View on GitHub →](https://github.com/coreyhaines31/marketingskills)
+
+kepano
+
+★ 58.0k
+
+### obsidian-skills
+
+Skills from Obsidian’s founder: Obsidian Markdown, Bases, JSON Canvas, the Obsidian CLI and clean Markdown from web pages.
+
+Includes:
+
+obsidian-markdownobsidian-basesjson-canvasobsidian-clidefuddle
+
+[View on GitHub →](https://github.com/kepano/obsidian-skills)
+
+hardikpandya
+
+★ 19.6k
+
+### stop-slop
+
+Removes typical AI phrasing from texts (dissected in chapter 17).
+
+Includes:
+
+stop-slop
+
+[View on GitHub →](https://github.com/hardikpandya/stop-slop)
+
+Automation, web data & video
+
+heygen-com
+
+★ 98.5k
+
+### hyperframes
+
+Create videos from HTML and edit your own footage, driven from Claude Code (open source from HeyGen).
+
+Includes:
+
+hyperframeshyperframes-cli
+
+[View on GitHub →](https://github.com/heygen-com/hyperframes)
+
+remotion-dev
+
+★ 9.1k
+
+### skills
+
+Program and render videos with React (Remotion).
+
+Includes:
+
+remotion-best-practicesremotion-render
+
+[View on GitHub →](https://github.com/remotion-dev/skills)
+
+czlonkowski
+
+★ 6.8k
+
+### n8n-skills
+
+Build and check n8n workflows: patterns, nodes, expressions and validation, together with the n8n MCP server.
+
+Includes:
+
+n8n-workflow-patternsn8n-node-configurationn8n-expression-syntaxn8n-validation-expert
+
+[View on GitHub →](https://github.com/czlonkowski/n8n-skills)
+
+firecrawl
+
+★ 709
+
+### cli
+
+Web search, scraping and crawling from the terminal via the Firecrawl service.
+
+Includes:
+
+firecrawl-searchfirecrawl-scrapefirecrawl-crawl
+
+[View on GitHub →](https://github.com/firecrawl/cli)
+
+Directories for further searching
+
+ComposioHQ
+
+★ 81.4k
+
+### awesome-claude-skills
+
+A curated list of Claude skills, resources and tools.
+
+[View on GitHub →](https://github.com/ComposioHQ/awesome-claude-skills)
+
+anthropics
+
+★ 49.6k
+
+### claude-plugins-official
+
+The official directory of Claude Code plugins maintained by Anthropic; many collections on this page are included there as plugins (316 entries as of 2026-12-11).
+
+Includes:
+
+superpowersexpocloudflareduckdb-skills
+
+[View on GitHub →](https://github.com/anthropics/claude-plugins-official)
+
+vercel-labs
+
+★ 43.2k
+
+### skills
+
+The skills CLI (npx skills) that this page uses for installation, and the find-skills skill that searches for suitable skills (chapter 17).
+
+Includes:
+
+find-skills
+
+[View on GitHub →](https://github.com/vercel-labs/skills)
+
+VoltAgent
+
+★ 38.0k
+
+### awesome-agent-skills
+
+A curated collection of, according to the description, over 1000 skills from official developer teams and the community.
+
+[View on GitHub →](https://github.com/VoltAgent/awesome-agent-skills)
+
+travisvn
+
+★ 16.1k
+
+### awesome-claude-skills
+
+A curated list of Claude skills and tools, with a focus on Claude Code.
+
+[View on GitHub →](https://github.com/travisvn/awesome-claude-skills)
+
+Sources: the linked GitHub repositories (content and stars retrieved on 2026-12-11) · [claude-plugins-official directory (marketplace.json)](https://github.com/anthropics/claude-plugins-official/blob/main/.claude-plugin/marketplace.json)
+
+25 — Needs finder
+
+## Which skills do I need for what?
+
+Choose an area. You will see the recommended selection as a list, a ready-made instruction for Claude Code and the equivalent terminal command. The selection is this handbook's recommendation; it installs only the skills named, not whole collections.
+
+[01 · 5 Skills Starter for everyone](https://claudebuch.pages.dev/en/skills#p-start) [02 · 8 Skills Command line & scripts (CMD, PowerShell, Bash, CLI tools)](https://claudebuch.pages.dev/en/skills#p-cli) [03 · 16 Skills Software development](https://claudebuch.pages.dev/en/skills#p-software) [04 · 6 Skills Web & frontend](https://claudebuch.pages.dev/en/skills#p-web) [05 · 7 Skills Mobile apps](https://claudebuch.pages.dev/en/skills#p-mobile) [06 · 6 Skills Cloud & infrastructure](https://claudebuch.pages.dev/en/skills#p-cloud) [07 · 13 Skills Data analysis](https://claudebuch.pages.dev/en/skills#p-data) [08 · 9 Skills Data engineering & pipelines](https://claudebuch.pages.dev/en/skills#p-dataeng) [09 · 9 Skills Research & AI models](https://claudebuch.pages.dev/en/skills#p-science) [10 · 7 Skills Security](https://claudebuch.pages.dev/en/skills#p-security) [11 · 10 Skills Documents & writing](https://claudebuch.pages.dev/en/skills#p-docs) [12 · 8 Skills Marketing, video & automation](https://claudebuch.pages.dev/en/skills#p-marketing)
+
+No area chosen yet – click a card above.
+
+01 · Selection
+
+### Starter for everyone
+
+A small basic kit that helps in almost every project: find suitable skills, build your own, clarify plans, verify results.
+
+[vercel-labs/skills](https://github.com/vercel-labs/skills) ★ 43.2k
+
+For: find more skills
+
+find-skills
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206.9k
+
+For: build and measure your own skills
+
+skill-creator
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344.6k
+
+For: clarify plans through interviews
+
+grill-megrilling
+
+[obra/superpowers](https://github.com/obra/superpowers) ★ 336.1k
+
+For: verify before “done”
+
+verification-before-completion
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add vercel-labs/skills --skill find-skills -g -a claude-code -y
+   npx skills add anthropics/skills --skill skill-creator -g -a claude-code -y
+   npx skills add mattpocock/skills --skill grill-me --skill grilling -g -a claude-code -y
+   npx skills add obra/superpowers --skill verification-before-completion -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- vercel-labs/skills: find-skills (find more skills)
+- anthropics/skills: skill-creator (build and measure your own skills)
+- mattpocock/skills: grill-me, grilling (clarify plans through interviews)
+- obra/superpowers: verification-before-completion (verify before “done”)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add vercel-labs/skills --skill find-skills -g -a claude-code -y
+npx skills add anthropics/skills --skill skill-creator -g -a claude-code -y
+npx skills add mattpocock/skills --skill grill-me --skill grilling -g -a claude-code -y
+npx skills add obra/superpowers --skill verification-before-completion -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global find-skills skill-creator grill-me grilling verification-before-completion -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+02 · Selection
+
+### Command line & scripts (CMD, PowerShell, Bash, CLI tools)
+
+For shell scripts and command-line programs. Note (as of 2026-12-11): the collections reviewed here contained no dedicated skill for CMD or PowerShell; the selection covers Bash, CLI design, testing and debugging. For Windows scripts, consider your own skill built with the Skill Builder (chapter 18).
+
+[wshobson/agents](https://github.com/wshobson/agents) ★ 43.4k
+
+For: robust Bash scripts, tests, ShellCheck
+
+bash-defensive-patternsbats-testing-patternsshellcheck-configuration
+
+[jeffallan/claude-skills](https://github.com/jeffallan/claude-skills) ★ 12.7k
+
+For: CLI design, arguments, shell completion
+
+cli-developer
+
+[obra/superpowers](https://github.com/obra/superpowers) ★ 336.1k
+
+For: test-driven development, systematic debugging
+
+test-driven-developmentsystematic-debugging
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344.6k
+
+For: block dangerous git commands, interactive Bash wizards
+
+git-guardrails-claude-codewizard
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add wshobson/agents --skill bash-defensive-patterns --skill bats-testing-patterns --skill shellcheck-configuration -g -a claude-code -y
+   npx skills add jeffallan/claude-skills --skill cli-developer -g -a claude-code -y
+   npx skills add obra/superpowers --skill test-driven-development --skill systematic-debugging -g -a claude-code -y
+   npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wizard -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- wshobson/agents: bash-defensive-patterns, bats-testing-patterns, shellcheck-configuration (robust Bash scripts, tests, ShellCheck)
+- jeffallan/claude-skills: cli-developer (CLI design, arguments, shell completion)
+- obra/superpowers: test-driven-development, systematic-debugging (test-driven development, systematic debugging)
+- mattpocock/skills: git-guardrails-claude-code, wizard (block dangerous git commands, interactive Bash wizards)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add wshobson/agents --skill bash-defensive-patterns --skill bats-testing-patterns --skill shellcheck-configuration -g -a claude-code -y
+npx skills add jeffallan/claude-skills --skill cli-developer -g -a claude-code -y
+npx skills add obra/superpowers --skill test-driven-development --skill systematic-debugging -g -a claude-code -y
+npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wizard -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global bash-defensive-patterns bats-testing-patterns shellcheck-configuration cli-developer test-driven-development systematic-debugging git-guardrails-claude-code wizard -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+03 · Selection
+
+### Software development
+
+Method from idea to merge: clarify, plan, build test-first, verify, review and clean commits.
+
+[obra/superpowers](https://github.com/obra/superpowers) ★ 336.1k
+
+For: end-to-end method with hard checkpoints
+
+brainstormingwriting-plansexecuting-planstest-driven-developmentsystematic-debuggingrequesting-code-reviewverification-before-completion
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344.6k
+
+For: clarify requirements, hand-offs, pre-commit checks
+
+grill-megrillinghandoffsetup-pre-commit
+
+[getsentry/skills](https://github.com/getsentry/skills) ★ 1.2k
+
+For: review, bug finding, commits and PR texts
+
+code-reviewfind-bugscommitpr-writer
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206.9k
+
+For: design your own MCP servers
+
+mcp-builder
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add obra/superpowers --skill brainstorming --skill writing-plans --skill executing-plans --skill test-driven-development --skill systematic-debugging --skill requesting-code-review --skill verification-before-completion -g -a claude-code -y
+   npx skills add mattpocock/skills --skill grill-me --skill grilling --skill handoff --skill setup-pre-commit -g -a claude-code -y
+   npx skills add getsentry/skills --skill code-review --skill find-bugs --skill commit --skill pr-writer -g -a claude-code -y
+   npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- obra/superpowers: brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, requesting-code-review, verification-before-completion (end-to-end method with hard checkpoints)
+- mattpocock/skills: grill-me, grilling, handoff, setup-pre-commit (clarify requirements, hand-offs, pre-commit checks)
+- getsentry/skills: code-review, find-bugs, commit, pr-writer (review, bug finding, commits and PR texts)
+- anthropics/skills: mcp-builder (design your own MCP servers)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add obra/superpowers --skill brainstorming --skill writing-plans --skill executing-plans --skill test-driven-development --skill systematic-debugging --skill requesting-code-review --skill verification-before-completion -g -a claude-code -y
+npx skills add mattpocock/skills --skill grill-me --skill grilling --skill handoff --skill setup-pre-commit -g -a claude-code -y
+npx skills add getsentry/skills --skill code-review --skill find-bugs --skill commit --skill pr-writer -g -a claude-code -y
+npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global brainstorming writing-plans executing-plans test-driven-development systematic-debugging requesting-code-review verification-before-completion grill-me grilling handoff setup-pre-commit code-review find-bugs commit pr-writer mcp-builder -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+04 · Selection
+
+### Web & frontend
+
+For websites and web apps: distinctive design instead of the uniform look, React rules, accessibility and browser tests.
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206.9k
+
+For: design direction, tests with Playwright
+
+frontend-designwebapp-testing
+
+[vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) ★ 35.8k
+
+For: React/Next.js rules, UI and accessibility review
+
+vercel-react-best-practicesweb-design-guidelines
+
+[pbakaus/impeccable](https://github.com/pbakaus/impeccable) ★ 125.2k
+
+For: review design, avoid the AI look
+
+impeccable
+
+[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) ★ 162.3k
+
+For: styles, colours, typography
+
+ui-ux-pro-max
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add anthropics/skills --skill frontend-design --skill webapp-testing -g -a claude-code -y
+   npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill web-design-guidelines -g -a claude-code -y
+   npx skills add pbakaus/impeccable --skill impeccable -g -a claude-code -y
+   npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- anthropics/skills: frontend-design, webapp-testing (design direction, tests with Playwright)
+- vercel-labs/agent-skills: vercel-react-best-practices, web-design-guidelines (React/Next.js rules, UI and accessibility review)
+- pbakaus/impeccable: impeccable (review design, avoid the AI look)
+- nextlevelbuilder/ui-ux-pro-max-skill: ui-ux-pro-max (styles, colours, typography)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add anthropics/skills --skill frontend-design --skill webapp-testing -g -a claude-code -y
+npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill web-design-guidelines -g -a claude-code -y
+npx skills add pbakaus/impeccable --skill impeccable -g -a claude-code -y
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global frontend-design webapp-testing vercel-react-best-practices web-design-guidelines impeccable ui-ux-pro-max -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+05 · Selection
+
+### Mobile apps
+
+For apps with React Native and Expo: navigation, native UI, upgrades, testing and delivery.
+
+[expo/skills](https://github.com/expo/skills) ★ 4.4k
+
+For: Expo routing, native UI, upgrades, updates
+
+expo-routerexpo-native-uiexpo-upgradeeas-update
+
+[callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) ★ 1.7k
+
+For: React Native rules, upgrades, tests
+
+react-native-best-practicesupgrading-react-nativereact-native-testing
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add expo/skills --skill expo-router --skill expo-native-ui --skill expo-upgrade --skill eas-update -g -a claude-code -y
+   npx skills add callstackincubator/agent-skills --skill react-native-best-practices --skill upgrading-react-native --skill react-native-testing -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- expo/skills: expo-router, expo-native-ui, expo-upgrade, eas-update (Expo routing, native UI, upgrades, updates)
+- callstackincubator/agent-skills: react-native-best-practices, upgrading-react-native, react-native-testing (React Native rules, upgrades, tests)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add expo/skills --skill expo-router --skill expo-native-ui --skill expo-upgrade --skill eas-update -g -a claude-code -y
+npx skills add callstackincubator/agent-skills --skill react-native-best-practices --skill upgrading-react-native --skill react-native-testing -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global expo-router expo-native-ui expo-upgrade eas-update react-native-best-practices upgrading-react-native react-native-testing -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+06 · Selection
+
+### Cloud & infrastructure
+
+For infrastructure as code and serverless: Terraform, Cloudflare Workers and Postgres.
+
+[hashicorp/agent-skills](https://github.com/hashicorp/agent-skills) ★ 956
+
+For: Terraform style, tests, modules
+
+terraform-style-guideterraform-testrefactor-module
+
+[cloudflare/skills](https://github.com/cloudflare/skills) ★ 3.7k
+
+For: Workers and Wrangler
+
+workers-best-practiceswrangler
+
+[supabase/agent-skills](https://github.com/supabase/agent-skills) ★ 3.2k
+
+For: Postgres schema, queries, indexes
+
+supabase-postgres-best-practices
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add hashicorp/agent-skills --skill terraform-style-guide --skill terraform-test --skill refactor-module -g -a claude-code -y
+   npx skills add cloudflare/skills --skill workers-best-practices --skill wrangler -g -a claude-code -y
+   npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- hashicorp/agent-skills: terraform-style-guide, terraform-test, refactor-module (Terraform style, tests, modules)
+- cloudflare/skills: workers-best-practices, wrangler (Workers and Wrangler)
+- supabase/agent-skills: supabase-postgres-best-practices (Postgres schema, queries, indexes)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add hashicorp/agent-skills --skill terraform-style-guide --skill terraform-test --skill refactor-module -g -a claude-code -y
+npx skills add cloudflare/skills --skill workers-best-practices --skill wrangler -g -a claude-code -y
+npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global terraform-style-guide terraform-test refactor-module workers-best-practices wrangler supabase-postgres-best-practices -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+07 · Selection
+
+### Data analysis
+
+For analysing tables and data files: explore, query, statistics, visualisation and Excel.
+
+[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) ★ 37.9k
+
+For: explore data, SQL, statistics, charts, validation
+
+explore-dataanalyzesql-queriesstatistical-analysisdata-visualizationvalidate-data
+
+[duckdb/duckdb-skills](https://github.com/duckdb/duckdb-skills) ★ 631
+
+For: query CSV, Parquet and the like directly
+
+read-filequeryconvert-file
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206.9k
+
+For: read and create Excel files
+
+xlsx
+
+[K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) ★ 60.2k
+
+For: exploratory analysis with Python
+
+exploratory-data-analysispolarsseaborn
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add anthropics/knowledge-work-plugins --skill explore-data --skill analyze --skill sql-queries --skill statistical-analysis --skill data-visualization --skill validate-data -g -a claude-code -y
+   npx skills add duckdb/duckdb-skills --skill read-file --skill query --skill convert-file -g -a claude-code -y
+   npx skills add anthropics/skills --skill xlsx -g -a claude-code -y
+   npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-analysis --skill polars --skill seaborn -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- anthropics/knowledge-work-plugins: explore-data, analyze, sql-queries, statistical-analysis, data-visualization, validate-data (explore data, SQL, statistics, charts, validation)
+- duckdb/duckdb-skills: read-file, query, convert-file (query CSV, Parquet and the like directly)
+- anthropics/skills: xlsx (read and create Excel files)
+- K-Dense-AI/claude-scientific-skills: exploratory-data-analysis, polars, seaborn (exploratory analysis with Python)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add anthropics/knowledge-work-plugins --skill explore-data --skill analyze --skill sql-queries --skill statistical-analysis --skill data-visualization --skill validate-data -g -a claude-code -y
+npx skills add duckdb/duckdb-skills --skill read-file --skill query --skill convert-file -g -a claude-code -y
+npx skills add anthropics/skills --skill xlsx -g -a claude-code -y
+npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-analysis --skill polars --skill seaborn -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global explore-data analyze sql-queries statistical-analysis data-visualization validate-data read-file query convert-file xlsx exploratory-data-analysis polars seaborn -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+08 · Selection
+
+### Data engineering & pipelines
+
+For data models and pipelines: dbt, Apache Airflow, Postgres and DuckDB.
+
+[dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills) ★ 785
+
+For: dbt models, commands, unit tests
+
+using-dbt-for-analytics-engineeringrunning-dbt-commandsadding-dbt-unit-test
+
+[astronomer/agents](https://github.com/astronomer/agents) ★ 466
+
+For: write, test, debug Airflow DAGs
+
+authoring-dagstesting-dagsdebugging-dags
+
+[supabase/agent-skills](https://github.com/supabase/agent-skills) ★ 3.2k
+
+For: Postgres best practices
+
+supabase-postgres-best-practices
+
+[duckdb/duckdb-skills](https://github.com/duckdb/duckdb-skills) ★ 631
+
+For: local analytics database
+
+queryattach-db
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add dbt-labs/dbt-agent-skills --skill using-dbt-for-analytics-engineering --skill running-dbt-commands --skill adding-dbt-unit-test -g -a claude-code -y
+   npx skills add astronomer/agents --skill authoring-dags --skill testing-dags --skill debugging-dags -g -a claude-code -y
+   npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+   npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- dbt-labs/dbt-agent-skills: using-dbt-for-analytics-engineering, running-dbt-commands, adding-dbt-unit-test (dbt models, commands, unit tests)
+- astronomer/agents: authoring-dags, testing-dags, debugging-dags (write, test, debug Airflow DAGs)
+- supabase/agent-skills: supabase-postgres-best-practices (Postgres best practices)
+- duckdb/duckdb-skills: query, attach-db (local analytics database)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add dbt-labs/dbt-agent-skills --skill using-dbt-for-analytics-engineering --skill running-dbt-commands --skill adding-dbt-unit-test -g -a claude-code -y
+npx skills add astronomer/agents --skill authoring-dags --skill testing-dags --skill debugging-dags -g -a claude-code -y
+npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global using-dbt-for-analytics-engineering running-dbt-commands adding-dbt-unit-test authoring-dags testing-dags debugging-dags supabase-postgres-best-practices query attach-db -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+09 · Selection
+
+### Research & AI models
+
+For scientific work and your own AI applications: literature, statistics, machine learning, training models, building agents.
+
+[K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) ★ 60.2k
+
+For: literature, writing, statistics, ML
+
+literature-reviewscientific-writingstatistical-analysisscikit-learn
+
+[huggingface/skills](https://github.com/huggingface/skills) ★ 11.5k
+
+For: use Hugging Face, train models
+
+hf-clihuggingface-datasetstrl-training
+
+[langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) ★ 1.4k
+
+For: agents with LangChain and LangGraph
+
+langchain-fundamentalslanggraph-fundamentals
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add K-Dense-AI/claude-scientific-skills --skill literature-review --skill scientific-writing --skill statistical-analysis --skill scikit-learn -g -a claude-code -y
+   npx skills add huggingface/skills --skill hf-cli --skill huggingface-datasets --skill trl-training -g -a claude-code -y
+   npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --skill langgraph-fundamentals -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- K-Dense-AI/claude-scientific-skills: literature-review, scientific-writing, statistical-analysis, scikit-learn (literature, writing, statistics, ML)
+- huggingface/skills: hf-cli, huggingface-datasets, trl-training (use Hugging Face, train models)
+- langchain-ai/langchain-skills: langchain-fundamentals, langgraph-fundamentals (agents with LangChain and LangGraph)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add K-Dense-AI/claude-scientific-skills --skill literature-review --skill scientific-writing --skill statistical-analysis --skill scikit-learn -g -a claude-code -y
+npx skills add huggingface/skills --skill hf-cli --skill huggingface-datasets --skill trl-training -g -a claude-code -y
+npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --skill langgraph-fundamentals -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global literature-review scientific-writing statistical-analysis scikit-learn hf-cli huggingface-datasets trl-training langchain-fundamentals langgraph-fundamentals -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+10 · Selection
+
+### Security
+
+For security reviews of code and workflows: audits, change reviews, CodeQL, GitHub Actions and protection against dangerous commands.
+
+[trailofbits/skills](https://github.com/trailofbits/skills) ★ 8.8k
+
+For: audit, change review, CodeQL
+
+differential-reviewcodeqlentry-point-analyzeraudit-context-building
+
+[getsentry/skills](https://github.com/getsentry/skills) ★ 1.2k
+
+For: security review, GitHub Actions review
+
+security-reviewgha-security-review
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344.6k
+
+For: block dangerous git commands
+
+git-guardrails-claude-code
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add trailofbits/skills --skill differential-review --skill codeql --skill entry-point-analyzer --skill audit-context-building -g -a claude-code -y
+   npx skills add getsentry/skills --skill security-review --skill gha-security-review -g -a claude-code -y
+   npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- trailofbits/skills: differential-review, codeql, entry-point-analyzer, audit-context-building (audit, change review, CodeQL)
+- getsentry/skills: security-review, gha-security-review (security review, GitHub Actions review)
+- mattpocock/skills: git-guardrails-claude-code (block dangerous git commands)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add trailofbits/skills --skill differential-review --skill codeql --skill entry-point-analyzer --skill audit-context-building -g -a claude-code -y
+npx skills add getsentry/skills --skill security-review --skill gha-security-review -g -a claude-code -y
+npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global differential-review codeql entry-point-analyzer audit-context-building security-review gha-security-review git-guardrails-claude-code -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+11 · Selection
+
+### Documents & writing
+
+For office work and texts: Word, PDF, PowerPoint, Excel, co-writing, more natural texts and notes in Obsidian.
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206.9k
+
+For: Office files and PDF, co-writing
+
+docxpdfpptxxlsxdoc-coauthoring
+
+[blader/humanizer](https://github.com/blader/humanizer) ★ 79.3k
+
+For: remove AI signs from texts
+
+humanizer
+
+[hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) ★ 19.6k
+
+For: cut AI phrasing
+
+stop-slop
+
+[kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) ★ 58.0k
+
+For: notes in Obsidian
+
+obsidian-markdownobsidian-basesjson-canvas
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx --skill doc-coauthoring -g -a claude-code -y
+   npx skills add blader/humanizer --skill humanizer -g -a claude-code -y
+   npx skills add hardikpandya/stop-slop --skill stop-slop -g -a claude-code -y
+   npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian-bases --skill json-canvas -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- anthropics/skills: docx, pdf, pptx, xlsx, doc-coauthoring (Office files and PDF, co-writing)
+- blader/humanizer: humanizer (remove AI signs from texts)
+- hardikpandya/stop-slop: stop-slop (cut AI phrasing)
+- kepano/obsidian-skills: obsidian-markdown, obsidian-bases, json-canvas (notes in Obsidian)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx --skill doc-coauthoring -g -a claude-code -y
+npx skills add blader/humanizer --skill humanizer -g -a claude-code -y
+npx skills add hardikpandya/stop-slop --skill stop-slop -g -a claude-code -y
+npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian-bases --skill json-canvas -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global docx pdf pptx xlsx doc-coauthoring humanizer stop-slop obsidian-markdown obsidian-bases json-canvas -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+12 · Selection
+
+### Marketing, video & automation
+
+For content and processes: copy and SEO, videos from code, workflows in n8n and web data.
+
+[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) ★ 65.7k
+
+For: copy, SEO, conversion
+
+copywritingai-seocro
+
+[remotion-dev/skills](https://github.com/remotion-dev/skills) ★ 9.1k
+
+For: videos with React
+
+remotion-best-practices
+
+[czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) ★ 6.8k
+
+For: n8n workflows
+
+n8n-workflow-patternsn8n-node-configuration
+
+[firecrawl/cli](https://github.com/firecrawl/cli) ★ 709
+
+For: web research and scraping
+
+firecrawl-searchfirecrawl-scrape
+
+Instruction for Claude Code (copy and paste)
+
+```
+Install the following agent skills for Claude Code so that from now on you use them automatically whenever they fit the task.
+
+1. Check that Node.js with npx is available. If not, tell me and stop.
+2. Before installing, read each skill's SKILL.md and any bundled scripts in its GitHub repository. Summarise in one sentence per skill what it does and whether it runs commands or accesses the network. Then wait for my approval.
+3. After approval, install for my user (applies in all projects):
+   npx skills add coreyhaines31/marketingskills --skill copywriting --skill ai-seo --skill cro -g -a claude-code -y
+   npx skills add remotion-dev/skills --skill remotion-best-practices -g -a claude-code -y
+   npx skills add czlonkowski/n8n-skills --skill n8n-workflow-patterns --skill n8n-node-configuration -g -a claude-code -y
+   npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -g -a claude-code -y
+4. Check that the skills are in ~/.claude/skills/ and give me, per skill, a typical request for which you will use it on your own.
+
+Selection:
+- coreyhaines31/marketingskills: copywriting, ai-seo, cro (copy, SEO, conversion)
+- remotion-dev/skills: remotion-best-practices (videos with React)
+- czlonkowski/n8n-skills: n8n-workflow-patterns, n8n-node-configuration (n8n workflows)
+- firecrawl/cli: firecrawl-search, firecrawl-scrape (web research and scraping)
+```
+
+Or in the terminal (requires Node.js)
+
+```
+# Installs for your user into ~/.claude/skills/ (applies in all projects)
+npx skills add coreyhaines31/marketingskills --skill copywriting --skill ai-seo --skill cro -g -a claude-code -y
+npx skills add remotion-dev/skills --skill remotion-best-practices -g -a claude-code -y
+npx skills add czlonkowski/n8n-skills --skill n8n-workflow-patterns --skill n8n-node-configuration -g -a claude-code -y
+npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -g -a claude-code -y
+
+# Remove again:
+npx skills remove --global copywriting ai-seo cro remotion-best-practices n8n-workflow-patterns n8n-node-configuration firecrawl-search firecrawl-scrape -a claude-code
+```
+
+[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+
+Sources: [Skills CLI: commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [Claude Code: Skills](https://code.claude.com/docs/en/skills)
+
+26 — Install & use automatically
+
+## Install, review, remove again
+
+### Used automatically
+
+Nobody has to call installed skills. According to the docs: “Claude uses skills when relevant, or you can invoke one directly with /skill-name.” What matters is the description in the frontmatter.
+
+### Install for your user
+
+The skills CLI's -g switch places the skills in ~/.claude/skills/. According to the docs: “Personal skills are available across all your projects.” Without -g they go into the project under .claude/skills/.
+
+### Review first
+
+Skills can bring scripts; plugins can also bring hooks and MCP servers. This handbook recommends reading SKILL.md and the scripts before installing – the instruction above has Claude do exactly that and wait for your approval (see chapters 12 and 17).
+
+### Remove again
+
+Individual skills: npx skills remove --global <name> -a claude-code. Plugins from a marketplace are removed with /plugin uninstall in Claude Code. Then start a new session.
+
+Alternative without Node.js: many collections are also plugins in the official claude-plugins-official directory (e.g. superpowers, mattpocock-skills, expo, cloudflare, duckdb-skills, huggingface-skills). Then claude plugin install superpowers@claude-plugins-official in the terminal is enough – it installs the whole collection, not just a selection.
+
+Sources: [Claude Code: Skills](https://code.claude.com/docs/en/skills) · [Claude Code: Discover plugins](https://code.claude.com/docs/en/discover-plugins) · [Skills CLI: commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+
+[← Part 7 · Technique Catalogue](https://claudebuch.pages.dev/en/teil7)[Back to the start](https://claudebuch.pages.dev/en/)
+
+MADE IN SWITZERLAND ClaudeBuch · Appendix Skill Catalogue [↑ To the top of this page](https://claudebuch.pages.dev/en/skills#s24)
+
+Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
+
+---
+
 <!-- Quelle: https://claudebuch.pages.dev/fr/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
 # Travailler avec Claude – du premier prompt à l’équipe d’agents.
@@ -14759,5 +17493,1372 @@ Sources : [Prompt engineering overview](https://platform.claude.com/docs/en/buil
 [← Partie 6 · Cutting edge](https://claudebuch.pages.dev/fr/teil6)[Retour au début](https://claudebuch.pages.dev/fr/)
 
 MADE IN SWITZERLAND ClaudeBuch · Feuille 7 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil7#s20)
+
+Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
+
+---
+
+<!-- Quelle: https://claudebuch.pages.dev/fr/skills · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+ANNEXE
+
+# Catalogue de skills
+
+Les collections de skills les plus recommandables sur GitHub, regroupées par domaine – avec une brève appréciation, le nombre d’étoiles et un lien direct. En dessous, l’outil de choix : choisissez un domaine, consultez la sélection et reprenez-la comme instruction pour Claude Code ou comme commande de terminal.
+
+[24 Catalogue](https://claudebuch.pages.dev/fr/skills#s24)[25 Outil de choix](https://claudebuch.pages.dev/fr/skills#s25)[26 Installer & utiliser](https://claudebuch.pages.dev/fr/skills#s26)
+
+24 — Catalogue de skills
+
+## Les meilleurs skills par domaine
+
+Sélection selon l’appréciation du manuel : éditeur (équipes officielles d’abord), diffusion et capacité des skills à bien résoudre une tâche clairement délimitée. Chaque carte indique ce que la collection fait bien, quelques skills qu’elle contient et son nombre d’étoiles GitHub. Les étoiles mesurent la popularité, pas la qualité ni la sécurité – lisez SKILL.md et les scripts avant toute installation (section 26).
+
+Étoiles : GitHub, consulté le 11 déc. 2026 ; arrondies comme GitHub les affiche.
+
+Officiels d’Anthropic
+
+anthropics
+
+★ 206,9 k
+
+### skills
+
+Les skills d’exemple officiels : lire et créer des fichiers Word, PDF, PowerPoint et Excel, construire et mesurer ses propres skills, concevoir des serveurs MCP, tester des applications web avec Playwright.
+
+Contient notamment:
+
+docxpdfpptxxlsxskill-creatormcp-builderwebapp-testingfrontend-design
+
+[Voir sur GitHub →](https://github.com/anthropics/skills)
+
+anthropics
+
+★ 37,9 k
+
+### knowledge-work-plugins
+
+Plugins par rôle pour le travail intellectuel, surtout pour Cowork selon la description : notamment données (analyse, SQL, statistiques, visualisation), ingénierie, finance, juridique, ventes et marketing.
+
+Contient notamment:
+
+dataengineeringfinancelegalmarketingsales
+
+[Voir sur GitHub →](https://github.com/anthropics/knowledge-work-plugins)
+
+Méthode de travail & qualité du code
+
+mattpocock
+
+★ 344,6 k
+
+### skills
+
+Skills tirés de la pratique de Matt Pocock : affiner des plans par entretien (grill-me, chapitre 17), passages de relais vers de nouvelles sessions, protection git par hook, contrôles pre-commit, recherche dans les sources primaires.
+
+Contient notamment:
+
+grill-mehandoffgit-guardrails-claude-codesetup-pre-commitwizardresearch
+
+[Voir sur GitHub →](https://github.com/mattpocock/skills)
+
+obra
+
+★ 336,1 k
+
+### superpowers
+
+Toute une méthode de développement sous forme de skills enchaînés : brainstorming, plan, mise en œuvre avec des sous-agents, développement piloté par les tests, débogage systématique et vérification avant le « terminé » (chapitre 17).
+
+Contient notamment:
+
+brainstormingwriting-planstest-driven-developmentsystematic-debuggingverification-before-completionrequesting-code-review
+
+[Voir sur GitHub →](https://github.com/obra/superpowers)
+
+garrytan
+
+★ 143,5 k
+
+### gstack
+
+Boîte à outils pour pouvoir faire confiance au code écrit par des agents : revue, QA, garde contre les commandes destructrices et pull requests (selon la description du dépôt).
+
+Contient notamment:
+
+carefulguarddesign-reviewbenchmarkci-audit
+
+[Voir sur GitHub →](https://github.com/garrytan/gstack)
+
+wshobson
+
+★ 43,4 k
+
+### agents
+
+Grande collection de plugins avec agents, skills et commandes : backend, frontend, tests, scripts shell, documentation, workflows git et plus encore.
+
+Contient notamment:
+
+bash-defensive-patternsbats-testing-patternsshellcheck-configurationpython-packaging
+
+[Voir sur GitHub →](https://github.com/wshobson/agents)
+
+jeffallan
+
+★ 12,7 k
+
+### claude-skills
+
+72 skills spécialisés pour le développement full-stack selon le dépôt : des langages et frameworks aux outils CLI, à la conception d’API et à la revue de code.
+
+Contient notamment:
+
+cli-developercode-reviewerdebugging-wizardapi-designer
+
+[Voir sur GitHub →](https://github.com/jeffallan/claude-skills)
+
+getsentry
+
+★ 1,2 k
+
+### skills
+
+Les skills de l’équipe Sentry pour le quotidien du développement : revue de code, recherche de bugs, commits et descriptions de PR, revue de sécurité, contrôle des workflows GitHub Actions.
+
+Contient notamment:
+
+code-reviewfind-bugscommitpr-writersecurity-review
+
+[Voir sur GitHub →](https://github.com/getsentry/skills)
+
+Web, frontend & design
+
+nextlevelbuilder
+
+★ 162,3 k
+
+### ui-ux-pro-max-skill
+
+Savoir de design pour des interfaces professionnelles sur plusieurs plateformes : styles, couleurs, typographie et systèmes de design.
+
+Contient notamment:
+
+ui-ux-pro-maxdesign-systemui-styling
+
+[Voir sur GitHub →](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+
+pbakaus
+
+★ 125,2 k
+
+### impeccable
+
+Vocabulaire de design pour agents de code : oriente et vérifie les interfaces et repère le look uniforme typique de l’IA.
+
+Contient notamment:
+
+impeccableaudit
+
+[Voir sur GitHub →](https://github.com/pbakaus/impeccable)
+
+vercel-labs
+
+★ 35,8 k
+
+### agent-skills
+
+Les skills officiels de Vercel : règles priorisées pour React et Next.js (chapitre 17), contrôle selon des lignes directrices d’interface web y compris l’accessibilité, déploiement sur Vercel.
+
+Contient notamment:
+
+vercel-react-best-practicesweb-design-guidelinesdeploy-to-vercel
+
+[Voir sur GitHub →](https://github.com/vercel-labs/agent-skills)
+
+stripe
+
+★ 2,1 k
+
+### ai
+
+Skills officiels de Stripe : planifier et intégrer des paiements selon les bonnes pratiques, consulter la documentation Stripe.
+
+Contient notamment:
+
+stripe-best-practicesstripe-docsstripe-implementation-planner
+
+[Voir sur GitHub →](https://github.com/stripe/ai)
+
+Applications mobiles
+
+expo
+
+★ 4,4 k
+
+### skills
+
+Skills officiels d’Expo pour les applications React Native : routage, interfaces natives, mises à niveau, mises à jour et builds via EAS.
+
+Contient notamment:
+
+expo-routerexpo-native-uiexpo-upgradeeas-update
+
+[Voir sur GitHub →](https://github.com/expo/skills)
+
+callstackincubator
+
+★ 1,7 k
+
+### agent-skills
+
+Skills React Native de Callstack : bonnes pratiques, mises à niveau, tests et migration d’applications existantes.
+
+Contient notamment:
+
+react-native-best-practicesupgrading-react-nativereact-native-testing
+
+[Voir sur GitHub →](https://github.com/callstackincubator/agent-skills)
+
+Cloud, infrastructure & bases de données
+
+cloudflare
+
+★ 3,7 k
+
+### skills
+
+Skills officiels de Cloudflare : Workers, Durable Objects, Agents SDK et l’outil en ligne de commande Wrangler.
+
+Contient notamment:
+
+workers-best-practiceswranglerdurable-objectsagents-sdk
+
+[Voir sur GitHub →](https://github.com/cloudflare/skills)
+
+microsoft
+
+★ 3,3 k
+
+### skills
+
+Skills de Microsoft pour les SDK Azure (Python, .NET, TypeScript, Java) et les services Azure ; choisir les bons avec --list.
+
+Contient notamment:
+
+azure-ai-projects-pyazure-advisoraks-troubleshooting
+
+[Voir sur GitHub →](https://github.com/microsoft/skills)
+
+supabase
+
+★ 3,2 k
+
+### agent-skills
+
+Skills Supabase, dont des bonnes pratiques Postgres valables, selon la description, pour Postgres partout, pas seulement chez Supabase.
+
+Contient notamment:
+
+supabase-postgres-best-practicessupabase
+
+[Voir sur GitHub →](https://github.com/supabase/agent-skills)
+
+hashicorp
+
+★ 956
+
+### agent-skills
+
+Skills HashiCorp pour Terraform (style, tests, modules, développement de providers) et pour les images avec Packer.
+
+Contient notamment:
+
+terraform-style-guideterraform-testrefactor-modulenew-terraform-provider
+
+[Voir sur GitHub →](https://github.com/hashicorp/agent-skills)
+
+Données & analyse
+
+dbt-labs
+
+★ 785
+
+### dbt-agent-skills
+
+Skills de dbt Labs pour l’analytics engineering : construire des modèles, exécuter des commandes dbt, tests unitaires, couche sémantique et migrations.
+
+Contient notamment:
+
+using-dbt-for-analytics-engineeringrunning-dbt-commandsadding-dbt-unit-test
+
+[Voir sur GitHub →](https://github.com/dbt-labs/dbt-agent-skills)
+
+duckdb
+
+★ 631
+
+### duckdb-skills
+
+Skills officiels de DuckDB : lire des fichiers de données, les interroger et les convertir en SQL, attacher des bases – sans serveur de base de données.
+
+Contient notamment:
+
+read-filequeryconvert-fileattach-db
+
+[Voir sur GitHub →](https://github.com/duckdb/duckdb-skills)
+
+posit-dev
+
+★ 587
+
+### skills
+
+Skills de Posit pour R et Python : style tidyverse, paquets et tests, documents Quarto et applications Shiny.
+
+Contient notamment:
+
+r-tidyverse-stylequarto-authoringr-testthatshiny-bslib
+
+[Voir sur GitHub →](https://github.com/posit-dev/skills)
+
+astronomer
+
+★ 466
+
+### agents
+
+Data engineering avec Apache Airflow : écrire, tester et déboguer des DAG, suivre le lignage des données, migrer vers Airflow 3.
+
+Contient notamment:
+
+authoring-dagstesting-dagsdebugging-dagsmigrating-airflow-2-to-3
+
+[Voir sur GitHub →](https://github.com/astronomer/agents)
+
+Recherche & modèles d’IA
+
+K-Dense-AI
+
+★ 60,2 k
+
+### claude-scientific-skills
+
+177 skills validés pour la recherche selon le dépôt : analyse de données, statistiques, apprentissage automatique, bioinformatique, chimie et recherche bibliographique, avec plus de 100 bases scientifiques.
+
+Contient notamment:
+
+exploratory-data-analysisstatistical-analysisscikit-learnpolarsliterature-review
+
+[Voir sur GitHub →](https://github.com/K-Dense-AI/claude-scientific-skills)
+
+huggingface
+
+★ 11,5 k
+
+### skills
+
+Skills officiels de Hugging Face : utiliser modèles, jeux de données et Spaces, entraîner et déployer des modèles.
+
+Contient notamment:
+
+hf-clihuggingface-datasetstrl-trainingtransformers-js
+
+[Voir sur GitHub →](https://github.com/huggingface/skills)
+
+langchain-ai
+
+★ 1,4 k
+
+### langchain-skills
+
+Skills pour LangChain, LangGraph et Deep Agents : construire des agents, RAG, évaluation et traçage.
+
+Contient notamment:
+
+langchain-fundamentalslanggraph-fundamentalslangchain-rag
+
+[Voir sur GitHub →](https://github.com/langchain-ai/langchain-skills)
+
+Sécurité
+
+trailofbits
+
+★ 8,8 k
+
+### skills
+
+Skills de la société de sécurité Trail of Bits : recherche en sécurité, détection de vulnérabilités (notamment CodeQL, fuzzing) et processus d’audit.
+
+Contient notamment:
+
+differential-reviewcodeqlentry-point-analyzeraudit-context-building
+
+[Voir sur GitHub →](https://github.com/trailofbits/skills)
+
+Rédaction, connaissances & marketing
+
+blader
+
+★ 79,3 k
+
+### humanizer
+
+Supprime les marques des textes générés par IA pour qu’ils paraissent plus naturels.
+
+Contient notamment:
+
+humanizer
+
+[Voir sur GitHub →](https://github.com/blader/humanizer)
+
+coreyhaines31
+
+★ 65,7 k
+
+### marketingskills
+
+Skills marketing : rédaction publicitaire, SEO, optimisation de la conversion, analytics et croissance.
+
+Contient notamment:
+
+copywritingai-seocroanalytics
+
+[Voir sur GitHub →](https://github.com/coreyhaines31/marketingskills)
+
+kepano
+
+★ 58,0 k
+
+### obsidian-skills
+
+Skills du fondateur d’Obsidian : Markdown Obsidian, Bases, JSON Canvas, la CLI Obsidian et du Markdown propre à partir de pages web.
+
+Contient notamment:
+
+obsidian-markdownobsidian-basesjson-canvasobsidian-clidefuddle
+
+[Voir sur GitHub →](https://github.com/kepano/obsidian-skills)
+
+hardikpandya
+
+★ 19,6 k
+
+### stop-slop
+
+Supprime les tournures typiques de l’IA dans les textes (disséqué au chapitre 17).
+
+Contient notamment:
+
+stop-slop
+
+[Voir sur GitHub →](https://github.com/hardikpandya/stop-slop)
+
+Automatisation, données web & vidéo
+
+heygen-com
+
+★ 98,5 k
+
+### hyperframes
+
+Créer des vidéos à partir de HTML et monter ses propres images, piloté depuis Claude Code (open source de HeyGen).
+
+Contient notamment:
+
+hyperframeshyperframes-cli
+
+[Voir sur GitHub →](https://github.com/heygen-com/hyperframes)
+
+remotion-dev
+
+★ 9,1 k
+
+### skills
+
+Programmer et rendre des vidéos avec React (Remotion).
+
+Contient notamment:
+
+remotion-best-practicesremotion-render
+
+[Voir sur GitHub →](https://github.com/remotion-dev/skills)
+
+czlonkowski
+
+★ 6,8 k
+
+### n8n-skills
+
+Construire et vérifier des workflows n8n : modèles, nœuds, expressions et validation, avec le serveur MCP n8n.
+
+Contient notamment:
+
+n8n-workflow-patternsn8n-node-configurationn8n-expression-syntaxn8n-validation-expert
+
+[Voir sur GitHub →](https://github.com/czlonkowski/n8n-skills)
+
+firecrawl
+
+★ 709
+
+### cli
+
+Recherche web, scraping et crawling depuis le terminal via le service Firecrawl.
+
+Contient notamment:
+
+firecrawl-searchfirecrawl-scrapefirecrawl-crawl
+
+[Voir sur GitHub →](https://github.com/firecrawl/cli)
+
+Répertoires pour chercher plus loin
+
+ComposioHQ
+
+★ 81,4 k
+
+### awesome-claude-skills
+
+Liste organisée de skills Claude, de ressources et d’outils.
+
+[Voir sur GitHub →](https://github.com/ComposioHQ/awesome-claude-skills)
+
+anthropics
+
+★ 49,6 k
+
+### claude-plugins-official
+
+Répertoire officiel de plugins Claude Code, maintenu par Anthropic ; beaucoup de collections de cette page y figurent comme plugin (316 entrées au 11/12/2026).
+
+Contient notamment:
+
+superpowersexpocloudflareduckdb-skills
+
+[Voir sur GitHub →](https://github.com/anthropics/claude-plugins-official)
+
+vercel-labs
+
+★ 43,2 k
+
+### skills
+
+Le CLI skills (npx skills) utilisé par cette page pour l’installation, et le skill find-skills qui cherche des skills adaptés (chapitre 17).
+
+Contient notamment:
+
+find-skills
+
+[Voir sur GitHub →](https://github.com/vercel-labs/skills)
+
+VoltAgent
+
+★ 38,0 k
+
+### awesome-agent-skills
+
+Collection organisée de plus de 1000 skills, selon la description, issus d’équipes officielles et de la communauté.
+
+[Voir sur GitHub →](https://github.com/VoltAgent/awesome-agent-skills)
+
+travisvn
+
+★ 16,1 k
+
+### awesome-claude-skills
+
+Liste organisée de skills et d’outils Claude, axée sur Claude Code.
+
+[Voir sur GitHub →](https://github.com/travisvn/awesome-claude-skills)
+
+Sources : les dépôts GitHub liés (contenu et étoiles consultés le 11/12/2026) · [Répertoire claude-plugins-official (marketplace.json)](https://github.com/anthropics/claude-plugins-official/blob/main/.claude-plugin/marketplace.json)
+
+25 — Outil de choix
+
+## De quels skills ai-je besoin, et pour quoi ?
+
+Choisissez un domaine. Vous voyez la sélection recommandée sous forme de liste, une instruction prête à l’emploi pour Claude Code et la commande de terminal équivalente. La sélection est une recommandation du manuel ; elle n’installe que les skills cités, pas des collections entières.
+
+[01 · 5 Skills Démarrage pour tous](https://claudebuch.pages.dev/fr/skills#p-start) [02 · 8 Skills Ligne de commande & scripts (CMD, PowerShell, Bash, outils CLI)](https://claudebuch.pages.dev/fr/skills#p-cli) [03 · 16 Skills Développement logiciel](https://claudebuch.pages.dev/fr/skills#p-software) [04 · 6 Skills Web & frontend](https://claudebuch.pages.dev/fr/skills#p-web) [05 · 7 Skills Applications mobiles](https://claudebuch.pages.dev/fr/skills#p-mobile) [06 · 6 Skills Cloud & infrastructure](https://claudebuch.pages.dev/fr/skills#p-cloud) [07 · 13 Skills Analyse de données](https://claudebuch.pages.dev/fr/skills#p-data) [08 · 9 Skills Data engineering & pipelines](https://claudebuch.pages.dev/fr/skills#p-dataeng) [09 · 9 Skills Recherche & modèles d’IA](https://claudebuch.pages.dev/fr/skills#p-science) [10 · 7 Skills Sécurité](https://claudebuch.pages.dev/fr/skills#p-security) [11 · 10 Skills Documents & rédaction](https://claudebuch.pages.dev/fr/skills#p-docs) [12 · 8 Skills Marketing, vidéo & automatisation](https://claudebuch.pages.dev/fr/skills#p-marketing)
+
+Aucun domaine choisi – cliquez sur une carte ci-dessus.
+
+01 · Sélection
+
+### Démarrage pour tous
+
+Un petit équipement de base utile dans presque tout projet : trouver des skills adaptés, créer les siens, clarifier les plans, vérifier les résultats.
+
+[vercel-labs/skills](https://github.com/vercel-labs/skills) ★ 43,2 k
+
+Pour: trouver d’autres skills
+
+find-skills
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 k
+
+Pour: créer et mesurer ses skills
+
+skill-creator
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344,6 k
+
+Pour: clarifier les plans par entretien
+
+grill-megrilling
+
+[obra/superpowers](https://github.com/obra/superpowers) ★ 336,1 k
+
+Pour: vérifier avant « terminé »
+
+verification-before-completion
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add vercel-labs/skills --skill find-skills -g -a claude-code -y
+   npx skills add anthropics/skills --skill skill-creator -g -a claude-code -y
+   npx skills add mattpocock/skills --skill grill-me --skill grilling -g -a claude-code -y
+   npx skills add obra/superpowers --skill verification-before-completion -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- vercel-labs/skills: find-skills (trouver d’autres skills)
+- anthropics/skills: skill-creator (créer et mesurer ses skills)
+- mattpocock/skills: grill-me, grilling (clarifier les plans par entretien)
+- obra/superpowers: verification-before-completion (vérifier avant « terminé »)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add vercel-labs/skills --skill find-skills -g -a claude-code -y
+npx skills add anthropics/skills --skill skill-creator -g -a claude-code -y
+npx skills add mattpocock/skills --skill grill-me --skill grilling -g -a claude-code -y
+npx skills add obra/superpowers --skill verification-before-completion -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global find-skills skill-creator grill-me grilling verification-before-completion -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+02 · Sélection
+
+### Ligne de commande & scripts (CMD, PowerShell, Bash, outils CLI)
+
+Pour les scripts shell et les programmes en ligne de commande. Remarque (au 11/12/2026) : les collections examinées ici ne contenaient aucun skill dédié à CMD ou PowerShell ; la sélection couvre Bash, la conception de CLI, les tests et le débogage. Pour les scripts Windows, un skill propre créé avec le Skill Builder (chapitre 18) vaut la peine.
+
+[wshobson/agents](https://github.com/wshobson/agents) ★ 43,4 k
+
+Pour: scripts Bash robustes, tests, ShellCheck
+
+bash-defensive-patternsbats-testing-patternsshellcheck-configuration
+
+[jeffallan/claude-skills](https://github.com/jeffallan/claude-skills) ★ 12,7 k
+
+Pour: conception de CLI, arguments, complétion shell
+
+cli-developer
+
+[obra/superpowers](https://github.com/obra/superpowers) ★ 336,1 k
+
+Pour: développement piloté par les tests, débogage systématique
+
+test-driven-developmentsystematic-debugging
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344,6 k
+
+Pour: bloquer les commandes git dangereuses, assistants Bash interactifs
+
+git-guardrails-claude-codewizard
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add wshobson/agents --skill bash-defensive-patterns --skill bats-testing-patterns --skill shellcheck-configuration -g -a claude-code -y
+   npx skills add jeffallan/claude-skills --skill cli-developer -g -a claude-code -y
+   npx skills add obra/superpowers --skill test-driven-development --skill systematic-debugging -g -a claude-code -y
+   npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wizard -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- wshobson/agents: bash-defensive-patterns, bats-testing-patterns, shellcheck-configuration (scripts Bash robustes, tests, ShellCheck)
+- jeffallan/claude-skills: cli-developer (conception de CLI, arguments, complétion shell)
+- obra/superpowers: test-driven-development, systematic-debugging (développement piloté par les tests, débogage systématique)
+- mattpocock/skills: git-guardrails-claude-code, wizard (bloquer les commandes git dangereuses, assistants Bash interactifs)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add wshobson/agents --skill bash-defensive-patterns --skill bats-testing-patterns --skill shellcheck-configuration -g -a claude-code -y
+npx skills add jeffallan/claude-skills --skill cli-developer -g -a claude-code -y
+npx skills add obra/superpowers --skill test-driven-development --skill systematic-debugging -g -a claude-code -y
+npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wizard -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global bash-defensive-patterns bats-testing-patterns shellcheck-configuration cli-developer test-driven-development systematic-debugging git-guardrails-claude-code wizard -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+03 · Sélection
+
+### Développement logiciel
+
+Méthode de l’idée au merge : clarifier, planifier, construire en testant d’abord, vérifier, revue et commits propres.
+
+[obra/superpowers](https://github.com/obra/superpowers) ★ 336,1 k
+
+Pour: méthode complète avec points de contrôle stricts
+
+brainstormingwriting-plansexecuting-planstest-driven-developmentsystematic-debuggingrequesting-code-reviewverification-before-completion
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344,6 k
+
+Pour: clarifier les exigences, passages de relais, contrôles pre-commit
+
+grill-megrillinghandoffsetup-pre-commit
+
+[getsentry/skills](https://github.com/getsentry/skills) ★ 1,2 k
+
+Pour: revue, recherche de bugs, commits et textes de PR
+
+code-reviewfind-bugscommitpr-writer
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 k
+
+Pour: concevoir ses propres serveurs MCP
+
+mcp-builder
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add obra/superpowers --skill brainstorming --skill writing-plans --skill executing-plans --skill test-driven-development --skill systematic-debugging --skill requesting-code-review --skill verification-before-completion -g -a claude-code -y
+   npx skills add mattpocock/skills --skill grill-me --skill grilling --skill handoff --skill setup-pre-commit -g -a claude-code -y
+   npx skills add getsentry/skills --skill code-review --skill find-bugs --skill commit --skill pr-writer -g -a claude-code -y
+   npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- obra/superpowers: brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, requesting-code-review, verification-before-completion (méthode complète avec points de contrôle stricts)
+- mattpocock/skills: grill-me, grilling, handoff, setup-pre-commit (clarifier les exigences, passages de relais, contrôles pre-commit)
+- getsentry/skills: code-review, find-bugs, commit, pr-writer (revue, recherche de bugs, commits et textes de PR)
+- anthropics/skills: mcp-builder (concevoir ses propres serveurs MCP)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add obra/superpowers --skill brainstorming --skill writing-plans --skill executing-plans --skill test-driven-development --skill systematic-debugging --skill requesting-code-review --skill verification-before-completion -g -a claude-code -y
+npx skills add mattpocock/skills --skill grill-me --skill grilling --skill handoff --skill setup-pre-commit -g -a claude-code -y
+npx skills add getsentry/skills --skill code-review --skill find-bugs --skill commit --skill pr-writer -g -a claude-code -y
+npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global brainstorming writing-plans executing-plans test-driven-development systematic-debugging requesting-code-review verification-before-completion grill-me grilling handoff setup-pre-commit code-review find-bugs commit pr-writer mcp-builder -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+04 · Sélection
+
+### Web & frontend
+
+Pour les sites et applications web : un design affirmé plutôt qu’un look uniforme, règles React, accessibilité et tests dans le navigateur.
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 k
+
+Pour: direction de design, tests avec Playwright
+
+frontend-designwebapp-testing
+
+[vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) ★ 35,8 k
+
+Pour: règles React/Next.js, revue UI et accessibilité
+
+vercel-react-best-practicesweb-design-guidelines
+
+[pbakaus/impeccable](https://github.com/pbakaus/impeccable) ★ 125,2 k
+
+Pour: vérifier le design, éviter le look IA
+
+impeccable
+
+[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) ★ 162,3 k
+
+Pour: styles, couleurs, typographie
+
+ui-ux-pro-max
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add anthropics/skills --skill frontend-design --skill webapp-testing -g -a claude-code -y
+   npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill web-design-guidelines -g -a claude-code -y
+   npx skills add pbakaus/impeccable --skill impeccable -g -a claude-code -y
+   npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- anthropics/skills: frontend-design, webapp-testing (direction de design, tests avec Playwright)
+- vercel-labs/agent-skills: vercel-react-best-practices, web-design-guidelines (règles React/Next.js, revue UI et accessibilité)
+- pbakaus/impeccable: impeccable (vérifier le design, éviter le look IA)
+- nextlevelbuilder/ui-ux-pro-max-skill: ui-ux-pro-max (styles, couleurs, typographie)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add anthropics/skills --skill frontend-design --skill webapp-testing -g -a claude-code -y
+npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices --skill web-design-guidelines -g -a claude-code -y
+npx skills add pbakaus/impeccable --skill impeccable -g -a claude-code -y
+npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global frontend-design webapp-testing vercel-react-best-practices web-design-guidelines impeccable ui-ux-pro-max -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+05 · Sélection
+
+### Applications mobiles
+
+Pour les applications React Native et Expo : navigation, interfaces natives, mises à niveau, tests et livraison.
+
+[expo/skills](https://github.com/expo/skills) ★ 4,4 k
+
+Pour: routage Expo, UI native, mises à niveau, mises à jour
+
+expo-routerexpo-native-uiexpo-upgradeeas-update
+
+[callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) ★ 1,7 k
+
+Pour: règles React Native, mises à niveau, tests
+
+react-native-best-practicesupgrading-react-nativereact-native-testing
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add expo/skills --skill expo-router --skill expo-native-ui --skill expo-upgrade --skill eas-update -g -a claude-code -y
+   npx skills add callstackincubator/agent-skills --skill react-native-best-practices --skill upgrading-react-native --skill react-native-testing -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- expo/skills: expo-router, expo-native-ui, expo-upgrade, eas-update (routage Expo, UI native, mises à niveau, mises à jour)
+- callstackincubator/agent-skills: react-native-best-practices, upgrading-react-native, react-native-testing (règles React Native, mises à niveau, tests)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add expo/skills --skill expo-router --skill expo-native-ui --skill expo-upgrade --skill eas-update -g -a claude-code -y
+npx skills add callstackincubator/agent-skills --skill react-native-best-practices --skill upgrading-react-native --skill react-native-testing -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global expo-router expo-native-ui expo-upgrade eas-update react-native-best-practices upgrading-react-native react-native-testing -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+06 · Sélection
+
+### Cloud & infrastructure
+
+Pour l’infrastructure as code et le serverless : Terraform, Cloudflare Workers et Postgres.
+
+[hashicorp/agent-skills](https://github.com/hashicorp/agent-skills) ★ 956
+
+Pour: style Terraform, tests, modules
+
+terraform-style-guideterraform-testrefactor-module
+
+[cloudflare/skills](https://github.com/cloudflare/skills) ★ 3,7 k
+
+Pour: Workers et Wrangler
+
+workers-best-practiceswrangler
+
+[supabase/agent-skills](https://github.com/supabase/agent-skills) ★ 3,2 k
+
+Pour: schéma Postgres, requêtes, index
+
+supabase-postgres-best-practices
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add hashicorp/agent-skills --skill terraform-style-guide --skill terraform-test --skill refactor-module -g -a claude-code -y
+   npx skills add cloudflare/skills --skill workers-best-practices --skill wrangler -g -a claude-code -y
+   npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- hashicorp/agent-skills: terraform-style-guide, terraform-test, refactor-module (style Terraform, tests, modules)
+- cloudflare/skills: workers-best-practices, wrangler (Workers et Wrangler)
+- supabase/agent-skills: supabase-postgres-best-practices (schéma Postgres, requêtes, index)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add hashicorp/agent-skills --skill terraform-style-guide --skill terraform-test --skill refactor-module -g -a claude-code -y
+npx skills add cloudflare/skills --skill workers-best-practices --skill wrangler -g -a claude-code -y
+npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global terraform-style-guide terraform-test refactor-module workers-best-practices wrangler supabase-postgres-best-practices -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+07 · Sélection
+
+### Analyse de données
+
+Pour analyser des tableaux et des fichiers de données : explorer, interroger, statistiques, visualisation et Excel.
+
+[anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) ★ 37,9 k
+
+Pour: explorer les données, SQL, statistiques, graphiques, contrôle de plausibilité
+
+explore-dataanalyzesql-queriesstatistical-analysisdata-visualizationvalidate-data
+
+[duckdb/duckdb-skills](https://github.com/duckdb/duckdb-skills) ★ 631
+
+Pour: interroger directement CSV, Parquet, etc.
+
+read-filequeryconvert-file
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 k
+
+Pour: lire et créer des fichiers Excel
+
+xlsx
+
+[K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) ★ 60,2 k
+
+Pour: analyse exploratoire avec Python
+
+exploratory-data-analysispolarsseaborn
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add anthropics/knowledge-work-plugins --skill explore-data --skill analyze --skill sql-queries --skill statistical-analysis --skill data-visualization --skill validate-data -g -a claude-code -y
+   npx skills add duckdb/duckdb-skills --skill read-file --skill query --skill convert-file -g -a claude-code -y
+   npx skills add anthropics/skills --skill xlsx -g -a claude-code -y
+   npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-analysis --skill polars --skill seaborn -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- anthropics/knowledge-work-plugins: explore-data, analyze, sql-queries, statistical-analysis, data-visualization, validate-data (explorer les données, SQL, statistiques, graphiques, contrôle de plausibilité)
+- duckdb/duckdb-skills: read-file, query, convert-file (interroger directement CSV, Parquet, etc.)
+- anthropics/skills: xlsx (lire et créer des fichiers Excel)
+- K-Dense-AI/claude-scientific-skills: exploratory-data-analysis, polars, seaborn (analyse exploratoire avec Python)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add anthropics/knowledge-work-plugins --skill explore-data --skill analyze --skill sql-queries --skill statistical-analysis --skill data-visualization --skill validate-data -g -a claude-code -y
+npx skills add duckdb/duckdb-skills --skill read-file --skill query --skill convert-file -g -a claude-code -y
+npx skills add anthropics/skills --skill xlsx -g -a claude-code -y
+npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-analysis --skill polars --skill seaborn -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global explore-data analyze sql-queries statistical-analysis data-visualization validate-data read-file query convert-file xlsx exploratory-data-analysis polars seaborn -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+08 · Sélection
+
+### Data engineering & pipelines
+
+Pour les modèles de données et les pipelines : dbt, Apache Airflow, Postgres et DuckDB.
+
+[dbt-labs/dbt-agent-skills](https://github.com/dbt-labs/dbt-agent-skills) ★ 785
+
+Pour: modèles dbt, commandes, tests unitaires
+
+using-dbt-for-analytics-engineeringrunning-dbt-commandsadding-dbt-unit-test
+
+[astronomer/agents](https://github.com/astronomer/agents) ★ 466
+
+Pour: écrire, tester, déboguer des DAG Airflow
+
+authoring-dagstesting-dagsdebugging-dags
+
+[supabase/agent-skills](https://github.com/supabase/agent-skills) ★ 3,2 k
+
+Pour: bonnes pratiques Postgres
+
+supabase-postgres-best-practices
+
+[duckdb/duckdb-skills](https://github.com/duckdb/duckdb-skills) ★ 631
+
+Pour: base d’analyse locale
+
+queryattach-db
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add dbt-labs/dbt-agent-skills --skill using-dbt-for-analytics-engineering --skill running-dbt-commands --skill adding-dbt-unit-test -g -a claude-code -y
+   npx skills add astronomer/agents --skill authoring-dags --skill testing-dags --skill debugging-dags -g -a claude-code -y
+   npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+   npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- dbt-labs/dbt-agent-skills: using-dbt-for-analytics-engineering, running-dbt-commands, adding-dbt-unit-test (modèles dbt, commandes, tests unitaires)
+- astronomer/agents: authoring-dags, testing-dags, debugging-dags (écrire, tester, déboguer des DAG Airflow)
+- supabase/agent-skills: supabase-postgres-best-practices (bonnes pratiques Postgres)
+- duckdb/duckdb-skills: query, attach-db (base d’analyse locale)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add dbt-labs/dbt-agent-skills --skill using-dbt-for-analytics-engineering --skill running-dbt-commands --skill adding-dbt-unit-test -g -a claude-code -y
+npx skills add astronomer/agents --skill authoring-dags --skill testing-dags --skill debugging-dags -g -a claude-code -y
+npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g -a claude-code -y
+npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global using-dbt-for-analytics-engineering running-dbt-commands adding-dbt-unit-test authoring-dags testing-dags debugging-dags supabase-postgres-best-practices query attach-db -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+09 · Sélection
+
+### Recherche & modèles d’IA
+
+Pour le travail scientifique et ses propres applications d’IA : littérature, statistiques, apprentissage automatique, entraînement de modèles, construction d’agents.
+
+[K-Dense-AI/claude-scientific-skills](https://github.com/K-Dense-AI/claude-scientific-skills) ★ 60,2 k
+
+Pour: littérature, rédaction, statistiques, ML
+
+literature-reviewscientific-writingstatistical-analysisscikit-learn
+
+[huggingface/skills](https://github.com/huggingface/skills) ★ 11,5 k
+
+Pour: utiliser Hugging Face, entraîner des modèles
+
+hf-clihuggingface-datasetstrl-training
+
+[langchain-ai/langchain-skills](https://github.com/langchain-ai/langchain-skills) ★ 1,4 k
+
+Pour: agents avec LangChain et LangGraph
+
+langchain-fundamentalslanggraph-fundamentals
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add K-Dense-AI/claude-scientific-skills --skill literature-review --skill scientific-writing --skill statistical-analysis --skill scikit-learn -g -a claude-code -y
+   npx skills add huggingface/skills --skill hf-cli --skill huggingface-datasets --skill trl-training -g -a claude-code -y
+   npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --skill langgraph-fundamentals -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- K-Dense-AI/claude-scientific-skills: literature-review, scientific-writing, statistical-analysis, scikit-learn (littérature, rédaction, statistiques, ML)
+- huggingface/skills: hf-cli, huggingface-datasets, trl-training (utiliser Hugging Face, entraîner des modèles)
+- langchain-ai/langchain-skills: langchain-fundamentals, langgraph-fundamentals (agents avec LangChain et LangGraph)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add K-Dense-AI/claude-scientific-skills --skill literature-review --skill scientific-writing --skill statistical-analysis --skill scikit-learn -g -a claude-code -y
+npx skills add huggingface/skills --skill hf-cli --skill huggingface-datasets --skill trl-training -g -a claude-code -y
+npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --skill langgraph-fundamentals -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global literature-review scientific-writing statistical-analysis scikit-learn hf-cli huggingface-datasets trl-training langchain-fundamentals langgraph-fundamentals -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+10 · Sélection
+
+### Sécurité
+
+Pour les contrôles de sécurité du code et des processus : audits, revues de modifications, CodeQL, GitHub Actions et protection contre les commandes dangereuses.
+
+[trailofbits/skills](https://github.com/trailofbits/skills) ★ 8,8 k
+
+Pour: audit, revue de modifications, CodeQL
+
+differential-reviewcodeqlentry-point-analyzeraudit-context-building
+
+[getsentry/skills](https://github.com/getsentry/skills) ★ 1,2 k
+
+Pour: revue de sécurité, contrôle GitHub Actions
+
+security-reviewgha-security-review
+
+[mattpocock/skills](https://github.com/mattpocock/skills) ★ 344,6 k
+
+Pour: bloquer les commandes git dangereuses
+
+git-guardrails-claude-code
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add trailofbits/skills --skill differential-review --skill codeql --skill entry-point-analyzer --skill audit-context-building -g -a claude-code -y
+   npx skills add getsentry/skills --skill security-review --skill gha-security-review -g -a claude-code -y
+   npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- trailofbits/skills: differential-review, codeql, entry-point-analyzer, audit-context-building (audit, revue de modifications, CodeQL)
+- getsentry/skills: security-review, gha-security-review (revue de sécurité, contrôle GitHub Actions)
+- mattpocock/skills: git-guardrails-claude-code (bloquer les commandes git dangereuses)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add trailofbits/skills --skill differential-review --skill codeql --skill entry-point-analyzer --skill audit-context-building -g -a claude-code -y
+npx skills add getsentry/skills --skill security-review --skill gha-security-review -g -a claude-code -y
+npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global differential-review codeql entry-point-analyzer audit-context-building security-review gha-security-review git-guardrails-claude-code -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+11 · Sélection
+
+### Documents & rédaction
+
+Pour la bureautique et les textes : Word, PDF, PowerPoint, Excel, rédaction à plusieurs, textes plus naturels et notes dans Obsidian.
+
+[anthropics/skills](https://github.com/anthropics/skills) ★ 206,9 k
+
+Pour: fichiers Office et PDF, rédaction à plusieurs
+
+docxpdfpptxxlsxdoc-coauthoring
+
+[blader/humanizer](https://github.com/blader/humanizer) ★ 79,3 k
+
+Pour: retirer les marques d’IA des textes
+
+humanizer
+
+[hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) ★ 19,6 k
+
+Pour: supprimer les tournures IA
+
+stop-slop
+
+[kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) ★ 58,0 k
+
+Pour: notes dans Obsidian
+
+obsidian-markdownobsidian-basesjson-canvas
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx --skill doc-coauthoring -g -a claude-code -y
+   npx skills add blader/humanizer --skill humanizer -g -a claude-code -y
+   npx skills add hardikpandya/stop-slop --skill stop-slop -g -a claude-code -y
+   npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian-bases --skill json-canvas -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- anthropics/skills: docx, pdf, pptx, xlsx, doc-coauthoring (fichiers Office et PDF, rédaction à plusieurs)
+- blader/humanizer: humanizer (retirer les marques d’IA des textes)
+- hardikpandya/stop-slop: stop-slop (supprimer les tournures IA)
+- kepano/obsidian-skills: obsidian-markdown, obsidian-bases, json-canvas (notes dans Obsidian)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add anthropics/skills --skill docx --skill pdf --skill pptx --skill xlsx --skill doc-coauthoring -g -a claude-code -y
+npx skills add blader/humanizer --skill humanizer -g -a claude-code -y
+npx skills add hardikpandya/stop-slop --skill stop-slop -g -a claude-code -y
+npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian-bases --skill json-canvas -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global docx pdf pptx xlsx doc-coauthoring humanizer stop-slop obsidian-markdown obsidian-bases json-canvas -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+12 · Sélection
+
+### Marketing, vidéo & automatisation
+
+Pour les contenus et les processus : textes et SEO, vidéos à partir de code, workflows n8n et données web.
+
+[coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) ★ 65,7 k
+
+Pour: textes, SEO, conversion
+
+copywritingai-seocro
+
+[remotion-dev/skills](https://github.com/remotion-dev/skills) ★ 9,1 k
+
+Pour: vidéos avec React
+
+remotion-best-practices
+
+[czlonkowski/n8n-skills](https://github.com/czlonkowski/n8n-skills) ★ 6,8 k
+
+Pour: workflows n8n
+
+n8n-workflow-patternsn8n-node-configuration
+
+[firecrawl/cli](https://github.com/firecrawl/cli) ★ 709
+
+Pour: recherche web et scraping
+
+firecrawl-searchfirecrawl-scrape
+
+Instruction pour Claude Code (copier-coller)
+
+```
+Installe-moi les agent skills suivants pour Claude Code, afin que tu les utilises désormais automatiquement quand ils conviennent à la tâche.
+
+1. Vérifie que Node.js avec npx est disponible. Sinon, dis-le-moi et arrête.
+2. Avant l’installation, lis pour chaque skill le SKILL.md et les scripts fournis dans le dépôt GitHub. Résume en une phrase par skill ce qu’il fait et s’il exécute des commandes ou accède au réseau. Attends ensuite mon accord.
+3. Après accord, installe pour mon utilisateur (valable dans tous les projets) :
+   npx skills add coreyhaines31/marketingskills --skill copywriting --skill ai-seo --skill cro -g -a claude-code -y
+   npx skills add remotion-dev/skills --skill remotion-best-practices -g -a claude-code -y
+   npx skills add czlonkowski/n8n-skills --skill n8n-workflow-patterns --skill n8n-node-configuration -g -a claude-code -y
+   npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -g -a claude-code -y
+4. Vérifie que les skills se trouvent dans ~/.claude/skills/ et donne-moi, pour chaque skill, une demande typique pour laquelle tu l’utiliseras de toi-même.
+
+Sélection :
+- coreyhaines31/marketingskills: copywriting, ai-seo, cro (textes, SEO, conversion)
+- remotion-dev/skills: remotion-best-practices (vidéos avec React)
+- czlonkowski/n8n-skills: n8n-workflow-patterns, n8n-node-configuration (workflows n8n)
+- firecrawl/cli: firecrawl-search, firecrawl-scrape (recherche web et scraping)
+```
+
+Ou dans le terminal (Node.js requis)
+
+```
+# Installe pour l’utilisateur dans ~/.claude/skills/ (valable dans tous les projets)
+npx skills add coreyhaines31/marketingskills --skill copywriting --skill ai-seo --skill cro -g -a claude-code -y
+npx skills add remotion-dev/skills --skill remotion-best-practices -g -a claude-code -y
+npx skills add czlonkowski/n8n-skills --skill n8n-workflow-patterns --skill n8n-node-configuration -g -a claude-code -y
+npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -g -a claude-code -y
+
+# Désinstaller :
+npx skills remove --global copywriting ai-seo cro remotion-best-practices n8n-workflow-patterns n8n-node-configuration firecrawl-search firecrawl-scrape -a claude-code
+```
+
+[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+
+Sources : [CLI skills : commandes](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [Claude Code : Skills](https://code.claude.com/docs/en/skills)
+
+26 — Installer & utiliser automatiquement
+
+## Installer, vérifier, désinstaller
+
+### Utilisés automatiquement
+
+Personne n’a besoin d’appeler les skills installés. Selon la documentation : « Claude uses skills when relevant, or you can invoke one directly with /skill-name. » (Claude utilise les skills quand ils sont pertinents ; à la main avec /skill-name.) La description du frontmatter est déterminante.
+
+### Installer pour l’utilisateur
+
+L’option -g du CLI skills place les skills dans ~/.claude/skills/. Selon la documentation : « Personal skills are available across all your projects. » (Les skills personnels valent dans tous vos projets.) Sans -g, ils vont dans le projet sous .claude/skills/.
+
+### Vérifier avant
+
+Les skills peuvent apporter des scripts, les plugins aussi des hooks et des serveurs MCP. Le manuel recommande de lire SKILL.md et les scripts avant l’installation – l’instruction ci-dessus demande précisément cela à Claude et attend votre accord (voir chapitres 12 et 17).
+
+### Désinstaller
+
+Skills individuels : npx skills remove --global <name> -a claude-code. Les plugins d’une marketplace se retirent avec /plugin uninstall dans Claude Code. Démarrez ensuite une nouvelle session.
+
+Alternative sans Node.js : beaucoup de collections existent aussi comme plugin dans le répertoire officiel claude-plugins-official (p. ex. superpowers, mattpocock-skills, expo, cloudflare, duckdb-skills, huggingface-skills). Il suffit alors de claude plugin install superpowers@claude-plugins-official dans le terminal – cela installe toute la collection, pas seulement une sélection.
+
+Sources : [Claude Code : Skills](https://code.claude.com/docs/en/skills) · [Claude Code : Discover plugins](https://code.claude.com/docs/en/discover-plugins) · [CLI skills : commandes](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+
+[← Partie 7 · Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)[Retour au début](https://claudebuch.pages.dev/fr/)
+
+MADE IN SWITZERLAND ClaudeBuch · Annexe Catalogue de skills [↑ Haut de cette page](https://claudebuch.pages.dev/fr/skills#s24)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

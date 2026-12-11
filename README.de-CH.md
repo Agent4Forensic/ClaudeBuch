@@ -36,6 +36,7 @@ Das ClaudeBuch besteht aus sieben Teilen mit 23 Kapiteln, jeweils in Deutsch, De
 | 5 · Betrieb & Praxis | 11 Effizienz & Tokens · 12 Sicherheit & Isolation (inkl. Manipulationstechniken) · 13 Kurzreferenz (inkl. Best-Result-Playbook) · 14 Anleitung in einfachen Schritten (inkl. Form des Ergebnisses festlegen) · 15 Softwareprojekt mit Claude Code: vom Repo bis zum Release |
 | 6 · Cutting Edge | 16 Cutting Edge · 17 Die meistgenutzten Skills – seziert · 18 Der ClaudeBuch Skill-Builder · 19 Quellen & Weiterlesen |
 | 7 · Technikkatalog | 20 Prompt- und Kontexttechniken · 21 Bausteine der Claude-Plattform und der API · 22 Techniken von Claude Code · 23 Vom Problem zur Technik |
+| Anhang · Skill-Katalog | 24 Die besten Skill-Sammlungen auf GitHub nach Einsatzgebiet, mit Sternzahl · 25 Bedarfsfinder (z. B. Kommandozeile, Software-Entwicklung, Datenanalyse) mit Anweisung für Claude Code und Terminal-Befehl · 26 Installieren, automatisch nutzen, entfernen |
 
 ### Qualitätsanspruch
 
@@ -126,7 +127,7 @@ Das ClaudeBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam 
 ```
 site/                     Website (statisches HTML, Ausgabeverzeichnis)
 ├── index.html            Sprachwahl nach Browsersprache
-├── de/ de-ch/ en/ fr/    je 8 Seiten (index.html, teil2.html … teil7.html, rechtliches.html) und dieselben als .md
+├── de/ de-ch/ en/ fr/    je 9 Seiten (index.html, teil2.html … teil7.html, skills.html, rechtliches.html) und dieselben als .md
 ├── fonts/                selbst gehostete Schriften mit OFL-Lizenztexten
 ├── downloads/            beide Skills als ZIP
 ├── llms.txt              Übersicht für KI-Assistenten (llmstxt.org), llms-full.txt (Volltext DE/EN/FR)

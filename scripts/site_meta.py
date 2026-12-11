@@ -46,7 +46,7 @@ DATE_PUBLISHED = "2026-12-06"
 LANGS = ["de", "de-ch", "en", "fr"]
 HREFLANG = {"de": "de", "de-ch": "de-CH", "en": "en", "fr": "fr"}
 OG_LOCALE = {"de": "de_DE", "de-ch": "de_CH", "en": "en_US", "fr": "fr_FR"}
-PAGES = ["index", "teil2", "teil3", "teil4", "teil5", "teil6", "teil7"]
+PAGES = ["index", "teil2", "teil3", "teil4", "teil5", "teil6", "teil7", "skills"]
 ALL_PAGES = PAGES + ["rechtliches"]   # Anhang: Hinweis, Datenschutz, KI-Einsatz, Lizenz
 
 TXT = {
@@ -65,6 +65,7 @@ TXT = {
             "teil5": "Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln, eine Schritt-für-Schritt-Anleitung und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.",
             "teil6": "Teil 6: Was die besten Projekte und meistgenutzten Skills anders machen, aktuelle Neuerungen, der installierbare Skill-Builder und alle Primärquellen zum Vertiefen.",
             "teil7": "Teil 7: Technikkatalog zum Nachschlagen – Prompt- und Kontexttechniken, die Bausteine der Claude-Plattform und der API, die Funktionen von Claude Code und eine Zuordnung von Problem zu Technik.",
+            "skills": "Skill-Katalog: die besten Skill-Sammlungen auf GitHub nach Einsatzgebiet, mit Stärken und Sternzahl, dazu ein Bedarfsfinder mit fertiger Anweisung für Claude Code und Terminal-Befehl zum Installieren.",
             "rechtliches": "Rechtliche Hinweise zum ClaudeBuch: Haftung, Datenschutz ohne Cookies und Tracking, Hosting bei Cloudflare, Einsatz von KI, Lizenz CC BY-NC-ND 4.0 und Marken.",
         },
     },
@@ -83,6 +84,7 @@ TXT = {
             "teil5": "Part 5: Efficient design per token, working securely locally, in containers, VMs or air-gapped, defending against manipulation, sixteen rules, a step-by-step guide and a software project with Claude Code from repo to release.",
             "teil6": "Part 6: What leading projects and the most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.",
             "teil7": "Part 7: A technique catalogue for reference – prompt and context techniques, the building blocks of the Claude platform and API, the features of Claude Code and a map from problem to technique.",
+            "skills": "Skill catalogue: the best skill collections on GitHub by area, with strengths and star counts, plus a needs finder with a ready-made instruction for Claude Code and a terminal command for installation.",
             "rechtliches": "Legal notes on ClaudeBuch: liability, privacy without cookies or tracking, hosting on Cloudflare, use of AI, CC BY-NC-ND 4.0 licence and trademarks.",
         },
     },
@@ -101,6 +103,7 @@ TXT = {
             "teil5": "Partie 5 : design efficace par token, travailler en sécurité en local, en conteneur, en VM ou air-gapped, contrer la manipulation, seize règles, un guide pas à pas et un projet logiciel avec Claude Code, du dépôt à la release.",
             "teil6": "Partie 6 : ce que font différemment les meilleurs projets et les skills les plus utilisés, nouveautés, le Skill-Builder installable et toutes les sources primaires.",
             "teil7": "Partie 7 : un catalogue des techniques à consulter – techniques de prompt et de contexte, briques de la plateforme Claude et de l'API, fonctions de Claude Code et correspondance entre problème et technique.",
+            "skills": "Catalogue de skills : les meilleures collections de skills sur GitHub par domaine, avec leurs points forts et leur nombre d'étoiles, et un outil de choix avec instruction prête pour Claude Code et commande de terminal pour l'installation.",
             "rechtliches": "Informations juridiques sur le ClaudeBuch : responsabilité, protection des données sans cookies ni suivi, hébergement chez Cloudflare, usage de l'IA, licence CC BY-NC-ND 4.0 et marques.",
         },
     },

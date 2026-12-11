@@ -120,6 +120,17 @@ So vorgehen:
 
 Mit Claude Code genügt: „Bearbeite Issue #<Nummer> nach MAINTENANCE.md, Abschnitt Korrekturmeldung. Erst Befund zeigen, dann ändern.“
 
+## Skill-Katalog pflegen (Anhang, `skills.html`)
+
+Die Seite wird aus `scripts/skills_page.py` erzeugt (nicht von Hand bearbeiten). Dort stehen die Repositories, ihre Sternzahlen (`REPOS`, Abrufdatum `STARS_DATE`) und die Bedarfsprofile (`PROFILES`) in allen drei Sprachen.
+
+1. Sternzahlen und Inhalte gegen die GitHub-Seiten prüfen; nur abgerufene Werte eintragen, Datum in `STARS_DATE` und in den Texten (`s24_src`, `stars_note`) anpassen.
+2. Neue Skill-Namen nur übernehmen, wenn der Installationsbefehl getestet ist, z. B. in einem leeren Test-Home:
+   `HOME=$(mktemp -d) npx -y skills add <owner/repo> --skill <name> -g -a claude-code -y`
+3. `python3 scripts/skills_page.py`, dann `python3 scripts/check_site.py --sync-de-ch`, `python3 scripts/site_meta.py`, `python3 scripts/check_site.py --fix-sources` und `python3 scripts/check_site.py`.
+
+Empfohlener Rhythmus: monatlich mit der Aktualitätsprüfung.
+
 ## Release erstellen
 
 1. Alles auf `main`, `python3 scripts/check_site.py` grün, Abschnitt `## [x.y.z]` in `CHANGELOG.md` vorhanden.

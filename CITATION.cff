@@ -8,8 +8,8 @@ authors:
 repository-code: "https://github.com/Agent4Forensic/ClaudeBuch"
 url: "https://claudebuch.pages.dev/"
 license: CC-BY-NC-ND-4.0
-version: 1.10.0
-date-released: 2026-12-08
+version: 1.11.0
+date-released: 2026-12-11
 keywords:
   - Claude
   - Claude Code

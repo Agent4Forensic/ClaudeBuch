@@ -2,6 +2,20 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.11.0] – 2026-12-11
+
+### Hinzugefügt
+- Neue Seite „Skill-Katalog“ (Anhang, `skills.html`, alle vier Sprachen, im Menü jeder Seite):
+  - Kapitel 24: 39 empfehlenswerte Skill-Sammlungen auf GitHub in elf Gruppen (offiziell von Anthropic, Arbeitsmethodik, Web, Mobile, Cloud, Daten, Forschung, Sicherheit, Schreiben, Automatisierung, Verzeichnisse), je mit kurzer Einschätzung, enthaltenen Skills, Sternzahl und direktem Link. Inhalte aus den Repositories gelesen, Sterne von den GitHub-Seiten abgerufen am 2026-12-11.
+  - Kapitel 25: Bedarfsfinder ohne JavaScript (per `:target`) mit zwölf Gebieten, u. a. Kommandozeile & Skripte, Software-Entwicklung und Datenanalyse. Je Gebiet die Auswahl als Liste, eine Anweisung für Claude Code (erst prüfen, dann nach Freigabe benutzerweit installieren) und der gleichwertige Terminal-Befehl mit dem Skills-CLI samt Befehl zum Entfernen. Alle 42 Installationsbefehle am 2026-12-11 in einem leeren Test-Home ausgeführt (94 Skills, ohne Fehler).
+  - Kapitel 26: automatische Nutzung installierter Skills, benutzerweite Installation, Prüfung vor der Installation, Entfernen; Alternative über das Plugin-Verzeichnis `claude-plugins-official`.
+- `scripts/skills_page.py` erzeugt die Seite aus Daten (Repositories, Sterne, Profile); Pflege in `MAINTENANCE.md`.
+- Quellen: die Repositories, `marketplace.json` von claude-plugins-official und „Discover plugins“ der Claude-Code-Doku; `SOURCES.md` neu erzeugt.
+
+### Geändert
+- `scripts/site_meta.py`: Seite `skills` in Metadaten, Markdown-Fassungen, `llms.txt`, `llms-full.txt` und Sitemap.
+- READMEs (Inhaltsübersicht und Struktur), `CLAUDE.md`, `MAINTENANCE.md`.
+
 ## [1.10.0] – 2026-12-08
 
 ### Hinzugefügt

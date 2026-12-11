@@ -8,7 +8,8 @@ Das **ClaudeBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Pro
 
 ```
 site/index.html           Sprachwahl (Browsersprache)
-site/{de,de-ch,en,fr}/    je index.html (Teil 1), teil2.html … teil7.html und rechtliches.html (Anhang)
+site/{de,de-ch,en,fr}/    je index.html (Teil 1), teil2.html … teil7.html, skills.html (Anhang Skill-Katalog) und rechtliches.html (Anhang)
+                          skills.html ERZEUGT von scripts/skills_page.py (Daten, Sterne, Bedarfsprofile dort pflegen)
 site/404.html             erkennt den Basispfad (/ oder /ClaudeBuch/) per Inline-Skript
 site/{lang}/*.md, site/llms.txt, site/llms-full.txt, site/sitemap.xml, site/robots.txt, site/_headers
                           ERZEUGT von scripts/site_meta.py – nicht von Hand bearbeiten

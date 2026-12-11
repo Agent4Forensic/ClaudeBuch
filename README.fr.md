@@ -36,6 +36,7 @@ Le ClaudeBuch comprend sept parties et 23 chapitres, chacun en allemand, alleman
 | 5 · Exploitation & pratique | 11 Efficacité & tokens · 12 Sécurité & isolation (y c. techniques de manipulation) · 13 Aide-mémoire (y c. playbook du meilleur résultat) · 14 Guide pas à pas (y c. définir la forme du résultat) · 15 Projet logiciel avec Claude Code : du dépôt à la release |
 | 6 · Cutting edge | 16 Cutting edge · 17 Les skills les plus utilisés, disséqués · 18 Le Skill-Builder ClaudeBuch · 19 Sources & lectures complémentaires |
 | 7 · Catalogue des techniques | 20 Techniques de prompt et de contexte · 21 Briques de la plateforme Claude et de l’API · 22 Techniques de Claude Code · 23 Du problème à la technique |
+| Annexe · Catalogue de skills | 24 Les meilleures collections de skills sur GitHub par domaine, avec le nombre d’étoiles · 25 Outil de choix (p. ex. ligne de commande, développement logiciel, analyse de données) avec instruction pour Claude Code et commande de terminal · 26 Installer, utiliser automatiquement, désinstaller |
 
 ### Exigences de qualité
 
@@ -126,7 +127,7 @@ Le ClaudeBuch est conçu pour être tenu à jour conjointement par des personnes
 ```
 site/                     site web (HTML statique, répertoire de sortie)
 ├── index.html            choix de la langue selon le navigateur
-├── de/ de-ch/ en/ fr/    8 pages chacun (index.html, teil2.html … teil7.html, rechtliches.html), aussi en .md
+├── de/ de-ch/ en/ fr/    9 pages chacun (index.html, teil2.html … teil7.html, skills.html, rechtliches.html), aussi en .md
 ├── fonts/                polices hébergées sur le site avec textes de licence OFL
 ├── downloads/            les deux skills en ZIP
 ├── llms.txt              aperçu pour assistants IA (llmstxt.org), llms-full.txt (texte intégral DE/EN/FR)

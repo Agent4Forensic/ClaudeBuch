@@ -13,6 +13,7 @@ Autor: Jan (Agent4Forensic) (https://github.com/Agent4Forensic). Lizenz: CC BY-N
 - [ClaudeBuch – Teil 5: Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5.md): Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln, eine Schritt-für-Schritt-Anleitung und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.
 - [ClaudeBuch – Teil 6: Cutting Edge](https://claudebuch.pages.dev/de/teil6.md): Teil 6: Was die besten Projekte und meistgenutzten Skills anders machen, aktuelle Neuerungen, der installierbare Skill-Builder und alle Primärquellen zum Vertiefen.
 - [ClaudeBuch – Teil 7: Technikkatalog](https://claudebuch.pages.dev/de/teil7.md): Teil 7: Technikkatalog zum Nachschlagen – Prompt- und Kontexttechniken, die Bausteine der Claude-Plattform und der API, die Funktionen von Claude Code und eine Zuordnung von Problem zu Technik.
+- [ClaudeBuch – Skill-Katalog](https://claudebuch.pages.dev/de/skills.md): Skill-Katalog: die besten Skill-Sammlungen auf GitHub nach Einsatzgebiet, mit Stärken und Sternzahl, dazu ein Bedarfsfinder mit fertiger Anweisung für Claude Code und Terminal-Befehl zum Installieren.
 
 ## English
 
@@ -23,6 +24,7 @@ Autor: Jan (Agent4Forensic) (https://github.com/Agent4Forensic). Lizenz: CC BY-N
 - [ClaudeBuch – Part 5: Operations & Practice](https://claudebuch.pages.dev/en/teil5.md): Part 5: Efficient design per token, working securely locally, in containers, VMs or air-gapped, defending against manipulation, sixteen rules, a step-by-step guide and a software project with Claude Code from repo to release.
 - [ClaudeBuch – Part 6: Cutting Edge](https://claudebuch.pages.dev/en/teil6.md): Part 6: What leading projects and the most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.
 - [ClaudeBuch – Part 7: Technique catalogue](https://claudebuch.pages.dev/en/teil7.md): Part 7: A technique catalogue for reference – prompt and context techniques, the building blocks of the Claude platform and API, the features of Claude Code and a map from problem to technique.
+- [ClaudeBuch – Skill Catalogue](https://claudebuch.pages.dev/en/skills.md): Skill catalogue: the best skill collections on GitHub by area, with strengths and star counts, plus a needs finder with a ready-made instruction for Claude Code and a terminal command for installation.
 
 ## Français
 
@@ -33,6 +35,7 @@ Autor: Jan (Agent4Forensic) (https://github.com/Agent4Forensic). Lizenz: CC BY-N
 - [ClaudeBuch – Partie 5 : Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5.md): Partie 5 : design efficace par token, travailler en sécurité en local, en conteneur, en VM ou air-gapped, contrer la manipulation, seize règles, un guide pas à pas et un projet logiciel avec Claude Code, du dépôt à la release.
 - [ClaudeBuch – Partie 6 : Cutting edge](https://claudebuch.pages.dev/fr/teil6.md): Partie 6 : ce que font différemment les meilleurs projets et les skills les plus utilisés, nouveautés, le Skill-Builder installable et toutes les sources primaires.
 - [ClaudeBuch – Partie 7 : Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7.md): Partie 7 : un catalogue des techniques à consulter – techniques de prompt et de contexte, briques de la plateforme Claude et de l'API, fonctions de Claude Code et correspondance entre problème et technique.
+- [ClaudeBuch – Catalogue de skills](https://claudebuch.pages.dev/fr/skills.md): Catalogue de skills : les meilleures collections de skills sur GitHub par domaine, avec leurs points forts et leur nombre d'étoiles, et un outil de choix avec instruction prête pour Claude Code et commande de terminal pour l'installation.
 
 ## Deutsch (Schweiz)
 
@@ -45,6 +48,7 @@ Entspricht der deutschen Fassung mit „ss“ statt „ß“.
 - [ClaudeBuch – Teil 5: Betrieb & Praxis](https://claudebuch.pages.dev/de-ch/teil5.md): Teil 5: Effizientes Design pro Token, sicher arbeiten lokal, im Container, in der VM oder air-gapped, Manipulation abwehren, sechzehn Regeln, eine Schritt-für-Schritt-Anleitung und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.
 - [ClaudeBuch – Teil 6: Cutting Edge](https://claudebuch.pages.dev/de-ch/teil6.md): Teil 6: Was die besten Projekte und meistgenutzten Skills anders machen, aktuelle Neuerungen, der installierbare Skill-Builder und alle Primärquellen zum Vertiefen.
 - [ClaudeBuch – Teil 7: Technikkatalog](https://claudebuch.pages.dev/de-ch/teil7.md): Teil 7: Technikkatalog zum Nachschlagen – Prompt- und Kontexttechniken, die Bausteine der Claude-Plattform und der API, die Funktionen von Claude Code und eine Zuordnung von Problem zu Technik.
+- [ClaudeBuch – Skill-Katalog](https://claudebuch.pages.dev/de-ch/skills.md): Skill-Katalog: die besten Skill-Sammlungen auf GitHub nach Einsatzgebiet, mit Stärken und Sternzahl, dazu ein Bedarfsfinder mit fertiger Anweisung für Claude Code und Terminal-Befehl zum Installieren.
 
 ## Volltext
 

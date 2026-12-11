@@ -36,6 +36,7 @@ ClaudeBuch has seven parts with 23 chapters, each available in German, German (S
 | 5 · Operations & Practice | 11 Efficiency & tokens · 12 Security & isolation (incl. manipulation techniques) · 13 Quick reference (incl. best-result playbook) · 14 Step-by-step guide (incl. specifying the form of the result) · 15 Software project with Claude Code: from repo to release |
 | 6 · Cutting Edge | 16 Cutting edge · 17 The most-used skills, dissected · 18 The ClaudeBuch Skill Builder · 19 Sources & further reading |
 | 7 · Technique catalogue | 20 Prompt and context techniques · 21 Building blocks of the Claude platform and API · 22 Techniques of Claude Code · 23 From problem to technique |
+| Appendix · Skill catalogue | 24 The best skill collections on GitHub by area, with star counts · 25 Needs finder (e.g. command line, software development, data analysis) with an instruction for Claude Code and a terminal command · 26 Install, use automatically, remove |
 
 ### Quality standards
 
@@ -126,7 +127,7 @@ ClaudeBuch is designed to be kept up to date by people and Claude Code together:
 ```
 site/                     website (static HTML, output directory)
 ├── index.html            language selection based on the browser language
-├── de/ de-ch/ en/ fr/    8 pages each (index.html, teil2.html … teil7.html, rechtliches.html), also as .md
+├── de/ de-ch/ en/ fr/    9 pages each (index.html, teil2.html … teil7.html, skills.html, rechtliches.html), also as .md
 ├── fonts/                self-hosted fonts with OFL licence texts
 ├── downloads/            both skills as ZIP
 ├── llms.txt              overview for AI assistants (llmstxt.org), llms-full.txt (full text DE/EN/FR)
