@@ -6,6 +6,8 @@ Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.
 
 <!-- Quelle: https://claudebuch.pages.dev/de/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
+In Entwicklung
+
 # Mit Claude arbeiten – vom ersten Prompt bis zum Agenten-Team.
 
 Ein Lernhandbuch in sieben Teilen und dreiundzwanzig Kapiteln: wie Claude mit Kontext umgeht, wie Sie klar formulieren, Skills bauen und Aufgaben auf mehrere Agenten verteilen. Mit Diagrammen, Kopiervorlagen, einem Technikkatalog zum Nachschlagen und Primärquellen.
@@ -6293,6 +6295,8 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 <!-- Quelle: https://claudebuch.pages.dev/en/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
+In development
+
 # Working with Claude – from your first prompt to a team of agents.
 
 A handbook in seven parts and twenty-three chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates, a technique catalogue for reference and primary sources.
@@ -12579,6 +12583,8 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 ---
 
 <!-- Quelle: https://claudebuch.pages.dev/fr/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+
+En développement
 
 # Travailler avec Claude – du premier prompt à l’équipe d’agents.
 

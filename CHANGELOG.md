@@ -13,6 +13,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Quellen: die Repositories, `marketplace.json` von claude-plugins-official und „Discover plugins“ der Claude-Code-Doku; `SOURCES.md` neu erzeugt.
 
 ### Geändert
+- Startseite (Teil 1, alle Sprachen): Kennzeichnung „In Entwicklung“ über der Hauptüberschrift.
 - `scripts/site_meta.py`: Seite `skills` in Metadaten, Markdown-Fassungen, `llms.txt`, `llms-full.txt` und Sitemap.
 - READMEs (Inhaltsübersicht und Struktur), `CLAUDE.md`, `MAINTENANCE.md`.
 

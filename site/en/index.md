@@ -1,5 +1,7 @@
 <!-- Quelle: https://claudebuch.pages.dev/en/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
 
+In development
+
 # Working with Claude – from your first prompt to a team of agents.
 
 A handbook in seven parts and twenty-three chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates, a technique catalogue for reference and primary sources.
