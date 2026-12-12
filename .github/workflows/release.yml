@@ -7,8 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version ohne v, z. B. 1.1.0 (muss in CHANGELOG.md stehen)"
-        required: true
+        description: "Version ohne v, z. B. 1.12.0. Leer lassen = neueste Version aus CHANGELOG.md"
+        required: false
+        default: ""
       prerelease:
         description: "Als Vorabversion (Pre-release) veröffentlichen"
         type: boolean
@@ -18,17 +19,47 @@ permissions:
   contents: write
 
 jobs:
+  version:
+    # Version bestimmen und prüfen, bevor Pakete gebaut werden: Eingabe oder Tag, sonst die
+    # neueste Version aus CHANGELOG.md. Sie muss als Abschnitt in CHANGELOG.md stehen.
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Version bestimmen
+        id: v
+        env:
+          INPUT_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+        run: |
+          V="$(printf '%s' "$INPUT_VERSION" | tr -d '[:space:]')"
+          V="${V#v}"
+          LATEST="$(sed -n 's/^## \[\([0-9][0-9.]*\)\].*/\1/p' CHANGELOG.md | head -n 1)"
+          [ -n "$V" ] || V="$LATEST"
+          if ! printf '%s' "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Ungültige Version: '$V' (erwartet X.Y.Z, z. B. $LATEST)"; exit 1
+          fi
+          if ! grep -q "^## \[$V\]" CHANGELOG.md; then
+            echo "::error::Version $V steht nicht in CHANGELOG.md. Neueste Version dort: $LATEST. Feld leer lassen, um sie zu verwenden."; exit 1
+          fi
+          echo "Version: $V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
   packages:
     # Offline-Pakete für Windows, macOS und Linux bauen und auf dem jeweiligen System testen
+    needs: version
     uses: ./.github/workflows/packages.yml
     with:
-      version: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+      version: ${{ needs.version.outputs.version }}
 
   release:
-    needs: packages
+    needs: [version, packages]
     runs-on: ubuntu-latest
     env:
-      TAG: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
+      TAG: v${{ needs.version.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4

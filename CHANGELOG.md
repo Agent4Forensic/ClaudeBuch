@@ -19,6 +19,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Teil 6: Agent Skills an die Agentic AI Foundation der Linux Foundation übergeben (22.10.2026); MCP Tasks und Elicitation allgemein verfügbar (24.11.2026); Sandbox-Neuerungen ab v2.1.341/v2.1.345 im Radar; Installationszahlen von skills.sh (12.12.2026) und Skillselion-Rangliste (11.12.2026) aktualisiert; Abgleichsdatum des Radars 12.12.2026.
 - Teil 4: Herstellerbeleg zur Entscheidungshilfe – ein einzelner Agent mit Skills übertraf in Anthropics Unternehmensvergleichen oft Aufbauten mit Subagenten (Oktober 2026).
 - Links: Modellübersicht unter `platform.claude.com/docs/en/models/overview`, MCP Security Best Practices unter `/docs/2026-07-28/tutorials/security/…` (Weiterleitungen aufgelöst); neue Quellen u. a. Sandbox reference, Agent SDK Secure deployment, Async tools, Migration zur API-Version 2026-10-21. `SOURCES.md` neu erzeugt.
+- Release-Workflow: Das Versionsfeld darf leer bleiben (dann neueste Version aus `CHANGELOG.md`); eine Version, die dort nicht steht, wird sofort abgelehnt, bevor Pakete gebaut werden (ein Lauf mit 1.0.2 war erst nach dem Paketbau gescheitert).
 - Arbeitsleitfaden `claudbuch-work-guide` 1.3.0: Sandbox keine Sicherheitsgrenze, Rule of Two, Plan-Modus und Shell-Befehle; ZIP neu erstellt.
 
 ### Offen (nicht aufgenommen)

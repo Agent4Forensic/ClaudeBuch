@@ -135,7 +135,7 @@ Empfohlener Rhythmus: monatlich mit der Aktualitätsprüfung.
 
 1. Alles auf `main`, `python3 scripts/check_site.py` grün, Abschnitt `## [x.y.z]` in `CHANGELOG.md` vorhanden.
 2. Entweder Tag pushen (`git tag -a vX.Y.Z -m "ClaudeBuch X.Y.Z" && git push origin vX.Y.Z`)
-   oder auf GitHub unter **Actions → Release → Run workflow** die Version (ohne `v`) eintragen.
+   oder auf GitHub unter **Actions → Release → Run workflow** starten. Das Versionsfeld leer lassen: Dann gilt die neueste Version aus `CHANGELOG.md`. Eine eingetragene Version (mit oder ohne `v`) muss dort als Abschnitt stehen, sonst bricht der Workflow sofort ab, bevor Pakete gebaut werden. „Pre-release“ ist vorab angehakt.
 3. Vorher `version` und `date-released` in `CITATION.cff` anpassen.
 4. Der Workflow prüft Seite und Skill, legt Tag und Release an und hängt `claudbuch-skill-builder.zip` und `claudbuch-work-guide.zip` samt SHA-256-Prüfsummen an.
 5. Außerdem baut er über `.github/workflows/packages.yml` die Offline-Pakete `ClaudeBuch-<Version>-windows.zip`, `-macos.zip` und `-linux.tar.gz` (`packaging/build_release.py`), testet sie auf Windows, macOS und Linux (Start ohne Installation, Installation, Aktualisierung über eine laufende Fassung, Start der installierten Fassung, Deinstallation bei laufendem ClaudeBuch; unter Linux und macOS wird der Benutzerordner vor der Installation und nach der Deinstallation verglichen, es darf nichts zurückbleiben) und hängt sie mit `SHA256SUMS.txt` an. Schlägt ein Test fehl, entsteht kein Release.
