@@ -2,6 +2,18 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.11.1] – 2026-12-12
+
+### Behoben
+- Offline-Pakete, Deinstallation: Ein noch laufendes ClaudeBuch (Fenster bzw. lokaler Server aus dem Programmordner) wird jetzt zuerst beendet. Unter Windows sperrte ein offenes Fenster bisher den Programmordner, sodass er stehen bleiben konnte; unter Linux und macOS lief der Server weiter.
+- Deinstallation entfernt auch die Ordner, die erst die Installation angelegt hat (`~/.local/share/applications` samt Elternordnern unter Linux, `~/Applications` unter macOS, `%LOCALAPPDATA%\Programs` unter Windows), sofern sie danach leer sind. Bereits vorhandene Ordner und fremde Einträge bleiben unberührt.
+- Windows: Der Programmordner wird bei Deinstallation über Einstellungen › Apps von einem Hilfsskript in `%TEMP%` mit bis zu 15 Versuchen gelöscht, das sich danach selbst entfernt; Pfade mit Leerzeichen oder Klammern im Benutzernamen werden korrekt behandelt.
+- Aktualisierung (erneute Installation über eine laufende Fassung) beendet die laufende Fassung vorher; unter Windows schlug sie sonst fehl.
+
+### Geändert
+- Workflow „Pakete“: testet zusätzlich Aktualisierung und Deinstallation bei laufendem ClaudeBuch, die Desktop-Verknüpfung unter Linux und vergleicht unter Linux und macOS den Benutzerordner vor der Installation und nach der Deinstallation (keine Reste). Unter Windows wird geprüft, dass keine ClaudeBuch-Prozesse und kein Hilfsskript zurückbleiben.
+- Kurzanleitungen in den Paketen (`LIESMICH.txt`/`README.txt`) und `MAINTENANCE.md` entsprechend ergänzt.
+
 ## [1.11.0] – 2026-12-11
 
 ### Hinzugefügt

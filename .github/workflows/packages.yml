@@ -73,13 +73,16 @@ jobs:
           name: claudebuch-packages
           path: dist
       - name: Desktop-Werkzeuge
-        run: sudo apt-get install -y --no-install-recommends desktop-file-utils >/dev/null
+        run: sudo apt-get install -y --no-install-recommends desktop-file-utils xdg-user-dirs >/dev/null
       - name: Start, Installation, Deinstallation
         env:
           NO_BROWSER: "1"
         run: |
           set -eu
-          export HOME="$RUNNER_TEMP/home"; mkdir -p "$HOME"
+          export HOME="$RUNNER_TEMP/home"; mkdir -p "$HOME/Desktop"
+          printf 'XDG_DESKTOP_DIR="$HOME/Desktop"\n' > "$RUNNER_TEMP/user-dirs.dirs"
+          mkdir -p "$HOME/.config" && cp "$RUNNER_TEMP/user-dirs.dirs" "$HOME/.config/"
+          find "$HOME" | sort > "$RUNNER_TEMP/before.txt"   # Zustand vor der Installation
           mkdir -p "$RUNNER_TEMP/x" && tar -xzf dist/ClaudeBuch-*-linux.tar.gz -C "$RUNNER_TEMP/x"
           P="$RUNNER_TEMP/x/ClaudeBuch"
           test -x "$P/start-claudebuch.sh" && test -x "$P/install.sh" && test -x "$P/uninstall.sh"
@@ -92,17 +95,22 @@ jobs:
           pkill -f "http.server 809" || true
 
           "$P/install.sh"
+          "$P/install.sh"   # zweite Installation = Aktualisierung
           D="$HOME/.local/share/claudebuch"
           test -f "$D/site/de/index.html"
           desktop-file-validate "$HOME/.local/share/applications/claudebuch.desktop"
+          test -f "$HOME/Desktop/claudebuch.desktop"
           sh "$D/start-claudebuch.sh" 8093 & sleep 3
           curl -fsS -o /dev/null http://127.0.0.1:8093/fr/teil7.html
-          pkill -f "http.server 809" || true
 
+          # Deinstallation, während das installierte ClaudeBuch noch läuft
           sh "$D/uninstall.sh"
-          test ! -e "$D"
-          test ! -e "$HOME/.local/share/applications/claudebuch.desktop"
-          echo "Linux: alles OK"
+          sleep 1
+          if pgrep -f "http.server 8093" >/dev/null; then echo "::error::Server läuft nach der Deinstallation weiter"; exit 1; fi
+          find "$HOME" | sort > "$RUNNER_TEMP/after.txt"
+          diff "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt" || { echo "::error::Reste nach der Deinstallation (siehe oben)"; exit 1; }
+          sh "$P/uninstall.sh" | grep -q "nicht installiert"   # zweiter Aufruf: nichts zu tun
+          echo "Linux: alles OK, keine Reste"
 
   test-macos:
     needs: build
@@ -117,6 +125,9 @@ jobs:
           NO_BROWSER: "1"
         run: |
           set -eu
+          # Eigener Benutzerordner für den Test, damit sich Reste sicher erkennen lassen
+          export HOME="$RUNNER_TEMP/home"; mkdir -p "$HOME"
+          find "$HOME" | sort > "$RUNNER_TEMP/before.txt"
           # ditto entpackt wie das Archivprogramm im Finder (Dateirechte bleiben erhalten)
           ditto -xk dist/ClaudeBuch-*-macos.zip "$RUNNER_TEMP/x"
           P="$RUNNER_TEMP/x/ClaudeBuch"
@@ -127,6 +138,7 @@ jobs:
           pkill -f "http.server 809" || true
 
           "$P/Install.command"
+          "$P/Install.command"   # zweite Installation = Aktualisierung
           A="$HOME/Applications/ClaudeBuch.app"
           test -x "$A/Contents/MacOS/ClaudeBuch"
           plutil -lint "$A/Contents/Info.plist"
@@ -134,11 +146,16 @@ jobs:
           sips -g pixelWidth "$A/Contents/Resources/claudebuch.icns"
           "$A/Contents/Resources/Start ClaudeBuch.command" 8092 & sleep 3
           curl -fsS -o /dev/null http://127.0.0.1:8092/en/teil5.html
-          pkill -f "http.server 809" || true
 
+          # Deinstallation, während das installierte ClaudeBuch noch läuft
           "$A/Contents/Resources/Uninstall.command"
+          sleep 1
           test ! -e "$A"
-          echo "macOS: alles OK"
+          if pgrep -f "http.server 8092" >/dev/null; then echo "::error::Server läuft nach der Deinstallation weiter"; exit 1; fi
+          find "$HOME" | sort > "$RUNNER_TEMP/after.txt"
+          diff "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt" || { echo "::error::Reste nach der Deinstallation (siehe oben)"; exit 1; }
+          "$P/Uninstall.command" | grep -q "nicht installiert"   # zweiter Aufruf: nichts zu tun
+          echo "macOS: alles OK, keine Reste"
 
   test-windows:
     needs: build
@@ -179,10 +196,17 @@ jobs:
           }
           Stop-Servers
 
-          # 2. Installation (wie Doppelklick auf Install.cmd)
+          # 2. Installation (wie Doppelklick auf Install.cmd), zweimal: die zweite ist eine Aktualisierung,
+          #    während die installierte Fassung läuft
+          $dest = "$env:LOCALAPPDATA\Programs\ClaudeBuch"
+          $programsBefore = Test-Path "$env:LOCALAPPDATA\Programs"
           $p = Start-Process -FilePath "$pkg\Install.cmd" -RedirectStandardInput $enter -NoNewWindow -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Install.cmd: Exit-Code $($p.ExitCode)" }
-          $dest = "$env:LOCALAPPDATA\Programs\ClaudeBuch"
+          Start-Process -FilePath "$dest\Start ClaudeBuch.cmd" -ArgumentList '-NoBrowser', '-Port', '8094' -WindowStyle Hidden
+          Start-Sleep 6
+          Assert-Ok 'http://localhost:8094/de/index.html'
+          $p = Start-Process -FilePath "$pkg\Install.cmd" -RedirectStandardInput $enter -NoNewWindow -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Install.cmd (Aktualisierung): Exit-Code $($p.ExitCode)" }
           $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\ClaudeBuch'
           if (-not (Test-Path "$dest\site\de\index.html")) { throw 'Programmordner fehlt' }
           $reg = Get-ItemProperty $key
@@ -198,14 +222,17 @@ jobs:
           Start-Process -FilePath "$dest\Start ClaudeBuch.cmd" -ArgumentList '-NoBrowser', '-Port', '8095' -WindowStyle Hidden
           Start-Sleep 6
           Assert-Ok 'http://localhost:8095/fr/teil7.html'
-          Stop-Servers
 
-          # 4. Deinstallation wie über Einstellungen > Apps (UninstallString)
+          # 4. Deinstallation wie über Einstellungen > Apps (UninstallString), während das ClaudeBuch noch läuft
           $p = Start-Process -FilePath "$dest\Uninstall.cmd" -RedirectStandardInput $enter -NoNewWindow -Wait -PassThru
-          Start-Sleep 8
+          Start-Sleep 10
+          $left = @(Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*serve.ps1*' -or $_.CommandLine -like '*Start ClaudeBuch.cmd*' })
+          if ($left) { $left | Format-List ProcessId, CommandLine | Out-String | Write-Host; throw 'ClaudeBuch läuft nach der Deinstallation weiter' }
+          if (Get-ChildItem $env:TEMP -Filter 'claudebuch-uninstall-*' -ErrorAction SilentlyContinue) { throw 'Hilfsskript in %TEMP% nicht entfernt' }
+          if (-not $programsBefore -and (Test-Path "$env:LOCALAPPDATA\Programs")) { throw '%LOCALAPPDATA%\Programs wurde angelegt und nicht entfernt' }
           if (Test-Path $dest) { Get-ChildItem $dest -Recurse | Select-Object -First 10 | Out-String | Write-Host; throw 'Programmordner nicht entfernt' }
           if (Test-Path $key) { throw 'Apps-Eintrag nicht entfernt' }
           foreach ($dir in [Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Desktop')) {
             if (Test-Path (Join-Path $dir 'ClaudeBuch.lnk')) { throw "Verknüpfung nicht entfernt in $dir" }
           }
-          Write-Host 'Windows: alles OK'
+          Write-Host 'Windows: alles OK, keine Reste'

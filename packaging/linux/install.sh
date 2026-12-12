@@ -13,8 +13,21 @@ VERSION="$(head -n 1 "$SRC/VERSION.txt" 2>/dev/null || echo 0.0.0)"
 if [ "$SRC" = "$DEST" ]; then echo "Bereits installiert. / Already installed."; exit 0; fi
 
 echo "Installiere ClaudeBuch $VERSION nach / Installing to: $DEST"
+# Aktualisierung: laufende Server der bisherigen Fassung beenden
+command -v pkill >/dev/null 2>&1 && pkill -f -- "--directory $DEST/site" 2>/dev/null || true
+# Ordner merken, die erst diese Installation anlegt; die Deinstallation entfernt sie wieder
+CREATED="$(cat "$DEST/.created-dirs" 2>/dev/null || true)"   # bei Aktualisierung übernehmen
+[ -n "$CREATED" ] && CREATED="$CREATED
+"
+d="$APPS"
+while [ ! -d "$d" ] && [ "$d" != / ] && [ "$d" != "$HOME" ]; do
+  CREATED="$CREATED$d
+"
+  d="$(dirname "$d")"
+done
 rm -rf "$DEST"
 mkdir -p "$DEST" "$APPS"
+printf '%s' "$CREATED" > "$DEST/.created-dirs"
 for item in site scripts start-claudebuch.sh uninstall.sh LIESMICH.txt README.txt VERSION.txt LICENSE.txt claudebuch.png; do
   [ -e "$SRC/$item" ] && cp -R "$SRC/$item" "$DEST/"
 done

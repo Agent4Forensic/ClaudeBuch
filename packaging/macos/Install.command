@@ -7,9 +7,15 @@ APP="$HOME/Applications/ClaudeBuch.app"
 VERSION="$(head -n 1 "$SRC/VERSION.txt" 2>/dev/null || echo 0.0.0)"
 
 echo "Installiere ClaudeBuch $VERSION nach / Installing to: $APP"
+# Aktualisierung: laufende Server der bisherigen Fassung beenden
+pkill -f -- "--directory $APP/Contents/Resources/site" 2>/dev/null || true
+# Merken, ob erst diese Installation ~/Applications anlegt; die Deinstallation entfernt den Ordner dann wieder (falls leer)
+CREATED=
+if [ -f "$APP/Contents/Resources/.created-applications-dir" ] || [ ! -d "$HOME/Applications" ]; then CREATED=1; fi
 mkdir -p "$HOME/Applications"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+[ -n "$CREATED" ] && touch "$APP/Contents/Resources/.created-applications-dir"
 for item in site scripts "Start ClaudeBuch.command" Uninstall.command LIESMICH.txt README.txt VERSION.txt LICENSE.txt; do
   [ -e "$SRC/$item" ] && cp -R "$SRC/$item" "$APP/Contents/Resources/"
 done
