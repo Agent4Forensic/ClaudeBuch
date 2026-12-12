@@ -12,6 +12,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 
 ### Geändert
 - Workflow „Pakete“: testet zusätzlich Aktualisierung und Deinstallation bei laufendem ClaudeBuch, die Desktop-Verknüpfung unter Linux und vergleicht unter Linux und macOS den Benutzerordner vor der Installation und nach der Deinstallation (keine Reste). Unter Windows wird geprüft, dass keine ClaudeBuch-Prozesse und kein Hilfsskript zurückbleiben.
+- Release-Workflow: Option „Pre-release“ beim manuellen Start (Vorgabe: an); Tag-Releases bleiben reguläre Releases.
 - Kurzanleitungen in den Paketen (`LIESMICH.txt`/`README.txt`) und `MAINTENANCE.md` entsprechend ergänzt.
 
 ## [1.11.0] – 2026-12-11
