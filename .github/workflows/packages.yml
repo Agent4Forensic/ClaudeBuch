@@ -30,7 +30,7 @@ jobs:
       version: ${{ steps.v.outputs.version }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -58,7 +58,7 @@ jobs:
           cmp dist/SHA256SUMS.txt "$RUNNER_TEMP/again/SHA256SUMS.txt"
 
       - name: Pakete ablegen
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: claudebuch-packages
           path: dist/
@@ -68,7 +68,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: claudebuch-packages
           path: dist
@@ -116,7 +116,7 @@ jobs:
     needs: build
     runs-on: macos-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: claudebuch-packages
           path: dist
@@ -164,7 +164,7 @@ jobs:
       run:
         shell: powershell   # Windows PowerShell 5.1, wie auf Rechnern der Nutzer
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: claudebuch-packages
           path: dist

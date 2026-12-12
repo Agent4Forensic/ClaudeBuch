@@ -20,6 +20,7 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Teil 4: Herstellerbeleg zur Entscheidungshilfe – ein einzelner Agent mit Skills übertraf in Anthropics Unternehmensvergleichen oft Aufbauten mit Subagenten (Oktober 2026).
 - Links: Modellübersicht unter `platform.claude.com/docs/en/models/overview`, MCP Security Best Practices unter `/docs/2026-07-28/tutorials/security/…` (Weiterleitungen aufgelöst); neue Quellen u. a. Sandbox reference, Agent SDK Secure deployment, Async tools, Migration zur API-Version 2026-10-21. `SOURCES.md` neu erzeugt.
 - Release-Workflow: Das Versionsfeld darf leer bleiben (dann neueste Version aus `CHANGELOG.md`); eine Version, die dort nicht steht, wird sofort abgelehnt, bevor Pakete gebaut werden (ein Lauf mit 1.0.2 war erst nach dem Paketbau gescheitert).
+- GitHub Actions auf Node 24: `actions/checkout` v7, `actions/upload-artifact` v7, `actions/download-artifact` v8, `actions/setup-node` v7 (ohne automatisches Caching, Node 24 für den Middleware-Test), `softprops/action-gh-release` v3. `peter-evans/create-issue-from-file` v6 lief bereits auf Node 24, `lycheeverse/lychee-action` v2 ist eine Composite Action. Beseitigt die Warnungen „Node.js 20 is deprecated“.
 - Arbeitsleitfaden `claudbuch-work-guide` 1.3.0: Sandbox keine Sicherheitsgrenze, Rule of Two, Plan-Modus und Shell-Befehle; ZIP neu erstellt.
 
 ### Offen (nicht aufgenommen)
