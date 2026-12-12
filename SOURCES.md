@@ -8,7 +8,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 
 - [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 - [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
-- [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
+- [Models overview](https://platform.claude.com/docs/en/models/overview)
 - [Extend Claude Code](https://code.claude.com/docs/en/features-overview)
 - [Checkpointing](https://code.claude.com/docs/en/checkpointing)
 - [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview)
@@ -55,6 +55,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming)
 - [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting)
 - [API errors (Fehlercodes, Wiederholungen)](https://platform.claude.com/docs/en/api/errors)
+- [Migrating to API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21)
 - [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)
 - [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
@@ -64,6 +65,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Doku Subagents](https://code.claude.com/docs/en/sub-agents)
 - [Doku Hooks](https://code.claude.com/docs/en/hooks)
 - [Doku Skills (context: fork, Evaluierung)](https://code.claude.com/docs/en/skills)
+- [When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
 ## Teil 5 · Betrieb & Praxis
 
@@ -72,7 +74,8 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Manage costs effectively](https://code.claude.com/docs/en/costs)
 - [Doku Permissions](https://code.claude.com/docs/en/permissions)
 - [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing)
-- [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Claude Code: Sandbox reference](https://code.claude.com/docs/en/sandbox-reference)
+- [OWASP LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/)
 - [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 - [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173)
 - [CISPA: Publikationseintrag (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection)
@@ -82,11 +85,12 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html)
 - [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security)
 - [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
-- [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
-- [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+- [OWASP LLM07:2026 Misinformation](https://genai.owasp.org/llm2026/llm072026-misinformation/)
+- [OWASP LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/)
 - [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing)
-- [MCP Security Best Practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md)
+- [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 - [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses)
+- [Agent SDK: Secure deployment](https://code.claude.com/docs/en/agent-sdk/secure-deployment)
 - [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)
 - [Web search, extended thinking, research](https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research)
 - [Best practices for prompt engineering](https://claude.com/blog/best-practices-for-prompt-engineering)
@@ -112,6 +116,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Anthropic – Managing context](https://claude.com/blog/context-management)
 - [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 - [Harnessing Claude’s intelligence](https://claude.com/resources/articles/harnessing-claudes-intelligence)
+- [Anthropic – Donating Agent Skills to the AAIF](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation)
 - [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference)
 - [Commands](https://code.claude.com/docs/en/commands)
 - [Agent view](https://code.claude.com/docs/en/agent-view)
@@ -129,6 +134,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Projects](https://code.claude.com/docs/en/claude-projects)
 - [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills)
 - [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
+- [Skills over MCP, Tasks and more](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)
 - [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)
 - [New in Claude Managed Agents](https://claude.com/blog/new-in-claude-managed-agents)
 - [vercel-labs/skills](https://github.com/vercel-labs/skills)
@@ -173,6 +179,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [Files API](https://platform.claude.com/docs/en/build-with-claude/files)
 - [Vision](https://platform.claude.com/docs/en/build-with-claude/vision)
 - [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support)
+- [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)
 - [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
 - [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool)
 - [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling)
@@ -255,6 +262,7 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 - [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd)
 - [Plugin evals](https://code.claude.com/docs/en/plugin-evals)
 - [Gateways](https://code.claude.com/docs/en/gateways)
+- [Claude Tag generally available in Slack](https://claude.com/resources/articles/claude-tag-generally-available-in-slack)
 - [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 
 ## Rechtliches & Datenschutz

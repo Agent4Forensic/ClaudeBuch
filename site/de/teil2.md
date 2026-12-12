@@ -435,7 +435,7 @@ Erst interviewen lassen. Anthropic empfiehlt, Claude bei unklarem Ziel um ein In
 
 2
 
-Plan vor Code. Im Plan-Modus liest Claude Dateien, erkundet und schreibt einen Plan, ändert aber keinen Quellcode. Einstieg: Shift+Tab, ein einzelner Prompt mit /plan oder claude --permission-mode plan.
+Plan vor Code. Im Plan-Modus liest Claude Dateien, erkundet und schreibt einen Plan. Bearbeitungen über Claudes Dateiwerkzeuge sind bis zur Freigabe gesperrt; Shell-Befehle beim Erkunden können laut Doku aber Dateien ändern. Einstieg: Shift+Tab, ein einzelner Prompt mit /plan oder claude --permission-mode plan.
 
 3
 

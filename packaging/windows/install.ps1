@@ -9,6 +9,19 @@ $dest = Join-Path $env:LOCALAPPDATA 'Programs\ClaudeBuch'
 $version = (Get-Content -LiteralPath (Join-Path $src 'VERSION.txt') -ErrorAction SilentlyContinue | Select-Object -First 1)
 if (-not $version) { $version = '0.0.0' }
 
+# Laufende ClaudeBuch-Fenster und -Server aus diesem Programmordner beenden (sie sperren sonst den Ordner)
+function Stop-ClaudeBuch([string]$dir) {
+  $procs = Get-CimInstance Win32_Process -Filter "Name='cmd.exe' OR Name='powershell.exe' OR Name='pwsh.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -and
+      $_.CommandLine.IndexOf($dir, [StringComparison]::OrdinalIgnoreCase) -ge 0 -and
+      ($_.CommandLine -match 'Start ClaudeBuch\.cmd|serve\.ps1') }
+  # zuerst das Fenster (cmd), damit es nach dem Ende des Servers nichts mehr öffnet
+  foreach ($p in @($procs | Sort-Object { if ($_.Name -eq 'cmd.exe') { 0 } else { 1 } })) {
+    Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue
+  }
+  if ($procs) { Start-Sleep -Milliseconds 800 }
+}
+
 if ([IO.Path]::GetFullPath($src).TrimEnd('\') -ieq [IO.Path]::GetFullPath($dest).TrimEnd('\')) {
   Write-Host 'Das ClaudeBuch ist bereits installiert. / ClaudeBuch is already installed.'
   exit 0
@@ -16,8 +29,14 @@ if ([IO.Path]::GetFullPath($src).TrimEnd('\') -ieq [IO.Path]::GetFullPath($dest)
 
 try {
   Write-Host "Installiere ClaudeBuch $version nach / Installing to: $dest"
-  if (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Recurse -Force }   # Aktualisierung
+  # Merken, ob erst diese Installation %LOCALAPPDATA%\Programs anlegt; die Deinstallation entfernt ihn dann wieder (falls leer)
+  $created = (Test-Path -LiteralPath (Join-Path $dest '.created-programs-dir')) -or -not (Test-Path -LiteralPath (Split-Path $dest -Parent))
+  if (Test-Path -LiteralPath $dest) {   # Aktualisierung
+    Stop-ClaudeBuch $dest
+    Remove-Item -LiteralPath $dest -Recurse -Force
+  }
   New-Item -ItemType Directory -Path $dest -Force | Out-Null
+  if ($created) { New-Item -ItemType File -Path (Join-Path $dest '.created-programs-dir') -Force | Out-Null }
   foreach ($item in 'site', 'scripts', 'Start ClaudeBuch.cmd', 'Uninstall.cmd', 'LIESMICH.txt', 'README.txt', 'VERSION.txt', 'LICENSE.txt', 'claudebuch.ico') {
     $p = Join-Path $src $item
     if (Test-Path -LiteralPath $p) { Copy-Item -LiteralPath $p -Destination $dest -Recurse -Force }

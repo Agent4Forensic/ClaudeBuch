@@ -104,14 +104,16 @@ Claude Code bringt eine eingebaute Bash-Sandbox mit Datei- und Netzwerkisolation
 
 - Laut Anthropic rund 84 % weniger Rückfragen im internen Einsatz.
 
-- Nur beides zusammen schützt: ohne Netzisolation Datenabfluss, ohne Dateiisolation Ausbruch.
+- Datei- und Netzisolation gehören zusammen: ohne Netzisolation droht Datenabfluss, ohne Dateiisolation Ausbruch. Eine Sicherheitsgrenze ist die Bash-Sandbox laut Doku dennoch nicht; dafür Container oder VM.
+
+- Ab v2.1.341 verbirgt die Sandbox gängige Credential-Orte (z. B. ~/.ssh, ~/.aws) vor Shell-Befehlen; ab v2.1.345 genehmigt sandbox.autoAllowBashIfSandboxed im Auto-Modus keine Befehle mehr.
 
 - Rechte setzt Claude Code durch, nicht das Modell – Anweisungen in CLAUDE.md erweitern keine Rechte.
 
-Quellen: [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Doku Permissions](https://code.claude.com/docs/en/permissions)
+Quellen: [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Doku Sandbox reference](https://code.claude.com/docs/en/sandbox-reference) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Doku Permissions](https://code.claude.com/docs/en/permissions)
 
 Radar 6 · Teilen und Standardisieren
-- Agent Skills als offener Standard (agentskills.io): dasselbe Format funktioniert über Werkzeuge hinweg.
+- Agent Skills als offener Standard (agentskills.io): dasselbe Format funktioniert über Werkzeuge hinweg. Am 22.10.2026 hat Anthropic den Standard an die Agentic AI Foundation (AAIF) der Linux Foundation übergeben; laut Anthropic haben ihn über 70 Agenten-Plattformen eingebunden.
 
 - Plugins bündeln Skills, Subagenten, Hooks, MCP- und LSP-Server; Installation über Marktplätze mit /plugin. Vorher Quelltext lesen – Plugins bringen ausführbaren Code mit.
 
@@ -121,11 +123,11 @@ Radar 6 · Teilen und Standardisieren
 
 - Modellspezifische Prompting-Guides: Jede Modellgeneration hat eigene Hinweise (z. B. Effort-Kalibrierung) – vor neuen Projekten lesen.
 
-Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Anthropic – Donating Agent Skills to the AAIF](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) · [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### Neu im zweiten Halbjahr 2026
 
-Abgeglichen mit Claude-Code-Doku und -Changelog, Platform-Release-Notes und Engineering-Blog (Stand 6. Dezember 2026). Viele dieser Funktionen sind Research Preview, Beta oder experimentell – vor dem Einsatz die verlinkte Doku prüfen.
+Abgeglichen mit Claude-Code-Doku und -Changelog, Platform-Release-Notes und Engineering-Blog (Stand 12. Dezember 2026). Viele dieser Funktionen sind Research Preview, Beta oder experimentell – vor dem Einsatz die verlinkte Doku prüfen.
 
 Radar 7 · Handoff – vier Bedeutungen, ein Ziel
 
@@ -247,7 +249,7 @@ Quellen: [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Ag
 
 Radar 10 · Skills: neue Wege und Werkzeuge
 
-- Skills über MCP (Beta seit 24.11.2026): MCP-Server liefern eigene Skills mit. In Claude und in Claude Code ab v2.1.331. Bei Pro, Max und Ultra standardmäßig an, bei Team und Enterprise erst nach Freigabe durch einen Owner. Felder wie allowed-tools, hooks oder paths ignoriert Claude Code hier, !-Befehle laufen nicht.
+- Skills über MCP (Beta seit 24.11.2026): MCP-Server liefern eigene Skills mit. Seit demselben Tag sind die MCP-Funktionen Tasks (länger laufende Arbeit) und Elicitation (Rückfragen des Servers an den Nutzer) in Claude allgemein verfügbar. In Claude und in Claude Code ab v2.1.331. Bei Pro, Max und Ultra standardmäßig an, bei Team und Enterprise erst nach Freigabe durch einen Owner. Felder wie allowed-tools, hooks oder paths ignoriert Claude Code hier, !-Befehle laufen nicht.
 
 - Aufräumen mit /skill-doctor: zeigt Kontextkosten und Nutzung jedes Skills. Jeder gelistete Skill kostet in jeder Runde Kontext, auch ungenutzt.
 
@@ -259,7 +261,7 @@ Radar 10 · Skills: neue Wege und Werkzeuge
 
 Empfehlung: Skills aus fremden MCP-Servern wie Plugins behandeln – vor der ersten Freigabe lesen. Im Auto-Modus entscheidet ein Klassifikator, ohne den Skill zu lesen. Im manuellen und im acceptEdits-Modus fragt Claude Code; „Allow this version“ gilt, bis der Server die Dateien des Skills ändert. Wer jedes Mal gefragt werden will, setzt eine ask-Regel wie Skill(mcp__docs__*).
 
-Quellen: [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
+Quellen: [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Skills over MCP, Tasks and more](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)
 
 Radar 11 · Gedächtnis in Schichten, Dreaming
 
@@ -309,7 +311,7 @@ Quellen: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## Was die Bestseller anders machen
 
-Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Rangliste von Skillselion (abgerufen am 6. Dez. 2026) lag find-skills auf Platz 1, grill-me auf Platz 6 und frontend-design auf Platz 14. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Alle Zahlen sind Momentaufnahmen mit Datum und ändern sich laufend.
+Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Rangliste von Skillselion (Stand 11. Dez. 2026, abgerufen am 12. Dez. 2026) lag find-skills auf Platz 1, grill-me auf Platz 6 und frontend-design auf Platz 13. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Alle Zahlen sind Momentaufnahmen mit Datum und ändern sich laufend.
 
 SKILL
 
@@ -327,7 +329,7 @@ Vercel Labs
 
 Findet, prüft und installiert andere Skills
 
-4 698 790 (skills.sh, 6. Dez. 2026)
+4 785 234 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -337,7 +339,7 @@ Matt Pocock
 
 Befragt den Nutzer zu Plan oder Design, bis alles geklärt ist
 
-1 670 915 (skills.sh, 6. Dez. 2026)
+1 705 808 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -347,7 +349,7 @@ Anthropic
 
 Eigenständiges UI-Design statt KI-Einheitslook
 
-1 216 263 (skills.sh, 6. Dez. 2026)
+1 244 853 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -357,7 +359,7 @@ Vercel
 
 Priorisiertes Regelwerk für React und Next.js
 
-965 089 (skills.sh, 6. Dez. 2026)
+983 724 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -367,7 +369,7 @@ Anthropic
 
 Skills entwerfen, testen und verbessern
 
-452 755 (skills.sh, 6. Dez. 2026)
+460 125 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -387,9 +389,9 @@ Hardik Pandya
 
 Entfernt typische KI-Floskeln aus Texten
 
-rund 21 800 (skills.sh, 6. Dez. 2026)
+22 344 (skills.sh, 12. Dez. 2026)
 
-Auffällig: In der Rangliste von Skillselion vom 6. Dez. 2026 stammten die zehn meistinstallierten Skills von nur drei Absendern – HeyGen (4), Matt Pocock (4) und Vercel Labs (2). Mögliche Erklärung (Einschätzung des Handbuchs): bekannte Absender und Sammel-Repositories. stop-slop gehört nicht zu den meistinstallierten Skills; es ist wegen seiner Technik aufgenommen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
+Auffällig: In der Rangliste von Skillselion vom 11. Dez. 2026 stammten die zehn meistinstallierten Skills von nur drei Absendern – HeyGen (4), Matt Pocock (4) und Vercel Labs (2). Mögliche Erklärung (Einschätzung des Handbuchs): bekannte Absender und Sammel-Repositories. stop-slop gehört nicht zu den meistinstallierten Skills; es ist wegen seiner Technik aufgenommen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
 
 ### Seziert: welche Technik steckt dahinter?
 

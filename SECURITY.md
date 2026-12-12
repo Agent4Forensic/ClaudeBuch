@@ -44,7 +44,7 @@ Bitte halte dich bei Tests an die Regeln für verantwortungsvolles Vorgehen: kei
 
 ### Umgesetzte Schutzmaßnahmen
 
-- **Keine Skripte auf Inhaltsseiten.** Die CSP (`default-src 'none'`) verbietet Skripte. Nur die Sprachwahl (`site/index.html`) und die 404-Seite haben je ein Inline-Skript; ihre SHA-256-Hashes stehen in der CSP und werden von `scripts/site_meta.py` neu berechnet.
+- **Keine Skripte auf Inhaltsseiten.** Die CSP (`default-src 'none'`) verbietet Skripte. Nur die Sprachwahl (`site/index.html`) hat ein Inline-Skript; sein SHA-256-Hash steht in der CSP und wird von `scripts/site_meta.py` neu berechnet.
 - **Keine externen Ressourcen.** Schriften und Bilder liegen im Repository; keine Tracker, keine Cookies, keine Formulare, keine iframes. `scripts/check_site.py` prüft das bei jedem Commit (Prüfung h).
 - **HTTP-Sicherheitsheader** (`site/_headers`): CSP mit `frame-ancestors 'none'` und `upgrade-insecure-requests`, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`.
 - **Externe Links** tragen `rel="noopener"`.
@@ -82,4 +82,4 @@ Please include the affected file or URL, steps to reproduce, expected and actual
 
 **Out of scope:** bypassing the geo-restriction with a VPN or proxy (it is an access hurdle, not a protection of confidential data), content errors (please use the [correction template](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md)), vulnerabilities in third-party services, and scanner findings without demonstrated impact.
 
-**Measures in place:** no scripts on content pages (CSP `default-src 'none'`; the two inline scripts are allowed by SHA-256 hash), no external resources, trackers, cookies, forms or iframes, HTTP security headers incl. HSTS, `rel="noopener"` on external links, least-privilege GitHub workflows, local web servers bound to `127.0.0.1`, offline packages with readable scripts only that install and uninstall within the user profile without admin rights (tested on Windows, macOS and Linux before every release), readable skill source without binaries (the work guide skill is Markdown and JSON only) plus SHA-256 checksums in every release. Details in the German section above.
+**Measures in place:** no scripts on content pages (CSP `default-src 'none'`; the single inline script is allowed by SHA-256 hash), no external resources, trackers, cookies, forms or iframes, HTTP security headers incl. HSTS, `rel="noopener"` on external links, least-privilege GitHub workflows, local web servers bound to `127.0.0.1`, offline packages with readable scripts only that install and uninstall within the user profile without admin rights (tested on Windows, macOS and Linux before every release), readable skill source without binaries (the work guide skill is Markdown and JSON only) plus SHA-256 checksums in every release. Details in the German section above.

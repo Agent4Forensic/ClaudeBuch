@@ -70,7 +70,7 @@ COST / BENEFIT
 
 - Worth it for broad, parallelisable tasks, hardly for tightly interlinked ones.
 
-- The handbook's assessment: a well-written single prompt achieves more than a poorly briefed group of agents.
+- The handbook's assessment: a well-written single prompt achieves more than a poorly briefed group of agents. Anthropic reports from several enterprise deployments that a single agent with skills often outperformed subagent designs on quality, frequently at lower cost and latency (October 2026).
 
 Fig. 9.1 · A good subtask – what every worker needs to receive
 
@@ -317,7 +317,7 @@ and compare with the baseline.
 
 The handbook’s rule of thumb: a workflow rarely gets better through more agents, more often through fewer model steps, sharper criteria and a check in the right place.
 
-Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Skills docs (context: fork, evaluation)](https://code.claude.com/docs/en/skills)
+Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Skills docs (context: fork, evaluation)](https://code.claude.com/docs/en/skills) · [When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
 10 — Quality: unslop, review, self-improvement
 

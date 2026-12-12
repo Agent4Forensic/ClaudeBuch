@@ -147,7 +147,6 @@ scripts/                  start.sh, start.bat, serve.ps1   serveur web local
                           workflows/maintenance.yml  contrôle hebdomadaire (site et liens externes)
                           workflows/packages.yml     construit et teste les paquets hors ligne sous Windows, macOS, Linux
                           workflows/release.yml      release avec notes, paquets hors ligne, ZIP du skill et sommes de contrôle
-                          workflows/pages.yml        déploiement GitHub Pages optionnel, manuel uniquement
                           dependabot.yml             mises à jour des GitHub Actions
                           ISSUE_TEMPLATE/            modèle pour les corrections
 README.md                 English · README.de.md Deutsch · README.de-CH.md Deutsch (Schweiz) · README.fr.md Français

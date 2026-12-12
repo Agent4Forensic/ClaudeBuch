@@ -9,6 +9,10 @@ on:
       version:
         description: "Version ohne v, z. B. 1.1.0 (muss in CHANGELOG.md stehen)"
         required: true
+      prerelease:
+        description: "Als Vorabversion (Pre-release) veröffentlichen"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -107,6 +111,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: ClaudeBuch ${{ env.TAG }}
           body_path: release-notes.md
+          prerelease: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease }}
           files: |
             dist/ClaudeBuch-*-windows.zip
             dist/ClaudeBuch-*-macos.zip

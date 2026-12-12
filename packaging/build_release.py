@@ -50,8 +50,8 @@ SO GEHT'S
    Installiert wird nur für den aktuellen Benutzer nach
    %LOCALAPPDATA%\\Programs\\ClaudeBuch – keine Administratorrechte nötig.
 4. Entfernen: Einstellungen > Apps > „ClaudeBuch“ > Deinstallieren
-   (oder Doppelklick auf „Uninstall.cmd“). Programmordner, Verknüpfungen und
-   der Eintrag unter „Apps“ werden vollständig gelöscht.
+   (oder Doppelklick auf „Uninstall.cmd“). Ein offenes ClaudeBuch wird dabei beendet;
+   Programmordner, Verknüpfungen und der Eintrag unter „Apps“ werden vollständig gelöscht.
 
 HINWEIS ZU WINDOWS-WARNUNGEN
 Die Skripte sind nicht signiert. Erscheint „Der Computer wurde durch Windows geschützt“,
@@ -71,8 +71,8 @@ HOW TO
    It is installed for the current user only, to
    %LOCALAPPDATA%\\Programs\\ClaudeBuch – no administrator rights needed.
 4. Remove: Settings > Apps > "ClaudeBuch" > Uninstall
-   (or double-click "Uninstall.cmd"). The program folder, the shortcuts and the
-   entry under "Apps" are removed completely.
+   (or double-click "Uninstall.cmd"). A running ClaudeBuch is stopped; the program
+   folder, the shortcuts and the entry under "Apps" are removed completely.
 
 ABOUT WINDOWS WARNINGS
 The scripts are not signed. If "Windows protected your PC" appears, click
@@ -91,7 +91,8 @@ SO GEHT'S
    Danach liegt „ClaudeBuch“ als App unter ~/Applications und ist über Spotlight
    (Cmd+Leertaste, „ClaudeBuch“) startbar. Keine Administratorrechte nötig.
 4. Entfernen: Doppelklick auf „Uninstall.command“ (oder die App
-   ~/Applications/ClaudeBuch.app in den Papierkorb legen). Es bleibt nichts zurück.
+   ~/Applications/ClaudeBuch.app in den Papierkorb legen). Ein laufendes ClaudeBuch
+   wird dabei beendet. Es bleibt nichts zurück.
 
 HINWEIS ZU GATEKEEPER (erster Start)
 Die Skripte sind nicht von Apple beglaubigt. Meldet macOS, die Datei könne nicht
@@ -115,7 +116,7 @@ HOW TO
    "ClaudeBuch" is then an app in ~/Applications and can be started via Spotlight
    (Cmd+Space, "ClaudeBuch"). No administrator rights needed.
 4. Remove: double-click "Uninstall.command" (or move ~/Applications/ClaudeBuch.app
-   to the Trash). Nothing is left behind.
+   to the Trash). A running ClaudeBuch is stopped. Nothing is left behind.
 
 ABOUT GATEKEEPER (first start)
 The scripts are not notarised by Apple. If macOS says the file cannot be opened:
@@ -140,8 +141,8 @@ SO GEHT'S
    und startet per Klick. Installiert wird nur für den aktuellen Benutzer nach
    ~/.local/share/claudebuch – keine Root-Rechte nötig.
 4. Entfernen: sh ~/.local/share/claudebuch/uninstall.sh
-   (oder ./uninstall.sh in diesem Ordner). Programmordner, Menüeintrag und
-   Desktop-Verknüpfung werden vollständig gelöscht.
+   (oder ./uninstall.sh in diesem Ordner). Ein laufendes ClaudeBuch wird dabei beendet;
+   Programmordner, Menüeintrag und Desktop-Verknüpfung werden vollständig gelöscht.
 
 VORAUSSETZUNGEN
 Python 3 (bei fast allen Distributionen vorinstalliert) für den lokalen Server nur auf
@@ -157,8 +158,8 @@ HOW TO
    and starts with a click. It is installed for the current user only, to
    ~/.local/share/claudebuch – no root rights needed.
 4. Remove: sh ~/.local/share/claudebuch/uninstall.sh
-   (or ./uninstall.sh in this folder). The program folder, the menu entry and the
-   desktop shortcut are removed completely.
+   (or ./uninstall.sh in this folder). A running ClaudeBuch is stopped; the program
+   folder, the menu entry and the desktop shortcut are removed completely.
 
 REQUIREMENTS
 Python 3 (preinstalled on almost all distributions) for a local server on this computer

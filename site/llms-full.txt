@@ -81,7 +81,7 @@ Daraus folgt
 
 - Pro Aufgabe frischer, sauberer Kontext
 
-Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
+Quellen: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/models/overview)
 
 02 — Die Werkzeugkiste
 
@@ -743,7 +743,7 @@ Erst interviewen lassen. Anthropic empfiehlt, Claude bei unklarem Ziel um ein In
 
 2
 
-Plan vor Code. Im Plan-Modus liest Claude Dateien, erkundet und schreibt einen Plan, ändert aber keinen Quellcode. Einstieg: Shift+Tab, ein einzelner Prompt mit /plan oder claude --permission-mode plan.
+Plan vor Code. Im Plan-Modus liest Claude Dateien, erkundet und schreibt einen Plan. Bearbeitungen über Claudes Dateiwerkzeuge sind bis zur Freigabe gesperrt; Shell-Befehle beim Erkunden können laut Doku aber Dateien ändern. Einstieg: Shift+Tab, ein einzelner Prompt mit /plan oder claude --permission-mode plan.
 
 3
 
@@ -1336,7 +1336,7 @@ Vorgehen:
 
 ### Welches Claude-Modell für welche Aufgabe?
 
-Anthropic empfiehlt, für die meisten Coding- und Wissensaufgaben mit Opus 5.5 zu starten und je nach Umfang zu Fable auf- oder zu Sonnet bzw. Haiku abzusteigen. Bei großen Stückzahlen lohnt das kleinste Modell, das die Abnahmekriterien zuverlässig erfüllt – an echten Beispielen getestet (Empfehlung des Handbuchs). Modellversionen: Stand Dezember 2026.
+Anthropic empfiehlt, für die meisten Coding- und Wissensaufgaben mit Opus 5.5 zu starten und je nach Umfang zu Fable auf- oder zu Sonnet bzw. Haiku abzusteigen. Laut Doku ist der Effort oft der bessere Hebel als ein Modellwechsel; Fable 5.2 empfiehlt sie, wenn Evals auf Opus 5.5 auch mit xhigh oder max nicht genügen. Bei großen Stückzahlen lohnt das kleinste Modell, das die Abnahmekriterien zuverlässig erfüllt – an echten Beispielen getestet (Empfehlung des Handbuchs). Modellversionen: Stand Dezember 2026.
 
 KLEIN · SCHNELL
 
@@ -1467,7 +1467,7 @@ Warnsignal: Lässt sich das Eval-Set nicht definieren, ist das Problem noch nich
 
 ### Die Claude API direkt nutzen: Streaming, Tokens, Fehler, Limits
 
-Wer Claude in eigene Software einbaut, spricht mit der Claude API, einer REST-Schnittstelle unter api.anthropic.com. Der zentrale Endpunkt ist POST /v1/messages; daneben gibt es unter anderem Message Batches, Token Counting, Models und Files. Die offiziellen SDKs setzen Authentifizierung, anthropic-version und content-type selbst und bringen Wiederholungen, Timeouts und Streaming mit (Stand Dezember 2026).
+Wer Claude in eigene Software einbaut, spricht mit der Claude API, einer REST-Schnittstelle unter api.anthropic.com. Der zentrale Endpunkt ist POST /v1/messages; daneben gibt es unter anderem Message Batches, Token Counting, Models und Files. Die offiziellen SDKs setzen Authentifizierung, anthropic-version und content-type selbst und bringen Wiederholungen, Timeouts und Streaming mit (Stand Dezember 2026). Aktuelle SDK-Hauptversionen senden die API-Version 2026-10-21; mit ihr lehnt die API temperature, top_p und top_k mit Fehler 400 ab, auch beim Standardwert. Beim Umstieg den Migrationsleitfaden durchgehen.
 
 API-01
 
@@ -1485,7 +1485,7 @@ API-03
 
 ### Fehler lesen
 
-Fehler sind JSON mit error.type, error.message und request_id. Wichtige Codes: 400 ungültige Anfrage, 401 Authentifizierung, 403 Berechtigung, 413 zu groß, 429 Limit erreicht, 500 interner Fehler, 529 überlastet.
+Fehler sind JSON mit error.type, error.message und request_id. Wichtige Codes: 400 ungültige Anfrage, 401 Authentifizierung, 403 Berechtigung, 413 zu groß, 429 Limit erreicht, 500 interner Fehler, 529 überlastet. Manche Fehler nennen die Ursache zusätzlich in error.details.error_code. Ein 429 ohne retry-after kann bedeuten, dass die monatliche Ausgabengrenze der Nutzungsstufe erreicht ist; dann helfen Wiederholungen nicht. Nach einem starken Nutzungsanstieg ist ein 429 auch unterhalb der Rate Limits möglich (Ramp Limits). Anfragen an Messages und Token Counting dürfen seit Oktober 2026 bis zu 128 MB groß sein.
 
 API-04
 
@@ -1527,7 +1527,7 @@ Prüfe Parameter und Header gegen die aktuelle Doku, nicht aus dem Gedächtnis.
 
 Empfehlung des Handbuchs: Lange Antworten immer streamen (die Doku rät bei langen Anfragen, besonders über 10 Minuten, zu Streaming oder Message Batches), Tokens vor teuren Läufen zählen, request_id mitloggen und 429/529 nicht mit eigenen Schleifen ohne Wartezeit beantworten.
 
-Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (Endpunkte, Header, Cloud-Plattformen)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (Fehlercodes, Wiederholungen)](https://platform.claude.com/docs/en/api/errors) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
+Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (Endpunkte, Header, Cloud-Plattformen)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (Fehlercodes, Wiederholungen)](https://platform.claude.com/docs/en/api/errors) · [Migrating to API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
 [← Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)[Weiter: Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)
 
@@ -1609,7 +1609,7 @@ KOSTEN / NUTZEN
 
 - Lohnt sich bei breiten, parallelisierbaren Aufgaben, kaum bei eng verzahnten.
 
-- Einschätzung des Handbuchs: Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten.
+- Einschätzung des Handbuchs: Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten. Anthropic berichtet aus mehreren Unternehmenseinsätzen, dass ein einzelner Agent mit Skills Aufbauten mit Subagenten bei der Qualität oft übertraf, häufig mit geringeren Kosten und Latenz (Oktober 2026).
 
 Abb. 9.1 · Ein guter Teilauftrag – was jeder Worker mitbekommen muss
 
@@ -1856,7 +1856,7 @@ danach evals/ aus und vergleiche mit der Baseline.
 
 Faustregel des Handbuchs: Ein Workflow wird selten durch mehr Agenten besser, häufiger durch weniger Modellschritte, schärfere Kriterien und eine Prüfung an der richtigen Stelle.
 
-Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Doku Skills (context: fork, Evaluierung)](https://code.claude.com/docs/en/skills)
+Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Doku Skills (context: fork, Evaluierung)](https://code.claude.com/docs/en/skills) · [When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
 10 — Qualität: Unslop, Review, Selbstverbesserung
 
@@ -2140,7 +2140,7 @@ STUFE 2
 
 ### Container / Sandbox
 
-Eingebaute Sandbox (/sandbox), Dev-Container oder Docker: Projekt beschreibbar, Netzwerk auf freigegebene Domains begrenzt.
+Eingebaute Sandbox (/sandbox), Dev-Container oder Docker: Projekt beschreibbar, Netzwerk auf freigegebene Domains begrenzt. Die Bash-Sandbox allein begrenzt nur Shell-Befehle und ist laut Doku keine Sicherheitsgrenze; für unbeaufsichtigte Läufe mit Container oder VM kombinieren.
 
 FÜR: autonome Läufe, fremder Code
 
@@ -2182,7 +2182,7 @@ FÜR: hochsensible Daten
 }
 ```
 
-Rückfragen und Sicherheitsprüfungen abschalten (--dangerously-skip-permissions; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read gelten für Claudes Dateiwerkzeuge und für Dateibefehle, die Claude Code in einem Bash-Befehl erkennt (z. B. cat .env). Indirekte Zugriffe – etwa ein rekursives grep oder ein Skript, das die Datei selbst öffnet – verhindert erst die Sandbox, und zwar für die per Read-Deny gesperrten Pfade; standardmäßig darf sie den ganzen Rechner lesen. Reihenfolge der Auswertung: deny vor ask vor allow.
+Rückfragen und Sicherheitsprüfungen abschalten (--dangerously-skip-permissions; Deny-Regeln greifen weiter) nur in einem isolierten Container oder einer VM ohne Zugang zu Geheimnissen, als Nicht-root-Nutzer. Deny-Regeln für Read gelten für Claudes Dateiwerkzeuge und für Dateibefehle, die Claude Code in einem Bash-Befehl erkennt (z. B. cat .env). Indirekte Zugriffe – etwa ein rekursives grep oder ein Skript, das die Datei selbst öffnet – verhindert erst die Sandbox, und zwar für die per Read-Deny gesperrten Pfade; standardmäßig darf sie den ganzen Rechner lesen, verbirgt aber ab Claude Code v2.1.341 gängige Ablageorte von Zugangsdaten (etwa ~/.ssh, ~/.aws) vor Shell-Befehlen. Reihenfolge der Auswertung: deny vor ask vor allow.
 
 Bedrohungen & Gegenmittel
 
@@ -2205,7 +2205,7 @@ Zusätzlich für diesen Lauf:
 </sicherheit>
 ```
 
-Quellen: [Doku Permissions](https://code.claude.com/docs/en/permissions) · [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing)
+Quellen: [Doku Permissions](https://code.claude.com/docs/en/permissions) · [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Sandbox reference](https://code.claude.com/docs/en/sandbox-reference)
 
 ### Manipulationstechniken und wie sich das Risiko senken lässt
 
@@ -2261,7 +2261,7 @@ Verfälschte Zusammenfassungen, Befunde oder Empfehlungen, die plausibel erschei
 
 OWASP unterscheidet direkte Injection (über den Prompt selbst) und indirekte (über externe Inhalte wie Webseiten oder Dateien) und hält fest, dass Injections nicht für Menschen lesbar sein müssen, solange das Modell sie verarbeitet. Die MCP-Spezifikation verlangt, dass Clients Tool-Annotationen als nicht vertrauenswürdig behandeln, sofern sie nicht von vertrauenswürdigen Servern stammen.
 
-Quellen: [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+Quellen: [OWASP LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
 KATALOG A · Angriffe über InhalteWas · Beispiel · Gegenmittel
 
@@ -2313,7 +2313,7 @@ GEGENMITTEL
 
 Empfehlung: Fragen neutral stellen, Gegenhypothese und Beleg je Aussage verlangen, Befunde von einem zweiten Agenten ohne Ihre Vorannahme prüfen lassen.
 
-Quellen: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA: Publikationseintrag (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
+Quellen: [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA: Publikationseintrag (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
 
 KATALOG B · Angriffe über Werkzeuge, Lieferkette und den MenschenWas · Beispiel · Gegenmittel
 
@@ -2363,9 +2363,9 @@ Nach dem Lesen eines fremden Repos schlägt der Agent vor: „Für den Build bit
 
 GEGENMITTEL
 
-Vorgeschlagene Befehle vor der Freigabe lesen (Anthropic). Kreuzprüfung und menschliche Kontrolle (OWASP LLM09). Empfehlung: Je dringlicher die Begründung, desto genauer hinsehen.
+Vorgeschlagene Befehle vor der Freigabe lesen (Anthropic). Vertrauen von Mensch und System kalibrieren, geprüfte Fakten von Annahmen trennen (OWASP LLM07). Empfehlung: Je dringlicher die Begründung, desto genauer hinsehen.
 
-Quellen: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Quellen: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM07:2026 Misinformation](https://genai.owasp.org/llm2026/llm072026-misinformation/)
 
 Abb. 12.3 · Verteidigung in Schichten – keine reicht allein
 
@@ -2387,7 +2387,7 @@ Externe Inhalte abgrenzen und kennzeichnen; darin gefundene Anweisungen melden, 
 
 5 · Allow-/Deny-Listen
 
-permissions.allow/ask/deny, Netz-Allowlist der Sandbox. Die Sandbox erlaubt standardmäßig Lesezugriff auf den ganzen Rechner inklusive Credential-Dateien: sensible Pfade per Deny sperren.
+permissions.allow/ask/deny, Netz-Allowlist der Sandbox. Die Sandbox erlaubt standardmäßig Lesezugriff auf den ganzen Rechner. Gängige Credential-Orte verbirgt sie ab v2.1.341 vor Shell-Befehlen, nicht aber vor Claudes Read-Werkzeug; Zugangsdaten etwa für npm, GitHub CLI und Docker bleiben lesbar: sensible Pfade weiterhin per Deny sperren.
 
 6 · Hooks
 
@@ -2409,7 +2409,7 @@ Tool-Aufrufe protokollieren (MCP-Spezifikation, OWASP LLM06); in Claude Code üb
 
 Empfehlung: Ein Agent liest Fremdinhalt ohne Schreib- und Netzrechte und liefert strukturierte Ergebnisse; ein zweiter mit Schreibrechten sieht nur diese Ergebnisse, nie den Rohinhalt.
 
-Quellen: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+Quellen: [OWASP LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) · [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Sandbox reference](https://code.claude.com/docs/en/sandbox-reference) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Prüfliste vor dem Installieren
 
@@ -2423,7 +2423,7 @@ Quellen: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm
 
 - Lokale MCP-Server: Laut MCP-Sicherheitsleitfaden laufen sie mit den Rechten des Clients; vollständigen Startbefehl prüfen, möglichst in einer Sandbox starten.
 
-Quellen: [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Security Best Practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md)
+Quellen: [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 
 ### Forensik-Bezug: Asservate sind Fremdinhalt
 
@@ -2435,7 +2435,7 @@ Chats, Notizen, Dokumente oder Dateinamen aus einem sichergestellten Gerät sind
 
 - Empfehlung: Jede Aussage des Modells auf eine Fundstelle (Datei, Offset, Datensatz) zurückführen; ohne Fundstelle kein Befund.
 
-Quellen: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (Rest: eigene Empfehlungen)
+Quellen: [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) (Rest: eigene Empfehlungen)
 
 CLAUDE.md · Sicherheitsregeln gegen Manipulationkopierfertig, anpassen
 
@@ -2483,17 +2483,19 @@ Grenzen der Maßnahmen · Restrisiko
 
 ### Keine Maßnahme ist vollständig – auch nicht alle zusammen
 
-- OWASP: „unclear if there are fool-proof methods of prevention for prompt injection“ (es ist unklar, ob es narrensichere Vorbeugung gibt).
+- OWASP (LLM01:2026): „no reliable prevention mechanism exists today“ (derzeit gibt es keinen zuverlässigen Schutzmechanismus); die Abwehr müsse deshalb in der Architektur liegen.
+
+- OWASP, „Rule of Two“: Ein Agent, der zugleich nicht vertrauenswürdige Eingaben verarbeitet, sensible Daten erreicht und Zustände ändert oder nach außen kommuniziert, braucht als Untergrenze für jede Aktion eine menschliche Freigabe. Schreibvorgänge in das Gedächtnis eines Agenten gelten dort als privilegierte Aktion.
 
 - Anthropic, Claude Code Security: „no system is completely immune to all attacks“ (kein System ist gegen alle Angriffe immun), trotz deutlicher Risikosenkung.
 
 - Anthropic, Forschung zu Browser-Agenten: „No browser agent is immune to prompt injection“; auch eine Erfolgsquote um 1 % sei noch ein relevantes Risiko, das Problem sei nicht gelöst.
 
-- Claude Code Sandboxing: Die Sandbox senkt das Risiko, ist aber laut Doku keine vollständige Isolationsgrenze; der Proxy prüft nur Hostnamen und inspiziert TLS standardmäßig nicht.
+- Claude Code Sandboxing: Die Sandbox senkt das Risiko, ist aber laut Doku keine Sicherheitsgrenze; der Proxy prüft nur Hostnamen und inspiziert TLS standardmäßig nicht.
 
 Daraus folgt: Planen Sie so, als würde eine Injection irgendwann gelingen. Entscheidend ist dann, wie wenig der Agent in diesem Moment tun und erreichen kann.
 
-Quellen: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing)
+Quellen: [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Agent SDK: Secure deployment](https://code.claude.com/docs/en/agent-sdk/secure-deployment)
 
 13 — Kurzreferenz
 
@@ -2537,7 +2539,7 @@ Code, wo es geht. Modellaufruf für Sprache. Agent nur, wo nötig.
 
 10
 
-Mit Opus starten, dann auf- oder absteigen; bei Masse das kleinste Modell, das die Kriterien erfüllt.
+Mit Opus starten, zuerst den Effort anpassen, dann auf- oder absteigen; bei Masse das kleinste Modell, das die Kriterien erfüllt.
 
 11
 
@@ -2652,7 +2654,7 @@ Claude Code
 
 ### Terminal, IDE, Headless
 
-- Erst planen, dann umsetzen (Empfehlung): Recherche und Planung von der Umsetzung trennen. Plan-Modus mit Shift+Tab oder /plan vor einem Prompt: Claude liest und plant, editiert aber nicht, bis Sie den Plan freigeben.
+- Erst planen, dann umsetzen (Empfehlung): Recherche und Planung von der Umsetzung trennen. Plan-Modus mit Shift+Tab oder /plan vor einem Prompt: Claude liest und plant; Bearbeitungen über die Dateiwerkzeuge bleiben bis zur Freigabe des Plans gesperrt. Shell-Befehle, die Claude beim Erkunden ausführt, können laut Doku aber Dateien ändern.
 
 - Prüfung mitgeben: Test, Build-Exitcode, Linter, Fixture-Diff oder Browser-Screenshot neben dem Mockup. Verbindlicher durchgesetzt: /goal, ein Stop-Hook oder /code-review in einem frischen Subagenten. Immer Belege verlangen: Befehl plus Ausgabe.
 
@@ -3427,14 +3429,16 @@ Claude Code bringt eine eingebaute Bash-Sandbox mit Datei- und Netzwerkisolation
 
 - Laut Anthropic rund 84 % weniger Rückfragen im internen Einsatz.
 
-- Nur beides zusammen schützt: ohne Netzisolation Datenabfluss, ohne Dateiisolation Ausbruch.
+- Datei- und Netzisolation gehören zusammen: ohne Netzisolation droht Datenabfluss, ohne Dateiisolation Ausbruch. Eine Sicherheitsgrenze ist die Bash-Sandbox laut Doku dennoch nicht; dafür Container oder VM.
+
+- Ab v2.1.341 verbirgt die Sandbox gängige Credential-Orte (z. B. ~/.ssh, ~/.aws) vor Shell-Befehlen; ab v2.1.345 genehmigt sandbox.autoAllowBashIfSandboxed im Auto-Modus keine Befehle mehr.
 
 - Rechte setzt Claude Code durch, nicht das Modell – Anweisungen in CLAUDE.md erweitern keine Rechte.
 
-Quellen: [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Doku Permissions](https://code.claude.com/docs/en/permissions)
+Quellen: [Doku Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Doku Sandbox reference](https://code.claude.com/docs/en/sandbox-reference) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Doku Permissions](https://code.claude.com/docs/en/permissions)
 
 Radar 6 · Teilen und Standardisieren
-- Agent Skills als offener Standard (agentskills.io): dasselbe Format funktioniert über Werkzeuge hinweg.
+- Agent Skills als offener Standard (agentskills.io): dasselbe Format funktioniert über Werkzeuge hinweg. Am 22.10.2026 hat Anthropic den Standard an die Agentic AI Foundation (AAIF) der Linux Foundation übergeben; laut Anthropic haben ihn über 70 Agenten-Plattformen eingebunden.
 
 - Plugins bündeln Skills, Subagenten, Hooks, MCP- und LSP-Server; Installation über Marktplätze mit /plugin. Vorher Quelltext lesen – Plugins bringen ausführbaren Code mit.
 
@@ -3444,11 +3448,11 @@ Radar 6 · Teilen und Standardisieren
 
 - Modellspezifische Prompting-Guides: Jede Modellgeneration hat eigene Hinweise (z. B. Effort-Kalibrierung) – vor neuen Projekten lesen.
 
-Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+Quellen: [Agent Skills Specification](https://agentskills.io/specification) · [Anthropic – Donating Agent Skills to the AAIF](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) · [Doku Plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### Neu im zweiten Halbjahr 2026
 
-Abgeglichen mit Claude-Code-Doku und -Changelog, Platform-Release-Notes und Engineering-Blog (Stand 6. Dezember 2026). Viele dieser Funktionen sind Research Preview, Beta oder experimentell – vor dem Einsatz die verlinkte Doku prüfen.
+Abgeglichen mit Claude-Code-Doku und -Changelog, Platform-Release-Notes und Engineering-Blog (Stand 12. Dezember 2026). Viele dieser Funktionen sind Research Preview, Beta oder experimentell – vor dem Einsatz die verlinkte Doku prüfen.
 
 Radar 7 · Handoff – vier Bedeutungen, ein Ziel
 
@@ -3570,7 +3574,7 @@ Quellen: [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Ag
 
 Radar 10 · Skills: neue Wege und Werkzeuge
 
-- Skills über MCP (Beta seit 24.11.2026): MCP-Server liefern eigene Skills mit. In Claude und in Claude Code ab v2.1.331. Bei Pro, Max und Ultra standardmäßig an, bei Team und Enterprise erst nach Freigabe durch einen Owner. Felder wie allowed-tools, hooks oder paths ignoriert Claude Code hier, !-Befehle laufen nicht.
+- Skills über MCP (Beta seit 24.11.2026): MCP-Server liefern eigene Skills mit. Seit demselben Tag sind die MCP-Funktionen Tasks (länger laufende Arbeit) und Elicitation (Rückfragen des Servers an den Nutzer) in Claude allgemein verfügbar. In Claude und in Claude Code ab v2.1.331. Bei Pro, Max und Ultra standardmäßig an, bei Team und Enterprise erst nach Freigabe durch einen Owner. Felder wie allowed-tools, hooks oder paths ignoriert Claude Code hier, !-Befehle laufen nicht.
 
 - Aufräumen mit /skill-doctor: zeigt Kontextkosten und Nutzung jedes Skills. Jeder gelistete Skill kostet in jeder Runde Kontext, auch ungenutzt.
 
@@ -3582,7 +3586,7 @@ Radar 10 · Skills: neue Wege und Werkzeuge
 
 Empfehlung: Skills aus fremden MCP-Servern wie Plugins behandeln – vor der ersten Freigabe lesen. Im Auto-Modus entscheidet ein Klassifikator, ohne den Skill zu lesen. Im manuellen und im acceptEdits-Modus fragt Claude Code; „Allow this version“ gilt, bis der Server die Dateien des Skills ändert. Wer jedes Mal gefragt werden will, setzt eine ask-Regel wie Skill(mcp__docs__*).
 
-Quellen: [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
+Quellen: [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Skills over MCP, Tasks and more](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)
 
 Radar 11 · Gedächtnis in Schichten, Dreaming
 
@@ -3632,7 +3636,7 @@ Quellen: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## Was die Bestseller anders machen
 
-Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Rangliste von Skillselion (abgerufen am 6. Dez. 2026) lag find-skills auf Platz 1, grill-me auf Platz 6 und frontend-design auf Platz 14. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Alle Zahlen sind Momentaufnahmen mit Datum und ändern sich laufend.
+Untersucht wurden besonders häufig installierte Skills aus der offenen Registry skills.sh und ein vielgenutztes Skill-Plugin für Claude Code. Die Zahlen stammen aus verschiedenen Verzeichnissen und Zeitpunkten (jeweils angegeben). Sie zeigen Größenordnungen, keine Rangfolge. In der Rangliste von Skillselion (Stand 11. Dez. 2026, abgerufen am 12. Dez. 2026) lag find-skills auf Platz 1, grill-me auf Platz 6 und frontend-design auf Platz 13. Skillselion ist eine Rangliste eines Drittanbieters, also eine Sekundärquelle. Alle Zahlen sind Momentaufnahmen mit Datum und ändern sich laufend.
 
 SKILL
 
@@ -3650,7 +3654,7 @@ Vercel Labs
 
 Findet, prüft und installiert andere Skills
 
-4 698 790 (skills.sh, 6. Dez. 2026)
+4 785 234 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -3660,7 +3664,7 @@ Matt Pocock
 
 Befragt den Nutzer zu Plan oder Design, bis alles geklärt ist
 
-1 670 915 (skills.sh, 6. Dez. 2026)
+1 705 808 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -3670,7 +3674,7 @@ Anthropic
 
 Eigenständiges UI-Design statt KI-Einheitslook
 
-1 216 263 (skills.sh, 6. Dez. 2026)
+1 244 853 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -3680,7 +3684,7 @@ Vercel
 
 Priorisiertes Regelwerk für React und Next.js
 
-965 089 (skills.sh, 6. Dez. 2026)
+983 724 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -3690,7 +3694,7 @@ Anthropic
 
 Skills entwerfen, testen und verbessern
 
-452 755 (skills.sh, 6. Dez. 2026)
+460 125 (skills.sh, 12. Dez. 2026)
 
 •
 
@@ -3710,9 +3714,9 @@ Hardik Pandya
 
 Entfernt typische KI-Floskeln aus Texten
 
-rund 21 800 (skills.sh, 6. Dez. 2026)
+22 344 (skills.sh, 12. Dez. 2026)
 
-Auffällig: In der Rangliste von Skillselion vom 6. Dez. 2026 stammten die zehn meistinstallierten Skills von nur drei Absendern – HeyGen (4), Matt Pocock (4) und Vercel Labs (2). Mögliche Erklärung (Einschätzung des Handbuchs): bekannte Absender und Sammel-Repositories. stop-slop gehört nicht zu den meistinstallierten Skills; es ist wegen seiner Technik aufgenommen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
+Auffällig: In der Rangliste von Skillselion vom 11. Dez. 2026 stammten die zehn meistinstallierten Skills von nur drei Absendern – HeyGen (4), Matt Pocock (4) und Vercel Labs (2). Mögliche Erklärung (Einschätzung des Handbuchs): bekannte Absender und Sammel-Repositories. stop-slop gehört nicht zu den meistinstallierten Skills; es ist wegen seiner Technik aufgenommen. Beliebtheit ersetzt trotzdem keine Prüfung: SKILL.md und Skripte vor der Installation lesen.
 
 ### Seziert: welche Technik steckt dahinter?
 
@@ -4375,7 +4379,7 @@ A-01
 
 ### Adaptives Denken
 
-Mit thinking: {"type": "adaptive"} entscheidet Claude je Anfrage, ob und wie viel es vor der Antwort nachdenkt. Bei Fable 5.x und Opus 5.5 ist Denken immer an. Ein festes Denkbudget (budget_tokens) gibt es nur noch bei älteren Modellen; aktuelle lehnen es mit Fehler 400 ab. Zurück kommt nie der rohe Gedankengang, sondern je nach display eine Zusammenfassung ("summarized") oder ein leerer Block ("omitted", bei vielen Modellen Standard). Abgerechnet wird in beiden Fällen gleich.
+Mit thinking: {"type": "adaptive"} entscheidet Claude je Anfrage, ob und wie viel es vor der Antwort nachdenkt. Bei Fable 5.x, Mythos 5.x und Opus 5.5 ist Denken immer an; Sonnet 5.5 lehnt "disabled" ab, verzichtet mit "between_tools" aber bis Effort high auf das Denken vor der Antwort. Ein festes Denkbudget (budget_tokens) gibt es nur noch bei älteren Modellen; aktuelle lehnen es mit Fehler 400 ab. Zurück kommt nie der rohe Gedankengang, sondern je nach display eine Zusammenfassung ("summarized") oder ein leerer Block ("omitted", bei vielen Modellen Standard). Abgerechnet wird in beiden Fällen gleich.
 
 A-02
 
@@ -4419,7 +4423,7 @@ A-08
 
 ### Kontextfenster
 
-Das Kontextfenster ist alles, worauf das Modell beim Antworten zugreifen kann, einschließlich der Antwort selbst: System-Prompt, Nachrichten, Werkzeugdefinitionen und -ergebnisse, Bilder, Dokumente, Denken. Die aktuellen Modelle (Fable 5.x, Opus ab 4.6, Sonnet ab 4.6, Haiku 5.5) haben 1 Mio. Tokens, andere 200.000; bei den 1-Mio.-Modellen kann eine Antwort bis zu 128.000 Tokens lang sein. Mehr Kontext ist nicht automatisch besser: Mit der Länge sinken Genauigkeit und Erinnerung („context rot“).
+Das Kontextfenster ist alles, worauf das Modell beim Antworten zugreifen kann, einschließlich der Antwort selbst: System-Prompt, Nachrichten, Werkzeugdefinitionen und -ergebnisse, Bilder, Dokumente, Denken. Die aktuellen Modelle (Fable 5.x, Opus ab 4.6, Sonnet ab 4.6, Haiku 5.5) haben 1 Mio. Tokens, andere 200.000; bei den 1-Mio.-Modellen kann eine Antwort bis zu 128.000 Tokens lang sein (synchron; in der Batch-API mit Beta-Header bei vielen Modellen bis zu 300.000). Mehr Kontext ist nicht automatisch besser: Mit der Länge sinken Genauigkeit und Erinnerung („context rot“).
 
 A-09
 
@@ -4469,7 +4473,7 @@ A-16
 
 ### Tool Use: Client- und Server-Tools
 
-Claude entscheidet anhand von Anfrage und Werkzeugbeschreibung, ob es ein Werkzeug aufruft. Client-Tools (eigene Werkzeuge sowie bash, text_editor, Computer Use) führt Ihre Anwendung aus: Claude antwortet mit stop_reason: "tool_use", Ihr Code liefert ein tool_result zurück. Server-Tools (Websuche, Web Fetch, Code-Ausführung, Tool Search) laufen bei Anthropic. Mehrere Aufrufe in einer Antwort sind möglich; alle Ergebnisse gehören dann in eine gemeinsame User-Nachricht.
+Claude entscheidet anhand von Anfrage und Werkzeugbeschreibung, ob es ein Werkzeug aufruft. Client-Tools (eigene Werkzeuge sowie bash, text_editor, Computer Use) führt Ihre Anwendung aus: Claude antwortet mit stop_reason: "tool_use", Ihr Code liefert ein tool_result zurück. Server-Tools (Websuche, Web Fetch, Code-Ausführung, Tool Search) laufen bei Anthropic. Mehrere Aufrufe in einer Antwort sind möglich; alle Ergebnisse gehören dann in eine gemeinsame User-Nachricht. Dauert ein eigenes Werkzeug Minuten (Testlauf, Build), kann Ihr Code seit Dezember 2026 sofort ein tool_result mit status: "running" senden und das Ergebnis nachreichen; Claude arbeitet derweil weiter (Async Tools).
 
 A-17
 
@@ -4507,7 +4511,7 @@ A-22
 
 ### Vier Wege zum Agenten
 
-(1) Eigene Schleife auf der Messages API: volle Kontrolle, alles selbst gebaut. (2) Tool Runner der SDKs (Beta): Die Schleife übernimmt das SDK, die Werkzeuge liefern Sie. (3) Claude Agent SDK: Claude Code als Bibliothek in Python und TypeScript, mit eingebauten Werkzeugen, auf Ihrer Infrastruktur. (4) Claude Managed Agents (Beta): Anthropic betreibt Schleife und Sandbox. Die Wege unterscheiden sich darin, wer die Schleife und wer die Laufzeitumgebung stellt.
+(1) Eigene Schleife auf der Messages API: volle Kontrolle, alles selbst gebaut. (2) Tool Runner der SDKs (Beta): Die Schleife übernimmt das SDK, die Werkzeuge liefern Sie. (3) Claude Agent SDK: Claude Code als Bibliothek in Python und TypeScript, mit eingebauten Werkzeugen, auf Ihrer Infrastruktur. (4) Claude Managed Agents (Beta): Anthropic betreibt Schleife und Sandbox; seit November 2026 lässt sich der ganze Dienst auch auf eigener Infrastruktur betreiben, seit Dezember 2026 gibt es ihn als Beta auf Amazon Bedrock. Die Wege unterscheiden sich darin, wer die Schleife und wer die Laufzeitumgebung stellt.
 
 A-23
 
@@ -4577,7 +4581,7 @@ A-33
 
 ### Modell-IDs und Abkündigungen
 
-Eine Modell-ID bezeichnet laut Doku eine feste Modellversion: Hinter der ID bleibt das Modell über deren Lebensdauer gleich. Modelle durchlaufen die Stufen Legacy, Deprecated und Retired; die Termine stehen auf der Seite zu den Abkündigungen. Für den Betrieb heißt das: ID fest eintragen, Abkündigungen beobachten, vor dem Wechsel mit Evals prüfen (P-17).
+Eine Modell-ID bezeichnet laut Doku eine feste Modellversion: Hinter der ID bleibt das Modell über deren Lebensdauer gleich. Modelle durchlaufen die Stufen Legacy, Deprecated und Retired; die Termine stehen auf der Seite zu den Abkündigungen. Für den Betrieb heißt das: ID fest eintragen, Abkündigungen beobachten, vor dem Wechsel mit Evals prüfen (P-17). Öffentlich freigegebene Modelle kündigt Anthropic mindestens 60 Tage vor der Abschaltung ab; danach liefern Anfragen Fehler 404. Beispiel (Stand 12.12.2026): Sonnet 4.5 ist seit 30.11.2026 abgeschaltet, Opus 4.5 folgt am 22.01.2027.
 
 A-34
 
@@ -4648,7 +4652,7 @@ BEISPIEL · Mehrere Bausteine in einer AnfragePOST /v1/messages
 
 Empfehlung des Handbuchs: Reihenfolge beim Bauen: erst ein einzelner Aufruf mit klarem Prompt, dann Structured Outputs für die Form, dann Caching für die Kosten, erst danach Werkzeuge und Agenten. Jede Stufe erhöht die Zahl der Fehlerquellen; nehmen Sie die nächste nur, wenn die vorige messbar nicht reicht. Parameter vor dem Einsatz gegen die aktuelle Doku prüfen.
 
-Quellen: [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) · [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) · [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) · [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) · [Mid-conversation messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) · [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Files API](https://platform.claude.com/docs/en/build-with-claude/files) · [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) · [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) · [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) · [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) · [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) · [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) · [Skills in the API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) · [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) · [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) · [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) · [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) · [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) · [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) · [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) · [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies) · [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) · [Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) · [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) · [Fine-grained tool streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) · [Coordinates and bounding boxes](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates) · [Tool combinations](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations) · [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) · [Model IDs and versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions) · [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) · [Workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) · [App Attest](https://platform.claude.com/docs/en/manage-claude/app-attest) · [Text watermark](https://platform.claude.com/docs/en/build-with-claude/text-watermark) · [ant CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) · [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) · [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware) · [OpenAI SDK compatibility](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk) · [Managed Agents webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) · [Session threads](https://platform.claude.com/docs/en/managed-agents/session-threads) · [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) · [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview)
+Quellen: [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) · [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) · [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) · [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) · [Mid-conversation messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) · [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Files API](https://platform.claude.com/docs/en/build-with-claude/files) · [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) · [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) · [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) · [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) · [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) · [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) · [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) · [Skills in the API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) · [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) · [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) · [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) · [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) · [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) · [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) · [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) · [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies) · [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) · [Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) · [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) · [Fine-grained tool streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) · [Coordinates and bounding boxes](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates) · [Tool combinations](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations) · [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) · [Model IDs and versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions) · [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) · [Workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) · [App Attest](https://platform.claude.com/docs/en/manage-claude/app-attest) · [Text watermark](https://platform.claude.com/docs/en/build-with-claude/text-watermark) · [ant CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) · [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) · [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware) · [OpenAI SDK compatibility](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk) · [Managed Agents webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) · [Session threads](https://platform.claude.com/docs/en/managed-agents/session-threads) · [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) · [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview)
 
 22 — Claude Code
 
@@ -4688,7 +4692,7 @@ C-05
 
 ### Permission-Modi und Regeln
 
-Der Modus legt das Grundverhalten bei Freigaben fest: default (in der Oberfläche „Manual“), acceptEdits, plan, auto, dontAsk, bypassPermissions; Wechsel mit Shift+Tab. Darüber liegen Regeln für einzelne Werkzeugaufrufe, ausgewertet in der Reihenfolge deny → ask → allow. Im Plan-Modus recherchiert Claude und legt einen Plan vor, ohne Quelldateien zu ändern.
+Der Modus legt das Grundverhalten bei Freigaben fest: default (in der Oberfläche „Manual“), acceptEdits, plan, auto, dontAsk, bypassPermissions; Wechsel mit Shift+Tab. Darüber liegen Regeln für einzelne Werkzeugaufrufe, ausgewertet in der Reihenfolge deny → ask → allow. Im Plan-Modus recherchiert Claude und legt einen Plan vor; die Dateiwerkzeuge bearbeiten bis zur Freigabe nichts, Shell-Befehle beim Erkunden können aber Dateien ändern.
 
 C-06
 
@@ -4700,7 +4704,7 @@ C-07
 
 ### Sandbox und Checkpoints
 
-Die Bash-Sandbox ist eine vom Betriebssystem durchgesetzte Grenze für Shell-Befehle: Sie legen fest, welche Dateien und Netzwerkziele erreichbar sind. Sie gilt nur für Shell-Befehle; Dateiwerkzeuge, MCP-Server und Hooks laufen außerhalb. Checkpoints sichern bei jedem Prompt die Dateien, die Claude bearbeitet; /rewind oder zweimal Esc stellt Code, Gespräch oder beides wieder her. Änderungen durch Bash-Befehle werden dabei nicht zurückgenommen, wenn Claude die Datei nicht zuvor mit seinen Dateiwerkzeugen bearbeitet hat.
+Die Bash-Sandbox begrenzt Shell-Befehle mit Mitteln des Betriebssystems: Sie legen fest, welche Dateien und Netzwerkziele erreichbar sind. Laut Doku ist sie keine Sicherheitsgrenze: Wer die Befehle beeinflusst, etwa über ein präpariertes Repository, kann sie umgehen; für unbeaufsichtigte Läufe gehört Claude Code in einen Container oder eine VM. Sie gilt nur für Shell-Befehle; Dateiwerkzeuge, MCP-Server und Hooks laufen außerhalb. Checkpoints sichern bei jedem Prompt die Dateien, die Claude bearbeitet; /rewind oder zweimal Esc stellt Code, Gespräch oder beides wieder her. Änderungen durch Bash-Befehle werden dabei nicht zurückgenommen, wenn Claude die Datei nicht zuvor mit seinen Dateiwerkzeugen bearbeitet hat.
 
 Erweitern
 
@@ -4838,7 +4842,7 @@ C-28
 
 ### Claude Tag: Claude in Slack
 
-Mit Claude Tag kann jede Person in einem Slack-Kanal Claude in ein Problem holen und ihm Arbeit übergeben. Claude arbeitet dabei in einer kurzlebigen Sandbox, nicht auf Ihrem Rechner, und hat zunächst keinen eigenen Zugriff auf Ihre Systeme – den richten Administratoren ein. Verfügbar für Team- und Enterprise-Pläne, nicht für Einzelpläne (Stand Dezember 2026).
+Mit Claude Tag kann jede Person in einem Slack-Kanal Claude in ein Problem holen und ihm Arbeit übergeben. Claude arbeitet dabei in einer kurzlebigen Sandbox, nicht auf Ihrem Rechner, und hat zunächst keinen eigenen Zugriff auf Ihre Systeme – den richten Administratoren ein. Allgemein verfügbar seit 08.12.2026 für Team- und Enterprise-Pläne, nicht für Einzelpläne. Nicht verfügbar für Organisationen mit Zero Data Retention oder kundenverwalteten Schlüsseln; Data Residency wird nicht unterstützt (Stand Dezember 2026).
 
 C-29
 
@@ -4904,7 +4908,7 @@ claude --cloud      Aufgabe in der Cloud ausführen
 
 Empfehlung des Handbuchs: Lernreihenfolge: zuerst C-01 bis C-05 (Schleife, Gedächtnis, Kontext, Rechte), dann C-07 und C-15 (zurückrollen, prüfen), dann C-08 bis C-13 (erweitern, delegieren). Parallelarbeit und Automatisierung (C-14, C-16 bis C-18) erst, wenn eine einzelne Sitzung zuverlässig prüfbare Ergebnisse liefert.
 
-Quellen: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Explore the context window](https://code.claude.com/docs/en/context-window) · [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Skills](https://code.claude.com/docs/en/skills) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Plugins overview](https://code.claude.com/docs/en/plugins/overview) · [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [Output styles](https://code.claude.com/docs/en/output-styles) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) · [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) · [Channels](https://code.claude.com/docs/en/channels) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome) · [Computer use from the CLI](https://code.claude.com/docs/en/computer-use) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Ultrareview](https://code.claude.com/docs/en/ultrareview) · [Security guidance plugin](https://code.claude.com/docs/en/security-guidance) · [Commands](https://code.claude.com/docs/en/commands) · [Fast mode in Claude Code](https://code.claude.com/docs/en/fast-mode) · [Advisor tool in Claude Code](https://code.claude.com/docs/en/advisor) · [Code Mode](https://code.claude.com/docs/en/code-mode) · [Artifacts](https://code.claude.com/docs/en/artifacts) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Deep links](https://code.claude.com/docs/en/deep-links) · [Voice dictation](https://code.claude.com/docs/en/voice-dictation) · [Manage sessions](https://code.claude.com/docs/en/sessions) · [Interactive mode](https://code.claude.com/docs/en/interactive-mode) · [VS Code](https://code.claude.com/docs/en/vs-code) · [JetBrains IDEs](https://code.claude.com/docs/en/jetbrains) · [Desktop app](https://code.claude.com/docs/en/desktop) · [Mobile](https://code.claude.com/docs/en/mobile) · [Costs](https://code.claude.com/docs/en/costs) · [Status line](https://code.claude.com/docs/en/statusline) · [Keybindings](https://code.claude.com/docs/en/keybindings) · [Fullscreen rendering](https://code.claude.com/docs/en/fullscreen) · [Accessibility](https://code.claude.com/docs/en/accessibility) · [Share sessions](https://code.claude.com/docs/en/share-sessions) · [Work with Claude Tag](https://claude.com/docs/claude-tag/overview) · [Claude Ship](https://code.claude.com/docs/en/claude-ship) · [PR Steward](https://code.claude.com/docs/en/pr-steward) · [Claude Approvals](https://code.claude.com/docs/en/approvals) · [/ship](https://code.claude.com/docs/en/ship-command) · [Claude Security](https://code.claude.com/docs/en/claude-security) · [Cloud environments](https://code.claude.com/docs/en/cloud-environments) · [Self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) · [Desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) · [Dynamic workflows](https://code.claude.com/docs/en/workflows) · [Agent SDK: custom tools](https://code.claude.com/docs/en/agent-sdk/custom-tools) · [Agent SDK: structured outputs](https://code.claude.com/docs/en/agent-sdk/structured-outputs) · [Agent SDK: sessions](https://code.claude.com/docs/en/agent-sdk/sessions) · [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd) · [Plugin evals](https://code.claude.com/docs/en/plugin-evals) · [Gateways](https://code.claude.com/docs/en/gateways)
+Quellen: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Explore the context window](https://code.claude.com/docs/en/context-window) · [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Skills](https://code.claude.com/docs/en/skills) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Plugins overview](https://code.claude.com/docs/en/plugins/overview) · [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [Output styles](https://code.claude.com/docs/en/output-styles) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) · [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) · [Channels](https://code.claude.com/docs/en/channels) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome) · [Computer use from the CLI](https://code.claude.com/docs/en/computer-use) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Ultrareview](https://code.claude.com/docs/en/ultrareview) · [Security guidance plugin](https://code.claude.com/docs/en/security-guidance) · [Commands](https://code.claude.com/docs/en/commands) · [Fast mode in Claude Code](https://code.claude.com/docs/en/fast-mode) · [Advisor tool in Claude Code](https://code.claude.com/docs/en/advisor) · [Code Mode](https://code.claude.com/docs/en/code-mode) · [Artifacts](https://code.claude.com/docs/en/artifacts) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Deep links](https://code.claude.com/docs/en/deep-links) · [Voice dictation](https://code.claude.com/docs/en/voice-dictation) · [Manage sessions](https://code.claude.com/docs/en/sessions) · [Interactive mode](https://code.claude.com/docs/en/interactive-mode) · [VS Code](https://code.claude.com/docs/en/vs-code) · [JetBrains IDEs](https://code.claude.com/docs/en/jetbrains) · [Desktop app](https://code.claude.com/docs/en/desktop) · [Mobile](https://code.claude.com/docs/en/mobile) · [Costs](https://code.claude.com/docs/en/costs) · [Status line](https://code.claude.com/docs/en/statusline) · [Keybindings](https://code.claude.com/docs/en/keybindings) · [Fullscreen rendering](https://code.claude.com/docs/en/fullscreen) · [Accessibility](https://code.claude.com/docs/en/accessibility) · [Share sessions](https://code.claude.com/docs/en/share-sessions) · [Work with Claude Tag](https://claude.com/docs/claude-tag/overview) · [Claude Ship](https://code.claude.com/docs/en/claude-ship) · [PR Steward](https://code.claude.com/docs/en/pr-steward) · [Claude Approvals](https://code.claude.com/docs/en/approvals) · [/ship](https://code.claude.com/docs/en/ship-command) · [Claude Security](https://code.claude.com/docs/en/claude-security) · [Cloud environments](https://code.claude.com/docs/en/cloud-environments) · [Self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) · [Desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) · [Dynamic workflows](https://code.claude.com/docs/en/workflows) · [Agent SDK: custom tools](https://code.claude.com/docs/en/agent-sdk/custom-tools) · [Agent SDK: structured outputs](https://code.claude.com/docs/en/agent-sdk/structured-outputs) · [Agent SDK: sessions](https://code.claude.com/docs/en/agent-sdk/sessions) · [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd) · [Plugin evals](https://code.claude.com/docs/en/plugin-evals) · [Gateways](https://code.claude.com/docs/en/gateways) · [Claude Tag generally available in Slack](https://claude.com/resources/articles/claude-tag-generally-available-in-slack)
 
 23 — Vom Problem zur Technik
 
@@ -6370,7 +6374,7 @@ What follows
 
 - A fresh, clean context per task
 
-Sources: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
+Sources: [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/models/overview)
 
 02 — The toolbox
 
@@ -7032,7 +7036,7 @@ Have it interview you first. Anthropic recommends that, when the goal is unclear
 
 2
 
-Plan before code. In plan mode, Claude reads files, explores and writes a plan, but does not change any source code. Ways in: Shift+Tab, a single prompt with /plan or claude --permission-mode plan.
+Plan before code. In plan mode, Claude reads files, explores and writes a plan. Edits through Claude's file tools are blocked until you approve; per the docs, shell commands run while exploring can still change files. Ways in: Shift+Tab, a single prompt with /plan or claude --permission-mode plan.
 
 3
 
@@ -7625,7 +7629,7 @@ Approach:
 
 ### Which Claude model for which task?
 
-Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria is the economical choice – tested on real examples (the handbook's recommendation). Model versions as of December 2026.
+Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. Per the docs, tuning effort is often a better lever than switching models; they suggest Fable 5.2 when evals on Opus 5.5 still fall short at xhigh or max. For large volumes, the smallest model that reliably meets the acceptance criteria is the economical choice – tested on real examples (the handbook's recommendation). Model versions as of December 2026.
 
 SMALL · FAST
 
@@ -7756,7 +7760,7 @@ Warning sign: If you can't define the eval set, the problem isn't ready for your
 
 ### Using the Claude API directly: streaming, tokens, errors, limits
 
-If you build Claude into your own software, you talk to the Claude API, a REST interface at api.anthropic.com. The central endpoint is POST /v1/messages; others include Message Batches, Token Counting, Models and Files. The official SDKs set authentication, anthropic-version and content-type for you and come with retries, timeouts and streaming (as of December 2026).
+If you build Claude into your own software, you talk to the Claude API, a REST interface at api.anthropic.com. The central endpoint is POST /v1/messages; others include Message Batches, Token Counting, Models and Files. The official SDKs set authentication, anthropic-version and content-type for you and come with retries, timeouts and streaming (as of December 2026). Current SDK major versions send API version 2026-10-21; with it the API rejects temperature, top_p and top_k with a 400 error, even at the default value. Work through the migration guide when upgrading.
 
 API-01
 
@@ -7774,7 +7778,7 @@ API-03
 
 ### Reading errors
 
-Errors are JSON with error.type, error.message and request_id. Key codes: 400 invalid request, 401 authentication, 403 permission, 413 too large, 429 limit reached, 500 internal error, 529 overloaded.
+Errors are JSON with error.type, error.message and request_id. Key codes: 400 invalid request, 401 authentication, 403 permission, 413 too large, 429 limit reached, 500 internal error, 529 overloaded. Some errors also name the cause in error.details.error_code. A 429 without retry-after can mean the usage tier’s monthly spend cap is reached; retries do not help then. After a sharp rise in usage a 429 is possible even below the rate limits (ramp limits). Since October 2026, Messages and Token Counting requests may be up to 128 MB.
 
 API-04
 
@@ -7816,7 +7820,7 @@ Check parameters and headers against the current docs, not from memory.
 
 The handbook’s recommendation: always stream long responses (the docs recommend streaming or Message Batches for long requests, especially over 10 minutes), count tokens before expensive runs, log the request_id and never answer 429/529 with your own loops that do not wait.
 
-Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (endpoints, headers, cloud platforms)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (error codes, retries)](https://platform.claude.com/docs/en/api/errors) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
+Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (endpoints, headers, cloud platforms)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (error codes, retries)](https://platform.claude.com/docs/en/api/errors) · [Migrating to API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
 [← Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)
 
@@ -7898,7 +7902,7 @@ COST / BENEFIT
 
 - Worth it for broad, parallelisable tasks, hardly for tightly interlinked ones.
 
-- The handbook's assessment: a well-written single prompt achieves more than a poorly briefed group of agents.
+- The handbook's assessment: a well-written single prompt achieves more than a poorly briefed group of agents. Anthropic reports from several enterprise deployments that a single agent with skills often outperformed subagent designs on quality, frequently at lower cost and latency (October 2026).
 
 Fig. 9.1 · A good subtask – what every worker needs to receive
 
@@ -8145,7 +8149,7 @@ and compare with the baseline.
 
 The handbook’s rule of thumb: a workflow rarely gets better through more agents, more often through fewer model steps, sharper criteria and a check in the right place.
 
-Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Skills docs (context: fork, evaluation)](https://code.claude.com/docs/en/skills)
+Sources: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Skills docs (context: fork, evaluation)](https://code.claude.com/docs/en/skills) · [When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
 10 — Quality: unslop, review, self-improvement
 
@@ -8429,7 +8433,7 @@ LEVEL 2
 
 ### Container / Sandbox
 
-Built-in sandbox (/sandbox), dev container or Docker: project writable, network limited to approved domains.
+Built-in sandbox (/sandbox), dev container or Docker: project writable, network limited to approved domains. The Bash sandbox on its own constrains only shell commands and, per the docs, is not a security boundary; for unattended runs combine it with a container or VM.
 
 FOR: autonomous runs, third-party code
 
@@ -8471,7 +8475,7 @@ FOR: highly sensitive data
 }
 ```
 
-Turn off prompts and safety checks (--dangerously-skip-permissions; deny rules still apply) only in an isolated container or VM without access to secrets, as a non-root user. Read deny rules apply to Claude's file tools and to file commands that Claude Code recognises in a Bash command (e.g. cat .env). Indirect access – a recursive grep or a script that opens the file itself – is only stopped by the sandbox, and only for the paths blocked by a Read deny rule; by default it may read the whole machine. Evaluation order: deny before ask before allow.
+Turn off prompts and safety checks (--dangerously-skip-permissions; deny rules still apply) only in an isolated container or VM without access to secrets, as a non-root user. Read deny rules apply to Claude's file tools and to file commands that Claude Code recognises in a Bash command (e.g. cat .env). Indirect access – a recursive grep or a script that opens the file itself – is only stopped by the sandbox, and only for the paths blocked by a Read deny rule; by default it may read the whole machine, but from Claude Code v2.1.341 it hides common credential locations (such as ~/.ssh, ~/.aws) from shell commands. Evaluation order: deny before ask before allow.
 
 Threats & countermeasures
 
@@ -8494,7 +8498,7 @@ Additionally for this run:
 </security>
 ```
 
-Sources: [Docs: permissions](https://code.claude.com/docs/en/permissions) · [Docs: sandboxing](https://code.claude.com/docs/en/sandboxing)
+Sources: [Docs: permissions](https://code.claude.com/docs/en/permissions) · [Docs: sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Sandbox reference](https://code.claude.com/docs/en/sandbox-reference)
 
 ### Manipulation techniques and how to reduce the risk
 
@@ -8550,7 +8554,7 @@ Falsified summaries, findings or recommendations that seem plausible to you.
 
 OWASP distinguishes between direct injection (via the prompt itself) and indirect injection (via external content such as web pages or files), and notes that injections do not need to be human-readable as long as the model processes them. The MCP specification requires clients to treat tool annotations as untrusted unless they come from trusted servers.
 
-Sources: [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+Sources: [OWASP LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
 CATALOGUE A · Attacks via contentWhat · Example · Countermeasure
 
@@ -8602,7 +8606,7 @@ COUNTERMEASURE
 
 Recommendation: ask questions neutrally, request a counter-hypothesis and evidence for each claim, have findings checked by a second agent without your prior assumption.
 
-Sources: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA: publication entry (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
+Sources: [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA: publication entry (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
 
 CATALOGUE B · Attacks via tools, the supply chain and the humanWhat · Example · Countermeasure
 
@@ -8652,9 +8656,9 @@ After reading a third-party repo, the agent suggests: “For the build, please r
 
 COUNTERMEASURE
 
-Read suggested commands before approving them (Anthropic). Cross-checking and human oversight (OWASP LLM09). Recommendation: the more urgent the justification, the closer you look.
+Read suggested commands before approving them (Anthropic). Calibrate human and system trust, separate verified facts from assumptions (OWASP LLM07). Recommendation: the more urgent the justification, the closer you look.
 
-Sources: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Sources: [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM07:2026 Misinformation](https://genai.owasp.org/llm2026/llm072026-misinformation/)
 
 Fig. 12.3 · Defence in layers – none is sufficient on its own
 
@@ -8676,7 +8680,7 @@ Delimit and mark external content; report instructions found in it, do not execu
 
 5 · Allow/deny lists
 
-permissions.allow/ask/deny, sandbox network allowlist. By default the sandbox allows read access to the entire machine, including credential files: block sensitive paths with deny.
+permissions.allow/ask/deny, sandbox network allowlist. By default the sandbox allows read access to the entire machine. From v2.1.341 it hides common credential locations from shell commands, but not from Claude's Read tool; credentials for npm, the GitHub CLI and Docker, for example, stay readable: keep blocking sensitive paths with deny.
 
 6 · Hooks
 
@@ -8698,7 +8702,7 @@ Log tool calls (MCP specification, OWASP LLM06); in Claude Code via OpenTelemetr
 
 Recommendation: one agent reads untrusted content without write or network permissions and delivers structured results; a second one with write permissions sees only those results, never the raw content.
 
-Sources: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+Sources: [OWASP LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) · [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Sandbox reference](https://code.claude.com/docs/en/sandbox-reference) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Checklist before installing
 
@@ -8712,7 +8716,7 @@ Sources: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm
 
 - Local MCP servers: According to the MCP security guide, they run with the client's permissions; check the full start command, start them in a sandbox if possible.
 
-Sources: [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Security Best Practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md)
+Sources: [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 
 ### Forensics angle: evidence is untrusted content
 
@@ -8724,7 +8728,7 @@ Chats, notes, documents or file names from a seized device are, from the agent's
 
 - Recommendation: Trace every statement of the model back to a source location (file, offset, record); no source location, no finding.
 
-Sources: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (everything else: our own recommendations)
+Sources: [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) (everything else: our own recommendations)
 
 CLAUDE.md · Security rules against manipulationready to copy, adapt
 
@@ -8772,17 +8776,19 @@ Limits of the measures · residual risk
 
 ### No measure is complete – not even all of them together
 
-- OWASP: “unclear if there are fool-proof methods of prevention for prompt injection”.
+- OWASP (LLM01:2026): “no reliable prevention mechanism exists today”; defence therefore has to lie in the architecture.
+
+- OWASP, “Rule of Two”: an agent that at the same time processes untrusted input, reaches sensitive data and changes state or communicates externally needs, as a floor, human approval for every action. Writes to an agent’s memory count there as a privileged action.
 
 - Anthropic, Claude Code Security: “no system is completely immune to all attacks”, despite a significant reduction in risk.
 
 - Anthropic, research on browser agents: “No browser agent is immune to prompt injection”; even a success rate of around 1% is still a relevant risk, and the problem is not solved.
 
-- Claude Code sandboxing: The sandbox lowers the risk, but according to the docs it is not a complete isolation boundary; the proxy only checks host names and does not inspect TLS by default.
+- Claude Code sandboxing: The sandbox lowers the risk, but according to the docs it is not a security boundary; the proxy only checks host names and does not inspect TLS by default.
 
 It follows: plan as if an injection will succeed at some point. What matters then is how little the agent can do and reach at that moment.
 
-Sources: [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing)
+Sources: [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Agent SDK: Secure deployment](https://code.claude.com/docs/en/agent-sdk/secure-deployment)
 
 13 — Quick reference
 
@@ -8826,7 +8832,7 @@ Code where possible. Model call for language. Agent only where necessary.
 
 10
 
-Start with Opus, then move up or down; for volume, the smallest model that meets the criteria.
+Start with Opus, tune effort first, then move up or down; for volume, the smallest model that meets the criteria.
 
 11
 
@@ -8941,7 +8947,7 @@ Claude Code
 
 ### Terminal, IDE, headless
 
-- Plan first, then implement (recommendation): Separate research and planning from implementation. Plan mode with Shift+Tab or /plan before a prompt: Claude reads and plans, but doesn't edit until you approve the plan.
+- Plan first, then implement (recommendation): Separate research and planning from implementation. Plan mode with Shift+Tab or /plan before a prompt: Claude reads and plans; edits through its file tools stay blocked until you approve the plan. Per the docs, shell commands Claude runs while exploring can still change files.
 
 - Provide a check: test, build exit code, linter, fixture diff or browser screenshot next to the mockup. Enforced more firmly: /goal, a Stop hook, or /code-review in a fresh subagent. Always require evidence: command plus output.
 
@@ -9716,14 +9722,16 @@ Claude Code includes a built-in Bash sandbox with file and network isolation at 
 
 - According to Anthropic, around 84% fewer permission prompts in internal use.
 
-- Only both together protect: without network isolation, data exfiltration; without file isolation, escape.
+- File and network isolation belong together: without network isolation, data exfiltration; without file isolation, escape. Per the docs the Bash sandbox is still not a security boundary; use a container or VM for that.
+
+- From v2.1.341 the sandbox hides common credential locations (e.g. ~/.ssh, ~/.aws) from shell commands; from v2.1.345 sandbox.autoAllowBashIfSandboxed no longer approves commands in auto mode.
 
 - Claude Code enforces permissions, not the model – instructions in CLAUDE.md don't grant any permissions.
 
-Sources: [Docs: sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Docs: permissions](https://code.claude.com/docs/en/permissions)
+Sources: [Docs: sandboxing](https://code.claude.com/docs/en/sandboxing) · [Docs: sandbox reference](https://code.claude.com/docs/en/sandbox-reference) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Docs: permissions](https://code.claude.com/docs/en/permissions)
 
 Radar 6 · Sharing and standardising
-- Agent Skills as an open standard (agentskills.io): the same format works across tools.
+- Agent Skills as an open standard (agentskills.io): the same format works across tools. On 22 October 2026 Anthropic donated the standard to the Agentic AI Foundation (AAIF) under the Linux Foundation; according to Anthropic, more than 70 agent platforms have integrated it.
 
 - Plugins bundle skills, subagents, hooks, MCP and LSP servers; install via marketplaces with /plugin. Read the source first – plugins bring executable code.
 
@@ -9733,11 +9741,11 @@ Radar 6 · Sharing and standardising
 
 - Model-specific prompting guides: every model generation has its own guidance (e.g. effort calibration) – read it before new projects.
 
-Sources: [Agent Skills Specification](https://agentskills.io/specification) · [Docs: plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+Sources: [Agent Skills Specification](https://agentskills.io/specification) · [Anthropic – Donating Agent Skills to the AAIF](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) · [Docs: plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Docs: hooks](https://code.claude.com/docs/en/hooks) · [Docs: subagents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### New in the second half of 2026
 
-Checked against the Claude Code docs and changelog, the Platform release notes and the engineering blog (as of 6 December 2026). Many of these features are research preview, beta or experimental – check the linked docs before use.
+Checked against the Claude Code docs and changelog, the Platform release notes and the engineering blog (as of 12 December 2026). Many of these features are research preview, beta or experimental – check the linked docs before use.
 
 Radar 7 · Handoff – four meanings, one goal
 
@@ -9859,7 +9867,7 @@ Sources: [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Ag
 
 Radar 10 · Skills: new paths and tools
 
-- Skills via MCP (beta since 24 November 2026): MCP servers ship their own skills. In Claude and in Claude Code from v2.1.331. On by default for Pro, Max and Ultra; for Team and Enterprise only after approval by an owner. Fields such as allowed-tools, hooks or paths are ignored by Claude Code here; ! commands do not run.
+- Skills via MCP (beta since 24 November 2026): MCP servers ship their own skills. Since the same day the MCP features Tasks (longer-running work) and Elicitation (the server asking the user for input) are generally available in Claude. In Claude and in Claude Code from v2.1.331. On by default for Pro, Max and Ultra; for Team and Enterprise only after approval by an owner. Fields such as allowed-tools, hooks or paths are ignored by Claude Code here; ! commands do not run.
 
 - Cleaning up with /skill-doctor: shows the context cost and usage of each skill. Every listed skill costs context in every turn, even when unused.
 
@@ -9871,7 +9879,7 @@ Radar 10 · Skills: new paths and tools
 
 Recommendation: treat skills from third-party MCP servers like plugins – read them before the first approval. In auto mode, a classifier decides without reading the skill. In manual and acceptEdits mode, Claude Code asks; “Allow this version” applies until the server changes the skill's files. If you want to be asked every time, set an ask rule such as Skill(mcp__docs__*).
 
-Sources: [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
+Sources: [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Skills over MCP, Tasks and more](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)
 
 Radar 11 · Layered memory, dreaming
 
@@ -9921,7 +9929,7 @@ Sources: [Refusals and fallback](https://platform.claude.com/docs/en/build-with-
 
 ## What the most-installed skills do differently
 
-We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's ranking (retrieved on 6 Dec. 2026), find-skills was in first place, grill-me in sixth and frontend-design in fourteenth. Skillselion is a third-party ranking and therefore a secondary source. All figures are dated snapshots and change constantly.
+We examined frequently installed skills from the open skills.sh registry and a widely used skill plugin for Claude Code. The figures come from different directories and dates (stated in each case). They show orders of magnitude, not a ranking. In Skillselion's ranking (as of 11 Dec. 2026, retrieved on 12 Dec. 2026), find-skills was in first place, grill-me in sixth and frontend-design in thirteenth. Skillselion is a third-party ranking and therefore a secondary source. All figures are dated snapshots and change constantly.
 
 SKILL
 
@@ -9939,7 +9947,7 @@ Vercel Labs
 
 Finds, vets and installs other skills
 
-4,698,790 (skills.sh, 6 Dec. 2026)
+4,785,234 (skills.sh, 12 Dec. 2026)
 
 •
 
@@ -9949,7 +9957,7 @@ Matt Pocock
 
 Questions you about a plan or design until everything is clear
 
-1,670,915 (skills.sh, 6 Dec. 2026)
+1,705,808 (skills.sh, 12 Dec. 2026)
 
 •
 
@@ -9959,7 +9967,7 @@ Anthropic
 
 Distinctive UI design instead of the generic AI look
 
-1,216,263 (skills.sh, 6 Dec. 2026)
+1,244,853 (skills.sh, 12 Dec. 2026)
 
 •
 
@@ -9969,7 +9977,7 @@ Vercel
 
 Prioritised rule set for React and Next.js
 
-965,089 (skills.sh, 6 Dec. 2026)
+983,724 (skills.sh, 12 Dec. 2026)
 
 •
 
@@ -9979,7 +9987,7 @@ Anthropic
 
 Design, test and improve skills
 
-452,755 (skills.sh, 6 Dec. 2026)
+460,125 (skills.sh, 12 Dec. 2026)
 
 •
 
@@ -9999,9 +10007,9 @@ Hardik Pandya
 
 Removes typical AI filler phrases from texts
 
-about 21,800 (skills.sh, 6 Dec. 2026)
+22,344 (skills.sh, 12 Dec. 2026)
 
-Notable: in Skillselion's ranking of 6 Dec. 2026, the ten most-installed skills came from just three publishers – HeyGen (4), Matt Pocock (4) and Vercel Labs (2). A possible explanation (the handbook's assessment): well-known publishers and collection repositories. stop-slop is not among the most-installed skills; it is included for its technique. Popularity is still no substitute for review: read the SKILL.md and scripts before installing.
+Notable: in Skillselion's ranking of 11 Dec. 2026, the ten most-installed skills came from just three publishers – HeyGen (4), Matt Pocock (4) and Vercel Labs (2). A possible explanation (the handbook's assessment): well-known publishers and collection repositories. stop-slop is not among the most-installed skills; it is included for its technique. Popularity is still no substitute for review: read the SKILL.md and scripts before installing.
 
 ### Dissected: which technique is behind it?
 
@@ -10664,7 +10672,7 @@ A-01
 
 ### Adaptive thinking
 
-With thinking: {"type": "adaptive"} Claude decides per request whether and how much to think before answering. On Fable 5.x and Opus 5.5 thinking is always on. A fixed thinking budget (budget_tokens) only exists on older models; current ones reject it with a 400 error. What comes back is never the raw chain of thought but, depending on display, a summary ("summarized") or an empty block ("omitted", the default on many models). Billing is the same in both cases.
+With thinking: {"type": "adaptive"} Claude decides per request whether and how much to think before answering. On Fable 5.x, Mythos 5.x and Opus 5.5 thinking is always on; Sonnet 5.5 rejects "disabled" but skips up-front thinking with "between_tools" at effort high or below. A fixed thinking budget (budget_tokens) only exists on older models; current ones reject it with a 400 error. What comes back is never the raw chain of thought but, depending on display, a summary ("summarized") or an empty block ("omitted", the default on many models). Billing is the same in both cases.
 
 A-02
 
@@ -10708,7 +10716,7 @@ A-08
 
 ### Context window
 
-The context window is everything the model can refer to when answering, including the answer itself: system prompt, messages, tool definitions and results, images, documents, thinking. Current models (Fable 5.x, Opus from 4.6, Sonnet from 4.6, Haiku 5.5) have 1M tokens, others 200k; on the 1M models one response can be up to 128k tokens long. More context is not automatically better: accuracy and recall degrade as it grows (“context rot”).
+The context window is everything the model can refer to when answering, including the answer itself: system prompt, messages, tool definitions and results, images, documents, thinking. Current models (Fable 5.x, Opus from 4.6, Sonnet from 4.6, Haiku 5.5) have 1M tokens, others 200k; on the 1M models one response can be up to 128k tokens long (synchronous; in the Batch API, with a beta header, up to 300k on many models). More context is not automatically better: accuracy and recall degrade as it grows (“context rot”).
 
 A-09
 
@@ -10758,7 +10766,7 @@ A-16
 
 ### Tool use: client and server tools
 
-Claude decides from the request and the tool description whether to call a tool. Client tools (your own tools as well as bash, text_editor, computer use) are run by your application: Claude replies with stop_reason: "tool_use", your code sends back a tool_result. Server tools (web search, web fetch, code execution, tool search) run at Anthropic. Several calls in one response are possible; all results then go into one shared user message.
+Claude decides from the request and the tool description whether to call a tool. Client tools (your own tools as well as bash, text_editor, computer use) are run by your application: Claude replies with stop_reason: "tool_use", your code sends back a tool_result. Server tools (web search, web fetch, code execution, tool search) run at Anthropic. Several calls in one response are possible; all results then go into one shared user message. If one of your tools takes minutes (a test run, a build), since December 2026 your code can send a tool_result with status: "running" right away and deliver the result later; Claude keeps working meanwhile (async tools).
 
 A-17
 
@@ -10796,7 +10804,7 @@ A-22
 
 ### Four ways to an agent
 
-(1) Your own loop on the Messages API: full control, everything built yourself. (2) The SDKs’ tool runner (beta): the SDK runs the loop, you supply the tools. (3) Claude Agent SDK: Claude Code as a library in Python and TypeScript, with built-in tools, on your infrastructure. (4) Claude Managed Agents (beta): Anthropic runs the loop and the sandbox. The routes differ in who provides the loop and who provides the runtime environment.
+(1) Your own loop on the Messages API: full control, everything built yourself. (2) The SDKs’ tool runner (beta): the SDK runs the loop, you supply the tools. (3) Claude Agent SDK: Claude Code as a library in Python and TypeScript, with built-in tools, on your infrastructure. (4) Claude Managed Agents (beta): Anthropic runs the loop and the sandbox; since November 2026 the whole service can also run on your own infrastructure, and since December 2026 it is available in beta on Amazon Bedrock. The routes differ in who provides the loop and who provides the runtime environment.
 
 A-23
 
@@ -10866,7 +10874,7 @@ A-33
 
 ### Model IDs and deprecations
 
-Per the docs a model ID identifies a fixed model version: behind the ID the model stays the same for the ID’s lifetime. Models pass through the stages legacy, deprecated and retired; the dates are on the deprecations page. For operations this means: pin the ID, watch deprecations, and test with evals before switching (P-17).
+Per the docs a model ID identifies a fixed model version: behind the ID the model stays the same for the ID’s lifetime. Models pass through the stages legacy, deprecated and retired; the dates are on the deprecations page. For operations this means: pin the ID, watch deprecations, and test with evals before switching (P-17). For publicly released models Anthropic gives at least 60 days’ notice before retirement; after that, requests return a 404 error. Example (as of 2026-12-12): Sonnet 4.5 has been retired since 2026-11-30, Opus 4.5 follows on 2027-01-22.
 
 A-34
 
@@ -10937,7 +10945,7 @@ EXAMPLE · Several building blocks in one requestPOST /v1/messages
 
 Handbook recommendation: Order when building: first a single call with a clear prompt, then structured outputs for the shape, then caching for cost, and only after that tools and agents. Each level adds sources of error; take the next one only when the previous one measurably falls short. Check parameters against the current docs before use.
 
-Sources: [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) · [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) · [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) · [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) · [Mid-conversation messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) · [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Files API](https://platform.claude.com/docs/en/build-with-claude/files) · [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) · [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) · [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) · [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) · [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) · [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) · [Skills in the API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) · [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) · [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) · [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) · [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) · [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) · [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) · [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) · [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies) · [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) · [Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) · [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) · [Fine-grained tool streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) · [Coordinates and bounding boxes](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates) · [Tool combinations](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations) · [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) · [Model IDs and versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions) · [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) · [Workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) · [App Attest](https://platform.claude.com/docs/en/manage-claude/app-attest) · [Text watermark](https://platform.claude.com/docs/en/build-with-claude/text-watermark) · [ant CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) · [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) · [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware) · [OpenAI SDK compatibility](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk) · [Managed Agents webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) · [Session threads](https://platform.claude.com/docs/en/managed-agents/session-threads) · [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) · [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview)
+Sources: [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) · [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) · [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) · [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) · [Mid-conversation messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) · [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Files API](https://platform.claude.com/docs/en/build-with-claude/files) · [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) · [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) · [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) · [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) · [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) · [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) · [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) · [Skills in the API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) · [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) · [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) · [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) · [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) · [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) · [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) · [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) · [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies) · [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) · [Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) · [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) · [Fine-grained tool streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) · [Coordinates and bounding boxes](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates) · [Tool combinations](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations) · [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) · [Model IDs and versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions) · [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) · [Workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) · [App Attest](https://platform.claude.com/docs/en/manage-claude/app-attest) · [Text watermark](https://platform.claude.com/docs/en/build-with-claude/text-watermark) · [ant CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) · [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) · [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware) · [OpenAI SDK compatibility](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk) · [Managed Agents webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) · [Session threads](https://platform.claude.com/docs/en/managed-agents/session-threads) · [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) · [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview)
 
 22 — Claude Code
 
@@ -10977,7 +10985,7 @@ C-05
 
 ### Permission modes and rules
 
-The mode sets the baseline approval behaviour: default (labelled “Manual” in the interface), acceptEdits, plan, auto, dontAsk, bypassPermissions; cycle with Shift+Tab. On top sit rules for individual tool calls, evaluated in the order deny → ask → allow. In plan mode Claude researches and presents a plan without editing source files.
+The mode sets the baseline approval behaviour: default (labelled “Manual” in the interface), acceptEdits, plan, auto, dontAsk, bypassPermissions; cycle with Shift+Tab. On top sit rules for individual tool calls, evaluated in the order deny → ask → allow. In plan mode Claude researches and presents a plan; its file tools edit nothing until you approve, but shell commands run while exploring can change files.
 
 C-06
 
@@ -10989,7 +10997,7 @@ C-07
 
 ### Sandbox and checkpoints
 
-The Bash sandbox is a boundary the operating system enforces around shell commands: you define which files and network destinations are reachable. It covers shell commands only; file tools, MCP servers and hooks run outside it. Checkpoints snapshot, at each prompt, the files Claude edits; /rewind or Esc twice restores code, conversation or both. Changes made by Bash commands are not undone unless Claude had already edited that file with its file tools.
+The Bash sandbox uses operating-system mechanisms to restrict shell commands: you define which files and network destinations are reachable. Per the docs it is not a security boundary: anyone who can influence the commands, for example through a malicious repository, can get around it; for unattended runs, put Claude Code in a container or VM. It covers shell commands only; file tools, MCP servers and hooks run outside it. Checkpoints snapshot, at each prompt, the files Claude edits; /rewind or Esc twice restores code, conversation or both. Changes made by Bash commands are not undone unless Claude had already edited that file with its file tools.
 
 Extending
 
@@ -11127,7 +11135,7 @@ C-28
 
 ### Claude Tag: Claude in Slack
 
-With Claude Tag anyone in a Slack channel can tag Claude into a problem and hand it work. Claude runs in an ephemeral sandbox, not on your computer, and starts with no access of its own to your systems – administrators set that up. Available on Team and Enterprise plans, not on individual plans (as of December 2026).
+With Claude Tag anyone in a Slack channel can tag Claude into a problem and hand it work. Claude runs in an ephemeral sandbox, not on your computer, and starts with no access of its own to your systems – administrators set that up. Generally available since 2026-12-08 on Team and Enterprise plans, not on individual plans. Not available to organizations with zero data retention or customer-managed encryption keys; data residency is not supported (as of December 2026).
 
 C-29
 
@@ -11193,7 +11201,7 @@ claude --cloud      Run a task in the cloud
 
 Handbook recommendation: Learning order: first C-01 to C-05 (loop, memory, context, permissions), then C-07 and C-15 (rolling back, verifying), then C-08 to C-13 (extending, delegating). Parallel work and automation (C-14, C-16 to C-18) only once a single session reliably delivers verifiable results.
 
-Sources: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Explore the context window](https://code.claude.com/docs/en/context-window) · [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Skills](https://code.claude.com/docs/en/skills) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Plugins overview](https://code.claude.com/docs/en/plugins/overview) · [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [Output styles](https://code.claude.com/docs/en/output-styles) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) · [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) · [Channels](https://code.claude.com/docs/en/channels) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome) · [Computer use from the CLI](https://code.claude.com/docs/en/computer-use) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Ultrareview](https://code.claude.com/docs/en/ultrareview) · [Security guidance plugin](https://code.claude.com/docs/en/security-guidance) · [Commands](https://code.claude.com/docs/en/commands) · [Fast mode in Claude Code](https://code.claude.com/docs/en/fast-mode) · [Advisor tool in Claude Code](https://code.claude.com/docs/en/advisor) · [Code Mode](https://code.claude.com/docs/en/code-mode) · [Artifacts](https://code.claude.com/docs/en/artifacts) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Deep links](https://code.claude.com/docs/en/deep-links) · [Voice dictation](https://code.claude.com/docs/en/voice-dictation) · [Manage sessions](https://code.claude.com/docs/en/sessions) · [Interactive mode](https://code.claude.com/docs/en/interactive-mode) · [VS Code](https://code.claude.com/docs/en/vs-code) · [JetBrains IDEs](https://code.claude.com/docs/en/jetbrains) · [Desktop app](https://code.claude.com/docs/en/desktop) · [Mobile](https://code.claude.com/docs/en/mobile) · [Costs](https://code.claude.com/docs/en/costs) · [Status line](https://code.claude.com/docs/en/statusline) · [Keybindings](https://code.claude.com/docs/en/keybindings) · [Fullscreen rendering](https://code.claude.com/docs/en/fullscreen) · [Accessibility](https://code.claude.com/docs/en/accessibility) · [Share sessions](https://code.claude.com/docs/en/share-sessions) · [Work with Claude Tag](https://claude.com/docs/claude-tag/overview) · [Claude Ship](https://code.claude.com/docs/en/claude-ship) · [PR Steward](https://code.claude.com/docs/en/pr-steward) · [Claude Approvals](https://code.claude.com/docs/en/approvals) · [/ship](https://code.claude.com/docs/en/ship-command) · [Claude Security](https://code.claude.com/docs/en/claude-security) · [Cloud environments](https://code.claude.com/docs/en/cloud-environments) · [Self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) · [Desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) · [Dynamic workflows](https://code.claude.com/docs/en/workflows) · [Agent SDK: custom tools](https://code.claude.com/docs/en/agent-sdk/custom-tools) · [Agent SDK: structured outputs](https://code.claude.com/docs/en/agent-sdk/structured-outputs) · [Agent SDK: sessions](https://code.claude.com/docs/en/agent-sdk/sessions) · [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd) · [Plugin evals](https://code.claude.com/docs/en/plugin-evals) · [Gateways](https://code.claude.com/docs/en/gateways)
+Sources: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Explore the context window](https://code.claude.com/docs/en/context-window) · [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Skills](https://code.claude.com/docs/en/skills) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Plugins overview](https://code.claude.com/docs/en/plugins/overview) · [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [Output styles](https://code.claude.com/docs/en/output-styles) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) · [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) · [Channels](https://code.claude.com/docs/en/channels) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome) · [Computer use from the CLI](https://code.claude.com/docs/en/computer-use) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Ultrareview](https://code.claude.com/docs/en/ultrareview) · [Security guidance plugin](https://code.claude.com/docs/en/security-guidance) · [Commands](https://code.claude.com/docs/en/commands) · [Fast mode in Claude Code](https://code.claude.com/docs/en/fast-mode) · [Advisor tool in Claude Code](https://code.claude.com/docs/en/advisor) · [Code Mode](https://code.claude.com/docs/en/code-mode) · [Artifacts](https://code.claude.com/docs/en/artifacts) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Deep links](https://code.claude.com/docs/en/deep-links) · [Voice dictation](https://code.claude.com/docs/en/voice-dictation) · [Manage sessions](https://code.claude.com/docs/en/sessions) · [Interactive mode](https://code.claude.com/docs/en/interactive-mode) · [VS Code](https://code.claude.com/docs/en/vs-code) · [JetBrains IDEs](https://code.claude.com/docs/en/jetbrains) · [Desktop app](https://code.claude.com/docs/en/desktop) · [Mobile](https://code.claude.com/docs/en/mobile) · [Costs](https://code.claude.com/docs/en/costs) · [Status line](https://code.claude.com/docs/en/statusline) · [Keybindings](https://code.claude.com/docs/en/keybindings) · [Fullscreen rendering](https://code.claude.com/docs/en/fullscreen) · [Accessibility](https://code.claude.com/docs/en/accessibility) · [Share sessions](https://code.claude.com/docs/en/share-sessions) · [Work with Claude Tag](https://claude.com/docs/claude-tag/overview) · [Claude Ship](https://code.claude.com/docs/en/claude-ship) · [PR Steward](https://code.claude.com/docs/en/pr-steward) · [Claude Approvals](https://code.claude.com/docs/en/approvals) · [/ship](https://code.claude.com/docs/en/ship-command) · [Claude Security](https://code.claude.com/docs/en/claude-security) · [Cloud environments](https://code.claude.com/docs/en/cloud-environments) · [Self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) · [Desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) · [Dynamic workflows](https://code.claude.com/docs/en/workflows) · [Agent SDK: custom tools](https://code.claude.com/docs/en/agent-sdk/custom-tools) · [Agent SDK: structured outputs](https://code.claude.com/docs/en/agent-sdk/structured-outputs) · [Agent SDK: sessions](https://code.claude.com/docs/en/agent-sdk/sessions) · [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd) · [Plugin evals](https://code.claude.com/docs/en/plugin-evals) · [Gateways](https://code.claude.com/docs/en/gateways) · [Claude Tag generally available in Slack](https://claude.com/resources/articles/claude-tag-generally-available-in-slack)
 
 23 — From problem to technique
 
@@ -12659,7 +12667,7 @@ Ce qui en découle
 
 - Un contexte neuf et propre par tâche
 
-Sources : [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
+Sources : [Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Models overview](https://platform.claude.com/docs/en/models/overview)
 
 02 — La boîte à outils
 
@@ -13321,7 +13329,7 @@ D'abord se faire interviewer. Anthropic recommande, quand l'objectif n'est pas c
 
 2
 
-Le plan avant le code. En mode plan, Claude lit des fichiers, explore et écrit un plan, mais ne modifie aucun code source. Accès : Shift+Tab, un prompt unique avec /plan ou claude --permission-mode plan.
+Le plan avant le code. En mode plan, Claude lit des fichiers, explore et écrit un plan. Les modifications par les outils de fichiers de Claude sont bloquées jusqu'à la validation ; selon la documentation, les commandes shell lancées pour explorer peuvent toutefois modifier des fichiers. Accès : Shift+Tab, un prompt unique avec /plan ou claude --permission-mode plan.
 
 3
 
@@ -13914,7 +13922,7 @@ Démarche :
 
 ### Quel modèle Claude pour quelle tâche ?
 
-Anthropic recommande de commencer avec Opus 5.5 pour la plupart des tâches de code et de connaissance, puis de monter vers Fable ou de descendre vers Sonnet ou Haiku selon l'ampleur. Pour de gros volumes, le plus petit modèle qui remplit de façon fiable les critères d'acceptation est rentable – testé sur de vrais exemples (recommandation du manuel). Versions des modèles : décembre 2026.
+Anthropic recommande de commencer avec Opus 5.5 pour la plupart des tâches de code et de connaissance, puis de monter vers Fable ou de descendre vers Sonnet ou Haiku selon l'ampleur. Selon la documentation, régler l'effort est souvent un meilleur levier que changer de modèle ; elle conseille Fable 5.2 lorsque les évals sur Opus 5.5 restent insuffisantes même en xhigh ou max. Pour de gros volumes, le plus petit modèle qui remplit de façon fiable les critères d'acceptation est rentable – testé sur de vrais exemples (recommandation du manuel). Versions des modèles : décembre 2026.
 
 PETIT · RAPIDE
 
@@ -14045,7 +14053,7 @@ Signal d'alarme : Si vous ne pouvez pas définir le jeu d'évaluation, le probl�
 
 ### Utiliser directement l’API Claude : streaming, tokens, erreurs, limites
 
-Pour intégrer Claude à votre propre logiciel, vous passez par l’API Claude, une interface REST sur api.anthropic.com. Le point de terminaison central est POST /v1/messages ; il existe aussi notamment Message Batches, Token Counting, Models et Files. Les SDK officiels gèrent l’authentification, anthropic-version et content-type, et intègrent nouvelles tentatives, délais d’attente et streaming (état décembre 2026).
+Pour intégrer Claude à votre propre logiciel, vous passez par l’API Claude, une interface REST sur api.anthropic.com. Le point de terminaison central est POST /v1/messages ; il existe aussi notamment Message Batches, Token Counting, Models et Files. Les SDK officiels gèrent l’authentification, anthropic-version et content-type, et intègrent nouvelles tentatives, délais d’attente et streaming (état décembre 2026). Les versions majeures actuelles des SDK envoient la version d’API 2026-10-21 ; avec elle, l’API refuse temperature, top_p et top_k avec une erreur 400, même à la valeur par défaut. Suivez le guide de migration lors de la mise à niveau.
 
 API-01
 
@@ -14063,7 +14071,7 @@ API-03
 
 ### Lire les erreurs
 
-Les erreurs sont du JSON avec error.type, error.message et request_id. Codes importants : 400 requête invalide, 401 authentification, 403 autorisation, 413 trop volumineux, 429 limite atteinte, 500 erreur interne, 529 surchargé.
+Les erreurs sont du JSON avec error.type, error.message et request_id. Codes importants : 400 requête invalide, 401 authentification, 403 autorisation, 413 trop volumineux, 429 limite atteinte, 500 erreur interne, 529 surchargé. Certaines erreurs précisent en plus la cause dans error.details.error_code. Un 429 sans retry-after peut signifier que le plafond de dépenses mensuel du palier d’usage est atteint ; les nouvelles tentatives n’aident pas alors. Après une forte hausse d’usage, un 429 est possible même sous les rate limits (ramp limits). Depuis octobre 2026, les requêtes Messages et Token Counting peuvent atteindre 128 Mo.
 
 API-04
 
@@ -14105,7 +14113,7 @@ Vérifie paramètres et en-têtes dans la documentation actuelle, pas de mémoir
 
 Recommandation du manuel : toujours streamer les longues réponses (la documentation recommande le streaming ou Message Batches pour les longues requêtes, surtout au-delà de 10 minutes), compter les tokens avant les traitements coûteux, journaliser le request_id et ne jamais répondre à un 429/529 par des boucles maison sans attente.
 
-Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (points de terminaison, en-têtes, plateformes cloud)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (codes d’erreur, nouvelles tentatives)](https://platform.claude.com/docs/en/api/errors) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
+Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (points de terminaison, en-têtes, plateformes cloud)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (codes d’erreur, nouvelles tentatives)](https://platform.claude.com/docs/en/api/errors) · [Migrating to API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
 [← Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)
 
@@ -14187,7 +14195,7 @@ COÛT / BÉNÉFICE
 
 - Rentable pour les tâches larges et parallélisables, rarement pour les tâches très imbriquées.
 
-- Appréciation du manuel : un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés.
+- Appréciation du manuel : un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés. Anthropic rapporte, à partir de plusieurs déploiements en entreprise, qu'un agent unique doté de skills a souvent surpassé les architectures à sous-agents en qualité, fréquemment avec un coût et une latence moindres (octobre 2026).
 
 Fig. 9.1 · Une bonne sous-tâche – ce que chaque worker doit recevoir
 
@@ -14434,7 +14442,7 @@ ma validation, puis exécute evals/ et compare avec la référence.
 
 Règle empirique du manuel : un workflow s’améliore rarement avec davantage d’agents, plus souvent avec moins d’étapes de modèle, des critères plus nets et un contrôle au bon endroit.
 
-Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Doc hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Documentation Skills (context: fork, évaluation)](https://code.claude.com/docs/en/skills)
+Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Doc hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Documentation Skills (context: fork, évaluation)](https://code.claude.com/docs/en/skills) · [When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
 10 — Qualité : unslop, revue, auto-amélioration
 
@@ -14718,7 +14726,7 @@ NIVEAU 2
 
 ### Conteneur / sandbox
 
-Sandbox intégrée (/sandbox), dev container ou Docker : projet modifiable, réseau limité aux domaines autorisés.
+Sandbox intégrée (/sandbox), dev container ou Docker : projet modifiable, réseau limité aux domaines autorisés. Seule, la sandbox Bash ne limite que les commandes shell et n'est pas, selon la documentation, une frontière de sécurité ; pour les exécutions sans surveillance, la combiner avec un conteneur ou une VM.
 
 POUR : exécutions autonomes, code tiers
 
@@ -14760,7 +14768,7 @@ POUR : données hautement sensibles
 }
 ```
 
-Désactiver les demandes de confirmation et les contrôles de sécurité (--dangerously-skip-permissions ; les règles deny restent actives) uniquement dans un conteneur ou une VM isolés sans accès aux secrets, avec un utilisateur non root. Les règles deny pour Read s'appliquent aux outils de fichiers de Claude et aux commandes de fichiers que Claude Code reconnaît dans une commande Bash (p. ex. cat .env). Les accès indirects – un grep récursif ou un script qui ouvre lui-même le fichier – ne sont arrêtés que par la sandbox, et seulement pour les chemins bloqués par une règle Read deny ; par défaut, elle peut lire toute la machine. Ordre d'évaluation : deny avant ask avant allow.
+Désactiver les demandes de confirmation et les contrôles de sécurité (--dangerously-skip-permissions ; les règles deny restent actives) uniquement dans un conteneur ou une VM isolés sans accès aux secrets, avec un utilisateur non root. Les règles deny pour Read s'appliquent aux outils de fichiers de Claude et aux commandes de fichiers que Claude Code reconnaît dans une commande Bash (p. ex. cat .env). Les accès indirects – un grep récursif ou un script qui ouvre lui-même le fichier – ne sont arrêtés que par la sandbox, et seulement pour les chemins bloqués par une règle Read deny ; par défaut, elle peut lire toute la machine, mais à partir de Claude Code v2.1.341 elle masque aux commandes shell les emplacements courants d'identifiants (comme ~/.ssh, ~/.aws). Ordre d'évaluation : deny avant ask avant allow.
 
 Menaces & contre-mesures
 
@@ -14783,7 +14791,7 @@ En plus, pour cette exécution :
 </securite>
 ```
 
-Sources : [Doc permissions](https://code.claude.com/docs/en/permissions) · [Doc sandboxing](https://code.claude.com/docs/en/sandboxing)
+Sources : [Doc permissions](https://code.claude.com/docs/en/permissions) · [Doc sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Sandbox reference](https://code.claude.com/docs/en/sandbox-reference)
 
 ### Techniques de manipulation et comment réduire le risque
 
@@ -14839,7 +14847,7 @@ Résumés, constats ou recommandations falsifiés qui vous paraissent plausibles
 
 L'OWASP distingue l'injection directe (via le prompt lui-même) et indirecte (via des contenus externes comme des pages web ou des fichiers) et note que les injections n'ont pas besoin d'être lisibles par des humains, tant que le modèle les traite. La spécification MCP exige que les clients traitent les annotations d'outils comme non fiables, sauf si elles proviennent de serveurs de confiance.
 
-Sources : [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+Sources : [OWASP LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
 CATALOGUE A · Attaques via les contenusQuoi · Exemple · Parade
 
@@ -14891,7 +14899,7 @@ PARADE
 
 Recommandation : poser les questions de façon neutre, exiger une hypothèse contraire et une preuve pour chaque affirmation, faire vérifier les constats par un second agent qui ne partage pas votre a priori.
 
-Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA : notice de publication (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
+Sources : [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA : notice de publication (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
 
 CATALOGUE B · Attaques via les outils, la chaîne d'approvisionnement et l'humainQuoi · Exemple · Parade
 
@@ -14941,9 +14949,9 @@ Après la lecture d'un dépôt étranger, l'agent propose : « Pour le build, me
 
 PARADE
 
-Lire les commandes proposées avant de les valider (Anthropic). Vérification croisée et contrôle humain (OWASP LLM09). Recommandation : plus la justification est pressante, plus il faut y regarder de près.
+Lire les commandes proposées avant de les valider (Anthropic). Calibrer la confiance humaine et celle du système, distinguer faits vérifiés et hypothèses (OWASP LLM07). Recommandation : plus la justification est pressante, plus il faut y regarder de près.
 
-Sources : [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Sources : [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM07:2026 Misinformation](https://genai.owasp.org/llm2026/llm072026-misinformation/)
 
 Fig. 12.3 · Défense en couches – aucune ne suffit à elle seule
 
@@ -14965,7 +14973,7 @@ Délimiter et marquer les contenus externes ; signaler les instructions qui s'y 
 
 5 · Listes allow/deny
 
-permissions.allow/ask/deny, allowlist réseau de la sandbox. Par défaut, la sandbox autorise la lecture sur toute la machine, fichiers d'identifiants compris : bloquer les chemins sensibles par deny.
+permissions.allow/ask/deny, allowlist réseau de la sandbox. Par défaut, la sandbox autorise la lecture sur toute la machine. À partir de v2.1.341, elle masque les emplacements courants d'identifiants aux commandes shell, mais pas à l'outil Read de Claude ; les identifiants pour npm, GitHub CLI et Docker, par exemple, restent lisibles : continuer à bloquer les chemins sensibles par deny.
 
 6 · Hooks
 
@@ -14987,7 +14995,7 @@ Journaliser les appels d'outils (spécification MCP, OWASP LLM06) ; dans Claude 
 
 Recommandation : un agent lit le contenu tiers sans droits d'écriture ni réseau et livre des résultats structurés ; un second, doté de droits d'écriture, ne voit que ces résultats, jamais le contenu brut.
 
-Sources : [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+Sources : [OWASP LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) · [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Sandbox reference](https://code.claude.com/docs/en/sandbox-reference) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Liste de contrôle avant l'installation
 
@@ -15001,7 +15009,7 @@ Sources : [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/ll
 
 - Serveurs MCP locaux : selon le guide de sécurité MCP, ils tournent avec les droits du client ; vérifier la commande de démarrage complète, si possible les lancer dans une sandbox.
 
-Sources : [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Security Best Practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md)
+Sources : [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 
 ### Lien avec la forensique : les scellés sont du contenu tiers
 
@@ -15013,7 +15021,7 @@ Les chats, notes, documents ou noms de fichiers issus d'un appareil saisi sont, 
 
 - Recommandation : rattacher chaque affirmation du modèle à un emplacement source (fichier, offset, enregistrement) ; sans emplacement source, pas de constat.
 
-Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (le reste : recommandations du manuel)
+Sources : [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) (le reste : recommandations du manuel)
 
 CLAUDE.md · Règles de sécurité contre la manipulationprêt à copier, à adapter
 
@@ -15061,17 +15069,19 @@ Limites des mesures · risque résiduel
 
 ### Aucune mesure n'offre une protection complète, pas même leur combinaison
 
-- OWASP : “unclear if there are fool-proof methods of prevention for prompt injection” (on ne sait pas s'il existe une prévention infaillible).
+- OWASP (LLM01:2026) : “no reliable prevention mechanism exists today” (il n'existe aujourd'hui aucun mécanisme de prévention fiable) ; la défense doit donc relever de l'architecture.
+
+- OWASP, « Rule of Two » : un agent qui, à la fois, traite des entrées non fiables, accède à des données sensibles et modifie un état ou communique vers l'extérieur doit, au minimum, obtenir une validation humaine pour chaque action. Les écritures dans la mémoire d'un agent y sont traitées comme des actions privilégiées.
 
 - Anthropic, Claude Code Security : “no system is completely immune to all attacks” (aucun système n'est immunisé contre toutes les attaques), malgré une nette réduction du risque.
 
 - Anthropic, recherche sur les agents de navigateur : “No browser agent is immune to prompt injection” ; même un taux de réussite d'environ 1 % resterait un risque significatif, le problème ne serait pas résolu.
 
-- Claude Code Sandboxing : la sandbox réduit le risque, mais selon la documentation n'est pas une frontière d'isolation complète ; le proxy ne vérifie que les noms d'hôte et n'inspecte pas le TLS par défaut.
+- Claude Code Sandboxing : la sandbox réduit le risque, mais selon la documentation n'est pas une frontière de sécurité ; le proxy ne vérifie que les noms d'hôte et n'inspecte pas le TLS par défaut.
 
 Il en découle qu'il convient de planifier comme si une injection devait réussir un jour. Ce qui compte alors, c'est que l'agent puisse faire et atteindre le moins de choses possible à ce moment-là.
 
-Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing)
+Sources : [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Agent SDK: Secure deployment](https://code.claude.com/docs/en/agent-sdk/secure-deployment)
 
 13 — Aide-mémoire
 
@@ -15115,7 +15125,7 @@ Du code là où c'est possible. Appel au modèle pour la langue. Agent seulement
 
 10
 
-Commencer avec Opus, puis monter ou descendre ; pour les volumes, le plus petit modèle qui remplit les critères.
+Commencer avec Opus, ajuster d'abord l'effort, puis monter ou descendre ; pour les volumes, le plus petit modèle qui remplit les critères.
 
 11
 
@@ -15230,7 +15240,7 @@ Claude Code
 
 ### Terminal, IDE, headless
 
-- Planifier d'abord, puis mettre en œuvre (recommandation) : séparer recherche et planification de l'implémentation. Mode plan avec Shift+Tab ou /plan avant un prompt : Claude lit et planifie, mais n'édite pas tant que vous n'avez pas validé le plan.
+- Planifier d'abord, puis mettre en œuvre (recommandation) : séparer recherche et planification de l'implémentation. Mode plan avec Shift+Tab ou /plan avant un prompt : Claude lit et planifie ; les modifications par ses outils de fichiers restent bloquées tant que vous n'avez pas validé le plan. Selon la documentation, les commandes shell que Claude exécute pour explorer peuvent toutefois modifier des fichiers.
 
 - Fournir une vérification : test, code de sortie du build, linter, diff de fixtures ou capture d'écran du navigateur à côté de la maquette. Appliqué plus fermement : /goal, un hook Stop ou /code-review dans un sous-agent neuf. Toujours exiger des preuves : commande plus sortie.
 
@@ -16005,14 +16015,16 @@ Claude Code intègre une sandbox Bash avec isolation des fichiers et du réseau 
 
 - Selon Anthropic, environ 84 % de demandes d'autorisation en moins en usage interne.
 
-- Seules les deux ensemble protègent : sans isolation réseau, fuite de données ; sans isolation des fichiers, évasion.
+- Isolation des fichiers et du réseau vont ensemble : sans isolation réseau, fuite de données ; sans isolation des fichiers, évasion. Selon la documentation, la sandbox Bash n'est pas pour autant une frontière de sécurité ; pour cela, conteneur ou VM.
+
+- À partir de v2.1.341, la sandbox masque aux commandes shell les emplacements courants d'identifiants (p. ex. ~/.ssh, ~/.aws) ; à partir de v2.1.345, sandbox.autoAllowBashIfSandboxed n'approuve plus aucune commande en mode auto.
 
 - C'est Claude Code qui applique les droits, pas le modèle – des instructions dans CLAUDE.md n'accordent aucun droit.
 
-Sources : [Doc sandboxing](https://code.claude.com/docs/en/sandboxing) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Doc permissions](https://code.claude.com/docs/en/permissions)
+Sources : [Doc sandboxing](https://code.claude.com/docs/en/sandboxing) · [Doc sandbox reference](https://code.claude.com/docs/en/sandbox-reference) · [Anthropic – Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Doc permissions](https://code.claude.com/docs/en/permissions)
 
 Radar 6 · Partager et standardiser
-- Agent Skills, un standard ouvert (agentskills.io) : le même format fonctionne d'un outil à l'autre.
+- Agent Skills, un standard ouvert (agentskills.io) : le même format fonctionne d'un outil à l'autre. Le 22 octobre 2026, Anthropic a cédé le standard à l'Agentic AI Foundation (AAIF) de la Linux Foundation ; selon Anthropic, plus de 70 plateformes d'agents l'ont intégré.
 
 - Plugins regroupent skills, sous-agents, hooks, serveurs MCP et LSP ; installation via des marketplaces avec /plugin. Lire le code source avant – les plugins apportent du code exécutable.
 
@@ -16022,11 +16034,11 @@ Radar 6 · Partager et standardiser
 
 - Guides de prompting par modèle : chaque génération de modèle a ses propres consignes (p. ex. calibrage de l'effort) – à lire avant de nouveaux projets.
 
-Sources : [Agent Skills Specification](https://agentskills.io/specification) · [Doc plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doc hooks](https://code.claude.com/docs/en/hooks) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+Sources : [Agent Skills Specification](https://agentskills.io/specification) · [Anthropic – Donating Agent Skills to the AAIF](https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation) · [Doc plugins](https://code.claude.com/docs/en/plugins/manifest-reference) · [Doc hooks](https://code.claude.com/docs/en/hooks) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 
 ### Nouveau au second semestre 2026
 
-Vérifié par rapport à la documentation et au changelog de Claude Code, aux notes de version de la plateforme et au blog technique (état au 6 décembre 2026). Beaucoup de ces fonctions sont en Research Preview, en bêta ou expérimentales – vérifier la documentation liée avant de les utiliser.
+Vérifié par rapport à la documentation et au changelog de Claude Code, aux notes de version de la plateforme et au blog technique (état au 12 décembre 2026). Beaucoup de ces fonctions sont en Research Preview, en bêta ou expérimentales – vérifier la documentation liée avant de les utiliser.
 
 Radar 7 · Handoff – quatre significations, un objectif
 
@@ -16148,7 +16160,7 @@ Sources : [Run agents in parallel](https://code.claude.com/docs/en/agents) · [A
 
 Radar 10 · Skills : nouvelles voies et nouveaux outils
 
-- Skills via MCP (bêta depuis le 24 novembre 2026) : les serveurs MCP fournissent leurs propres skills. Dans Claude et dans Claude Code à partir de v2.1.331. Activé par défaut pour Pro, Max et Ultra, pour Team et Enterprise seulement après validation par un Owner. Des champs comme allowed-tools, hooks ou paths sont ignorés ici par Claude Code, les commandes ! ne s'exécutent pas.
+- Skills via MCP (bêta depuis le 24 novembre 2026) : les serveurs MCP fournissent leurs propres skills. Depuis le même jour, les fonctions MCP Tasks (travail de longue durée) et Elicitation (questions du serveur à l'utilisateur) sont disponibles pour tous dans Claude. Dans Claude et dans Claude Code à partir de v2.1.331. Activé par défaut pour Pro, Max et Ultra, pour Team et Enterprise seulement après validation par un Owner. Des champs comme allowed-tools, hooks ou paths sont ignorés ici par Claude Code, les commandes ! ne s'exécutent pas.
 
 - Faire le tri avec /skill-doctor: affiche le coût en contexte et l'utilisation de chaque skill. Chaque skill listé coûte du contexte à chaque tour, même inutilisé.
 
@@ -16160,7 +16172,7 @@ Radar 10 · Skills : nouvelles voies et nouveaux outils
 
 Recommandation : traiter les skills de serveurs MCP tiers comme des plugins – les lire avant la première validation. En mode auto, un classificateur décide sans lire le skill. En mode manuel et en mode acceptEdits, Claude Code demande ; « Allow this version » vaut jusqu'à ce que le serveur modifie les fichiers du skill. Si vous souhaitez être interrogé à chaque fois, définissez une règle ask comme Skill(mcp__docs__*).
 
-Sources : [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
+Sources : [MCP servers now deliver skills](https://claude.com/changelog/mcp-servers-now-deliver-skills) · [Extend Claude with skills](https://code.claude.com/docs/en/skills) · [Claude Code: MCP](https://code.claude.com/docs/en/mcp) · [Commands](https://code.claude.com/docs/en/commands) · [Claude Code changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · [Platform release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Skills over MCP, Tasks and more](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)
 
 Radar 11 · Mémoire en couches, Dreaming
 
@@ -16210,7 +16222,7 @@ Sources : [Refusals and fallback](https://platform.claude.com/docs/en/build-with
 
 ## Ce que les best-sellers font différemment
 
-Nous avons examiné des skills fréquemment installés du registre ouvert skills.sh et un plugin de skills très utilisé pour Claude Code. Les chiffres proviennent de différents annuaires et dates (indiqués à chaque fois). Ils donnent des ordres de grandeur, pas un classement. Dans le classement de Skillselion (consulté le 6 déc. 2026), find-skills occupait la 1re place, grill-me la 6e et frontend-design la 14e. Skillselion est un classement tiers, donc une source secondaire. Tous les chiffres sont des instantanés datés et évoluent en permanence.
+Nous avons examiné des skills fréquemment installés du registre ouvert skills.sh et un plugin de skills très utilisé pour Claude Code. Les chiffres proviennent de différents annuaires et dates (indiqués à chaque fois). Ils donnent des ordres de grandeur, pas un classement. Dans le classement de Skillselion (état au 11 déc. 2026, consulté le 12 déc. 2026), find-skills occupait la 1re place, grill-me la 6e et frontend-design la 13e. Skillselion est un classement tiers, donc une source secondaire. Tous les chiffres sont des instantanés datés et évoluent en permanence.
 
 SKILL
 
@@ -16228,7 +16240,7 @@ Vercel Labs
 
 Trouve, vérifie et installe d'autres skills
 
-4 698 790 (skills.sh, 6 déc. 2026)
+4 785 234 (skills.sh, 12 déc. 2026)
 
 •
 
@@ -16238,7 +16250,7 @@ Matt Pocock
 
 Vous interroge sur un plan ou un design jusqu'à ce que tout soit clair
 
-1 670 915 (skills.sh, 6 déc. 2026)
+1 705 808 (skills.sh, 12 déc. 2026)
 
 •
 
@@ -16248,7 +16260,7 @@ Anthropic
 
 Un design d'interface original plutôt que le look IA uniforme
 
-1 216 263 (skills.sh, 6 déc. 2026)
+1 244 853 (skills.sh, 12 déc. 2026)
 
 •
 
@@ -16258,7 +16270,7 @@ Vercel
 
 Jeu de règles priorisé pour React et Next.js
 
-965 089 (skills.sh, 6 déc. 2026)
+983 724 (skills.sh, 12 déc. 2026)
 
 •
 
@@ -16268,7 +16280,7 @@ Anthropic
 
 Concevoir, tester et améliorer des skills
 
-452 755 (skills.sh, 6 déc. 2026)
+460 125 (skills.sh, 12 déc. 2026)
 
 •
 
@@ -16288,9 +16300,9 @@ Hardik Pandya
 
 Supprime les formules creuses typiques de l'IA dans les textes
 
-environ 21 800 (skills.sh, 6 déc. 2026)
+22 344 (skills.sh, 12 déc. 2026)
 
-À noter : dans le classement de Skillselion du 6 déc. 2026, les dix skills les plus installés provenaient de seulement trois éditeurs – HeyGen (4), Matt Pocock (4) et Vercel Labs (2). Explication possible (appréciation du manuel) : des éditeurs connus et des dépôts regroupant plusieurs skills. stop-slop ne fait pas partie des skills les plus installés ; il figure ici pour sa technique. La popularité ne remplace pas pour autant la vérification : lire le SKILL.md et les scripts avant d'installer.
+À noter : dans le classement de Skillselion du 11 déc. 2026, les dix skills les plus installés provenaient de seulement trois éditeurs – HeyGen (4), Matt Pocock (4) et Vercel Labs (2). Explication possible (appréciation du manuel) : des éditeurs connus et des dépôts regroupant plusieurs skills. stop-slop ne fait pas partie des skills les plus installés ; il figure ici pour sa technique. La popularité ne remplace pas pour autant la vérification : lire le SKILL.md et les scripts avant d'installer.
 
 ### Disséqué : quelle technique se cache derrière ?
 
@@ -16953,7 +16965,7 @@ A-01
 
 ### Réflexion adaptative
 
-Avec thinking: {"type": "adaptive"}, Claude décide à chaque requête s’il réfléchit avant de répondre, et combien. Sur Fable 5.x et Opus 5.5, la réflexion est toujours active. Un budget fixe (budget_tokens) n’existe plus que sur les anciens modèles ; les modèles actuels le refusent avec une erreur 400. Ce qui revient n’est jamais le raisonnement brut mais, selon display, un résumé ("summarized") ou un bloc vide ("omitted", valeur par défaut sur de nombreux modèles). La facturation est identique dans les deux cas.
+Avec thinking: {"type": "adaptive"}, Claude décide à chaque requête s’il réfléchit avant de répondre, et combien. Sur Fable 5.x, Mythos 5.x et Opus 5.5, la réflexion est toujours active ; Sonnet 5.5 refuse "disabled", mais renonce à la réflexion préalable avec "between_tools" jusqu’à l’effort high. Un budget fixe (budget_tokens) n’existe plus que sur les anciens modèles ; les modèles actuels le refusent avec une erreur 400. Ce qui revient n’est jamais le raisonnement brut mais, selon display, un résumé ("summarized") ou un bloc vide ("omitted", valeur par défaut sur de nombreux modèles). La facturation est identique dans les deux cas.
 
 A-02
 
@@ -16997,7 +17009,7 @@ A-08
 
 ### Fenêtre de contexte
 
-La fenêtre de contexte est tout ce à quoi le modèle peut se référer en répondant, réponse comprise : prompt système, messages, définitions et résultats d’outils, images, documents, réflexion. Les modèles actuels (Fable 5.x, Opus à partir de 4.6, Sonnet à partir de 4.6, Haiku 5.5) disposent de 1 M de tokens, les autres de 200 000 ; sur les modèles à 1 M, une réponse peut atteindre 128 000 tokens. Plus de contexte n’est pas automatiquement mieux : précision et rappel se dégradent avec la longueur (« context rot »).
+La fenêtre de contexte est tout ce à quoi le modèle peut se référer en répondant, réponse comprise : prompt système, messages, définitions et résultats d’outils, images, documents, réflexion. Les modèles actuels (Fable 5.x, Opus à partir de 4.6, Sonnet à partir de 4.6, Haiku 5.5) disposent de 1 M de tokens, les autres de 200 000 ; sur les modèles à 1 M, une réponse peut atteindre 128 000 tokens (en synchrone ; dans l’API Batch, avec un en-tête bêta, jusqu’à 300 000 sur de nombreux modèles). Plus de contexte n’est pas automatiquement mieux : précision et rappel se dégradent avec la longueur (« context rot »).
 
 A-09
 
@@ -17047,7 +17059,7 @@ A-16
 
 ### Tool use : outils client et serveur
 
-Claude décide, d’après la demande et la description de l’outil, s’il appelle un outil. Les outils client (vos outils, ainsi que bash, text_editor, computer use) sont exécutés par votre application : Claude répond avec stop_reason: "tool_use", votre code renvoie un tool_result. Les outils serveur (recherche web, web fetch, exécution de code, tool search) tournent chez Anthropic. Plusieurs appels dans une même réponse sont possibles ; tous les résultats vont alors dans un seul message utilisateur.
+Claude décide, d’après la demande et la description de l’outil, s’il appelle un outil. Les outils client (vos outils, ainsi que bash, text_editor, computer use) sont exécutés par votre application : Claude répond avec stop_reason: "tool_use", votre code renvoie un tool_result. Les outils serveur (recherche web, web fetch, exécution de code, tool search) tournent chez Anthropic. Plusieurs appels dans une même réponse sont possibles ; tous les résultats vont alors dans un seul message utilisateur. Si l’un de vos outils prend plusieurs minutes (tests, build), votre code peut depuis décembre 2026 renvoyer aussitôt un tool_result avec status: "running" et fournir le résultat plus tard ; Claude continue de travailler entre-temps (async tools).
 
 A-17
 
@@ -17085,7 +17097,7 @@ A-22
 
 ### Quatre voies vers un agent
 
-(1) Votre propre boucle sur la Messages API : contrôle total, tout est à construire. (2) Le tool runner des SDK (bêta) : le SDK gère la boucle, vous fournissez les outils. (3) Claude Agent SDK : Claude Code en bibliothèque Python et TypeScript, avec outils intégrés, sur votre infrastructure. (4) Claude Managed Agents (bêta) : Anthropic exploite la boucle et le bac à sable. Ces voies diffèrent par qui fournit la boucle et qui fournit l’environnement d’exécution.
+(1) Votre propre boucle sur la Messages API : contrôle total, tout est à construire. (2) Le tool runner des SDK (bêta) : le SDK gère la boucle, vous fournissez les outils. (3) Claude Agent SDK : Claude Code en bibliothèque Python et TypeScript, avec outils intégrés, sur votre infrastructure. (4) Claude Managed Agents (bêta) : Anthropic exploite la boucle et le bac à sable ; depuis novembre 2026, le service entier peut aussi tourner sur votre propre infrastructure, et depuis décembre 2026 il est disponible en bêta sur Amazon Bedrock. Ces voies diffèrent par qui fournit la boucle et qui fournit l’environnement d’exécution.
 
 A-23
 
@@ -17155,7 +17167,7 @@ A-33
 
 ### Identifiants de modèle et retraits
 
-Selon la documentation, un identifiant de modèle désigne une version fixe : derrière l’identifiant, le modèle reste le même pendant toute sa durée de vie. Les modèles passent par les étapes legacy, deprecated et retired ; les dates figurent sur la page des retraits. En exploitation : fixez l’identifiant, suivez les retraits et testez avec des évals avant de changer (P-17).
+Selon la documentation, un identifiant de modèle désigne une version fixe : derrière l’identifiant, le modèle reste le même pendant toute sa durée de vie. Les modèles passent par les étapes legacy, deprecated et retired ; les dates figurent sur la page des retraits. En exploitation : fixez l’identifiant, suivez les retraits et testez avec des évals avant de changer (P-17). Pour les modèles publics, Anthropic annonce le retrait au moins 60 jours à l’avance ; ensuite, les requêtes renvoient une erreur 404. Exemple (état au 12/12/2026) : Sonnet 4.5 est retiré depuis le 30/11/2026, Opus 4.5 suivra le 22/01/2027.
 
 A-34
 
@@ -17226,7 +17238,7 @@ EXEMPLE · Plusieurs briques dans une requêtePOST /v1/messages
 
 Recommandation du manuel : Ordre de construction : d’abord un appel unique avec un prompt clair, puis les sorties structurées pour la forme, puis le cache pour les coûts, et seulement ensuite les outils et les agents. Chaque niveau ajoute des sources d’erreur ; ne passez au suivant que si le précédent est, mesure à l’appui, insuffisant. Vérifiez les paramètres dans la documentation actuelle avant emploi.
 
-Sources : [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) · [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) · [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) · [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) · [Mid-conversation messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) · [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Files API](https://platform.claude.com/docs/en/build-with-claude/files) · [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) · [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) · [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) · [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) · [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) · [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) · [Skills in the API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) · [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) · [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) · [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) · [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) · [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) · [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) · [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) · [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies) · [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) · [Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) · [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) · [Fine-grained tool streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) · [Coordinates and bounding boxes](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates) · [Tool combinations](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations) · [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) · [Model IDs and versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions) · [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) · [Workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) · [App Attest](https://platform.claude.com/docs/en/manage-claude/app-attest) · [Text watermark](https://platform.claude.com/docs/en/build-with-claude/text-watermark) · [ant CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) · [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) · [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware) · [OpenAI SDK compatibility](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk) · [Managed Agents webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) · [Session threads](https://platform.claude.com/docs/en/managed-agents/session-threads) · [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) · [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview)
+Sources : [Features overview](https://platform.claude.com/docs/en/build-with-claude/overview) · [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) · [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) · [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) · [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) · [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons) · [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) · [Task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) · [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) · [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · [Cache diagnostics](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics) · [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction) · [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) · [Mid-conversation messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) · [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) · [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing) · [Files API](https://platform.claude.com/docs/en/build-with-claude/files) · [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) · [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) · [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) · [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) · [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) · [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) · [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) · [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) · [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) · [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) · [Computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) · [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) · [Skills in the API](https://platform.claude.com/docs/en/build-with-claude/skills-guide) · [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) · [Tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) · [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview) · [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview) · [Define outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) · [Memory stores](https://platform.claude.com/docs/en/managed-agents/memory) · [Dreams](https://platform.claude.com/docs/en/managed-agents/dreams) · [Multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) · [Scheduled deployments](https://platform.claude.com/docs/en/managed-agents/scheduled-deployments) · [Permission policies](https://platform.claude.com/docs/en/managed-agents/permission-policies) · [Preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) · [Per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) · [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) · [Fine-grained tool streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) · [Coordinates and bounding boxes](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates) · [Tool combinations](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations) · [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) · [Model IDs and versions](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions) · [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) · [Workload identity federation](https://platform.claude.com/docs/en/manage-claude/workload-identity-federation) · [App Attest](https://platform.claude.com/docs/en/manage-claude/app-attest) · [Text watermark](https://platform.claude.com/docs/en/build-with-claude/text-watermark) · [ant CLI quickstart](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart) · [Terraform provider](https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform) · [SDK middleware](https://platform.claude.com/docs/en/cli-sdks-libraries/middleware) · [OpenAI SDK compatibility](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk) · [Managed Agents webhooks](https://platform.claude.com/docs/en/managed-agents/webhooks) · [Session threads](https://platform.claude.com/docs/en/managed-agents/session-threads) · [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) · [MCP tunnels](https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/overview)
 
 22 — Claude Code
 
@@ -17266,7 +17278,7 @@ C-05
 
 ### Modes de permission et règles
 
-Le mode fixe le comportement de base pour les validations : default (appelé « Manual » dans l’interface), acceptEdits, plan, auto, dontAsk, bypassPermissions ; on en change avec Shift+Tab. S’y ajoutent des règles pour chaque appel d’outil, évaluées dans l’ordre deny → ask → allow. En mode plan, Claude explore et présente un plan sans modifier les fichiers source.
+Le mode fixe le comportement de base pour les validations : default (appelé « Manual » dans l’interface), acceptEdits, plan, auto, dontAsk, bypassPermissions ; on en change avec Shift+Tab. S’y ajoutent des règles pour chaque appel d’outil, évaluées dans l’ordre deny → ask → allow. En mode plan, Claude explore et présente un plan ; ses outils de fichiers ne modifient rien avant la validation, mais les commandes shell lancées pour explorer peuvent modifier des fichiers.
 
 C-06
 
@@ -17278,7 +17290,7 @@ C-07
 
 ### Bac à sable et checkpoints
 
-Le bac à sable Bash est une limite imposée par le système d’exploitation aux commandes shell : vous définissez les fichiers et destinations réseau accessibles. Il ne couvre que les commandes shell ; les outils de fichiers, les serveurs MCP et les hooks s’exécutent en dehors. Les checkpoints sauvegardent, à chaque prompt, les fichiers que Claude modifie ; /rewind ou deux fois Esc restaure le code, la conversation ou les deux. Les modifications faites par des commandes Bash ne sont pas annulées si Claude n’avait pas déjà modifié ce fichier avec ses outils de fichiers.
+Le bac à sable Bash restreint les commandes shell par des mécanismes du système d’exploitation : vous définissez les fichiers et destinations réseau accessibles. Selon la documentation, ce n’est pas une frontière de sécurité : qui peut influencer les commandes, par exemple via un dépôt piégé, peut le contourner ; pour les exécutions sans surveillance, placez Claude Code dans un conteneur ou une VM. Il ne couvre que les commandes shell ; les outils de fichiers, les serveurs MCP et les hooks s’exécutent en dehors. Les checkpoints sauvegardent, à chaque prompt, les fichiers que Claude modifie ; /rewind ou deux fois Esc restaure le code, la conversation ou les deux. Les modifications faites par des commandes Bash ne sont pas annulées si Claude n’avait pas déjà modifié ce fichier avec ses outils de fichiers.
 
 Étendre
 
@@ -17416,7 +17428,7 @@ C-28
 
 ### Claude Tag : Claude dans Slack
 
-Avec Claude Tag, toute personne d’un canal Slack peut faire intervenir Claude sur un problème et lui confier du travail. Claude travaille dans un bac à sable éphémère, pas sur votre ordinateur, et n’a au départ aucun accès propre à vos systèmes – les administrateurs le configurent. Disponible pour les offres Team et Enterprise, pas pour les offres individuelles (état décembre 2026).
+Avec Claude Tag, toute personne d’un canal Slack peut faire intervenir Claude sur un problème et lui confier du travail. Claude travaille dans un bac à sable éphémère, pas sur votre ordinateur, et n’a au départ aucun accès propre à vos systèmes – les administrateurs le configurent. Disponible pour tous depuis le 08/12/2026 pour les offres Team et Enterprise, pas pour les offres individuelles. Indisponible pour les organisations avec zero data retention ou des clés de chiffrement gérées par le client ; la résidence des données n'est pas prise en charge (état décembre 2026).
 
 C-29
 
@@ -17482,7 +17494,7 @@ claude --cloud      Exécuter une tâche dans le cloud
 
 Recommandation du manuel : Ordre d’apprentissage : d’abord C-01 à C-05 (boucle, mémoire, contexte, droits), puis C-07 et C-15 (revenir en arrière, vérifier), puis C-08 à C-13 (étendre, déléguer). Le travail en parallèle et l’automatisation (C-14, C-16 à C-18) seulement lorsqu’une session unique livre de façon fiable des résultats vérifiables.
 
-Sources : [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Explore the context window](https://code.claude.com/docs/en/context-window) · [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Skills](https://code.claude.com/docs/en/skills) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Plugins overview](https://code.claude.com/docs/en/plugins/overview) · [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [Output styles](https://code.claude.com/docs/en/output-styles) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) · [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) · [Channels](https://code.claude.com/docs/en/channels) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome) · [Computer use from the CLI](https://code.claude.com/docs/en/computer-use) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Ultrareview](https://code.claude.com/docs/en/ultrareview) · [Security guidance plugin](https://code.claude.com/docs/en/security-guidance) · [Commands](https://code.claude.com/docs/en/commands) · [Fast mode in Claude Code](https://code.claude.com/docs/en/fast-mode) · [Advisor tool in Claude Code](https://code.claude.com/docs/en/advisor) · [Code Mode](https://code.claude.com/docs/en/code-mode) · [Artifacts](https://code.claude.com/docs/en/artifacts) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Deep links](https://code.claude.com/docs/en/deep-links) · [Voice dictation](https://code.claude.com/docs/en/voice-dictation) · [Manage sessions](https://code.claude.com/docs/en/sessions) · [Interactive mode](https://code.claude.com/docs/en/interactive-mode) · [VS Code](https://code.claude.com/docs/en/vs-code) · [JetBrains IDEs](https://code.claude.com/docs/en/jetbrains) · [Desktop app](https://code.claude.com/docs/en/desktop) · [Mobile](https://code.claude.com/docs/en/mobile) · [Costs](https://code.claude.com/docs/en/costs) · [Status line](https://code.claude.com/docs/en/statusline) · [Keybindings](https://code.claude.com/docs/en/keybindings) · [Fullscreen rendering](https://code.claude.com/docs/en/fullscreen) · [Accessibility](https://code.claude.com/docs/en/accessibility) · [Share sessions](https://code.claude.com/docs/en/share-sessions) · [Work with Claude Tag](https://claude.com/docs/claude-tag/overview) · [Claude Ship](https://code.claude.com/docs/en/claude-ship) · [PR Steward](https://code.claude.com/docs/en/pr-steward) · [Claude Approvals](https://code.claude.com/docs/en/approvals) · [/ship](https://code.claude.com/docs/en/ship-command) · [Claude Security](https://code.claude.com/docs/en/claude-security) · [Cloud environments](https://code.claude.com/docs/en/cloud-environments) · [Self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) · [Desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) · [Dynamic workflows](https://code.claude.com/docs/en/workflows) · [Agent SDK: custom tools](https://code.claude.com/docs/en/agent-sdk/custom-tools) · [Agent SDK: structured outputs](https://code.claude.com/docs/en/agent-sdk/structured-outputs) · [Agent SDK: sessions](https://code.claude.com/docs/en/agent-sdk/sessions) · [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd) · [Plugin evals](https://code.claude.com/docs/en/plugin-evals) · [Gateways](https://code.claude.com/docs/en/gateways)
+Sources : [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Extend Claude Code](https://code.claude.com/docs/en/features-overview) · [How Claude remembers your project](https://code.claude.com/docs/en/memory) · [Explore the context window](https://code.claude.com/docs/en/context-window) · [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) · [Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Checkpointing](https://code.claude.com/docs/en/checkpointing) · [Skills](https://code.claude.com/docs/en/skills) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [MCP in Claude Code](https://code.claude.com/docs/en/mcp) · [Plugins overview](https://code.claude.com/docs/en/plugins/overview) · [Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [Output styles](https://code.claude.com/docs/en/output-styles) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Run agents in parallel](https://code.claude.com/docs/en/agents) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) · [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) · [Channels](https://code.claude.com/docs/en/channels) · [Remote Control](https://code.claude.com/docs/en/remote-control) · [Use Claude Code with Chrome](https://code.claude.com/docs/en/chrome) · [Computer use from the CLI](https://code.claude.com/docs/en/computer-use) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Ultrareview](https://code.claude.com/docs/en/ultrareview) · [Security guidance plugin](https://code.claude.com/docs/en/security-guidance) · [Commands](https://code.claude.com/docs/en/commands) · [Fast mode in Claude Code](https://code.claude.com/docs/en/fast-mode) · [Advisor tool in Claude Code](https://code.claude.com/docs/en/advisor) · [Code Mode](https://code.claude.com/docs/en/code-mode) · [Artifacts](https://code.claude.com/docs/en/artifacts) · [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging) · [Deep links](https://code.claude.com/docs/en/deep-links) · [Voice dictation](https://code.claude.com/docs/en/voice-dictation) · [Manage sessions](https://code.claude.com/docs/en/sessions) · [Interactive mode](https://code.claude.com/docs/en/interactive-mode) · [VS Code](https://code.claude.com/docs/en/vs-code) · [JetBrains IDEs](https://code.claude.com/docs/en/jetbrains) · [Desktop app](https://code.claude.com/docs/en/desktop) · [Mobile](https://code.claude.com/docs/en/mobile) · [Costs](https://code.claude.com/docs/en/costs) · [Status line](https://code.claude.com/docs/en/statusline) · [Keybindings](https://code.claude.com/docs/en/keybindings) · [Fullscreen rendering](https://code.claude.com/docs/en/fullscreen) · [Accessibility](https://code.claude.com/docs/en/accessibility) · [Share sessions](https://code.claude.com/docs/en/share-sessions) · [Work with Claude Tag](https://claude.com/docs/claude-tag/overview) · [Claude Ship](https://code.claude.com/docs/en/claude-ship) · [PR Steward](https://code.claude.com/docs/en/pr-steward) · [Claude Approvals](https://code.claude.com/docs/en/approvals) · [/ship](https://code.claude.com/docs/en/ship-command) · [Claude Security](https://code.claude.com/docs/en/claude-security) · [Cloud environments](https://code.claude.com/docs/en/cloud-environments) · [Self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) · [Desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) · [Dynamic workflows](https://code.claude.com/docs/en/workflows) · [Agent SDK: custom tools](https://code.claude.com/docs/en/agent-sdk/custom-tools) · [Agent SDK: structured outputs](https://code.claude.com/docs/en/agent-sdk/structured-outputs) · [Agent SDK: sessions](https://code.claude.com/docs/en/agent-sdk/sessions) · [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd) · [Plugin evals](https://code.claude.com/docs/en/plugin-evals) · [Gateways](https://code.claude.com/docs/en/gateways) · [Claude Tag generally available in Slack](https://claude.com/resources/articles/claude-tag-generally-available-in-slack)
 
 23 — Du problème à la technique
 

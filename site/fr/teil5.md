@@ -100,7 +100,7 @@ NIVEAU 2
 
 ### Conteneur / sandbox
 
-Sandbox intégrée (/sandbox), dev container ou Docker : projet modifiable, réseau limité aux domaines autorisés.
+Sandbox intégrée (/sandbox), dev container ou Docker : projet modifiable, réseau limité aux domaines autorisés. Seule, la sandbox Bash ne limite que les commandes shell et n'est pas, selon la documentation, une frontière de sécurité ; pour les exécutions sans surveillance, la combiner avec un conteneur ou une VM.
 
 POUR : exécutions autonomes, code tiers
 
@@ -142,7 +142,7 @@ POUR : données hautement sensibles
 }
 ```
 
-Désactiver les demandes de confirmation et les contrôles de sécurité (--dangerously-skip-permissions ; les règles deny restent actives) uniquement dans un conteneur ou une VM isolés sans accès aux secrets, avec un utilisateur non root. Les règles deny pour Read s'appliquent aux outils de fichiers de Claude et aux commandes de fichiers que Claude Code reconnaît dans une commande Bash (p. ex. cat .env). Les accès indirects – un grep récursif ou un script qui ouvre lui-même le fichier – ne sont arrêtés que par la sandbox, et seulement pour les chemins bloqués par une règle Read deny ; par défaut, elle peut lire toute la machine. Ordre d'évaluation : deny avant ask avant allow.
+Désactiver les demandes de confirmation et les contrôles de sécurité (--dangerously-skip-permissions ; les règles deny restent actives) uniquement dans un conteneur ou une VM isolés sans accès aux secrets, avec un utilisateur non root. Les règles deny pour Read s'appliquent aux outils de fichiers de Claude et aux commandes de fichiers que Claude Code reconnaît dans une commande Bash (p. ex. cat .env). Les accès indirects – un grep récursif ou un script qui ouvre lui-même le fichier – ne sont arrêtés que par la sandbox, et seulement pour les chemins bloqués par une règle Read deny ; par défaut, elle peut lire toute la machine, mais à partir de Claude Code v2.1.341 elle masque aux commandes shell les emplacements courants d'identifiants (comme ~/.ssh, ~/.aws). Ordre d'évaluation : deny avant ask avant allow.
 
 Menaces & contre-mesures
 
@@ -165,7 +165,7 @@ En plus, pour cette exécution :
 </securite>
 ```
 
-Sources : [Doc permissions](https://code.claude.com/docs/en/permissions) · [Doc sandboxing](https://code.claude.com/docs/en/sandboxing)
+Sources : [Doc permissions](https://code.claude.com/docs/en/permissions) · [Doc sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Sandbox reference](https://code.claude.com/docs/en/sandbox-reference)
 
 ### Techniques de manipulation et comment réduire le risque
 
@@ -221,7 +221,7 @@ Résumés, constats ou recommandations falsifiés qui vous paraissent plausibles
 
 L'OWASP distingue l'injection directe (via le prompt lui-même) et indirecte (via des contenus externes comme des pages web ou des fichiers) et note que les injections n'ont pas besoin d'être lisibles par des humains, tant que le modèle les traite. La spécification MCP exige que les clients traitent les annotations d'outils comme non fiables, sauf si elles proviennent de serveurs de confiance.
 
-Sources : [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
+Sources : [OWASP LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: How Claude remembers your project](https://code.claude.com/docs/en/memory)
 
 CATALOGUE A · Attaques via les contenusQuoi · Exemple · Parade
 
@@ -273,7 +273,7 @@ PARADE
 
 Recommandation : poser les questions de façon neutre, exiger une hypothèse contraire et une preuve pour chaque affirmation, faire vérifier les constats par un second agent qui ne partage pas votre a priori.
 
-Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA : notice de publication (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
+Sources : [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Greshake et al., Not what you’ve signed up for](https://arxiv.org/abs/2302.12173) · [CISPA : notice de publication (AISec 2023)](https://cispa.de/en/research/publications/77133-not-what-you-ve-signed-up-for-compromising-real-world-llm-integrated-applications-with-indirect-prompt-injection) · [Chen et al., AgentPoison (NeurIPS 2024)](https://neurips.cc/virtual/2024/poster/94715) · [Sharma et al., Towards Understanding Sycophancy (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Claude Code: Memory](https://code.claude.com/docs/en/memory)
 
 CATALOGUE B · Attaques via les outils, la chaîne d'approvisionnement et l'humainQuoi · Exemple · Parade
 
@@ -323,9 +323,9 @@ Après la lecture d'un dépôt étranger, l'agent propose : « Pour le build, me
 
 PARADE
 
-Lire les commandes proposées avant de les valider (Anthropic). Vérification croisée et contrôle humain (OWASP LLM09). Recommandation : plus la justification est pressante, plus il faut y regarder de près.
+Lire les commandes proposées avant de les valider (Anthropic). Calibrer la confiance humaine et celle du système, distinguer faits vérifiés et hypothèses (OWASP LLM07). Recommandation : plus la justification est pressante, plus il faut y regarder de près.
 
-Sources : [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+Sources : [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Claude Code: Plugin security and trust](https://code.claude.com/docs/en/plugins/security) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install) · [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [OWASP LLM07:2026 Misinformation](https://genai.owasp.org/llm2026/llm072026-misinformation/)
 
 Fig. 12.3 · Défense en couches – aucune ne suffit à elle seule
 
@@ -347,7 +347,7 @@ Délimiter et marquer les contenus externes ; signaler les instructions qui s'y 
 
 5 · Listes allow/deny
 
-permissions.allow/ask/deny, allowlist réseau de la sandbox. Par défaut, la sandbox autorise la lecture sur toute la machine, fichiers d'identifiants compris : bloquer les chemins sensibles par deny.
+permissions.allow/ask/deny, allowlist réseau de la sandbox. Par défaut, la sandbox autorise la lecture sur toute la machine. À partir de v2.1.341, elle masque les emplacements courants d'identifiants aux commandes shell, mais pas à l'outil Read de Claude ; les identifiants pour npm, GitHub CLI et Docker, par exemple, restent lisibles : continuer à bloquer les chemins sensibles par deny.
 
 6 · Hooks
 
@@ -369,7 +369,7 @@ Journaliser les appels d'outils (spécification MCP, OWASP LLM06) ; dans Claude 
 
 Recommandation : un agent lit le contenu tiers sans droits d'écriture ni réseau et livre des résultats structurés ; un second, doté de droits d'écriture, ne voit que ces résultats, jamais le contenu brut.
 
-Sources : [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) · [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
+Sources : [OWASP LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) · [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Anthropic Engineering: Claude Code sandboxing](https://www.anthropic.com/research/claude-code-sandboxing) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Claude Code: Sandbox reference](https://code.claude.com/docs/en/sandbox-reference) · [Claude Code: Hooks](https://code.claude.com/docs/en/hooks) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [MCP Specification: Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [Claude Code: Install and manage plugins](https://code.claude.com/docs/en/plugins/install)
 
 ### Liste de contrôle avant l'installation
 
@@ -383,7 +383,7 @@ Sources : [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/ll
 
 - Serveurs MCP locaux : selon le guide de sécurité MCP, ils tournent avec les droits du client ; vérifier la commande de démarrage complète, si possible les lancer dans une sandbox.
 
-Sources : [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Security Best Practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md)
+Sources : [Agent Skills: Security considerations](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) · [MCP Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 
 ### Lien avec la forensique : les scellés sont du contenu tiers
 
@@ -395,7 +395,7 @@ Les chats, notes, documents ou noms de fichiers issus d'un appareil saisi sont, 
 
 - Recommandation : rattacher chaque affirmation du modèle à un emplacement source (fichier, offset, enregistrement) ; sans emplacement source, pas de constat.
 
-Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) (le reste : recommandations du manuel)
+Sources : [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) (le reste : recommandations du manuel)
 
 CLAUDE.md · Règles de sécurité contre la manipulationprêt à copier, à adapter
 
@@ -443,17 +443,19 @@ Limites des mesures · risque résiduel
 
 ### Aucune mesure n'offre une protection complète, pas même leur combinaison
 
-- OWASP : “unclear if there are fool-proof methods of prevention for prompt injection” (on ne sait pas s'il existe une prévention infaillible).
+- OWASP (LLM01:2026) : “no reliable prevention mechanism exists today” (il n'existe aujourd'hui aucun mécanisme de prévention fiable) ; la défense doit donc relever de l'architecture.
+
+- OWASP, « Rule of Two » : un agent qui, à la fois, traite des entrées non fiables, accède à des données sensibles et modifie un état ou communique vers l'extérieur doit, au minimum, obtenir une validation humaine pour chaque action. Les écritures dans la mémoire d'un agent y sont traitées comme des actions privilégiées.
 
 - Anthropic, Claude Code Security : “no system is completely immune to all attacks” (aucun système n'est immunisé contre toutes les attaques), malgré une nette réduction du risque.
 
 - Anthropic, recherche sur les agents de navigateur : “No browser agent is immune to prompt injection” ; même un taux de réussite d'environ 1 % resterait un risque significatif, le problème ne serait pas résolu.
 
-- Claude Code Sandboxing : la sandbox réduit le risque, mais selon la documentation n'est pas une frontière d'isolation complète ; le proxy ne vérifie que les noms d'hôte et n'inspecte pas le TLS par défaut.
+- Claude Code Sandboxing : la sandbox réduit le risque, mais selon la documentation n'est pas une frontière de sécurité ; le proxy ne vérifie que les noms d'hôte et n'inspecte pas le TLS par défaut.
 
 Il en découle qu'il convient de planifier comme si une injection devait réussir un jour. Ce qui compte alors, c'est que l'agent puisse faire et atteindre le moins de choses possible à ce moment-là.
 
-Sources : [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing)
+Sources : [OWASP LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/) · [Claude Code: Security](https://code.claude.com/docs/en/security) · [Anthropic: Prompt injection defenses](https://www.anthropic.com/research/prompt-injection-defenses) · [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing) · [Agent SDK: Secure deployment](https://code.claude.com/docs/en/agent-sdk/secure-deployment)
 
 13 — Aide-mémoire
 
@@ -497,7 +499,7 @@ Du code là où c'est possible. Appel au modèle pour la langue. Agent seulement
 
 10
 
-Commencer avec Opus, puis monter ou descendre ; pour les volumes, le plus petit modèle qui remplit les critères.
+Commencer avec Opus, ajuster d'abord l'effort, puis monter ou descendre ; pour les volumes, le plus petit modèle qui remplit les critères.
 
 11
 
@@ -612,7 +614,7 @@ Claude Code
 
 ### Terminal, IDE, headless
 
-- Planifier d'abord, puis mettre en œuvre (recommandation) : séparer recherche et planification de l'implémentation. Mode plan avec Shift+Tab ou /plan avant un prompt : Claude lit et planifie, mais n'édite pas tant que vous n'avez pas validé le plan.
+- Planifier d'abord, puis mettre en œuvre (recommandation) : séparer recherche et planification de l'implémentation. Mode plan avec Shift+Tab ou /plan avant un prompt : Claude lit et planifie ; les modifications par ses outils de fichiers restent bloquées tant que vous n'avez pas validé le plan. Selon la documentation, les commandes shell que Claude exécute pour explorer peuvent toutefois modifier des fichiers.
 
 - Fournir une vérification : test, code de sortie du build, linter, diff de fixtures ou capture d'écran du navigateur à côté de la maquette. Appliqué plus fermement : /goal, un hook Stop ou /code-review dans un sous-agent neuf. Toujours exiger des preuves : commande plus sortie.
 
