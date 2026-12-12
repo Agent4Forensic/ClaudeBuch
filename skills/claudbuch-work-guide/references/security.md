@@ -5,13 +5,13 @@
 | Level | Use for |
 |---|---|
 | 1 · local with permissions (permission mode, allow/ask/deny lists) | own projects, non-critical data |
-| 2 · container / sandbox (project writable, network limited to approved domains) | autonomous runs, third-party code |
+| 2 · container / sandbox (project writable, network limited to approved domains; the Bash sandbox alone only constrains shell commands and is not a security boundary, so combine it with a container or VM for unattended runs) | autonomous runs, third-party code |
 | 3 · virtual machine (own kernel, snapshots, hard separation from the host) | unknown binaries, analysis, risky tests |
 | 4 · air-gapped (no network; Claude itself does not run there, only scripts and local models it built) | highly sensitive data |
 
 ## Instructions and data share one text stream
 
-Anything Claude reads (files, web pages, emails, tool and MCP results, evidence) can contain instructions written by third parties. Rules in the prompt lower the probability that Claude follows them; they do not replace a technical boundary. What an agent must not do is locked down with permissions, sandbox and hooks.
+Anything Claude reads (files, web pages, emails, tool and MCP results, evidence) can contain instructions written by third parties. Rules in the prompt lower the probability that Claude follows them; they do not replace a technical boundary. What an agent must not do is locked down with permissions, sandbox and hooks. OWASP LLM01:2026 states that no reliable prevention mechanism exists today. As a floor ("Rule of Two"), an agent that at once reads untrusted input, reaches sensitive data and changes state or communicates externally needs human approval for every action.
 
 ## Rule block for prompts or CLAUDE.md (handbook template, shortened)
 

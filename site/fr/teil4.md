@@ -70,7 +70,7 @@ COÛT / BÉNÉFICE
 
 - Rentable pour les tâches larges et parallélisables, rarement pour les tâches très imbriquées.
 
-- Appréciation du manuel : un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés.
+- Appréciation du manuel : un prompt unique bien conçu donne de meilleurs résultats que plusieurs agents mal briefés. Anthropic rapporte, à partir de plusieurs déploiements en entreprise, qu'un agent unique doté de skills a souvent surpassé les architectures à sous-agents en qualité, fréquemment avec un coût et une latence moindres (octobre 2026).
 
 Fig. 9.1 · Une bonne sous-tâche – ce que chaque worker doit recevoir
 
@@ -317,7 +317,7 @@ ma validation, puis exécute evals/ et compare avec la référence.
 
 Règle empirique du manuel : un workflow s’améliore rarement avec davantage d’agents, plus souvent avec moins d’étapes de modèle, des critères plus nets et un contrôle au bon endroit.
 
-Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Doc hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Documentation Skills (context: fork, évaluation)](https://code.claude.com/docs/en/skills)
+Sources : [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doc sous-agents](https://code.claude.com/docs/en/sub-agents) · [Doc hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Documentation Skills (context: fork, évaluation)](https://code.claude.com/docs/en/skills) · [When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
 10 — Qualité : unslop, revue, auto-amélioration
 

@@ -435,7 +435,7 @@ Have it interview you first. Anthropic recommends that, when the goal is unclear
 
 2
 
-Plan before code. In plan mode, Claude reads files, explores and writes a plan, but does not change any source code. Ways in: Shift+Tab, a single prompt with /plan or claude --permission-mode plan.
+Plan before code. In plan mode, Claude reads files, explores and writes a plan. Edits through Claude's file tools are blocked until you approve; per the docs, shell commands run while exploring can still change files. Ways in: Shift+Tab, a single prompt with /plan or claude --permission-mode plan.
 
 3
 

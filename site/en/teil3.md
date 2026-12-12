@@ -221,7 +221,7 @@ Approach:
 
 ### Which Claude model for which task?
 
-Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. For large volumes, the smallest model that reliably meets the acceptance criteria is the economical choice – tested on real examples (the handbook's recommendation). Model versions as of December 2026.
+Anthropic recommends starting with Opus 5.5 for most coding and knowledge tasks and moving up to Fable or down to Sonnet or Haiku depending on scope. Per the docs, tuning effort is often a better lever than switching models; they suggest Fable 5.2 when evals on Opus 5.5 still fall short at xhigh or max. For large volumes, the smallest model that reliably meets the acceptance criteria is the economical choice – tested on real examples (the handbook's recommendation). Model versions as of December 2026.
 
 SMALL · FAST
 
@@ -352,7 +352,7 @@ Warning sign: If you can't define the eval set, the problem isn't ready for your
 
 ### Using the Claude API directly: streaming, tokens, errors, limits
 
-If you build Claude into your own software, you talk to the Claude API, a REST interface at api.anthropic.com. The central endpoint is POST /v1/messages; others include Message Batches, Token Counting, Models and Files. The official SDKs set authentication, anthropic-version and content-type for you and come with retries, timeouts and streaming (as of December 2026).
+If you build Claude into your own software, you talk to the Claude API, a REST interface at api.anthropic.com. The central endpoint is POST /v1/messages; others include Message Batches, Token Counting, Models and Files. The official SDKs set authentication, anthropic-version and content-type for you and come with retries, timeouts and streaming (as of December 2026). Current SDK major versions send API version 2026-10-21; with it the API rejects temperature, top_p and top_k with a 400 error, even at the default value. Work through the migration guide when upgrading.
 
 API-01
 
@@ -370,7 +370,7 @@ API-03
 
 ### Reading errors
 
-Errors are JSON with error.type, error.message and request_id. Key codes: 400 invalid request, 401 authentication, 403 permission, 413 too large, 429 limit reached, 500 internal error, 529 overloaded.
+Errors are JSON with error.type, error.message and request_id. Key codes: 400 invalid request, 401 authentication, 403 permission, 413 too large, 429 limit reached, 500 internal error, 529 overloaded. Some errors also name the cause in error.details.error_code. A 429 without retry-after can mean the usage tier’s monthly spend cap is reached; retries do not help then. After a sharp rise in usage a 429 is possible even below the rate limits (ramp limits). Since October 2026, Messages and Token Counting requests may be up to 128 MB.
 
 API-04
 
@@ -412,7 +412,7 @@ Check parameters and headers against the current docs, not from memory.
 
 The handbook’s recommendation: always stream long responses (the docs recommend streaming or Message Batches for long requests, especially over 10 minutes), count tokens before expensive runs, log the request_id and never answer 429/529 with your own loops that do not wait.
 
-Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (endpoints, headers, cloud platforms)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (error codes, retries)](https://platform.claude.com/docs/en/api/errors) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
+Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (endpoints, headers, cloud platforms)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (error codes, retries)](https://platform.claude.com/docs/en/api/errors) · [Migrating to API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
 [← Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)
 

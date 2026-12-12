@@ -70,7 +70,7 @@ KOSTEN / NUTZEN
 
 - Lohnt sich bei breiten, parallelisierbaren Aufgaben, kaum bei eng verzahnten.
 
-- Einschätzung des Handbuchs: Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten.
+- Einschätzung des Handbuchs: Ein guter Einzelprompt leistet mehr als viele unzureichend instruierte Agenten. Anthropic berichtet aus mehreren Unternehmenseinsätzen, dass ein einzelner Agent mit Skills Aufbauten mit Subagenten bei der Qualität oft übertraf, häufig mit geringeren Kosten und Latenz (Oktober 2026).
 
 Abb. 9.1 · Ein guter Teilauftrag – was jeder Worker mitbekommen muss
 
@@ -317,7 +317,7 @@ danach evals/ aus und vergleiche mit der Baseline.
 
 Faustregel des Handbuchs: Ein Workflow wird selten durch mehr Agenten besser, häufiger durch weniger Modellschritte, schärfere Kriterien und eine Prüfung an der richtigen Stelle.
 
-Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Doku Skills (context: fork, Evaluierung)](https://code.claude.com/docs/en/skills)
+Quellen: [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) · [Doku Subagents](https://code.claude.com/docs/en/sub-agents) · [Doku Hooks](https://code.claude.com/docs/en/hooks) · [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Doku Skills (context: fork, Evaluierung)](https://code.claude.com/docs/en/skills) · [When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)
 
 10 — Qualität: Unslop, Review, Selbstverbesserung
 

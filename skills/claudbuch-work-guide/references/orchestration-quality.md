@@ -37,7 +37,7 @@ Anthropic: add complexity only when it demonstrably improves outcomes.
 
 ## Claude Code workflow (chapters 09, 13, 15)
 
-- Plan first, then implement (plan mode); read and approve the plan.
+- Plan first, then implement (plan mode); read and approve the plan. Plan mode blocks edits through the file tools, but shell commands run while exploring can still change files.
 - Keep a visible task list for long work.
 - Give Claude a check: test, build exit code, linter, screenshot. Demand evidence: command plus output.
 - Hooks as guardrails for what must always happen; headless runs (`claude -p`) for CI and schedules, tested on a few files before scaling.

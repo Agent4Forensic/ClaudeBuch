@@ -2,6 +2,29 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.12.0] – 2026-12-12
+
+### Geprüft (Recherche am 2026-12-12)
+- Claude-Code-Changelog v2.1.339 bis v2.1.346 und rund 25 Seiten der Claude-Code-Doku, Release Notes der Claude Platform (09.11. bis 11.12.2026) und rund 30 Seiten der Platform-Doku, Anthropic News, Engineering und Artikel auf claude.com seit Mitte November, agentskills.io, anthropics/skills, claude-plugins-official, skills.sh, MCP-Spezifikation und -Doku, OWASP. Alle 104 platform.claude.com-Links liefern HTTP 200; jede neu verlinkte Quelle wurde abgerufen.
+
+### Korrigiert
+- Plan-Modus (Teil 2, Teil 5, Teil 7 C-05): Er sperrt Bearbeitungen über Claudes Dateiwerkzeuge bis zur Freigabe, Shell-Befehle beim Erkunden können laut Doku aber Dateien ändern (bisher: „ändert keinen Quellcode“).
+- Bash-Sandbox (Teil 5 Stufe 2 und „Grenzen der Maßnahmen“, Teil 6 Radar 5, Teil 7 C-07): laut Doku keine Sicherheitsgrenze; für unbeaufsichtigte Läufe mit Container oder VM kombinieren (bisher als vom Betriebssystem durchgesetzte Grenze bzw. „keine vollständige Isolationsgrenze“ beschrieben).
+- Sandbox und Zugangsdaten (Teil 5): Ab Claude Code v2.1.341 verbirgt die Sandbox gängige Credential-Orte wie `~/.ssh` und `~/.aws` vor Shell-Befehlen, nicht vor dem Read-Werkzeug; Zugangsdaten etwa für npm, GitHub CLI und Docker bleiben lesbar. Deny-Regeln bleiben nötig.
+
+### Geändert
+- Teil 5: OWASP Top 10 for LLM Applications 2026 (veröffentlicht 27.10.2026) statt 2025: LLM01:2026 Prompt Injection, LLM03:2026 Excessive Agency, LLM07:2026 Misinformation; neues Zitat „no reliable prevention mechanism exists today“; „Rule of Two“ und Gedächtnis-Schreibvorgänge als privilegierte Aktion ergänzt.
+- Teil 3: Modellwahl – laut Doku ist Effort oft der bessere Hebel als ein Modellwechsel, Fable 5.2 erst nach Evals mit `xhigh`/`max` auf Opus 5.5; API-Version `2026-10-21` lehnt `temperature`, `top_p` und `top_k` ab; Fehlercodes in `error.details.error_code`, 429 bei erreichter Ausgabengrenze ohne `retry-after`, Ramp Limits, Anfragen bis 128 MB. Teil 5, Grundregel 10: erst Effort anpassen.
+- Teil 7: Async Tools (Messages API seit 09.12.2026); Managed Agents selbst betrieben (seit 12.11.2026) und als Beta auf Amazon Bedrock (seit 01.12.2026); Sonnet 4.5 abgeschaltet (30.11.2026), Opus 4.5 folgt am 22.01.2027, mindestens 60 Tage Vorlauf, danach Fehler 404; Denken abschalten bei Sonnet 5.5 über `between_tools`; bis 300.000 Ausgabe-Tokens in der Batch-API mit Beta-Header; Claude Tag allgemein verfügbar seit 08.12.2026 mit Einschränkungen (Zero Data Retention, kundenverwaltete Schlüssel, Data Residency).
+- Teil 6: Agent Skills an die Agentic AI Foundation der Linux Foundation übergeben (22.10.2026); MCP Tasks und Elicitation allgemein verfügbar (24.11.2026); Sandbox-Neuerungen ab v2.1.341/v2.1.345 im Radar; Installationszahlen von skills.sh (12.12.2026) und Skillselion-Rangliste (11.12.2026) aktualisiert; Abgleichsdatum des Radars 12.12.2026.
+- Teil 4: Herstellerbeleg zur Entscheidungshilfe – ein einzelner Agent mit Skills übertraf in Anthropics Unternehmensvergleichen oft Aufbauten mit Subagenten (Oktober 2026).
+- Links: Modellübersicht unter `platform.claude.com/docs/en/models/overview`, MCP Security Best Practices unter `/docs/2026-07-28/tutorials/security/…` (Weiterleitungen aufgelöst); neue Quellen u. a. Sandbox reference, Agent SDK Secure deployment, Async tools, Migration zur API-Version 2026-10-21. `SOURCES.md` neu erzeugt.
+- Arbeitsleitfaden `claudbuch-work-guide` 1.3.0: Sandbox keine Sicherheitsgrenze, Rule of Two, Plan-Modus und Shell-Befehle; ZIP neu erstellt.
+
+### Offen (nicht aufgenommen)
+- GitHub-Sternzahlen im Skill-Katalog konnten nicht neu abgerufen werden (Stand bleibt 11.12.2026).
+- Nur im Changelog, nicht in der Doku belegt und deshalb nicht aufgenommen: `acceptEdits` und `mv` (Changelog und Doku widersprechen sich), gemerkte Freigaben in Auto Memory, Auto-Modus und Hook-Freigaben aus Skills.
+
 ## [1.11.1] – 2026-12-12
 
 ### Behoben

@@ -435,7 +435,7 @@ D'abord se faire interviewer. Anthropic recommande, quand l'objectif n'est pas c
 
 2
 
-Le plan avant le code. En mode plan, Claude lit des fichiers, explore et écrit un plan, mais ne modifie aucun code source. Accès : Shift+Tab, un prompt unique avec /plan ou claude --permission-mode plan.
+Le plan avant le code. En mode plan, Claude lit des fichiers, explore et écrit un plan. Les modifications par les outils de fichiers de Claude sont bloquées jusqu'à la validation ; selon la documentation, les commandes shell lancées pour explorer peuvent toutefois modifier des fichiers. Accès : Shift+Tab, un prompt unique avec /plan ou claude --permission-mode plan.
 
 3
 

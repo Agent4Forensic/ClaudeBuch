@@ -4,7 +4,7 @@ description: Applies the ClaudeBuch rules for working with Claude to a task - br
 license: CC-BY-NC-ND-4.0 (see LICENSE.txt)
 metadata:
   author: ClaudeBuch (Agent4Forensic)
-  version: "1.2.0"
+  version: "1.3.0"
   source: https://github.com/Agent4Forensic/ClaudeBuch
 ---
 
