@@ -8,7 +8,7 @@ Idempotent; kann beliebig oft laufen. Schritte:
        Open Graph, Lizenz-/Autor-Links, JSON-LD (schema.org).
      - Sprunglink „Zum Inhalt“, <main id="inhalt">-Landmarke, Repo-Link im Footer.
      - Leerzeichen vor <br> in Überschriften (sonst verschmelzen Wörter im Textinhalt).
-  2. site/index.html und site/404.html: CSP mit SHA-256-Hash des Inline-Skripts, hreflang bzw. noindex.
+  2. site/index.html: CSP mit SHA-256-Hash des Inline-Skripts und hreflang; site/404.html: CSP ohne Skripte und noindex.
   3. Maschinenlesbar: site/{lang}/{seite}.md, site/llms.txt, site/llms-full.txt (Deutsch, Englisch und Französisch),
      site/sitemap.xml (mit hreflang), site/robots.txt, site/_headers (HTTP-Header).
 
@@ -34,7 +34,7 @@ SITE = os.path.join(ROOT, "site")
 # Öffentliche Adresse. Bei anderem Projektnamen oder eigener Domain nur BASE ändern.
 BASE = "https://claudebuch.pages.dev"
 # Der Webserver leitet /seite.html auf /seite und /ordner/index.html auf /ordner/ um;
-# kanonische URLs deshalb ohne Endung (bei GitHub Pages: False).
+# kanonische URLs deshalb ohne Endung.
 PRETTY_URLS = True
 REPO = "https://github.com/Agent4Forensic/ClaudeBuch"
 AUTHOR = "Jan (Agent4Forensic)"
@@ -297,8 +297,8 @@ def transform_root(doc: str) -> str:
 
 def transform_404(doc: str) -> str:
     doc = re.sub(r"\n?" + re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", doc, flags=re.S)
-    csp = (f"default-src 'none'; script-src {script_hash(doc)}; style-src 'unsafe-inline'; img-src 'self'; "
-           "base-uri 'none'; form-action 'none'")
+    # keine Skripte: Links sind absolut (Wurzel /), die Seite liegt immer im Wurzelverzeichnis
+    csp = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"
     block = "\n".join([START, f'<meta http-equiv="Content-Security-Policy" content="{csp}">',
                        '<meta name="referrer" content="strict-origin-when-cross-origin">',
                        '<meta name="robots" content="noindex">', END])
@@ -470,8 +470,8 @@ def sitemap() -> str:
     return "\n".join(rows) + "\n"
 
 
-def headers(root_doc: str, nf_doc: str) -> str:
-    csp = ("default-src 'none'; script-src " + script_hash(root_doc) + " " + script_hash(nf_doc) + "; "
+def headers(root_doc: str) -> str:
+    csp = ("default-src 'none'; script-src " + script_hash(root_doc) + "; "
            "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; "
            "form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests")
     return (
@@ -522,8 +522,7 @@ def build() -> dict[str, str]:
     files[os.path.join(SITE, "llms-full.txt")] = llms_full(md)
     files[os.path.join(SITE, "sitemap.xml")] = sitemap()
     files[os.path.join(SITE, "robots.txt")] = robots()
-    files[os.path.join(SITE, "_headers")] = headers(files[os.path.join(SITE, "index.html")],
-                                                    files[os.path.join(SITE, "404.html")])
+    files[os.path.join(SITE, "_headers")] = headers(files[os.path.join(SITE, "index.html")])
     return files
 
 

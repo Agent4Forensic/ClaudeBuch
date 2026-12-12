@@ -15,6 +15,9 @@ Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Change
 - Release-Workflow: Option „Pre-release“ beim manuellen Start (Vorgabe: an); Tag-Releases bleiben reguläre Releases.
 - Kurzanleitungen in den Paketen (`LIESMICH.txt`/`README.txt`) und `MAINTENANCE.md` entsprechend ergänzt.
 
+### Entfernt
+- GitHub-Pages-Deployment (`.github/workflows/pages.yml`): Veröffentlicht wird nur noch automatisch bei Push auf `main`. Die 404-Seite braucht deshalb kein Skript mehr zur Erkennung des Basispfads `/ClaudeBuch/`; ihre Links beginnen an der Wurzel, die CSP lässt dort keine Skripte mehr zu. `site_meta.py`, `check_site.py`, `CLAUDE.md`, `SECURITY.md` und READMEs angepasst.
+
 ## [1.11.0] – 2026-12-11
 
 ### Hinzugefügt

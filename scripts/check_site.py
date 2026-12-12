@@ -43,7 +43,7 @@ SHARP_S = "ß"
 TEXT_EXT = {".html", ".htm", ".css", ".js", ".svg", ".txt", ".xml", ".json", ".md"}
 INTERNAL_EXT = (".html", ".svg", ".zip")
 # Eigene Links (Repository, Pages-Adresse) gehören nicht in SOURCES.md
-SELF_HOSTS = ("agent4forensic.github.io", "claudebuch.pages.dev")
+SELF_HOSTS = ("claudebuch.pages.dev",)
 SELF_PREFIXES = ("https://github.com/agent4forensic/",)
 SOURCE_LINE_RE = re.compile(
     r">\s*(?:Quellen?|Sources?)(?:\s+(?:der Analyse|of the analysis|de l'analyse))?\s*:", re.I
@@ -431,9 +431,9 @@ def main() -> int:
     check("k: lokale Seitenwechsel über http", errs)
 
     # (l) Sicherheitsregeln aus CLAUDE.md: externe Links mit rel="noopener"; Inhaltsseiten ohne
-    #     Skripte, Inline-Event-Handler, iframes, Formulare (nur site/index.html und 404.html haben Inline-Skripte)
+    #     Skripte, Inline-Event-Handler, iframes, Formulare (nur site/index.html hat ein Inline-Skript)
     errs = []
-    script_ok = {os.path.join(SITE, "index.html"), os.path.join(SITE, "404.html")}
+    script_ok = {os.path.join(SITE, "index.html")}
     for dirpath, _, files in os.walk(SITE):
         for f in files:
             if not f.endswith(".html"):
