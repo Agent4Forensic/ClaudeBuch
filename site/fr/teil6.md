@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/fr/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PARTIE 6
 
@@ -6,7 +6,7 @@ PARTIE 6
 
 L'état actuel de la technique, les skills les plus utilisés en détail, le Skill-Builder de ce manuel – et les sources primaires pour aller plus loin.
 
-[16 Cutting edge](https://claudebuch.pages.dev/fr/teil6#s16)[17 Skills disséqués](https://claudebuch.pages.dev/fr/teil6#s17)[18 Skill-Builder](https://claudebuch.pages.dev/fr/teil6#s18)[19 Sources](https://claudebuch.pages.dev/fr/teil6#s19)
+[16 Cutting edge](#s16)[17 Skills disséqués](#s17)[18 Skill-Builder](#s18)[19 Sources](#s19)
 
 16 — Cutting edge
 
@@ -608,7 +608,7 @@ Le skill détecte votre langue et mène l'entretien et rédige le skill génér�
 
 Télécharger
 
-[Télécharger claudbuch-skill-builder.zip](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [Voir le dossier source sur GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
+[Télécharger claudbuch-skill-builder.zip](../downloads/claudbuch-skill-builder.zip) [Voir le dossier source sur GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
 
 ZIP avec le dossier claudbuch-skill-builder/ au niveau supérieur – comme claude.ai l'attend pour le téléversement. Lisez SKILL.md et les deux scripts Python avant l'installation ; tous deux n'utilisent que la bibliothèque standard et ne modifient pas le dossier vérifié.
 
@@ -737,7 +737,7 @@ Règles pour name et description dans le script de validation : [Agent Skills Sp
 
 Le Skill Builder construit de nouveaux skills. Pour le travail quotidien, il existe un deuxième skill, léger : claudbuch-work-guide regroupe les règles de ce manuel sous forme d’instructions concises pour Claude, chacune avec un renvoi au chapitre. Il vérifie et améliore les prompts, propose le bon emplacement pour le contexte, aide pour les questions de modèle, d’outils et d’API, pour les workflows, les revues et une configuration sûre. Il ne contient aucun script, seulement du Markdown.
 
-[Télécharger claudbuch-work-guide.zip](https://claudebuch.pages.dev/downloads/claudbuch-work-guide.zip)
+[Télécharger claudbuch-work-guide.zip](../downloads/claudbuch-work-guide.zip)
 - claude.ai : téléverser le ZIP comme décrit plus haut pour le Skill Builder.
 
 - Claude Code : copier le dossier dans ~/.claude/skills/claudbuch-work-guide/ (personnel) ou .claude/skills/claudbuch-work-guide/ (projet).
@@ -820,8 +820,8 @@ Les produits évoluent rapidement. Vérifiez les détails dans la documentation 
 
 - [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
-[← Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)[Suite : Partie 7 · Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
+[← Partie 5 · Exploitation & pratique](teil5.md)[Suite : Partie 7 · Catalogue des techniques](teil7.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil6#s16)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 7 [↑ Retour au début de cette partie](#s16)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

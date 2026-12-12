@@ -11,6 +11,9 @@ Idempotent; kann beliebig oft laufen. Schritte:
   2. site/index.html: CSP mit SHA-256-Hash des Inline-Skripts und hreflang; site/404.html: CSP ohne Skripte und noindex.
   3. Maschinenlesbar: site/{lang}/{seite}.md, site/llms.txt, site/llms-full.txt (Deutsch, Englisch und Französisch),
      site/sitemap.xml (mit hreflang), site/robots.txt, site/_headers (HTTP-Header).
+     Ohne öffentliche Adresse (BASE leer, derzeit: nur Offline-Pakete) entfallen alle Angaben, die eine
+     absolute Adresse brauchen: canonical, hreflang, Open Graph, JSON-LD, sitemap.xml, robots.txt und _headers;
+     Links in den Markdown-Fassungen und in llms.txt sind dann relativ.
 
 Aufruf:
   python3 scripts/site_meta.py           schreiben
@@ -31,8 +34,11 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 
-# Öffentliche Adresse. Bei anderem Projektnamen oder eigener Domain nur BASE ändern.
-BASE = "https://claudebuch.pages.dev"
+# Öffentliche Adresse ohne abschließenden Schrägstrich, z. B. "https://example.org".
+# Leer: Das Handbuch wird nur als Offline-Paket verteilt (kein Hosting). Für eine Veröffentlichung im Web
+# nur BASE setzen und site_meta.py ausführen; dazu Seite „Rechtliches“ (Datenschutz) anpassen.
+BASE = ""
+WEB_ONLY = ["sitemap.xml", "robots.txt", "_headers"]   # nur mit BASE erzeugt, sonst entfernt
 # Der Webserver leitet /seite.html auf /seite und /ordner/index.html auf /ordner/ um;
 # kanonische URLs deshalb ohne Endung.
 PRETTY_URLS = True
@@ -40,7 +46,7 @@ REPO = "https://github.com/Agent4Forensic/ClaudeBuch"
 AUTHOR = "Jan (Agent4Forensic)"
 AUTHOR_URL = "https://github.com/Agent4Forensic"
 LICENSE_URL = "https://creativecommons.org/licenses/by-nc-nd/4.0/"
-DATE_MODIFIED = "2026-12-06"
+DATE_MODIFIED = "2026-12-12"
 DATE_PUBLISHED = "2026-12-06"
 
 LANGS = ["de", "de-ch", "en", "fr"]
@@ -66,7 +72,7 @@ TXT = {
             "teil6": "Teil 6: Was die besten Projekte und meistgenutzten Skills anders machen, aktuelle Neuerungen, der installierbare Skill-Builder und alle Primärquellen zum Vertiefen.",
             "teil7": "Teil 7: Technikkatalog zum Nachschlagen – Prompt- und Kontexttechniken, die Bausteine der Claude-Plattform und der API, die Funktionen von Claude Code und eine Zuordnung von Problem zu Technik.",
             "skills": "Skill-Katalog: die besten Skill-Sammlungen auf GitHub nach Einsatzgebiet, mit Stärken und Sternzahl, dazu ein Bedarfsfinder mit fertiger Anweisung für Claude Code und Terminal-Befehl zum Installieren.",
-            "rechtliches": "Rechtliche Hinweise zum ClaudeBuch: Haftung, Datenschutz ohne Cookies und Tracking, Hosting bei Cloudflare, Einsatz von KI, Lizenz CC BY-NC-ND 4.0 und Marken.",
+            "rechtliches": "Rechtliche Hinweise zum ClaudeBuch: Haftung, Datenschutz ohne Cookies und Tracking, Verteilung als Offline-Paket über GitHub, Einsatz von KI, Lizenz CC BY-NC-ND 4.0 und Marken.",
         },
     },
     "en": {
@@ -85,7 +91,7 @@ TXT = {
             "teil6": "Part 6: What leading projects and the most-used skills do differently, recent developments, the installable Skill Builder and all primary sources for going deeper.",
             "teil7": "Part 7: A technique catalogue for reference – prompt and context techniques, the building blocks of the Claude platform and API, the features of Claude Code and a map from problem to technique.",
             "skills": "Skill catalogue: the best skill collections on GitHub by area, with strengths and star counts, plus a needs finder with a ready-made instruction for Claude Code and a terminal command for installation.",
-            "rechtliches": "Legal notes on ClaudeBuch: liability, privacy without cookies or tracking, hosting on Cloudflare, use of AI, CC BY-NC-ND 4.0 licence and trademarks.",
+            "rechtliches": "Legal notes on ClaudeBuch: liability, privacy without cookies or tracking, distribution as an offline package via GitHub, use of AI, CC BY-NC-ND 4.0 licence and trademarks.",
         },
     },
     "fr": {
@@ -104,7 +110,7 @@ TXT = {
             "teil6": "Partie 6 : ce que font différemment les meilleurs projets et les skills les plus utilisés, nouveautés, le Skill-Builder installable et toutes les sources primaires.",
             "teil7": "Partie 7 : un catalogue des techniques à consulter – techniques de prompt et de contexte, briques de la plateforme Claude et de l'API, fonctions de Claude Code et correspondance entre problème et technique.",
             "skills": "Catalogue de skills : les meilleures collections de skills sur GitHub par domaine, avec leurs points forts et leur nombre d'étoiles, et un outil de choix avec instruction prête pour Claude Code et commande de terminal pour l'installation.",
-            "rechtliches": "Informations juridiques sur le ClaudeBuch : responsabilité, protection des données sans cookies ni suivi, hébergement chez Cloudflare, usage de l'IA, licence CC BY-NC-ND 4.0 et marques.",
+            "rechtliches": "Informations juridiques sur le ClaudeBuch : responsabilité, protection des données sans cookies ni suivi, distribution en paquet hors ligne via GitHub, usage de l'IA, licence CC BY-NC-ND 4.0 et marques.",
         },
     },
 }
@@ -132,7 +138,14 @@ def url(lang: str, page: str) -> str:
 
 
 def md_url(lang: str, page: str) -> str:
-    return f"{BASE}/{lang}/{page}.md"
+    return f"{BASE}/{lang}/{page}.md" if BASE else f"{lang}/{page}.md"
+
+
+def md_link(cur_lang: str, lang: str, page: str) -> str:
+    """Ziel eines Links in einer Markdown-Fassung: absolute Web-Adresse oder relative .md-Datei."""
+    if BASE:
+        return url(lang, page)
+    return f"{page}.md" if lang == cur_lang else f"../{lang}/{page}.md"
 
 
 def esc(s: str) -> str:
@@ -197,21 +210,29 @@ def meta_block(lang: str, page: str, doc: str) -> str:
         START,
         f'<meta name="description" content="{esc(desc)}">',
         f'<meta name="author" content="{esc(AUTHOR)}">',
-        '<meta name="robots" content="index, follow, max-image-preview:large">',
+    ]
+    if BASE:
+        lines.append('<meta name="robots" content="index, follow, max-image-preview:large">')
+    lines += [
         f'<meta http-equiv="Content-Security-Policy" content="{CSP_PAGE}">',
         '<meta name="referrer" content="strict-origin-when-cross-origin">',
         '<meta name="color-scheme" content="light">',
         '<meta name="theme-color" content="#F3F1EA">',
-        f'<link rel="canonical" href="{url(lang, page)}">',
-        alts,
     ]
-    if xdef:
-        lines.append(xdef)
+    if BASE:
+        lines += [f'<link rel="canonical" href="{url(lang, page)}">', alts]
+        if xdef:
+            lines.append(xdef)
     lines += [
         f'<link rel="license" href="{LICENSE_URL}">',
         f'<link rel="author" href="{AUTHOR_URL}">',
         f'<link rel="alternate" type="text/markdown" href="{page}.md" title="Markdown">',
         '<link rel="describedby" href="../llms.txt" type="text/markdown">',
+    ]
+    if not BASE:
+        lines.append(END)
+        return "\n".join(lines)
+    lines += [
         f'<meta property="og:type" content="{"article" if page in PAGES else "website"}">',
         '<meta property="og:site_name" content="ClaudeBuch">',
         f'<meta property="og:title" content="{esc(title)}">',
@@ -288,10 +309,10 @@ def transform_root(doc: str) -> str:
     csp = (f"default-src 'none'; script-src {script_hash(doc)}; style-src 'unsafe-inline'; img-src 'self'; "
            "base-uri 'none'; form-action 'none'")
     alts = "\n".join(f'<link rel="alternate" hreflang="{HREFLANG[l]}" href="{url(l, "index")}">' for l in LANGS)
+    web = [f'<link rel="canonical" href="{BASE}/">', alts,
+           f'<link rel="alternate" hreflang="x-default" href="{BASE}/">'] if BASE else []
     block = "\n".join([START, f'<meta http-equiv="Content-Security-Policy" content="{csp}">',
-                       '<meta name="referrer" content="strict-origin-when-cross-origin">',
-                       f'<link rel="canonical" href="{BASE}/">', alts,
-                       f'<link rel="alternate" hreflang="x-default" href="{BASE}/">', END])
+                       '<meta name="referrer" content="strict-origin-when-cross-origin">', *web, END])
     return doc.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + block + "\n", 1)
 
 
@@ -353,13 +374,16 @@ class MD(HTMLParser):
         elif tag == "a":
             href = a.get("href", "")
             if href.startswith("#"):
-                href = f"{url(self.lang, self.page)}{href}"
+                href = f"{url(self.lang, self.page)}{href}" if BASE else href
             elif re.match(r"^[\w-]+\.html", href):
                 pg, _, frag = href.partition("#")
-                href = url(self.lang, pg[:-5]) + (f"#{frag}" if frag else "")
+                href = md_link(self.lang, self.lang, pg[:-5]) + (f"#{frag}" if frag else "")
             elif href.startswith("../"):
                 m2 = re.match(r"\.\./([\w-]+)/([\w-]+)\.html(#.*)?$", href)
-                href = url(m2.group(1), m2.group(2)) + (m2.group(3) or "") if m2 else BASE + "/" + href[3:]
+                if m2:
+                    href = md_link(self.lang, m2.group(1), m2.group(2)) + (m2.group(3) or "")
+                elif BASE:
+                    href = BASE + "/" + href[3:]
             self.href, self.link_text = href, []
         elif tag in self.BLOCK:
             self.nl()
@@ -413,7 +437,8 @@ def to_markdown(lang: str, page: str, doc: str) -> str:
     body = doc[doc.index("<body"):]
     p = MD(lang, page)
     p.feed(body)
-    head = (f"<!-- Quelle: {url(lang, page)} · Autor: {AUTHOR} · Lizenz: CC BY-NC-ND 4.0 ({LICENSE_URL}) · "
+    src = url(lang, page) if BASE else f"ClaudeBuch, {lang}/{page}.html"
+    head = (f"<!-- Quelle: {src} · Autor: {AUTHOR} · Lizenz: CC BY-NC-ND 4.0 ({LICENSE_URL}) · "
             f"Stand: {DATE_MODIFIED} -->\n\n")
     return head + p.result()
 
@@ -438,7 +463,7 @@ def llms_txt(md: dict) -> str:
             lines.append(f"- [{title_of(doc)}]({md_url(lang, page)}): {TXT[lang]['desc'][page]}")
         lines.append("")
     lines += ["## Volltext", "",
-              f"- [llms-full.txt]({BASE}/llms-full.txt): alle Teile auf Deutsch, Englisch und Französisch in einer Datei "
+              f"- [llms-full.txt]({BASE + '/' if BASE else ''}llms-full.txt): alle Teile auf Deutsch, Englisch und Französisch in einer Datei "
               "(Konvention einiger Anbieter, nicht Teil der llms.txt-Spezifikation)",
               f"- [Quellenverzeichnis]({REPO}/blob/main/SOURCES.md): alle externen Primärquellen", ""]
     return "\n".join(lines)
@@ -446,7 +471,7 @@ def llms_txt(md: dict) -> str:
 
 def llms_full(md: dict) -> str:
     out = [f"# ClaudeBuch – Volltext (Deutsch, Englisch und Französisch)\n\nAutor: {AUTHOR} · Lizenz: CC BY-NC-ND 4.0 "
-           f"({LICENSE_URL}) · Stand: {DATE_MODIFIED} · {BASE}/\n"]
+           f"({LICENSE_URL}) · Stand: {DATE_MODIFIED}" + (f" · {BASE}/" if BASE else "") + "\n"]
     for lang in ["de", "en", "fr"]:
         for page in PAGES:
             out.append("\n---\n\n" + md[(lang, page)])
@@ -520,10 +545,16 @@ def build() -> dict[str, str]:
     files[os.path.join(SITE, "404.html")] = transform_404(read(os.path.join(SITE, "404.html")))
     files[os.path.join(SITE, "llms.txt")] = llms_txt(md)
     files[os.path.join(SITE, "llms-full.txt")] = llms_full(md)
-    files[os.path.join(SITE, "sitemap.xml")] = sitemap()
-    files[os.path.join(SITE, "robots.txt")] = robots()
-    files[os.path.join(SITE, "_headers")] = headers(files[os.path.join(SITE, "index.html")])
+    if BASE:
+        files[os.path.join(SITE, "sitemap.xml")] = sitemap()
+        files[os.path.join(SITE, "robots.txt")] = robots()
+        files[os.path.join(SITE, "_headers")] = headers(files[os.path.join(SITE, "index.html")])
     return files
+
+
+def obsolete() -> list[str]:
+    """Nur im Web nötige Dateien, die ohne BASE nicht mehr erzeugt werden und noch vorhanden sind."""
+    return [] if BASE else [p for p in (os.path.join(SITE, f) for f in WEB_ONLY) if os.path.exists(p)]
 
 
 def main() -> int:
@@ -534,6 +565,9 @@ def main() -> int:
     files = build()
     stale = [p for p, c in files.items() if not os.path.exists(p) or read(p) != c]
     if args.check:
+        for p in obsolete():
+            print(f"überzählig (nur mit BASE): {os.path.relpath(p, ROOT)}")
+        stale += obsolete()
         for p in stale:
             print(f"nicht aktuell: {os.path.relpath(p, ROOT)}")
         print("site_meta: aktuell" if not stale else f"site_meta: {len(stale)} Datei(en) nicht aktuell "
@@ -542,6 +576,9 @@ def main() -> int:
     for p in stale:
         with open(p, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(files[p])
+    for p in obsolete():
+        os.remove(p)
+        print(f"entfernt (nur mit BASE): {os.path.relpath(p, ROOT)}")
     again = [p for p, c in build().items() if read(p) != c]
     if again:
         print("FEHLER: nicht idempotent:", *[os.path.relpath(p, ROOT) for p in again], sep="\n  ")

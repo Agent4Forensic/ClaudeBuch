@@ -17,10 +17,9 @@ Diese Anleitung richtet sich an Menschen, die das ClaudeBuch pflegen – allein 
 python3 scripts/check_site.py                 # alle Prüfungen, Exit-Code 1 bei Fehlern
 python3 scripts/check_site.py --sync-de-ch    # site/de-ch aus site/de erzeugen (ß -> ss)
 python3 scripts/check_site.py --fix-sources   # SOURCES.md aus site/de neu erzeugen
-python3 scripts/site_meta.py                  # Metadaten, Markdown, llms.txt, Sitemap, _headers
+python3 scripts/site_meta.py                  # Metadaten, Markdown, llms.txt
 python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-skill-builder
 python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-work-guide
-node scripts/test_middleware.mjs              # Test der Ländersperre
 sh scripts/start.sh                           # lokal ansehen: http://127.0.0.1:8080
 ```
 
@@ -107,7 +106,6 @@ So vorgehen:
 1. **check_site.py-Fehler:** Seite korrigieren (nicht das Skript lockern), lokal erneut prüfen.
 2. **Defekter externer Link:** Primärquelle aufrufen und neue Adresse suchen (Hersteller-Sitemap, Doku-Navigation). Gefunden: Link in allen vier Sprachen ersetzen, `--fix-sources` ausführen. Nicht gefunden: Aussage mit anderer Primärquelle belegen oder als nicht mehr verifizierbar kennzeichnen bzw. streichen.
 3. **Timeouts oder 403/429:** häufig Bot-Schutz; im Browser gegenprüfen, nur echte Fehler beheben.
-   Die eigene Domain ist von der Linkprüfung ausgenommen (interne Links prüft `check_site.py`); ob die veröffentlichte Seite erreichbar ist, nach dem Deployment im Browser prüfen.
 4. Issue schließen, wenn der nächste Lauf grün ist.
 
 ## Korrekturmeldung bearbeiten
@@ -151,7 +149,6 @@ Die Pakete enthalten `site/` unverändert, den Starter (`Start ClaudeBuch.cmd` b
 
 ## Veröffentlichung
 
-- Jeder Push auf `main` wird automatisch veröffentlicht; Ausgabeverzeichnis `site`, `functions/` an der Repository-Wurzel.
-- Vor dem Push: `python3 scripts/site_meta.py`, `python3 scripts/check_site.py`, `node scripts/test_middleware.mjs`.
-- Nach der Veröffentlichung stichprobenartig prüfen: Startseite, eine Teil-Seite je Sprache, `llms.txt`, `sitemap.xml`, Sicherheitsheader (Browser-Entwicklertools → Netzwerk), 404-Seite.
-- Ländersperre ändern: nur die Liste `ALLOWED` in `functions/_middleware.js` und den Test anpassen.
+- Das Handbuch wird nur als Offline-Paket verteilt (Abschnitt „Release erstellen“); es gibt kein Online-Hosting.
+- Vor dem Push: `python3 scripts/site_meta.py`, `python3 scripts/check_site.py`.
+- Später im Web veröffentlichen: zuerst den Datenschutzhinweis auf der Seite „Rechtliches“ (alle vier Sprachen) an den Anbieter anpassen, dann `BASE` in `scripts/site_meta.py`, `SELF_HOSTS` in `scripts/check_site.py` und `url` in `CITATION.cff` setzen und `site_meta.py` ausführen. Es erzeugt dann canonical, hreflang, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` und `_headers`.

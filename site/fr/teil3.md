@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/fr/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PARTIE 3
 
@@ -6,7 +6,7 @@ PARTIE 3
 
 Comment Claude dialogue avec les logiciels, quand le code est le meilleur outil, quel modèle convient – et comment créer votre propre IA hors ligne.
 
-[07 Intégration](https://claudebuch.pages.dev/fr/teil3#s7)[08 Code · agent · modèle](https://claudebuch.pages.dev/fr/teil3#s8)
+[07 Intégration](#s7)[08 Code · agent · modèle](#s8)
 
 07 — Intégration : MCP & logiciels
 
@@ -414,8 +414,8 @@ Recommandation du manuel : toujours streamer les longues réponses (la documenta
 
 Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (points de terminaison, en-têtes, plateformes cloud)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (codes d’erreur, nouvelles tentatives)](https://platform.claude.com/docs/en/api/errors) · [Migrating to API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
-[← Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)
+[← Partie 2 · Planifier & savoir](teil2.md)[Suite : Partie 4 · Automatiser & qualité](teil4.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 3 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 3 sur 7 [↑ Retour au début de cette partie](#s7)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

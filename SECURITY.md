@@ -29,7 +29,6 @@ Bitte halte dich bei Tests an die Regeln für verantwortungsvolles Vorgehen: kei
 ### Was in den Geltungsbereich fällt
 
 - Umgehung der Content Security Policy, eingeschleuste Skripte (XSS) oder sonstige ausführbare Inhalte auf den Seiten
-- Fehler in den Sicherheitsheadern (`site/_headers`) oder in `functions/_middleware.js`
 - Schwachstellen in den Skripten unter `scripts/` (z. B. Pfad-Traversal im lokalen Webserver), in den Offline-Paketen und ihren Installations-Skripten (`packaging/`) und in `skills/claudbuch-skill-builder/scripts/` (der Skill `claudbuch-work-guide` enthält keine Skripte)
 - Unsichere GitHub-Workflows (`.github/workflows/`), etwa zu weit gefasste Rechte oder Einschleusung von Befehlen
 - Versehentlich veröffentlichte Geheimnisse (Tokens, Schlüssel) oder personenbezogene Daten im Repository oder in seiner Historie
@@ -37,7 +36,6 @@ Bitte halte dich bei Tests an die Regeln für verantwortungsvolles Vorgehen: kei
 
 ### Nicht im Geltungsbereich
 
-- **Umgehung der Ländersperre per VPN oder Proxy.** Die Sperre ist eine Zugangshürde, kein Schutz vertraulicher Daten. Das ist dokumentiert und gewollt.
 - Inhaltliche Fehler oder veraltete Angaben: bitte über die [Korrekturvorlage](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md) melden.
 - Schwachstellen bei Drittanbietern (z. B. GitHub, Browser), die nicht durch dieses Repository verursacht werden
 - Fehlende Header oder Einstellungen ohne nachweisbare Auswirkung, Ergebnisse automatischer Scanner ohne Nachweis
@@ -46,7 +44,7 @@ Bitte halte dich bei Tests an die Regeln für verantwortungsvolles Vorgehen: kei
 
 - **Keine Skripte auf Inhaltsseiten.** Die CSP (`default-src 'none'`) verbietet Skripte. Nur die Sprachwahl (`site/index.html`) hat ein Inline-Skript; sein SHA-256-Hash steht in der CSP und wird von `scripts/site_meta.py` neu berechnet.
 - **Keine externen Ressourcen.** Schriften und Bilder liegen im Repository; keine Tracker, keine Cookies, keine Formulare, keine iframes. `scripts/check_site.py` prüft das bei jedem Commit (Prüfung h).
-- **HTTP-Sicherheitsheader** (`site/_headers`): CSP mit `frame-ancestors 'none'` und `upgrade-insecure-requests`, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`.
+- **Kein Online-Betrieb.** Das Handbuch wird nur als Offline-Paket verteilt (Releases auf GitHub), es gibt keinen eigenen Webserver im Internet. Die CSP steht deshalb als Meta-Tag in jeder Seite; HTTP-Sicherheitsheader (`_headers`) erzeugt `scripts/site_meta.py` erst, wenn dort eine öffentliche Adresse (`BASE`) gesetzt wird.
 - **Externe Links** tragen `rel="noopener"`.
 - **GitHub-Workflows** mit minimalen Rechten (`contents: read`, Schreibrechte nur wo nötig). Werte aus Ereignissen werden über Umgebungsvariablen übergeben, nicht direkt in Shell-Befehle eingesetzt. Dependabot hält die Actions aktuell (`.github/dependabot.yml`).
 - **Lokale Webserver** (`scripts/start.sh`, `start.bat`, `serve.ps1`) sind nur an `127.0.0.1` bzw. `localhost` gebunden. `serve.ps1` liefert nur Dateien innerhalb von `site/` aus.
@@ -78,8 +76,8 @@ Please **do not open public issues** for security vulnerabilities.
 
 Please include the affected file or URL, steps to reproduce, expected and actual behaviour, and the possible impact. ClaudeBuch is a free single-maintainer project. The aim is to acknowledge reports within 7 days and to fix confirmed issues as quickly as possible. There is no bug bounty. Please do not run load or denial-of-service tests, do not access other people's data and do not disclose the issue before it is fixed.
 
-**In scope:** CSP bypass or injected scripts (XSS), flaws in `site/_headers` or `functions/_middleware.js`, vulnerabilities in `scripts/`, `packaging/` (offline packages, installers) and `skills/claudbuch-skill-builder/scripts/`, insecure GitHub workflows, leaked secrets or personal data in the repository or its history, tampered downloads.
+**In scope:** CSP bypass or injected scripts (XSS), vulnerabilities in `scripts/`, `packaging/` (offline packages, installers) and `skills/claudbuch-skill-builder/scripts/`, insecure GitHub workflows, leaked secrets or personal data in the repository or its history, tampered downloads.
 
-**Out of scope:** bypassing the geo-restriction with a VPN or proxy (it is an access hurdle, not a protection of confidential data), content errors (please use the [correction template](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md)), vulnerabilities in third-party services, and scanner findings without demonstrated impact.
+**Out of scope:** content errors (please use the [correction template](https://github.com/Agent4Forensic/ClaudeBuch/issues/new?template=korrektur.md)), vulnerabilities in third-party services, and scanner findings without demonstrated impact.
 
-**Measures in place:** no scripts on content pages (CSP `default-src 'none'`; the single inline script is allowed by SHA-256 hash), no external resources, trackers, cookies, forms or iframes, HTTP security headers incl. HSTS, `rel="noopener"` on external links, least-privilege GitHub workflows, local web servers bound to `127.0.0.1`, offline packages with readable scripts only that install and uninstall within the user profile without admin rights (tested on Windows, macOS and Linux before every release), readable skill source without binaries (the work guide skill is Markdown and JSON only) plus SHA-256 checksums in every release. Details in the German section above.
+**Measures in place:** no scripts on content pages (CSP `default-src 'none'`; the single inline script is allowed by SHA-256 hash), no external resources, trackers, cookies, forms or iframes, no online hosting (distribution as offline packages via GitHub releases only), `rel="noopener"` on external links, least-privilege GitHub workflows, local web servers bound to `127.0.0.1`, offline packages with readable scripts only that install and uninstall within the user profile without admin rights (tested on Windows, macOS and Linux before every release), readable skill source without binaries (the work guide skill is Markdown and JSON only) plus SHA-256 checksums in every release. Details in the German section above.

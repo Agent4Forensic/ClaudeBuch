@@ -5,36 +5,14 @@
 <!-- claudbuch:meta -->
 <meta name="description" content="Teil 1: Was in Claude passiert, wo Sie mit Claude arbeiten und wie Sie Aufträge so formulieren, dass Claude präzise antwortet – Grundlagen mit Primärquellen.">
 <meta name="author" content="Jan (Agent4Forensic)">
-<meta name="robots" content="index, follow, max-image-preview:large">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F3F1EA">
-<link rel="canonical" href="https://claudebuch.pages.dev/de-ch/">
-<link rel="alternate" hreflang="de" href="https://claudebuch.pages.dev/de/">
-<link rel="alternate" hreflang="de-CH" href="https://claudebuch.pages.dev/de-ch/">
-<link rel="alternate" hreflang="en" href="https://claudebuch.pages.dev/en/">
-<link rel="alternate" hreflang="fr" href="https://claudebuch.pages.dev/fr/">
-<link rel="alternate" hreflang="x-default" href="https://claudebuch.pages.dev/">
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
 <link rel="author" href="https://github.com/Agent4Forensic">
 <link rel="alternate" type="text/markdown" href="index.md" title="Markdown">
 <link rel="describedby" href="../llms.txt" type="text/markdown">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="ClaudeBuch">
-<meta property="og:title" content="ClaudeBuch – Teil 1: Grundlagen">
-<meta property="og:description" content="Teil 1: Was in Claude passiert, wo Sie mit Claude arbeiten und wie Sie Aufträge so formulieren, dass Claude präzise antwortet – Grundlagen mit Primärquellen.">
-<meta property="og:url" content="https://claudebuch.pages.dev/de-ch/">
-<meta property="og:image" content="https://claudebuch.pages.dev/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ClaudeBuch – isometrischer Stapel aus drei Ebenen im Stil Industrial Sketch">
-<meta property="og:locale" content="de_CH">
-<meta property="og:locale:alternate" content="de_DE">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:locale:alternate" content="fr_FR">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://github.com/Agent4Forensic#person","name":"Jan","alternateName":"Agent4Forensic","url":"https://github.com/Agent4Forensic"},{"@type":"WebSite","@id":"https://claudebuch.pages.dev/#website","url":"https://claudebuch.pages.dev/","name":"ClaudeBuch","description":"Unabhängiges Lernhandbuch für die Arbeit mit Claude, Claude Code und Skills – mit Primärquellen.","inLanguage":["de","de-CH","en","fr"],"publisher":{"@id":"https://github.com/Agent4Forensic#person"}},{"@type":"TechArticle","@id":"https://claudebuch.pages.dev/de-ch/#artikel","headline":"ClaudeBuch – Teil 1: Grundlagen","description":"Teil 1: Was in Claude passiert, wo Sie mit Claude arbeiten und wie Sie Aufträge so formulieren, dass Claude präzise antwortet – Grundlagen mit Primärquellen.","url":"https://claudebuch.pages.dev/de-ch/","inLanguage":"de-CH","author":{"@id":"https://github.com/Agent4Forensic#person"},"publisher":{"@id":"https://github.com/Agent4Forensic#person"},"datePublished":"2026-12-06","dateModified":"2026-12-06","license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","isAccessibleForFree":true,"image":"https://claudebuch.pages.dev/og.png","about":[{"@type":"SoftwareApplication","name":"Claude","applicationCategory":"AI assistant","creator":{"@type":"Organization","name":"Anthropic"}}],"keywords":"Claude, Claude Code, Agent Skills, Prompt Engineering, MCP, Context Engineering, Multi-Agent, KI-Sicherheit","articleSection":["Wie Claude Informationen verarbeitet","Arbeitsumgebungen und ihr Einsatzzweck","Wie Sie Claude präzise anleiten"],"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://claudebuch.pages.dev/de-ch/#reihe","name":"ClaudeBuch – Lernhandbuch für die Arbeit mit Claude","url":"https://claudebuch.pages.dev/de-ch/","hasPart":[{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/#seite","url":"https://claudebuch.pages.dev/de-ch/","name":"ClaudeBuch – Teil 1: Grundlagen"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil2#seite","url":"https://claudebuch.pages.dev/de-ch/teil2","name":"ClaudeBuch – Teil 2: Planen & Wissen"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil3#seite","url":"https://claudebuch.pages.dev/de-ch/teil3","name":"ClaudeBuch – Teil 3: Werkzeuge & Code"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil4#seite","url":"https://claudebuch.pages.dev/de-ch/teil4","name":"ClaudeBuch – Teil 4: Automatisieren & Qualität"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil5#seite","url":"https://claudebuch.pages.dev/de-ch/teil5","name":"ClaudeBuch – Teil 5: Betrieb & Praxis"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil6#seite","url":"https://claudebuch.pages.dev/de-ch/teil6","name":"ClaudeBuch – Teil 6: Cutting Edge"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/teil7#seite","url":"https://claudebuch.pages.dev/de-ch/teil7","name":"ClaudeBuch – Teil 7: Technikkatalog"},{"@type":"WebPage","@id":"https://claudebuch.pages.dev/de-ch/skills#seite","url":"https://claudebuch.pages.dev/de-ch/skills","name":"ClaudeBuch – Skill-Katalog"}]},"mainEntityOfPage":"https://claudebuch.pages.dev/de-ch/","sameAs":"https://github.com/Agent4Forensic/ClaudeBuch"}]}</script>
 <!-- /claudbuch:meta -->
 <title>ClaudeBuch – Teil 1: Grundlagen</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">

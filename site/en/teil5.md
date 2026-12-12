@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/en/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 5
 
@@ -6,7 +6,7 @@ PART 5
 
 Economical and secure in everyday use – plus a quick reference and a step-by-step guide – and a software project with Claude Code from repo to release.
 
-[11 Efficiency](https://claudebuch.pages.dev/en/teil5#s11)[12 Security](https://claudebuch.pages.dev/en/teil5#s12)[13 Quick reference](https://claudebuch.pages.dev/en/teil5#s13)[14 Guide](https://claudebuch.pages.dev/en/teil5#s14)[15 Software project](https://claudebuch.pages.dev/en/teil5#s15)
+[11 Efficiency](#s11)[12 Security](#s12)[13 Quick reference](#s13)[14 Guide](#s14)[15 Software project](#s15)
 
 11 — Efficiency & tokens
 
@@ -1275,8 +1275,8 @@ Checklist: own compilation based on [Best practices for Claude Code](https://cod
 
 Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Common workflows](https://code.claude.com/docs/en/common-workflows) · [Monorepos and large codebases](https://code.claude.com/docs/en/large-codebases) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Code Review](https://code.claude.com/docs/en/code-review) · [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [How Anthropic runs large-scale code migrations](https://claude.com/blog/ai-code-migration) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [git worktree](https://git-scm.com/docs/git-worktree) · [git branch](https://git-scm.com/docs/git-branch) · [git fetch](https://git-scm.com/docs/git-fetch)
 
-[← Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)
+[← Part 4 · Automation & Quality](teil4.md)[Next: Part 6 · Cutting Edge](teil6.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 5 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 5 of 7 [↑ Back to the start of this part](#s11)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

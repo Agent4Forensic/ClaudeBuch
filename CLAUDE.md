@@ -2,7 +2,7 @@
 
 ## Zweck
 
-Das **ClaudeBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität, Sicherheit). Statisches HTML ohne Build-Schritt; Ausgabeverzeichnis ist `site/` (Veröffentlichung automatisch bei Push auf `main`). Oberstes Ziel: **korrekt, belegt, datiert**. Lieber eine Aussage streichen als eine unbelegte stehen lassen.
+Das **ClaudeBuch** ist ein unabhängiges Lernhandbuch zur Arbeit mit Claude (Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität, Sicherheit). Statisches HTML ohne Build-Schritt im Ordner `site/`. Verteilt wird es nur als Offline-Paket für Windows, macOS und Linux (Releases auf GitHub, `packaging/`); es gibt kein Online-Hosting. Oberstes Ziel: **korrekt, belegt, datiert**. Lieber eine Aussage streichen als eine unbelegte stehen lassen.
 
 ## Struktur
 
@@ -11,15 +11,14 @@ site/index.html           Sprachwahl (Browsersprache)
 site/{de,de-ch,en,fr}/    je index.html (Teil 1), teil2.html … teil7.html, skills.html (Anhang Skill-Katalog) und rechtliches.html (Anhang)
                           skills.html ERZEUGT von scripts/skills_page.py (Daten, Sterne, Bedarfsprofile dort pflegen)
 site/404.html             Fehlerseite ohne Skript, Links ab Wurzel (/)
-site/{lang}/*.md, site/llms.txt, site/llms-full.txt, site/sitemap.xml, site/robots.txt, site/_headers
+site/{lang}/*.md, site/llms.txt, site/llms-full.txt
                           ERZEUGT von scripts/site_meta.py – nicht von Hand bearbeiten
-functions/_middleware.js  Ländersperre (EU, CH, US, CA), Test: scripts/test_middleware.mjs
 site/downloads/           Downloads: claudbuch-skill-builder.zip, claudbuch-work-guide.zip
 skills/claudbuch-skill-builder/   Quellordner des Skill-Builders (Interview, baut neue Skills)
 skills/claudbuch-work-guide/      Quellordner des Arbeitsleitfadens (Handbuchregeln als Anweisungen, nur Markdown)
 scripts/check_site.py     Konsistenzprüfung (vor jedem Commit)
 scripts/site_meta.py      Metadaten im <head> (zwischen <!-- claudbuch:meta -->-Markern), Sprunglink, <main>,
-                          Link „Rechtliches“ im Burger-Menü, Sprachumschalter im Footer, Markdown-Fassungen, llms.txt, Sitemap, robots.txt, _headers
+                          Link „Rechtliches“ im Burger-Menü, Sprachumschalter im Footer, Markdown-Fassungen, llms.txt; nur mit öffentlicher Adresse (`BASE`, derzeit leer) auch canonical, hreflang, Open Graph, JSON-LD, Sitemap, robots.txt, _headers
 SOURCES.md                alle externen Quellen, aus site/de erzeugt
 README.md                 Englisch (Hauptfassung, die GitHub zeigt); README.de.md Deutsch, README.de-CH.md wird mit --sync-de-ch
                           aus README.de.md erzeugt; README.md und README.fr.md werden von Hand gleich gehalten (ohne Angaben zum Hosting, ohne Online-Link)
@@ -43,7 +42,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 - `de-ch` = `de` mit „ß“ → „ss“, sonst identisch (außer `lang` und aktivem Sprachumschalter). Gilt auch für `README.de-CH.md`.
 - Tonfall: sachlich und professionell wie ein Fachbuch. Leseransprache „Sie“ (fr: „vous“, en: neutrales „you“); keine saloppen, reißerischen oder umgangssprachlichen Wendungen. Prompts und Vorlagen, die sich an Claude richten, dürfen Claude duzen.
 - Keine Preise nennen (ändern sich zu oft); auf die offizielle Preisseite verweisen.
-- Hosting-Anbieter nur auf der Seite „Rechtliches & Datenschutz“ nennen (Datenschutzhinweis), nicht in README, Doku oder Code-Kommentaren. Ausnahmen, weil technisch nötig: die Domain in canonical/hreflang/og:url/Sitemap (`site_meta.py`), `url` in `CITATION.cff` und die Selbst-Domain in `check_site.py`.
+- Kein Online-Hosting: Das Handbuch wird nur als Offline-Paket verteilt, der Datenschutzhinweis auf der Seite „Rechtliches & Datenschutz“ beschreibt genau das. Soll es später im Web erscheinen, zuerst diesen Hinweis anpassen (Anbieter nur dort nennen, nicht in README, Doku oder Code-Kommentaren), dann `BASE` in `site_meta.py`, `SELF_HOSTS` in `check_site.py` und `url` in `CITATION.cff` setzen.
 
 ## Inhalte ändern
 
@@ -51,7 +50,7 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 2. Dann spiegeln:
    - `site/de-ch/…`: `python3 scripts/check_site.py --sync-de-ch` erzeugt alle de-ch-Seiten aus de (ß → ss, `lang="de-CH"`, Sprachumschalter auf DE-CH aktiv). Nicht von Hand kopieren.
    - `site/en/…` und `site/fr/…`: inhaltlich gleich übersetzen, **gleiche Elemente** (gleiche Anzahl `a`, `pre`, `section`, `h2`, `h3`), gleiche IDs/Anker, gleiche Links.
-3. Interne Links relativ halten (`teil4.html`, `../favicon.svg`). Ausnahme: canonical, hreflang, og:url und Sitemap sind absolut – sie erzeugt `site_meta.py`.
+3. Interne Links relativ halten (`teil4.html`, `../favicon.svg`). Ausnahme (nur mit `BASE`): canonical, hreflang, og:url und Sitemap sind absolut – sie erzeugt `site_meta.py`.
 4. `python3 scripts/site_meta.py` ausführen (nach `--sync-de-ch`), danach `python3 scripts/check_site.py`, bis alles OK ist. Neue Seitenbeschreibungen in `site_meta.py` → `TXT` pflegen.
 5. `CHANGELOG.md` ergänzen.
 
@@ -73,7 +72,6 @@ Alle vier Sprachfassungen haben **identische Struktur**: gleiche Dateien, gleich
 python3 scripts/check_site.py
 python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-skill-builder
 python3 skills/claudbuch-skill-builder/scripts/validate_skill.py skills/claudbuch-work-guide
-node scripts/test_middleware.mjs
 ```
 
 Exit-Code muss jeweils 0 sein. Fehler nicht durch Anpassen des Skripts verstecken, sondern die Seite korrigieren. Warnungen (z. B. abweichende Zahl der Quellenzeilen) prüfen und begründen oder beheben.
@@ -98,5 +96,5 @@ Exit-Code muss jeweils 0 sein. Fehler nicht durch Anpassen des Skripts verstecke
 - Niemals Secrets, Tokens, `.env`, persönliche Zugangsdaten, private E-Mail-Adressen, lokale Pfade, Cache-Dateien (`__pycache__`) oder `.claude/settings.local.json` committen. Neue Sicherheitsmaßnahmen auch in `SECURITY.md` nachtragen.
 - Keine Tracking- oder externen Skripte und keine extern geladenen Ressourcen (auch keine Google Fonts: Datenschutz). Schriften liegen selbst gehostet in `site/fonts/` (OFL-Lizenztexte daneben); die Seite muss offline funktionieren. `check_site.py` (Prüfung h) lässt keine Links auf fonts.googleapis.com/fonts.gstatic.com zu.
 - Externe Links mit `rel="noopener"`.
-- Nur ein Inline-Skript (Sprachwahl in `site/index.html`); keine Skripte von Drittanbietern einbinden. Sein SHA-256-Hash steht in der CSP (Meta-Tag und `_headers`) und wird von `site_meta.py` neu berechnet.
+- Nur ein Inline-Skript (Sprachwahl in `site/index.html`); keine Skripte von Drittanbietern einbinden. Sein SHA-256-Hash steht in der CSP (Meta-Tag, mit `BASE` auch `_headers`) und wird von `site_meta.py` neu berechnet.
 - Inhaltsseiten haben keine Skripte; die CSP verbietet sie (`default-src 'none'`). Keine Inline-Event-Handler, keine iframes, keine Formulare.

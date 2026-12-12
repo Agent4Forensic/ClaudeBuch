@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/en/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 2
 
@@ -6,7 +6,7 @@ PART 2
 
 Before Claude starts work: a clear goal, the right context and skills that bundle recurring knowledge.
 
-[04 Goals](https://claudebuch.pages.dev/en/teil2#s4)[05 Context](https://claudebuch.pages.dev/en/teil2#s5)[06 Skills](https://claudebuch.pages.dev/en/teil2#s6)
+[04 Goals](#s4)[05 Context](#s5)[06 Skills](#s6)
 
 04 — Goals & approaches
 
@@ -797,8 +797,8 @@ ANTI-PATTERNS
 
 Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: creating skills](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
-[← Part 1 · Foundations](https://claudebuch.pages.dev/en/)[Next: Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)
+[← Part 1 · Foundations](index.md)[Next: Part 3 · Tools & Code](teil3.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 2 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 2 of 7 [↑ Back to the start of this part](#s4)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

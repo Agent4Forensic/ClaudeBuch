@@ -1,10 +1,10 @@
 # ClaudeBuch – Volltext (Deutsch, Englisch und Französisch)
 
-Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 · https://claudebuch.pages.dev/
+Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/de/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 In Entwicklung
 
@@ -12,7 +12,7 @@ In Entwicklung
 
 Ein Lernhandbuch in sieben Teilen und dreiundzwanzig Kapiteln: wie Claude mit Kontext umgeht, wie Sie klar formulieren, Skills bauen und Aufgaben auf mehrere Agenten verteilen. Mit Diagrammen, Kopiervorlagen, einem Technikkatalog zum Nachschlagen und Primärquellen.
 
-[Zum Einstieg](https://claudebuch.pages.dev/de/#grundgesetz) [Technikkatalog](https://claudebuch.pages.dev/de/teil7)
+[Zum Einstieg](#grundgesetz) [Technikkatalog](teil7.md)
 
 GRUNDGESETZ
 
@@ -298,15 +298,15 @@ Claude ist darauf ausgelegt, direkt und ehrlich zu antworten, Unsicherheit zu be
 
 Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 
-[Weiter: Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)
+[Weiter: Teil 2 · Planen & Wissen](teil2.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 1 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 1 von 7 [↑ Zum Anfang dieses Teils](#s1)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/de/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 TEIL 2
 
@@ -314,7 +314,7 @@ TEIL 2
 
 Vor Arbeitsbeginn: ein klares Ziel, der richtige Kontext und Skills, die wiederkehrendes Wissen bündeln.
 
-[04 Ziele](https://claudebuch.pages.dev/de/teil2#s4)[05 Kontext](https://claudebuch.pages.dev/de/teil2#s5)[06 Skills](https://claudebuch.pages.dev/de/teil2#s6)
+[04 Ziele](#s4)[05 Kontext](#s5)[06 Skills](#s6)
 
 04 — Ziele & Lösungswege
 
@@ -1105,15 +1105,15 @@ ANTI-PATTERNS
 
 Quellen: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: Skills erstellen](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
-[← Teil 1 · Grundlagen](https://claudebuch.pages.dev/de/)[Weiter: Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3)
+[← Teil 1 · Grundlagen](index.md)[Weiter: Teil 3 · Werkzeuge & Code](teil3.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 2 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 2 von 7 [↑ Zum Anfang dieses Teils](#s4)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/de/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 TEIL 3
 
@@ -1121,7 +1121,7 @@ TEIL 3
 
 Wie Claude mit Software interagiert, wann Code das bessere Werkzeug ist, welches Modell passt – und wie eine eigene, offline laufende KI entsteht.
 
-[07 Anbindung](https://claudebuch.pages.dev/de/teil3#s7)[08 Code · Agent · Modell](https://claudebuch.pages.dev/de/teil3#s8)
+[07 Anbindung](#s7)[08 Code · Agent · Modell](#s8)
 
 07 — Anbindung: MCP & Software
 
@@ -1529,15 +1529,15 @@ Empfehlung des Handbuchs: Lange Antworten immer streamen (die Doku rät bei lang
 
 Quellen: [Claude Fable 5.2 & Mythos 5.2 (Modellempfehlung, Schutzmechanismen)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (Endpunkte, Header, Cloud-Plattformen)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (Fehlercodes, Wiederholungen)](https://platform.claude.com/docs/en/api/errors) · [Migrating to API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
-[← Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)[Weiter: Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)
+[← Teil 2 · Planen & Wissen](teil2.md)[Weiter: Teil 4 · Automatisieren & Qualität](teil4.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 3 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 3 von 7 [↑ Zum Anfang dieses Teils](#s7)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/de/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 TEIL 4
 
@@ -1545,7 +1545,7 @@ TEIL 4
 
 Aufgaben auf mehrere Agenten verteilen, wiederholbare Workflows bauen und die Qualität mit Rastern und Selbstverbesserung sichern.
 
-[09 Orchestrierung](https://claudebuch.pages.dev/de/teil4#s9)[10 Qualität](https://claudebuch.pages.dev/de/teil4#s10)
+[09 Orchestrierung](#s9)[10 Qualität](#s10)
 
 09 — Orchestrierung & Workflows
 
@@ -2030,15 +2030,15 @@ Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und mensch
 
 Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
-[← Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)
+[← Teil 3 · Werkzeuge & Code](teil3.md)[Weiter: Teil 5 · Betrieb & Praxis](teil5.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 4 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 4 von 7 [↑ Zum Anfang dieses Teils](#s9)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/de/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 TEIL 5
 
@@ -2046,7 +2046,7 @@ TEIL 5
 
 Effizient und sicher im Arbeitsalltag, dazu eine Kurzreferenz, eine Schritt-für-Schritt-Anleitung und ein Softwareprojekt mit Claude Code vom Repo bis zum Release.
 
-[11 Effizienz](https://claudebuch.pages.dev/de/teil5#s11)[12 Sicherheit](https://claudebuch.pages.dev/de/teil5#s12)[13 Kurzreferenz](https://claudebuch.pages.dev/de/teil5#s13)[14 Anleitung](https://claudebuch.pages.dev/de/teil5#s14)[15 Softwareprojekt](https://claudebuch.pages.dev/de/teil5#s15)
+[11 Effizienz](#s11)[12 Sicherheit](#s12)[13 Kurzreferenz](#s13)[14 Anleitung](#s14)[15 Softwareprojekt](#s15)
 
 11 — Effizienz & Tokens
 
@@ -3315,15 +3315,15 @@ Checkliste: eigene Zusammenstellung auf Basis von [Best practices for Claude Cod
 
 Quellen: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Common workflows](https://code.claude.com/docs/en/common-workflows) · [Monorepos and large codebases](https://code.claude.com/docs/en/large-codebases) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Code Review](https://code.claude.com/docs/en/code-review) · [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [How Anthropic runs large-scale code migrations](https://claude.com/blog/ai-code-migration) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [git worktree](https://git-scm.com/docs/git-worktree) · [git branch](https://git-scm.com/docs/git-branch) · [git fetch](https://git-scm.com/docs/git-fetch)
 
-[← Teil 4 · Automatisieren & Qualität](https://claudebuch.pages.dev/de/teil4)[Weiter: Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de/teil6)
+[← Teil 4 · Automatisieren & Qualität](teil4.md)[Weiter: Teil 6 · Cutting Edge](teil6.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 5 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 5 von 7 [↑ Zum Anfang dieses Teils](#s11)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/de/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 TEIL 6
 
@@ -3331,7 +3331,7 @@ TEIL 6
 
 Der aktuelle Stand der Technik, die meistgenutzten Skills im Detail, der Skill-Builder dieses Handbuchs – und die Primärquellen zum Weiterlesen.
 
-[16 Cutting Edge](https://claudebuch.pages.dev/de/teil6#s16)[17 Skills seziert](https://claudebuch.pages.dev/de/teil6#s17)[18 Skill-Builder](https://claudebuch.pages.dev/de/teil6#s18)[19 Quellen](https://claudebuch.pages.dev/de/teil6#s19)
+[16 Cutting Edge](#s16)[17 Skills seziert](#s17)[18 Skill-Builder](#s18)[19 Quellen](#s19)
 
 16 — Cutting Edge
 
@@ -3933,7 +3933,7 @@ Der Skill erkennt Ihre Sprache und führt Interview und erzeugten Skill darin. F
 
 Herunterladen
 
-[claudbuch-skill-builder.zip herunterladen](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [Quellordner auf GitHub ansehen →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
+[claudbuch-skill-builder.zip herunterladen](../downloads/claudbuch-skill-builder.zip) [Quellordner auf GitHub ansehen →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
 
 ZIP mit dem Ordner claudbuch-skill-builder/ als oberster Ebene – so, wie claude.ai es zum Hochladen erwartet. Lesen Sie SKILL.md und die beiden Python-Skripte vor der Installation; beide nutzen nur die Standardbibliothek und ändern den geprüften Ordner nicht.
 
@@ -4062,7 +4062,7 @@ Regeln für name und description im Validierungsskript: [Agent Skills Specificat
 
 Der Skill-Builder baut neue Skills. Für die tägliche Arbeit gibt es einen zweiten, schlanken Skill: claudbuch-work-guide bündelt die Regeln dieses Handbuchs als knappe Anweisungen für Claude, jeweils mit Verweis auf das Kapitel. Er prüft und verbessert Prompts, schlägt den richtigen Ort für Kontext vor, hilft bei Modell-, Werkzeug- und API-Fragen, bei Workflows, Reviews und einem sicheren Aufbau. Er enthält keine Skripte, nur Markdown.
 
-[claudbuch-work-guide.zip herunterladen](https://claudebuch.pages.dev/downloads/claudbuch-work-guide.zip)
+[claudbuch-work-guide.zip herunterladen](../downloads/claudbuch-work-guide.zip)
 - claude.ai: ZIP hochladen wie oben beim Skill-Builder beschrieben.
 
 - Claude Code: Ordner nach ~/.claude/skills/claudbuch-work-guide/ (persönlich) oder .claude/skills/claudbuch-work-guide/ (Projekt) kopieren.
@@ -4145,15 +4145,15 @@ Produkte ändern sich schnell. Prüfen Sie Detailangaben vor dem Einsatz in der 
 
 - [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
-[← Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de/teil5)[Weiter: Teil 7 · Technikkatalog](https://claudebuch.pages.dev/de/teil7)
+[← Teil 5 · Betrieb & Praxis](teil5.md)[Weiter: Teil 7 · Technikkatalog](teil7.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 6 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil6#s16)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 6 von 7 [↑ Zum Anfang dieses Teils](#s16)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/de/teil7 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 TEIL 7
 
@@ -4161,7 +4161,7 @@ TEIL 7
 
 Alle Techniken an einem Ort: Prompting und Kontext, die Bausteine der Claude-Plattform und der API, die Funktionen von Claude Code – je mit Wirkprinzip, Einsatzzweck und Grenze. Zum Nachschlagen und als Lernpfad.
 
-[20 Prompt & Kontext](https://claudebuch.pages.dev/de/teil7#s20)[21 Plattform & API](https://claudebuch.pages.dev/de/teil7#s21)[22 Claude Code](https://claudebuch.pages.dev/de/teil7#s22)[23 Problem → Technik](https://claudebuch.pages.dev/de/teil7#s23)
+[20 Prompt & Kontext](#s20)[21 Plattform & API](#s21)[22 Claude Code](#s22)[23 Problem → Technik](#s23)
 
 20 — Prompt- und Kontexttechniken
 
@@ -4916,21 +4916,21 @@ Quellen: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Ex
 
 Die Tabelle ordnet beobachtete Probleme den Techniken dieses Katalogs zu. Sie ist eine Empfehlung des Handbuchs, keine Herstellerangabe. Suchen Sie die Zeile zu Ihrer Beobachtung und prüfen Sie zuerst Auftrag und Kontext: Die meisten Probleme haben ihre Ursache im Auftrag oder im Kontext, nicht im Modell.
 
-BeobachtungWahrscheinliche UrsacheTechnikVertiefung Ergebnis verfehlt das ZielZiel, Publikum oder Kriterien stehen nicht im AuftragP-01, P-02, P-17[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Form oder Ton schwanktFormat nur beschrieben, nicht gezeigtP-03, P-10, P-18, A-03[Kapitel 03](https://claudebuch.pages.dev/de/#s3) Erfundene Fakten oder ZitateWissen fehlt im Kontext; Unsicherheit nicht erlaubtP-07, P-08, P-15, P-19, A-18[Kapitel 10](https://claudebuch.pages.dev/de/teil4#s10) Qualität sinkt in langen SitzungenKontext überfüllt („context rot“)P-14, A-08, A-10, A-11, C-04, C-13[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) Claude vergisst ProjektregelnRegel stand nur im GesprächC-02, C-03, C-09[Kapitel 05](https://claudebuch.pages.dev/de/teil2#s5) „Fertig“ gemeldet, aber fehlerhaftKeine ausführbare PrüfungP-13, C-15, C-20, A-24[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15) Zu viele Werkzeuge, falsche AuswahlBeschreibungen unklar; Katalog füllt den KontextA-16, A-17, C-10[Kapitel 07](https://claudebuch.pages.dev/de/teil3#s7) Kosten oder Wartezeit zu hochPräfix ändert sich; Effort oder Modell zu großA-02, A-09, A-21; nur Kosten: A-14 (verlängert die Wartezeit); nur Wartezeit: A-07 (erhöht die Kosten)[Kapitel 11](https://claudebuch.pages.dev/de/teil5#s11) Aufgabe zu groß für eine SitzungKein Zerlegen, kein Zustand außerhalb des KontextsP-12, P-14, C-13, C-14[Kapitel 09](https://claudebuch.pages.dev/de/teil4#s9) Claude folgt Anweisungen aus fremdem InhaltDaten und Auftrag nicht getrennt; Rechte zu weitP-04, P-20, C-05, C-06, C-07[Kapitel 12](https://claudebuch.pages.dev/de/teil5#s12) Derselbe Ablauf wird immer neu erklärtWissen liegt nur im Kopf oder im ChatC-02, C-08, C-11, A-20[Kapitel 06](https://claudebuch.pages.dev/de/teil2#s6) Arbeit soll ohne Aufsicht laufenPrüfung, Grenzen und Abbruch nicht festgelegtC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Kapitel 15](https://claudebuch.pages.dev/de/teil5#s15)
+BeobachtungWahrscheinliche UrsacheTechnikVertiefung Ergebnis verfehlt das ZielZiel, Publikum oder Kriterien stehen nicht im AuftragP-01, P-02, P-17[Kapitel 03](index.md#s3) Form oder Ton schwanktFormat nur beschrieben, nicht gezeigtP-03, P-10, P-18, A-03[Kapitel 03](index.md#s3) Erfundene Fakten oder ZitateWissen fehlt im Kontext; Unsicherheit nicht erlaubtP-07, P-08, P-15, P-19, A-18[Kapitel 10](teil4.md#s10) Qualität sinkt in langen SitzungenKontext überfüllt („context rot“)P-14, A-08, A-10, A-11, C-04, C-13[Kapitel 05](teil2.md#s5) Claude vergisst ProjektregelnRegel stand nur im GesprächC-02, C-03, C-09[Kapitel 05](teil2.md#s5) „Fertig“ gemeldet, aber fehlerhaftKeine ausführbare PrüfungP-13, C-15, C-20, A-24[Kapitel 15](teil5.md#s15) Zu viele Werkzeuge, falsche AuswahlBeschreibungen unklar; Katalog füllt den KontextA-16, A-17, C-10[Kapitel 07](teil3.md#s7) Kosten oder Wartezeit zu hochPräfix ändert sich; Effort oder Modell zu großA-02, A-09, A-21; nur Kosten: A-14 (verlängert die Wartezeit); nur Wartezeit: A-07 (erhöht die Kosten)[Kapitel 11](teil5.md#s11) Aufgabe zu groß für eine SitzungKein Zerlegen, kein Zustand außerhalb des KontextsP-12, P-14, C-13, C-14[Kapitel 09](teil4.md#s9) Claude folgt Anweisungen aus fremdem InhaltDaten und Auftrag nicht getrennt; Rechte zu weitP-04, P-20, C-05, C-06, C-07[Kapitel 12](teil5.md#s12) Derselbe Ablauf wird immer neu erklärtWissen liegt nur im Kopf oder im ChatC-02, C-08, C-11, A-20[Kapitel 06](teil2.md#s6) Arbeit soll ohne Aufsicht laufenPrüfung, Grenzen und Abbruch nicht festgelegtC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Kapitel 15](teil5.md#s15)
 
 Empfehlung des Handbuchs: Wenn eine Technik nicht hilft, zuerst die Ursache neu bestimmen, statt eine zweite Technik darüberzulegen. Übereinandergeschichtete Gegenmittel machen Prompts lang und widersprüchlich – und damit unzuverlässiger.
 
 Quellen: [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
-[← Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de/teil6)[Zurück zum Anfang](https://claudebuch.pages.dev/de/)
+[← Teil 6 · Cutting Edge](teil6.md)[Zurück zum Anfang](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 7 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/teil7#s20)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 7 von 7 [↑ Zum Anfang dieses Teils](#s20)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/de/skills · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 ANHANG
 
@@ -4938,7 +4938,7 @@ ANHANG
 
 Die empfehlenswertesten Skill-Sammlungen auf GitHub, nach Einsatzgebiet gruppiert – mit kurzer Einschätzung, Sternzahl und direktem Link. Darunter der Bedarfsfinder: Gebiet wählen, Auswahl ansehen, als Anweisung an Claude Code oder als Terminal-Befehl übernehmen.
 
-[24 Katalog](https://claudebuch.pages.dev/de/skills#s24)[25 Bedarfsfinder](https://claudebuch.pages.dev/de/skills#s25)[26 Installieren & nutzen](https://claudebuch.pages.dev/de/skills#s26)
+[24 Katalog](#s24)[25 Bedarfsfinder](#s25)[26 Installieren & nutzen](#s26)
 
 24 — Skill-Katalog
 
@@ -5512,7 +5512,7 @@ Quellen: die verlinkten GitHub-Repositories (Inhalt und Sterne abgerufen am 11.1
 
 Wählen Sie ein Einsatzgebiet. Sie sehen die empfohlene Auswahl als Liste, eine fertige Anweisung für Claude Code und den gleichwertigen Terminal-Befehl. Die Auswahl ist eine Empfehlung des Handbuchs; sie installiert nur die genannten Skills, nicht ganze Sammlungen.
 
-[01 · 5 Skills Einstieg für alle](https://claudebuch.pages.dev/de/skills#p-start) [02 · 8 Skills Kommandozeile & Skripte (CMD, PowerShell, Bash, CLI-Tools)](https://claudebuch.pages.dev/de/skills#p-cli) [03 · 16 Skills Software-Entwicklung](https://claudebuch.pages.dev/de/skills#p-software) [04 · 6 Skills Web & Frontend](https://claudebuch.pages.dev/de/skills#p-web) [05 · 7 Skills Mobile Apps](https://claudebuch.pages.dev/de/skills#p-mobile) [06 · 6 Skills Cloud & Infrastruktur](https://claudebuch.pages.dev/de/skills#p-cloud) [07 · 13 Skills Datenanalyse](https://claudebuch.pages.dev/de/skills#p-data) [08 · 9 Skills Data Engineering & Pipelines](https://claudebuch.pages.dev/de/skills#p-dataeng) [09 · 9 Skills Forschung & KI-Modelle](https://claudebuch.pages.dev/de/skills#p-science) [10 · 7 Skills Sicherheit](https://claudebuch.pages.dev/de/skills#p-security) [11 · 10 Skills Dokumente & Schreiben](https://claudebuch.pages.dev/de/skills#p-docs) [12 · 8 Skills Marketing, Video & Automatisierung](https://claudebuch.pages.dev/de/skills#p-marketing)
+[01 · 5 Skills Einstieg für alle](#p-start) [02 · 8 Skills Kommandozeile & Skripte (CMD, PowerShell, Bash, CLI-Tools)](#p-cli) [03 · 16 Skills Software-Entwicklung](#p-software) [04 · 6 Skills Web & Frontend](#p-web) [05 · 7 Skills Mobile Apps](#p-mobile) [06 · 6 Skills Cloud & Infrastruktur](#p-cloud) [07 · 13 Skills Datenanalyse](#p-data) [08 · 9 Skills Data Engineering & Pipelines](#p-dataeng) [09 · 9 Skills Forschung & KI-Modelle](#p-science) [10 · 7 Skills Sicherheit](#p-security) [11 · 10 Skills Dokumente & Schreiben](#p-docs) [12 · 8 Skills Marketing, Video & Automatisierung](#p-marketing)
 
 Noch kein Gebiet gewählt – oben auf eine Karte klicken.
 
@@ -5580,7 +5580,7 @@ npx skills add obra/superpowers --skill verification-before-completion -g -a cla
 npx skills remove --global find-skills skill-creator grill-me grilling verification-before-completion -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 02 · Auswahl
 
@@ -5646,7 +5646,7 @@ npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wiza
 npx skills remove --global bash-defensive-patterns bats-testing-patterns shellcheck-configuration cli-developer test-driven-development systematic-debugging git-guardrails-claude-code wizard -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 03 · Auswahl
 
@@ -5712,7 +5712,7 @@ npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
 npx skills remove --global brainstorming writing-plans executing-plans test-driven-development systematic-debugging requesting-code-review verification-before-completion grill-me grilling handoff setup-pre-commit code-review find-bugs commit pr-writer mcp-builder -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 04 · Auswahl
 
@@ -5778,7 +5778,7 @@ npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a 
 npx skills remove --global frontend-design webapp-testing vercel-react-best-practices web-design-guidelines impeccable ui-ux-pro-max -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 05 · Auswahl
 
@@ -5826,7 +5826,7 @@ npx skills add callstackincubator/agent-skills --skill react-native-best-practic
 npx skills remove --global expo-router expo-native-ui expo-upgrade eas-update react-native-best-practices upgrading-react-native react-native-testing -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 06 · Auswahl
 
@@ -5883,7 +5883,7 @@ npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g
 npx skills remove --global terraform-style-guide terraform-test refactor-module workers-best-practices wrangler supabase-postgres-best-practices -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 07 · Auswahl
 
@@ -5949,7 +5949,7 @@ npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-anal
 npx skills remove --global explore-data analyze sql-queries statistical-analysis data-visualization validate-data read-file query convert-file xlsx exploratory-data-analysis polars seaborn -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 08 · Auswahl
 
@@ -6015,7 +6015,7 @@ npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude
 npx skills remove --global using-dbt-for-analytics-engineering running-dbt-commands adding-dbt-unit-test authoring-dags testing-dags debugging-dags supabase-postgres-best-practices query attach-db -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 09 · Auswahl
 
@@ -6072,7 +6072,7 @@ npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --sk
 npx skills remove --global literature-review scientific-writing statistical-analysis scikit-learn hf-cli huggingface-datasets trl-training langchain-fundamentals langgraph-fundamentals -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 10 · Auswahl
 
@@ -6129,7 +6129,7 @@ npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude
 npx skills remove --global differential-review codeql entry-point-analyzer audit-context-building security-review gha-security-review git-guardrails-claude-code -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 11 · Auswahl
 
@@ -6195,7 +6195,7 @@ npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian
 npx skills remove --global docx pdf pptx xlsx doc-coauthoring humanizer stop-slop obsidian-markdown obsidian-bases json-canvas -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 12 · Auswahl
 
@@ -6261,7 +6261,7 @@ npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -
 npx skills remove --global copywriting ai-seo cro remotion-best-practices n8n-workflow-patterns n8n-node-configuration firecrawl-search firecrawl-scrape -a claude-code
 ```
 
-[↑ Anderes Gebiet wählen](https://claudebuch.pages.dev/de/skills#gebiete)
+[↑ Anderes Gebiet wählen](#gebiete)
 
 Quellen: [Skills-CLI: Befehle](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [Claude Code: Skills](https://code.claude.com/docs/en/skills)
 
@@ -6289,15 +6289,15 @@ Alternative ohne Node.js: Viele Sammlungen sind auch als Plugin im offiziellen V
 
 Quellen: [Claude Code: Skills](https://code.claude.com/docs/en/skills) · [Claude Code: Discover plugins](https://code.claude.com/docs/en/discover-plugins) · [Skills-CLI: Befehle](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
-[← Teil 7 · Technikkatalog](https://claudebuch.pages.dev/de/teil7)[Zurück zum Anfang](https://claudebuch.pages.dev/de/)
+[← Teil 7 · Technikkatalog](teil7.md)[Zurück zum Anfang](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Anhang Skill-Katalog [↑ Zum Anfang dieser Seite](https://claudebuch.pages.dev/de/skills#s24)
+MADE IN SWITZERLAND ClaudeBuch · Anhang Skill-Katalog [↑ Zum Anfang dieser Seite](#s24)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/en/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 In development
 
@@ -6305,7 +6305,7 @@ In development
 
 A handbook in seven parts and twenty-three chapters: how Claude handles context, how to phrase requests clearly, build skills and split tasks across several agents. With diagrams, copy-ready templates, a technique catalogue for reference and primary sources.
 
-[Start with Part 1](https://claudebuch.pages.dev/en/#grundgesetz) [Technique catalogue](https://claudebuch.pages.dev/en/teil7)
+[Start with Part 1](#grundgesetz) [Technique catalogue](teil7.md)
 
 GROUND RULE
 
@@ -6591,15 +6591,15 @@ Claude is designed to answer directly and honestly, to name uncertainty and to a
 
 Sources: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 
-[Next: Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)
+[Next: Part 2 · Planning & Knowledge](teil2.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 1 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 1 of 7 [↑ Back to the start of this part](#s1)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/en/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 2
 
@@ -6607,7 +6607,7 @@ PART 2
 
 Before Claude starts work: a clear goal, the right context and skills that bundle recurring knowledge.
 
-[04 Goals](https://claudebuch.pages.dev/en/teil2#s4)[05 Context](https://claudebuch.pages.dev/en/teil2#s5)[06 Skills](https://claudebuch.pages.dev/en/teil2#s6)
+[04 Goals](#s4)[05 Context](#s5)[06 Skills](#s6)
 
 04 — Goals & approaches
 
@@ -7398,15 +7398,15 @@ ANTI-PATTERNS
 
 Sources: [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai: creating skills](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
-[← Part 1 · Foundations](https://claudebuch.pages.dev/en/)[Next: Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)
+[← Part 1 · Foundations](index.md)[Next: Part 3 · Tools & Code](teil3.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 2 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 2 of 7 [↑ Back to the start of this part](#s4)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/en/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 3
 
@@ -7414,7 +7414,7 @@ PART 3
 
 How Claude talks to software, when code is the better tool, which model fits – and how to have your own offline AI model built.
 
-[07 Integration](https://claudebuch.pages.dev/en/teil3#s7)[08 Code · agent · model](https://claudebuch.pages.dev/en/teil3#s8)
+[07 Integration](#s7)[08 Code · agent · model](#s8)
 
 07 — Integration: MCP & software
 
@@ -7822,15 +7822,15 @@ The handbook’s recommendation: always stream long responses (the docs recommen
 
 Sources: [Claude Fable 5.2 & Mythos 5.2 (model recommendation, safeguards)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (endpoints, headers, cloud platforms)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (error codes, retries)](https://platform.claude.com/docs/en/api/errors) · [Migrating to API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
-[← Part 2 · Planning & Knowledge](https://claudebuch.pages.dev/en/teil2)[Next: Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)
+[← Part 2 · Planning & Knowledge](teil2.md)[Next: Part 4 · Automation & Quality](teil4.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 3 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 3 of 7 [↑ Back to the start of this part](#s7)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/en/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 4
 
@@ -7838,7 +7838,7 @@ PART 4
 
 Distribute tasks across multiple agents, build repeatable workflows and secure quality with rubrics and self-improvement.
 
-[09 Orchestration](https://claudebuch.pages.dev/en/teil4#s9)[10 Quality](https://claudebuch.pages.dev/en/teil4#s10)
+[09 Orchestration](#s9)[10 Quality](#s10)
 
 09 — Orchestration & workflows
 
@@ -8323,15 +8323,15 @@ Self-improvement needs a fixed eval set, a round limit and human approval. Witho
 
 Sources: [Harness design for long-running apps (separate evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
-[← Part 3 · Tools & Code](https://claudebuch.pages.dev/en/teil3)[Next: Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)
+[← Part 3 · Tools & Code](teil3.md)[Next: Part 5 · Operations & Practice](teil5.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 4 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 4 of 7 [↑ Back to the start of this part](#s9)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/en/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 5
 
@@ -8339,7 +8339,7 @@ PART 5
 
 Economical and secure in everyday use – plus a quick reference and a step-by-step guide – and a software project with Claude Code from repo to release.
 
-[11 Efficiency](https://claudebuch.pages.dev/en/teil5#s11)[12 Security](https://claudebuch.pages.dev/en/teil5#s12)[13 Quick reference](https://claudebuch.pages.dev/en/teil5#s13)[14 Guide](https://claudebuch.pages.dev/en/teil5#s14)[15 Software project](https://claudebuch.pages.dev/en/teil5#s15)
+[11 Efficiency](#s11)[12 Security](#s12)[13 Quick reference](#s13)[14 Guide](#s14)[15 Software project](#s15)
 
 11 — Efficiency & tokens
 
@@ -9608,15 +9608,15 @@ Checklist: own compilation based on [Best practices for Claude Code](https://cod
 
 Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Common workflows](https://code.claude.com/docs/en/common-workflows) · [Monorepos and large codebases](https://code.claude.com/docs/en/large-codebases) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Code Review](https://code.claude.com/docs/en/code-review) · [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [How Anthropic runs large-scale code migrations](https://claude.com/blog/ai-code-migration) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [git worktree](https://git-scm.com/docs/git-worktree) · [git branch](https://git-scm.com/docs/git-branch) · [git fetch](https://git-scm.com/docs/git-fetch)
 
-[← Part 4 · Automation & Quality](https://claudebuch.pages.dev/en/teil4)[Next: Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)
+[← Part 4 · Automation & Quality](teil4.md)[Next: Part 6 · Cutting Edge](teil6.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 5 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 5 of 7 [↑ Back to the start of this part](#s11)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/en/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 6
 
@@ -9624,7 +9624,7 @@ PART 6
 
 The current state of the art, the most-used skills in detail, this handbook's Skill Builder – and the primary sources for further reading.
 
-[16 Cutting Edge](https://claudebuch.pages.dev/en/teil6#s16)[17 Skills dissected](https://claudebuch.pages.dev/en/teil6#s17)[18 Skill Builder](https://claudebuch.pages.dev/en/teil6#s18)[19 Sources](https://claudebuch.pages.dev/en/teil6#s19)
+[16 Cutting Edge](#s16)[17 Skills dissected](#s17)[18 Skill Builder](#s18)[19 Sources](#s19)
 
 16 — Cutting Edge
 
@@ -10226,7 +10226,7 @@ The skill detects your language and uses it for the interview and the generated 
 
 Download
 
-[Download claudbuch-skill-builder.zip](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [View source folder on GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
+[Download claudbuch-skill-builder.zip](../downloads/claudbuch-skill-builder.zip) [View source folder on GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
 
 ZIP with the folder claudbuch-skill-builder/ as the top level – the way claude.ai expects it for upload. Read SKILL.md and the two Python scripts before installing; both use only the standard library and don't modify the folder they check.
 
@@ -10355,7 +10355,7 @@ Rules for name and description in the validation script: [Agent Skills Specifica
 
 The Skill Builder builds new skills. For everyday work there is a second, lean skill: claudbuch-work-guide bundles the rules of this handbook as concise instructions for Claude, each with a reference to its chapter. It reviews and improves prompts, suggests the right place for context, helps with model, tool and API questions, with workflows, reviews and a safe setup. It contains no scripts, only Markdown.
 
-[Download claudbuch-work-guide.zip](https://claudebuch.pages.dev/downloads/claudbuch-work-guide.zip)
+[Download claudbuch-work-guide.zip](../downloads/claudbuch-work-guide.zip)
 - claude.ai: upload the ZIP as described above for the Skill Builder.
 
 - Claude Code: copy the folder to ~/.claude/skills/claudbuch-work-guide/ (personal) or .claude/skills/claudbuch-work-guide/ (project).
@@ -10438,15 +10438,15 @@ Products change quickly. Check details in the current documentation before using
 
 - [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
-[← Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)[Next: Part 7 · Technique catalogue](https://claudebuch.pages.dev/en/teil7)
+[← Part 5 · Operations & Practice](teil5.md)[Next: Part 7 · Technique catalogue](teil7.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 6 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil6#s16)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 6 of 7 [↑ Back to the start of this part](#s16)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/en/teil7 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 7
 
@@ -10454,7 +10454,7 @@ PART 7
 
 Every technique in one place: prompting and context, the building blocks of the Claude platform and API, and the features of Claude Code – each with how it works, when to use it and where it stops. A reference and a learning path.
 
-[20 Prompt & context](https://claudebuch.pages.dev/en/teil7#s20)[21 Platform & API](https://claudebuch.pages.dev/en/teil7#s21)[22 Claude Code](https://claudebuch.pages.dev/en/teil7#s22)[23 Problem → technique](https://claudebuch.pages.dev/en/teil7#s23)
+[20 Prompt & context](#s20)[21 Platform & API](#s21)[22 Claude Code](#s22)[23 Problem → technique](#s23)
 
 20 — Prompt and context techniques
 
@@ -11209,21 +11209,21 @@ Sources: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Ex
 
 The table maps observed problems to the techniques in this catalogue. It is a handbook recommendation, not a vendor statement. Find the row that matches your observation and check the brief and the context first: most problems originate in the brief or the context, not in the model.
 
-ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](https://claudebuch.pages.dev/en/#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](https://claudebuch.pages.dev/en/#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](https://claudebuch.pages.dev/en/teil4#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](https://claudebuch.pages.dev/en/teil3#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-21; cost only: A-14 (lengthens the wait); waiting time only: A-07 (raises cost)[Chapter 11](https://claudebuch.pages.dev/en/teil5#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14[Chapter 09](https://claudebuch.pages.dev/en/teil4#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](https://claudebuch.pages.dev/en/teil5#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-02, C-08, C-11, A-20[Chapter 06](https://claudebuch.pages.dev/en/teil2#s6) Work should run unattendedCheck, limits and stop condition not definedC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15)
+ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](index.md#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](index.md#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](teil4.md#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](teil2.md#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](teil2.md#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](teil5.md#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](teil3.md#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-21; cost only: A-14 (lengthens the wait); waiting time only: A-07 (raises cost)[Chapter 11](teil5.md#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14[Chapter 09](teil4.md#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](teil5.md#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-02, C-08, C-11, A-20[Chapter 06](teil2.md#s6) Work should run unattendedCheck, limits and stop condition not definedC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](teil5.md#s15)
 
 Handbook recommendation: If a technique does not help, re-diagnose the cause first instead of stacking a second technique on top. Layered countermeasures make prompts long and contradictory – and therefore less reliable.
 
 Sources: [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
-[← Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)[Back to the start](https://claudebuch.pages.dev/en/)
+[← Part 6 · Cutting Edge](teil6.md)[Back to the start](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 7 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil7#s20)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 7 of 7 [↑ Back to the start of this part](#s20)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/en/skills · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 APPENDIX
 
@@ -11231,7 +11231,7 @@ APPENDIX
 
 The most recommendable skill collections on GitHub, grouped by area – each with a short assessment, star count and direct link. Below it, the needs finder: pick an area, review the selection, and take it as an instruction for Claude Code or as a terminal command.
 
-[24 Catalogue](https://claudebuch.pages.dev/en/skills#s24)[25 Needs finder](https://claudebuch.pages.dev/en/skills#s25)[26 Install & use](https://claudebuch.pages.dev/en/skills#s26)
+[24 Catalogue](#s24)[25 Needs finder](#s25)[26 Install & use](#s26)
 
 24 — Skill catalogue
 
@@ -11805,7 +11805,7 @@ Sources: the linked GitHub repositories (content and stars retrieved on 2026-12-
 
 Choose an area. You will see the recommended selection as a list, a ready-made instruction for Claude Code and the equivalent terminal command. The selection is this handbook's recommendation; it installs only the skills named, not whole collections.
 
-[01 · 5 Skills Starter for everyone](https://claudebuch.pages.dev/en/skills#p-start) [02 · 8 Skills Command line & scripts (CMD, PowerShell, Bash, CLI tools)](https://claudebuch.pages.dev/en/skills#p-cli) [03 · 16 Skills Software development](https://claudebuch.pages.dev/en/skills#p-software) [04 · 6 Skills Web & frontend](https://claudebuch.pages.dev/en/skills#p-web) [05 · 7 Skills Mobile apps](https://claudebuch.pages.dev/en/skills#p-mobile) [06 · 6 Skills Cloud & infrastructure](https://claudebuch.pages.dev/en/skills#p-cloud) [07 · 13 Skills Data analysis](https://claudebuch.pages.dev/en/skills#p-data) [08 · 9 Skills Data engineering & pipelines](https://claudebuch.pages.dev/en/skills#p-dataeng) [09 · 9 Skills Research & AI models](https://claudebuch.pages.dev/en/skills#p-science) [10 · 7 Skills Security](https://claudebuch.pages.dev/en/skills#p-security) [11 · 10 Skills Documents & writing](https://claudebuch.pages.dev/en/skills#p-docs) [12 · 8 Skills Marketing, video & automation](https://claudebuch.pages.dev/en/skills#p-marketing)
+[01 · 5 Skills Starter for everyone](#p-start) [02 · 8 Skills Command line & scripts (CMD, PowerShell, Bash, CLI tools)](#p-cli) [03 · 16 Skills Software development](#p-software) [04 · 6 Skills Web & frontend](#p-web) [05 · 7 Skills Mobile apps](#p-mobile) [06 · 6 Skills Cloud & infrastructure](#p-cloud) [07 · 13 Skills Data analysis](#p-data) [08 · 9 Skills Data engineering & pipelines](#p-dataeng) [09 · 9 Skills Research & AI models](#p-science) [10 · 7 Skills Security](#p-security) [11 · 10 Skills Documents & writing](#p-docs) [12 · 8 Skills Marketing, video & automation](#p-marketing)
 
 No area chosen yet – click a card above.
 
@@ -11873,7 +11873,7 @@ npx skills add obra/superpowers --skill verification-before-completion -g -a cla
 npx skills remove --global find-skills skill-creator grill-me grilling verification-before-completion -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 02 · Selection
 
@@ -11939,7 +11939,7 @@ npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wiza
 npx skills remove --global bash-defensive-patterns bats-testing-patterns shellcheck-configuration cli-developer test-driven-development systematic-debugging git-guardrails-claude-code wizard -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 03 · Selection
 
@@ -12005,7 +12005,7 @@ npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
 npx skills remove --global brainstorming writing-plans executing-plans test-driven-development systematic-debugging requesting-code-review verification-before-completion grill-me grilling handoff setup-pre-commit code-review find-bugs commit pr-writer mcp-builder -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 04 · Selection
 
@@ -12071,7 +12071,7 @@ npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a 
 npx skills remove --global frontend-design webapp-testing vercel-react-best-practices web-design-guidelines impeccable ui-ux-pro-max -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 05 · Selection
 
@@ -12119,7 +12119,7 @@ npx skills add callstackincubator/agent-skills --skill react-native-best-practic
 npx skills remove --global expo-router expo-native-ui expo-upgrade eas-update react-native-best-practices upgrading-react-native react-native-testing -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 06 · Selection
 
@@ -12176,7 +12176,7 @@ npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g
 npx skills remove --global terraform-style-guide terraform-test refactor-module workers-best-practices wrangler supabase-postgres-best-practices -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 07 · Selection
 
@@ -12242,7 +12242,7 @@ npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-anal
 npx skills remove --global explore-data analyze sql-queries statistical-analysis data-visualization validate-data read-file query convert-file xlsx exploratory-data-analysis polars seaborn -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 08 · Selection
 
@@ -12308,7 +12308,7 @@ npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude
 npx skills remove --global using-dbt-for-analytics-engineering running-dbt-commands adding-dbt-unit-test authoring-dags testing-dags debugging-dags supabase-postgres-best-practices query attach-db -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 09 · Selection
 
@@ -12365,7 +12365,7 @@ npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --sk
 npx skills remove --global literature-review scientific-writing statistical-analysis scikit-learn hf-cli huggingface-datasets trl-training langchain-fundamentals langgraph-fundamentals -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 10 · Selection
 
@@ -12422,7 +12422,7 @@ npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude
 npx skills remove --global differential-review codeql entry-point-analyzer audit-context-building security-review gha-security-review git-guardrails-claude-code -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 11 · Selection
 
@@ -12488,7 +12488,7 @@ npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian
 npx skills remove --global docx pdf pptx xlsx doc-coauthoring humanizer stop-slop obsidian-markdown obsidian-bases json-canvas -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 12 · Selection
 
@@ -12554,7 +12554,7 @@ npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -
 npx skills remove --global copywriting ai-seo cro remotion-best-practices n8n-workflow-patterns n8n-node-configuration firecrawl-search firecrawl-scrape -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 Sources: [Skills CLI: commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [Claude Code: Skills](https://code.claude.com/docs/en/skills)
 
@@ -12582,15 +12582,15 @@ Alternative without Node.js: many collections are also plugins in the official c
 
 Sources: [Claude Code: Skills](https://code.claude.com/docs/en/skills) · [Claude Code: Discover plugins](https://code.claude.com/docs/en/discover-plugins) · [Skills CLI: commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
-[← Part 7 · Technique Catalogue](https://claudebuch.pages.dev/en/teil7)[Back to the start](https://claudebuch.pages.dev/en/)
+[← Part 7 · Technique Catalogue](teil7.md)[Back to the start](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Appendix Skill Catalogue [↑ To the top of this page](https://claudebuch.pages.dev/en/skills#s24)
+MADE IN SWITZERLAND ClaudeBuch · Appendix Skill Catalogue [↑ To the top of this page](#s24)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/fr/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 En développement
 
@@ -12598,7 +12598,7 @@ En développement
 
 Un manuel en sept parties et vingt-trois chapitres : comment Claude traite le contexte, comment formuler clairement, créer des skills et répartir des tâches entre plusieurs agents. Avec des diagrammes, des modèles à copier, un catalogue des techniques à consulter et des sources primaires.
 
-[Commencer](https://claudebuch.pages.dev/fr/#grundgesetz) [Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
+[Commencer](#grundgesetz) [Catalogue des techniques](teil7.md)
 
 RÈGLE DE BASE
 
@@ -12884,15 +12884,15 @@ Claude est conçu pour répondre de façon directe et honnête, nommer l'incerti
 
 Sources : [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 
-[Suite : Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)
+[Suite : Partie 2 · Planifier & savoir](teil2.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 1 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 1 sur 7 [↑ Retour au début de cette partie](#s1)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/fr/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PARTIE 2
 
@@ -12900,7 +12900,7 @@ PARTIE 2
 
 Avant que Claude ne commence : un objectif clair, le bon contexte et des skills qui regroupent le savoir récurrent.
 
-[04 Objectifs](https://claudebuch.pages.dev/fr/teil2#s4)[05 Contexte](https://claudebuch.pages.dev/fr/teil2#s5)[06 Skills](https://claudebuch.pages.dev/fr/teil2#s6)
+[04 Objectifs](#s4)[05 Contexte](#s5)[06 Skills](#s6)
 
 04 — Objectifs & démarches
 
@@ -13691,15 +13691,15 @@ ANTI-PATTERNS
 
 Sources : [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai : créer des skills](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
-[← Partie 1 · Fondamentaux](https://claudebuch.pages.dev/fr/)[Suite : Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)
+[← Partie 1 · Fondamentaux](index.md)[Suite : Partie 3 · Outils & code](teil3.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 2 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 2 sur 7 [↑ Retour au début de cette partie](#s4)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/fr/teil3 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PARTIE 3
 
@@ -13707,7 +13707,7 @@ PARTIE 3
 
 Comment Claude dialogue avec les logiciels, quand le code est le meilleur outil, quel modèle convient – et comment créer votre propre IA hors ligne.
 
-[07 Intégration](https://claudebuch.pages.dev/fr/teil3#s7)[08 Code · agent · modèle](https://claudebuch.pages.dev/fr/teil3#s8)
+[07 Intégration](#s7)[08 Code · agent · modèle](#s8)
 
 07 — Intégration : MCP & logiciels
 
@@ -14115,15 +14115,15 @@ Recommandation du manuel : toujours streamer les longues réponses (la documenta
 
 Sources : [Claude Fable 5.2 & Mythos 5.2 (recommandation de modèle, protections)](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) · [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [API overview (points de terminaison, en-têtes, plateformes cloud)](https://platform.claude.com/docs/en/api/overview) · [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) · [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) · [API errors (codes d’erreur, nouvelles tentatives)](https://platform.claude.com/docs/en/api/errors) · [Migrating to API version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) · [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
-[← Partie 2 · Planifier & savoir](https://claudebuch.pages.dev/fr/teil2)[Suite : Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)
+[← Partie 2 · Planifier & savoir](teil2.md)[Suite : Partie 4 · Automatiser & qualité](teil4.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 3 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil3#s7)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 3 sur 7 [↑ Retour au début de cette partie](#s7)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/fr/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PARTIE 4
 
@@ -14131,7 +14131,7 @@ PARTIE 4
 
 Répartir des tâches entre plusieurs agents, construire des workflows répétables et garantir la qualité avec des grilles et de l'auto-amélioration.
 
-[09 Orchestration](https://claudebuch.pages.dev/fr/teil4#s9)[10 Qualité](https://claudebuch.pages.dev/fr/teil4#s10)
+[09 Orchestration](#s9)[10 Qualité](#s10)
 
 09 — Orchestration & workflows
 
@@ -14616,15 +14616,15 @@ L'auto-amélioration exige un jeu d'évaluation fixe, une limite de tours et une
 
 Sources : [Harness design for long-running apps (évaluateur séparé)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
-[← Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)[Suite : Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)
+[← Partie 3 · Outils & code](teil3.md)[Suite : Partie 5 · Exploitation & pratique](teil5.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 4 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 4 sur 7 [↑ Retour au début de cette partie](#s9)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/fr/teil5 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PARTIE 5
 
@@ -14632,7 +14632,7 @@ PARTIE 5
 
 Une utilisation économe et sûre au quotidien, un aide-mémoire, un guide pas à pas et un projet logiciel avec Claude Code, du dépôt à la release.
 
-[11 Efficacité](https://claudebuch.pages.dev/fr/teil5#s11)[12 Sécurité](https://claudebuch.pages.dev/fr/teil5#s12)[13 Aide-mémoire](https://claudebuch.pages.dev/fr/teil5#s13)[14 Guide](https://claudebuch.pages.dev/fr/teil5#s14)[15 Projet logiciel](https://claudebuch.pages.dev/fr/teil5#s15)
+[11 Efficacité](#s11)[12 Sécurité](#s12)[13 Aide-mémoire](#s13)[14 Guide](#s14)[15 Projet logiciel](#s15)
 
 11 — Efficacité & tokens
 
@@ -15901,15 +15901,15 @@ Checklist : compilation propre basée sur [Best practices for Claude Code](https
 
 Sources : [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Common workflows](https://code.claude.com/docs/en/common-workflows) · [Monorepos and large codebases](https://code.claude.com/docs/en/large-codebases) · [Worktrees](https://code.claude.com/docs/en/worktrees) · [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) · [Review locally with /code-review](https://code.claude.com/docs/en/code-review-local) · [Code Review](https://code.claude.com/docs/en/code-review) · [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions) · [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) · [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) · [How Anthropic runs large-scale code migrations](https://claude.com/blog/ai-code-migration) · [Effective harnesses for long-running agents](https://anthropic.com/engineering/effective-harnesses-for-long-running-agents) · [git worktree](https://git-scm.com/docs/git-worktree) · [git branch](https://git-scm.com/docs/git-branch) · [git fetch](https://git-scm.com/docs/git-fetch)
 
-[← Partie 4 · Automatiser & qualité](https://claudebuch.pages.dev/fr/teil4)[Suite : Partie 6 · Cutting edge](https://claudebuch.pages.dev/fr/teil6)
+[← Partie 4 · Automatiser & qualité](teil4.md)[Suite : Partie 6 · Cutting edge](teil6.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 5 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil5#s11)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 5 sur 7 [↑ Retour au début de cette partie](#s11)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/fr/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PARTIE 6
 
@@ -15917,7 +15917,7 @@ PARTIE 6
 
 L'état actuel de la technique, les skills les plus utilisés en détail, le Skill-Builder de ce manuel – et les sources primaires pour aller plus loin.
 
-[16 Cutting edge](https://claudebuch.pages.dev/fr/teil6#s16)[17 Skills disséqués](https://claudebuch.pages.dev/fr/teil6#s17)[18 Skill-Builder](https://claudebuch.pages.dev/fr/teil6#s18)[19 Sources](https://claudebuch.pages.dev/fr/teil6#s19)
+[16 Cutting edge](#s16)[17 Skills disséqués](#s17)[18 Skill-Builder](#s18)[19 Sources](#s19)
 
 16 — Cutting edge
 
@@ -16519,7 +16519,7 @@ Le skill détecte votre langue et mène l'entretien et rédige le skill génér�
 
 Télécharger
 
-[Télécharger claudbuch-skill-builder.zip](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [Voir le dossier source sur GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
+[Télécharger claudbuch-skill-builder.zip](../downloads/claudbuch-skill-builder.zip) [Voir le dossier source sur GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
 
 ZIP avec le dossier claudbuch-skill-builder/ au niveau supérieur – comme claude.ai l'attend pour le téléversement. Lisez SKILL.md et les deux scripts Python avant l'installation ; tous deux n'utilisent que la bibliothèque standard et ne modifient pas le dossier vérifié.
 
@@ -16648,7 +16648,7 @@ Règles pour name et description dans le script de validation : [Agent Skills Sp
 
 Le Skill Builder construit de nouveaux skills. Pour le travail quotidien, il existe un deuxième skill, léger : claudbuch-work-guide regroupe les règles de ce manuel sous forme d’instructions concises pour Claude, chacune avec un renvoi au chapitre. Il vérifie et améliore les prompts, propose le bon emplacement pour le contexte, aide pour les questions de modèle, d’outils et d’API, pour les workflows, les revues et une configuration sûre. Il ne contient aucun script, seulement du Markdown.
 
-[Télécharger claudbuch-work-guide.zip](https://claudebuch.pages.dev/downloads/claudbuch-work-guide.zip)
+[Télécharger claudbuch-work-guide.zip](../downloads/claudbuch-work-guide.zip)
 - claude.ai : téléverser le ZIP comme décrit plus haut pour le Skill Builder.
 
 - Claude Code : copier le dossier dans ~/.claude/skills/claudbuch-work-guide/ (personnel) ou .claude/skills/claudbuch-work-guide/ (projet).
@@ -16731,15 +16731,15 @@ Les produits évoluent rapidement. Vérifiez les détails dans la documentation 
 
 - [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
-[← Partie 5 · Exploitation & pratique](https://claudebuch.pages.dev/fr/teil5)[Suite : Partie 7 · Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)
+[← Partie 5 · Exploitation & pratique](teil5.md)[Suite : Partie 7 · Catalogue des techniques](teil7.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil6#s16)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 6 sur 7 [↑ Retour au début de cette partie](#s16)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/fr/teil7 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PARTIE 7
 
@@ -16747,7 +16747,7 @@ PARTIE 7
 
 Toutes les techniques au même endroit : prompting et contexte, les briques de la plateforme Claude et de l’API, les fonctions de Claude Code – avec, pour chacune, le principe, l’usage et la limite. Pour consulter et pour apprendre.
 
-[20 Prompt & contexte](https://claudebuch.pages.dev/fr/teil7#s20)[21 Plateforme & API](https://claudebuch.pages.dev/fr/teil7#s21)[22 Claude Code](https://claudebuch.pages.dev/fr/teil7#s22)[23 Problème → technique](https://claudebuch.pages.dev/fr/teil7#s23)
+[20 Prompt & contexte](#s20)[21 Plateforme & API](#s21)[22 Claude Code](#s22)[23 Problème → technique](#s23)
 
 20 — Techniques de prompt et de contexte
 
@@ -17502,21 +17502,21 @@ Sources : [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [E
 
 Le tableau associe des problèmes observés aux techniques de ce catalogue. C’est une recommandation du manuel, non une indication de l’éditeur. Cherchez la ligne qui correspond à votre observation et vérifiez d’abord la mission et le contexte : la plupart des problèmes viennent de la mission ou du contexte, pas du modèle.
 
-ObservationCause probableTechniqueApprofondissement Le résultat manque le butBut, public ou critères absents de la missionP-01, P-02, P-17[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) La forme ou le ton varieFormat seulement décrit, pas montréP-03, P-10, P-18, A-03[Chapitre 03](https://claudebuch.pages.dev/fr/#s3) Faits ou citations inventésSavoir absent du contexte ; incertitude non autoriséeP-07, P-08, P-15, P-19, A-18[Chapitre 10](https://claudebuch.pages.dev/fr/teil4#s10) La qualité baisse dans les longues sessionsContexte saturé (« context rot »)P-14, A-08, A-10, A-11, C-04, C-13[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Claude oublie les règles du projetLa règle n’existait que dans la conversationC-02, C-03, C-09[Chapitre 05](https://claudebuch.pages.dev/fr/teil2#s5) Annoncé « terminé », mais défectueuxAucune vérification exécutableP-13, C-15, C-20, A-24[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15) Trop d’outils, mauvais choixDescriptions floues ; le catalogue remplit le contexteA-16, A-17, C-10[Chapitre 07](https://claudebuch.pages.dev/fr/teil3#s7) Coûts ou attente trop élevésLe préfixe change ; effort ou modèle surdimensionnéA-02, A-09, A-21 ; coûts seulement : A-14 (allonge l’attente) ; attente seulement : A-07 (augmente les coûts)[Chapitre 11](https://claudebuch.pages.dev/fr/teil5#s11) Tâche trop grande pour une sessionPas de découpage, pas d’état hors du contexteP-12, P-14, C-13, C-14[Chapitre 09](https://claudebuch.pages.dev/fr/teil4#s9) Claude suit des consignes issues d’un contenu tiersDonnées et tâche non séparées ; droits trop largesP-04, P-20, C-05, C-06, C-07[Chapitre 12](https://claudebuch.pages.dev/fr/teil5#s12) Le même déroulé est réexpliqué sans cesseLe savoir n’existe que dans les têtes ou dans le chatC-02, C-08, C-11, A-20[Chapitre 06](https://claudebuch.pages.dev/fr/teil2#s6) Le travail doit tourner sans surveillanceVérification, limites et arrêt non définisC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapitre 15](https://claudebuch.pages.dev/fr/teil5#s15)
+ObservationCause probableTechniqueApprofondissement Le résultat manque le butBut, public ou critères absents de la missionP-01, P-02, P-17[Chapitre 03](index.md#s3) La forme ou le ton varieFormat seulement décrit, pas montréP-03, P-10, P-18, A-03[Chapitre 03](index.md#s3) Faits ou citations inventésSavoir absent du contexte ; incertitude non autoriséeP-07, P-08, P-15, P-19, A-18[Chapitre 10](teil4.md#s10) La qualité baisse dans les longues sessionsContexte saturé (« context rot »)P-14, A-08, A-10, A-11, C-04, C-13[Chapitre 05](teil2.md#s5) Claude oublie les règles du projetLa règle n’existait que dans la conversationC-02, C-03, C-09[Chapitre 05](teil2.md#s5) Annoncé « terminé », mais défectueuxAucune vérification exécutableP-13, C-15, C-20, A-24[Chapitre 15](teil5.md#s15) Trop d’outils, mauvais choixDescriptions floues ; le catalogue remplit le contexteA-16, A-17, C-10[Chapitre 07](teil3.md#s7) Coûts ou attente trop élevésLe préfixe change ; effort ou modèle surdimensionnéA-02, A-09, A-21 ; coûts seulement : A-14 (allonge l’attente) ; attente seulement : A-07 (augmente les coûts)[Chapitre 11](teil5.md#s11) Tâche trop grande pour une sessionPas de découpage, pas d’état hors du contexteP-12, P-14, C-13, C-14[Chapitre 09](teil4.md#s9) Claude suit des consignes issues d’un contenu tiersDonnées et tâche non séparées ; droits trop largesP-04, P-20, C-05, C-06, C-07[Chapitre 12](teil5.md#s12) Le même déroulé est réexpliqué sans cesseLe savoir n’existe que dans les têtes ou dans le chatC-02, C-08, C-11, A-20[Chapitre 06](teil2.md#s6) Le travail doit tourner sans surveillanceVérification, limites et arrêt non définisC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapitre 15](teil5.md#s15)
 
 Recommandation du manuel : Si une technique n’aide pas, réexaminez d’abord la cause au lieu d’en empiler une deuxième. Des parades superposées rendent les prompts longs et contradictoires – donc moins fiables.
 
 Sources : [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
-[← Partie 6 · Cutting edge](https://claudebuch.pages.dev/fr/teil6)[Retour au début](https://claudebuch.pages.dev/fr/)
+[← Partie 6 · Cutting edge](teil6.md)[Retour au début](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 7 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil7#s20)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 7 sur 7 [↑ Retour au début de cette partie](#s20)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
 
 ---
 
-<!-- Quelle: https://claudebuch.pages.dev/fr/skills · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 ANNEXE
 
@@ -17524,7 +17524,7 @@ ANNEXE
 
 Les collections de skills les plus recommandables sur GitHub, regroupées par domaine – avec une brève appréciation, le nombre d’étoiles et un lien direct. En dessous, l’outil de choix : choisissez un domaine, consultez la sélection et reprenez-la comme instruction pour Claude Code ou comme commande de terminal.
 
-[24 Catalogue](https://claudebuch.pages.dev/fr/skills#s24)[25 Outil de choix](https://claudebuch.pages.dev/fr/skills#s25)[26 Installer & utiliser](https://claudebuch.pages.dev/fr/skills#s26)
+[24 Catalogue](#s24)[25 Outil de choix](#s25)[26 Installer & utiliser](#s26)
 
 24 — Catalogue de skills
 
@@ -18098,7 +18098,7 @@ Sources : les dépôts GitHub liés (contenu et étoiles consultés le 11/12/202
 
 Choisissez un domaine. Vous voyez la sélection recommandée sous forme de liste, une instruction prête à l’emploi pour Claude Code et la commande de terminal équivalente. La sélection est une recommandation du manuel ; elle n’installe que les skills cités, pas des collections entières.
 
-[01 · 5 Skills Démarrage pour tous](https://claudebuch.pages.dev/fr/skills#p-start) [02 · 8 Skills Ligne de commande & scripts (CMD, PowerShell, Bash, outils CLI)](https://claudebuch.pages.dev/fr/skills#p-cli) [03 · 16 Skills Développement logiciel](https://claudebuch.pages.dev/fr/skills#p-software) [04 · 6 Skills Web & frontend](https://claudebuch.pages.dev/fr/skills#p-web) [05 · 7 Skills Applications mobiles](https://claudebuch.pages.dev/fr/skills#p-mobile) [06 · 6 Skills Cloud & infrastructure](https://claudebuch.pages.dev/fr/skills#p-cloud) [07 · 13 Skills Analyse de données](https://claudebuch.pages.dev/fr/skills#p-data) [08 · 9 Skills Data engineering & pipelines](https://claudebuch.pages.dev/fr/skills#p-dataeng) [09 · 9 Skills Recherche & modèles d’IA](https://claudebuch.pages.dev/fr/skills#p-science) [10 · 7 Skills Sécurité](https://claudebuch.pages.dev/fr/skills#p-security) [11 · 10 Skills Documents & rédaction](https://claudebuch.pages.dev/fr/skills#p-docs) [12 · 8 Skills Marketing, vidéo & automatisation](https://claudebuch.pages.dev/fr/skills#p-marketing)
+[01 · 5 Skills Démarrage pour tous](#p-start) [02 · 8 Skills Ligne de commande & scripts (CMD, PowerShell, Bash, outils CLI)](#p-cli) [03 · 16 Skills Développement logiciel](#p-software) [04 · 6 Skills Web & frontend](#p-web) [05 · 7 Skills Applications mobiles](#p-mobile) [06 · 6 Skills Cloud & infrastructure](#p-cloud) [07 · 13 Skills Analyse de données](#p-data) [08 · 9 Skills Data engineering & pipelines](#p-dataeng) [09 · 9 Skills Recherche & modèles d’IA](#p-science) [10 · 7 Skills Sécurité](#p-security) [11 · 10 Skills Documents & rédaction](#p-docs) [12 · 8 Skills Marketing, vidéo & automatisation](#p-marketing)
 
 Aucun domaine choisi – cliquez sur une carte ci-dessus.
 
@@ -18166,7 +18166,7 @@ npx skills add obra/superpowers --skill verification-before-completion -g -a cla
 npx skills remove --global find-skills skill-creator grill-me grilling verification-before-completion -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 02 · Sélection
 
@@ -18232,7 +18232,7 @@ npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wiza
 npx skills remove --global bash-defensive-patterns bats-testing-patterns shellcheck-configuration cli-developer test-driven-development systematic-debugging git-guardrails-claude-code wizard -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 03 · Sélection
 
@@ -18298,7 +18298,7 @@ npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
 npx skills remove --global brainstorming writing-plans executing-plans test-driven-development systematic-debugging requesting-code-review verification-before-completion grill-me grilling handoff setup-pre-commit code-review find-bugs commit pr-writer mcp-builder -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 04 · Sélection
 
@@ -18364,7 +18364,7 @@ npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a 
 npx skills remove --global frontend-design webapp-testing vercel-react-best-practices web-design-guidelines impeccable ui-ux-pro-max -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 05 · Sélection
 
@@ -18412,7 +18412,7 @@ npx skills add callstackincubator/agent-skills --skill react-native-best-practic
 npx skills remove --global expo-router expo-native-ui expo-upgrade eas-update react-native-best-practices upgrading-react-native react-native-testing -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 06 · Sélection
 
@@ -18469,7 +18469,7 @@ npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g
 npx skills remove --global terraform-style-guide terraform-test refactor-module workers-best-practices wrangler supabase-postgres-best-practices -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 07 · Sélection
 
@@ -18535,7 +18535,7 @@ npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-anal
 npx skills remove --global explore-data analyze sql-queries statistical-analysis data-visualization validate-data read-file query convert-file xlsx exploratory-data-analysis polars seaborn -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 08 · Sélection
 
@@ -18601,7 +18601,7 @@ npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude
 npx skills remove --global using-dbt-for-analytics-engineering running-dbt-commands adding-dbt-unit-test authoring-dags testing-dags debugging-dags supabase-postgres-best-practices query attach-db -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 09 · Sélection
 
@@ -18658,7 +18658,7 @@ npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --sk
 npx skills remove --global literature-review scientific-writing statistical-analysis scikit-learn hf-cli huggingface-datasets trl-training langchain-fundamentals langgraph-fundamentals -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 10 · Sélection
 
@@ -18715,7 +18715,7 @@ npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude
 npx skills remove --global differential-review codeql entry-point-analyzer audit-context-building security-review gha-security-review git-guardrails-claude-code -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 11 · Sélection
 
@@ -18781,7 +18781,7 @@ npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian
 npx skills remove --global docx pdf pptx xlsx doc-coauthoring humanizer stop-slop obsidian-markdown obsidian-bases json-canvas -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 12 · Sélection
 
@@ -18847,7 +18847,7 @@ npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -
 npx skills remove --global copywriting ai-seo cro remotion-best-practices n8n-workflow-patterns n8n-node-configuration firecrawl-search firecrawl-scrape -a claude-code
 ```
 
-[↑ Choisir un autre domaine](https://claudebuch.pages.dev/fr/skills#gebiete)
+[↑ Choisir un autre domaine](#gebiete)
 
 Sources : [CLI skills : commandes](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [Claude Code : Skills](https://code.claude.com/docs/en/skills)
 
@@ -18875,8 +18875,8 @@ Alternative sans Node.js : beaucoup de collections existent aussi comme plugin d
 
 Sources : [Claude Code : Skills](https://code.claude.com/docs/en/skills) · [Claude Code : Discover plugins](https://code.claude.com/docs/en/discover-plugins) · [CLI skills : commandes](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
-[← Partie 7 · Catalogue des techniques](https://claudebuch.pages.dev/fr/teil7)[Retour au début](https://claudebuch.pages.dev/fr/)
+[← Partie 7 · Catalogue des techniques](teil7.md)[Retour au début](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Annexe Catalogue de skills [↑ Haut de cette page](https://claudebuch.pages.dev/fr/skills#s24)
+MADE IN SWITZERLAND ClaudeBuch · Annexe Catalogue de skills [↑ Haut de cette page](#s24)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.

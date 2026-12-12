@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/en/skills · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 APPENDIX
 
@@ -6,7 +6,7 @@ APPENDIX
 
 The most recommendable skill collections on GitHub, grouped by area – each with a short assessment, star count and direct link. Below it, the needs finder: pick an area, review the selection, and take it as an instruction for Claude Code or as a terminal command.
 
-[24 Catalogue](https://claudebuch.pages.dev/en/skills#s24)[25 Needs finder](https://claudebuch.pages.dev/en/skills#s25)[26 Install & use](https://claudebuch.pages.dev/en/skills#s26)
+[24 Catalogue](#s24)[25 Needs finder](#s25)[26 Install & use](#s26)
 
 24 — Skill catalogue
 
@@ -580,7 +580,7 @@ Sources: the linked GitHub repositories (content and stars retrieved on 2026-12-
 
 Choose an area. You will see the recommended selection as a list, a ready-made instruction for Claude Code and the equivalent terminal command. The selection is this handbook's recommendation; it installs only the skills named, not whole collections.
 
-[01 · 5 Skills Starter for everyone](https://claudebuch.pages.dev/en/skills#p-start) [02 · 8 Skills Command line & scripts (CMD, PowerShell, Bash, CLI tools)](https://claudebuch.pages.dev/en/skills#p-cli) [03 · 16 Skills Software development](https://claudebuch.pages.dev/en/skills#p-software) [04 · 6 Skills Web & frontend](https://claudebuch.pages.dev/en/skills#p-web) [05 · 7 Skills Mobile apps](https://claudebuch.pages.dev/en/skills#p-mobile) [06 · 6 Skills Cloud & infrastructure](https://claudebuch.pages.dev/en/skills#p-cloud) [07 · 13 Skills Data analysis](https://claudebuch.pages.dev/en/skills#p-data) [08 · 9 Skills Data engineering & pipelines](https://claudebuch.pages.dev/en/skills#p-dataeng) [09 · 9 Skills Research & AI models](https://claudebuch.pages.dev/en/skills#p-science) [10 · 7 Skills Security](https://claudebuch.pages.dev/en/skills#p-security) [11 · 10 Skills Documents & writing](https://claudebuch.pages.dev/en/skills#p-docs) [12 · 8 Skills Marketing, video & automation](https://claudebuch.pages.dev/en/skills#p-marketing)
+[01 · 5 Skills Starter for everyone](#p-start) [02 · 8 Skills Command line & scripts (CMD, PowerShell, Bash, CLI tools)](#p-cli) [03 · 16 Skills Software development](#p-software) [04 · 6 Skills Web & frontend](#p-web) [05 · 7 Skills Mobile apps](#p-mobile) [06 · 6 Skills Cloud & infrastructure](#p-cloud) [07 · 13 Skills Data analysis](#p-data) [08 · 9 Skills Data engineering & pipelines](#p-dataeng) [09 · 9 Skills Research & AI models](#p-science) [10 · 7 Skills Security](#p-security) [11 · 10 Skills Documents & writing](#p-docs) [12 · 8 Skills Marketing, video & automation](#p-marketing)
 
 No area chosen yet – click a card above.
 
@@ -648,7 +648,7 @@ npx skills add obra/superpowers --skill verification-before-completion -g -a cla
 npx skills remove --global find-skills skill-creator grill-me grilling verification-before-completion -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 02 · Selection
 
@@ -714,7 +714,7 @@ npx skills add mattpocock/skills --skill git-guardrails-claude-code --skill wiza
 npx skills remove --global bash-defensive-patterns bats-testing-patterns shellcheck-configuration cli-developer test-driven-development systematic-debugging git-guardrails-claude-code wizard -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 03 · Selection
 
@@ -780,7 +780,7 @@ npx skills add anthropics/skills --skill mcp-builder -g -a claude-code -y
 npx skills remove --global brainstorming writing-plans executing-plans test-driven-development systematic-debugging requesting-code-review verification-before-completion grill-me grilling handoff setup-pre-commit code-review find-bugs commit pr-writer mcp-builder -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 04 · Selection
 
@@ -846,7 +846,7 @@ npx skills add nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max -g -a 
 npx skills remove --global frontend-design webapp-testing vercel-react-best-practices web-design-guidelines impeccable ui-ux-pro-max -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 05 · Selection
 
@@ -894,7 +894,7 @@ npx skills add callstackincubator/agent-skills --skill react-native-best-practic
 npx skills remove --global expo-router expo-native-ui expo-upgrade eas-update react-native-best-practices upgrading-react-native react-native-testing -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 06 · Selection
 
@@ -951,7 +951,7 @@ npx skills add supabase/agent-skills --skill supabase-postgres-best-practices -g
 npx skills remove --global terraform-style-guide terraform-test refactor-module workers-best-practices wrangler supabase-postgres-best-practices -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 07 · Selection
 
@@ -1017,7 +1017,7 @@ npx skills add K-Dense-AI/claude-scientific-skills --skill exploratory-data-anal
 npx skills remove --global explore-data analyze sql-queries statistical-analysis data-visualization validate-data read-file query convert-file xlsx exploratory-data-analysis polars seaborn -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 08 · Selection
 
@@ -1083,7 +1083,7 @@ npx skills add duckdb/duckdb-skills --skill query --skill attach-db -g -a claude
 npx skills remove --global using-dbt-for-analytics-engineering running-dbt-commands adding-dbt-unit-test authoring-dags testing-dags debugging-dags supabase-postgres-best-practices query attach-db -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 09 · Selection
 
@@ -1140,7 +1140,7 @@ npx skills add langchain-ai/langchain-skills --skill langchain-fundamentals --sk
 npx skills remove --global literature-review scientific-writing statistical-analysis scikit-learn hf-cli huggingface-datasets trl-training langchain-fundamentals langgraph-fundamentals -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 10 · Selection
 
@@ -1197,7 +1197,7 @@ npx skills add mattpocock/skills --skill git-guardrails-claude-code -g -a claude
 npx skills remove --global differential-review codeql entry-point-analyzer audit-context-building security-review gha-security-review git-guardrails-claude-code -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 11 · Selection
 
@@ -1263,7 +1263,7 @@ npx skills add kepano/obsidian-skills --skill obsidian-markdown --skill obsidian
 npx skills remove --global docx pdf pptx xlsx doc-coauthoring humanizer stop-slop obsidian-markdown obsidian-bases json-canvas -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 12 · Selection
 
@@ -1329,7 +1329,7 @@ npx skills add firecrawl/cli --skill firecrawl-search --skill firecrawl-scrape -
 npx skills remove --global copywriting ai-seo cro remotion-best-practices n8n-workflow-patterns n8n-node-configuration firecrawl-search firecrawl-scrape -a claude-code
 ```
 
-[↑ Choose another area](https://claudebuch.pages.dev/en/skills#gebiete)
+[↑ Choose another area](#gebiete)
 
 Sources: [Skills CLI: commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md) · [Claude Code: Skills](https://code.claude.com/docs/en/skills)
 
@@ -1357,8 +1357,8 @@ Alternative without Node.js: many collections are also plugins in the official c
 
 Sources: [Claude Code: Skills](https://code.claude.com/docs/en/skills) · [Claude Code: Discover plugins](https://code.claude.com/docs/en/discover-plugins) · [Skills CLI: commands](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
-[← Part 7 · Technique Catalogue](https://claudebuch.pages.dev/en/teil7)[Back to the start](https://claudebuch.pages.dev/en/)
+[← Part 7 · Technique Catalogue](teil7.md)[Back to the start](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Appendix Skill Catalogue [↑ To the top of this page](https://claudebuch.pages.dev/en/skills#s24)
+MADE IN SWITZERLAND ClaudeBuch · Appendix Skill Catalogue [↑ To the top of this page](#s24)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

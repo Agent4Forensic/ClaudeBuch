@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/de/ · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 In Entwicklung
 
@@ -6,7 +6,7 @@ In Entwicklung
 
 Ein Lernhandbuch in sieben Teilen und dreiundzwanzig Kapiteln: wie Claude mit Kontext umgeht, wie Sie klar formulieren, Skills bauen und Aufgaben auf mehrere Agenten verteilen. Mit Diagrammen, Kopiervorlagen, einem Technikkatalog zum Nachschlagen und Primärquellen.
 
-[Zum Einstieg](https://claudebuch.pages.dev/de/#grundgesetz) [Technikkatalog](https://claudebuch.pages.dev/de/teil7)
+[Zum Einstieg](#grundgesetz) [Technikkatalog](teil7.md)
 
 GRUNDGESETZ
 
@@ -292,8 +292,8 @@ Claude ist darauf ausgelegt, direkt und ehrlich zu antworten, Unsicherheit zu be
 
 Quellen: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · [Reduce hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) · [Claude's constitution](https://www.anthropic.com/constitution)
 
-[Weiter: Teil 2 · Planen & Wissen](https://claudebuch.pages.dev/de/teil2)
+[Weiter: Teil 2 · Planen & Wissen](teil2.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 1 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de/#s1)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 1 von 7 [↑ Zum Anfang dieses Teils](#s1)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

@@ -42,8 +42,9 @@ PARAGRAPH_SIGN = "\u00a7"
 SHARP_S = "ß"
 TEXT_EXT = {".html", ".htm", ".css", ".js", ".svg", ".txt", ".xml", ".json", ".md"}
 INTERNAL_EXT = (".html", ".svg", ".zip")
-# Eigene Links (Repository, Pages-Adresse) gehören nicht in SOURCES.md
-SELF_HOSTS = ("claudebuch.pages.dev",)
+# Eigene Links (Repository, öffentliche Adresse) gehören nicht in SOURCES.md.
+# SELF_HOSTS: Host aus BASE in scripts/site_meta.py, falls das Handbuch im Web veröffentlicht wird (derzeit nicht).
+SELF_HOSTS: tuple[str, ...] = ()
 SELF_PREFIXES = ("https://github.com/agent4forensic/",)
 SOURCE_LINE_RE = re.compile(
     r">\s*(?:Quellen?|Sources?)(?:\s+(?:der Analyse|of the analysis|de l'analyse))?\s*:", re.I

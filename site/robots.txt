@@ -1,6 +1,0 @@
-# ClaudeBuch – Suchmaschinen und KI-Assistenten (Suche, Nutzeranfragen, Training) sind willkommen.
-# robots.txt wirkt nur im Wurzelverzeichnis des Hosts (RFC 9309).
-User-agent: *
-Allow: /
-
-Sitemap: https://claudebuch.pages.dev/sitemap.xml

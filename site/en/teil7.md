@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/en/teil7 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 7
 
@@ -6,7 +6,7 @@ PART 7
 
 Every technique in one place: prompting and context, the building blocks of the Claude platform and API, and the features of Claude Code – each with how it works, when to use it and where it stops. A reference and a learning path.
 
-[20 Prompt & context](https://claudebuch.pages.dev/en/teil7#s20)[21 Platform & API](https://claudebuch.pages.dev/en/teil7#s21)[22 Claude Code](https://claudebuch.pages.dev/en/teil7#s22)[23 Problem → technique](https://claudebuch.pages.dev/en/teil7#s23)
+[20 Prompt & context](#s20)[21 Platform & API](#s21)[22 Claude Code](#s22)[23 Problem → technique](#s23)
 
 20 — Prompt and context techniques
 
@@ -761,14 +761,14 @@ Sources: [Claude Code glossary](https://code.claude.com/docs/en/glossary) · [Ex
 
 The table maps observed problems to the techniques in this catalogue. It is a handbook recommendation, not a vendor statement. Find the row that matches your observation and check the brief and the context first: most problems originate in the brief or the context, not in the model.
 
-ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](https://claudebuch.pages.dev/en/#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](https://claudebuch.pages.dev/en/#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](https://claudebuch.pages.dev/en/teil4#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](https://claudebuch.pages.dev/en/teil2#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](https://claudebuch.pages.dev/en/teil3#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-21; cost only: A-14 (lengthens the wait); waiting time only: A-07 (raises cost)[Chapter 11](https://claudebuch.pages.dev/en/teil5#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14[Chapter 09](https://claudebuch.pages.dev/en/teil4#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](https://claudebuch.pages.dev/en/teil5#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-02, C-08, C-11, A-20[Chapter 06](https://claudebuch.pages.dev/en/teil2#s6) Work should run unattendedCheck, limits and stop condition not definedC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](https://claudebuch.pages.dev/en/teil5#s15)
+ObservationLikely causeTechniqueIn depth Result misses the goalGoal, audience or criteria are not in the briefP-01, P-02, P-17[Chapter 03](index.md#s3) Form or tone variesFormat only described, not shownP-03, P-10, P-18, A-03[Chapter 03](index.md#s3) Invented facts or quotesKnowledge missing from the context; uncertainty not allowedP-07, P-08, P-15, P-19, A-18[Chapter 10](teil4.md#s10) Quality drops in long sessionsContext overfilled (“context rot”)P-14, A-08, A-10, A-11, C-04, C-13[Chapter 05](teil2.md#s5) Claude forgets project rulesThe rule was only stated in conversationC-02, C-03, C-09[Chapter 05](teil2.md#s5) Reported “done” but faultyNo runnable checkP-13, C-15, C-20, A-24[Chapter 15](teil5.md#s15) Too many tools, wrong choiceUnclear descriptions; the catalogue fills the contextA-16, A-17, C-10[Chapter 07](teil3.md#s7) Cost or waiting time too highThe prefix changes; effort or model too largeA-02, A-09, A-21; cost only: A-14 (lengthens the wait); waiting time only: A-07 (raises cost)[Chapter 11](teil5.md#s11) Task too large for one sessionNo decomposition, no state outside the contextP-12, P-14, C-13, C-14[Chapter 09](teil4.md#s9) Claude follows instructions from third-party contentData and task not separated; permissions too broadP-04, P-20, C-05, C-06, C-07[Chapter 12](teil5.md#s12) The same procedure is explained again and againKnowledge lives only in someone’s head or in the chatC-02, C-08, C-11, A-20[Chapter 06](teil2.md#s6) Work should run unattendedCheck, limits and stop condition not definedC-06, C-07, C-15, C-16, C-17, C-18, A-06, A-25[Chapter 15](teil5.md#s15)
 
 Handbook recommendation: If a technique does not help, re-diagnose the cause first instead of stacking a second technique on top. Layered countermeasures make prompts long and contradictory – and therefore less reliable.
 
 Sources: [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
 
-[← Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)[Back to the start](https://claudebuch.pages.dev/en/)
+[← Part 6 · Cutting Edge](teil6.md)[Back to the start](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 7 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil7#s20)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 7 of 7 [↑ Back to the start of this part](#s20)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

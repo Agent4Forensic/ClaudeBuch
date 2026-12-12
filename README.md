@@ -125,23 +125,19 @@ ClaudeBuch is designed to be kept up to date by people and Claude Code together:
 <summary>Show file tree</summary>
 
 ```
-site/                     website (static HTML, output directory)
+site/                     handbook (static HTML, content of the offline packages)
 ├── index.html            language selection based on the browser language
 ├── de/ de-ch/ en/ fr/    9 pages each (index.html, teil2.html … teil7.html, skills.html, rechtliches.html), also as .md
 ├── fonts/                self-hosted fonts with OFL licence texts
 ├── downloads/            both skills as ZIP
 ├── llms.txt              overview for AI assistants (llmstxt.org), llms-full.txt (full text DE/EN/FR)
-├── sitemap.xml, robots.txt
-├── _headers              HTTP security headers (generated)
-├── og.png                link preview image (1200 × 630)
+├── og.png                link preview image (1200 × 630, only used when published on the web)
 └── 404.html, favicon.svg
-functions/_middleware.js  geo-restriction (test: scripts/test_middleware.mjs)
 skills/                   Skill Builder (incl. validator and packer) and work guide (Agent Skills)
 packaging/                build_release.py, windows/, macos/, linux/   offline packages with installer and uninstaller
 scripts/                  start.sh, start.bat, serve.ps1   local web server
                           check_site.py                    consistency check (before every commit)
-                          site_meta.py                     metadata, Markdown, sitemap, headers
-                          test_middleware.mjs              test of the geo-restriction
+                          site_meta.py                     metadata, Markdown, llms.txt
                           test_skill_scripts.py            test of the Skill Builder scripts
 .github/                  workflows/ci.yml           checks on push to main and on pull requests
                           workflows/maintenance.yml  weekly check (site and external links)

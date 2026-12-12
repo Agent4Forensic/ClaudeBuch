@@ -125,23 +125,19 @@ Le ClaudeBuch est conçu pour être tenu à jour conjointement par des personnes
 <summary>Afficher l’arborescence</summary>
 
 ```
-site/                     site web (HTML statique, répertoire de sortie)
+site/                     manuel (HTML statique, contenu des paquets hors ligne)
 ├── index.html            choix de la langue selon le navigateur
 ├── de/ de-ch/ en/ fr/    9 pages chacun (index.html, teil2.html … teil7.html, skills.html, rechtliches.html), aussi en .md
 ├── fonts/                polices hébergées sur le site avec textes de licence OFL
 ├── downloads/            les deux skills en ZIP
 ├── llms.txt              aperçu pour assistants IA (llmstxt.org), llms-full.txt (texte intégral DE/EN/FR)
-├── sitemap.xml, robots.txt
-├── _headers              en-têtes HTTP de sécurité (générés)
-├── og.png                image d’aperçu des liens (1200 × 630)
+├── og.png                image d’aperçu des liens (1200 × 630, utilisée seulement en cas de publication web)
 └── 404.html, favicon.svg
-functions/_middleware.js  restriction géographique (test : scripts/test_middleware.mjs)
 skills/                   Skill Builder (avec validateur et empaqueteur) et guide de travail (Agent Skills)
 packaging/                build_release.py, windows/, macos/, linux/   paquets hors ligne avec installation et désinstallation
 scripts/                  start.sh, start.bat, serve.ps1   serveur web local
                           check_site.py                    contrôle de cohérence (avant chaque commit)
-                          site_meta.py                     métadonnées, Markdown, sitemap, en-têtes
-                          test_middleware.mjs              test de la restriction géographique
+                          site_meta.py                     métadonnées, Markdown, llms.txt
                           test_skill_scripts.py            test des scripts du Skill Builder
 .github/                  workflows/ci.yml           contrôles lors d’un push sur main et des pull requests
                           workflows/maintenance.yml  contrôle hebdomadaire (site et liens externes)

@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/en/rechtliches · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/rechtliches.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 LEGAL
 
@@ -24,15 +24,15 @@ The operators of linked pages are responsible for their content. Please report i
 
 ### No cookies, no tracking
 
-This website is static. It uses no cookies, tracking, analytics or forms and loads no third-party content; even the fonts are served by this website itself.
+ClaudeBuch consists of static pages and runs entirely on your computer. It uses no cookies, tracking, analytics or forms and loads no third-party content; even the fonts are included in the package. A connection to the internet is only made when you click an external link.
 
-### Hosting on Cloudflare
+### Distribution via GitHub
 
-The website is delivered via Cloudflare Pages. Cloudflare processes technically necessary connection data such as IP address, time and requested address; according to Cloudflare, it acts as a processor and bases transfers to the US on the EU-US and Swiss-US Data Privacy Framework and standard contractual clauses ([Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/)). Access is limited to the EU member states, Switzerland, the US and Canada; for this, Cloudflare evaluates the country derived from the IP address. If no country can be determined, access is also refused (error 403). The operator of this website does not analyse visitor data and keeps no copies of it; how long Cloudflare retains connection data is governed by its privacy policy.
+ClaudeBuch is not operated as a website but distributed as an offline package for Windows, macOS and Linux via the [releases of the repository on GitHub](https://github.com/Agent4Forensic/ClaudeBuch/releases). When you visit the repository and download a package, GitHub processes technically necessary connection data such as your IP address; the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies. The operator receives no personal data; GitHub only shows aggregated figures such as downloads per file. The included launcher opens the handbook through a web server that can only be reached from your own computer (127.0.0.1 or localhost); installation and removal work only within your user profile.
 
 ### Legal basis and your rights
 
-For visitors from the EU, the legal basis is the legitimate interest in secure, free provision (Art. 6(1)(f) GDPR); for visitors from Switzerland, the Swiss Federal Act on Data Protection (FADP) applies, which requires no legal basis for this processing. You have the rights of access, rectification, erasure, restriction, data portability and objection (Art. 21 GDPR), and the right to lodge a complaint with a supervisory authority – in Switzerland the Federal Data Protection and Information Commissioner (FDPIC). When you visit the repository on GitHub, the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies.
+The operator processes no personal data when you download or read ClaudeBuch. If you open a correction report or another issue on GitHub, your GitHub name and the content of the report are published there; the operator uses this information only to handle the report. For people in the EU, the legal basis is the legitimate interest in handling such reports (Art. 6(1)(f) GDPR); for people in Switzerland, the Swiss Federal Act on Data Protection (FADP) applies, which requires no legal basis for this processing. You have the rights of access, rectification, erasure, restriction, data portability and objection (Art. 21 GDPR), and the right to lodge a complaint with a supervisory authority – in Switzerland the Federal Data Protection and Information Commissioner (FDPIC).
 
 ## Use of AI
 
@@ -44,14 +44,14 @@ The texts of this handbook were written with the help of Claude (Anthropic). The
 
 ### Licence
 
-Texts, graphics and design are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): © 2026 Jan (Agent4Forensic). Sharing unchanged copies with attribution (“ClaudeBuch, Jan (Agent4Forensic)” with a link) for non-commercial purposes is allowed; sharing adapted versions and commercial use only with permission. This also applies to the Skill Builder. Skills you create with it for yourself are your own content. The fonts Space Grotesk, Inter and JetBrains Mono are licensed under the SIL Open Font License 1.1 (licence texts in the fonts folder, e.g. [OFL-inter.txt](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
+Texts, graphics and design are licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): © 2026 Jan (Agent4Forensic). Sharing unchanged copies with attribution (“ClaudeBuch, Jan (Agent4Forensic)” with a link) for non-commercial purposes is allowed; sharing adapted versions and commercial use only with permission. This also applies to the Skill Builder. Skills you create with it for yourself are your own content. The fonts Space Grotesk, Inter and JetBrains Mono are licensed under the SIL Open Font License 1.1 (licence texts in the fonts folder, e.g. [OFL-inter.txt](../fonts/OFL-inter.txt)).
 
 ### Trademarks
 
 Claude is a trademark of Anthropic. ClaudeBuch is not created, reviewed or endorsed by Anthropic and uses no Anthropic logos ([Anthropic trademark guidelines](https://www.anthropic.com/legal/trademark-guidelines)).
 
-[← Part 6 · Cutting Edge](https://claudebuch.pages.dev/en/teil6)[Back to the start](https://claudebuch.pages.dev/en/)
+[← Part 6 · Cutting Edge](teil6.md)[Back to the start](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Appendix [↑ Back to the top of this page](https://claudebuch.pages.dev/en/rechtliches#rechtliches)
+MADE IN SWITZERLAND ClaudeBuch · Appendix [↑ Back to the top of this page](#rechtliches)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

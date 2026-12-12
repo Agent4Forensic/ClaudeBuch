@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/en/teil6 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, en/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PART 6
 
@@ -6,7 +6,7 @@ PART 6
 
 The current state of the art, the most-used skills in detail, this handbook's Skill Builder – and the primary sources for further reading.
 
-[16 Cutting Edge](https://claudebuch.pages.dev/en/teil6#s16)[17 Skills dissected](https://claudebuch.pages.dev/en/teil6#s17)[18 Skill Builder](https://claudebuch.pages.dev/en/teil6#s18)[19 Sources](https://claudebuch.pages.dev/en/teil6#s19)
+[16 Cutting Edge](#s16)[17 Skills dissected](#s17)[18 Skill Builder](#s18)[19 Sources](#s19)
 
 16 — Cutting Edge
 
@@ -608,7 +608,7 @@ The skill detects your language and uses it for the interview and the generated 
 
 Download
 
-[Download claudbuch-skill-builder.zip](https://claudebuch.pages.dev/downloads/claudbuch-skill-builder.zip) [View source folder on GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
+[Download claudbuch-skill-builder.zip](../downloads/claudbuch-skill-builder.zip) [View source folder on GitHub →](https://github.com/Agent4Forensic/ClaudeBuch/tree/main/skills/claudbuch-skill-builder)
 
 ZIP with the folder claudbuch-skill-builder/ as the top level – the way claude.ai expects it for upload. Read SKILL.md and the two Python scripts before installing; both use only the standard library and don't modify the folder they check.
 
@@ -737,7 +737,7 @@ Rules for name and description in the validation script: [Agent Skills Specifica
 
 The Skill Builder builds new skills. For everyday work there is a second, lean skill: claudbuch-work-guide bundles the rules of this handbook as concise instructions for Claude, each with a reference to its chapter. It reviews and improves prompts, suggests the right place for context, helps with model, tool and API questions, with workflows, reviews and a safe setup. It contains no scripts, only Markdown.
 
-[Download claudbuch-work-guide.zip](https://claudebuch.pages.dev/downloads/claudbuch-work-guide.zip)
+[Download claudbuch-work-guide.zip](../downloads/claudbuch-work-guide.zip)
 - claude.ai: upload the ZIP as described above for the Skill Builder.
 
 - Claude Code: copy the folder to ~/.claude/skills/claudbuch-work-guide/ (personal) or .claude/skills/claudbuch-work-guide/ (project).
@@ -820,8 +820,8 @@ Products change quickly. Check details in the current documentation before using
 
 - [vercel-react-best-practices (skills.sh)](https://www.skills.sh/vercel-labs/agent-skills/vercel-react-best-practices)
 
-[← Part 5 · Operations & Practice](https://claudebuch.pages.dev/en/teil5)[Next: Part 7 · Technique catalogue](https://claudebuch.pages.dev/en/teil7)
+[← Part 5 · Operations & Practice](teil5.md)[Next: Part 7 · Technique catalogue](teil7.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Sheet 6 of 7 [↑ Back to the start of this part](https://claudebuch.pages.dev/en/teil6#s16)
+MADE IN SWITZERLAND ClaudeBuch · Sheet 6 of 7 [↑ Back to the start of this part](#s16)
 
 Independent learning project, not created or reviewed by Anthropic. Claude is a trademark of Anthropic. Written with the help of Claude; editorial responsibility: Jan (Agent4Forensic). Information as of December 2026.

@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/de-ch/teil4 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de-ch/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 TEIL 4
 
@@ -6,7 +6,7 @@ TEIL 4
 
 Aufgaben auf mehrere Agenten verteilen, wiederholbare Workflows bauen und die Qualität mit Rastern und Selbstverbesserung sichern.
 
-[09 Orchestrierung](https://claudebuch.pages.dev/de-ch/teil4#s9)[10 Qualität](https://claudebuch.pages.dev/de-ch/teil4#s10)
+[09 Orchestrierung](#s9)[10 Qualität](#s10)
 
 09 — Orchestrierung & Workflows
 
@@ -491,8 +491,8 @@ Selbstverbesserung braucht ein festes Eval-Set, eine Rundenbegrenzung und mensch
 
 Quellen: [Harness design for long-running apps (getrennter Evaluator)](https://www.anthropic.com/research/harness-design-long-running-apps) · [Building effective agents](https://www.anthropic.com/research/building-effective-agents) · [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 
-[← Teil 3 · Werkzeuge & Code](https://claudebuch.pages.dev/de-ch/teil3)[Weiter: Teil 5 · Betrieb & Praxis](https://claudebuch.pages.dev/de-ch/teil5)
+[← Teil 3 · Werkzeuge & Code](teil3.md)[Weiter: Teil 5 · Betrieb & Praxis](teil5.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Blatt 4 von 7 [↑ Zum Anfang dieses Teils](https://claudebuch.pages.dev/de-ch/teil4#s9)
+MADE IN SWITZERLAND ClaudeBuch · Blatt 4 von 7 [↑ Zum Anfang dieses Teils](#s9)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

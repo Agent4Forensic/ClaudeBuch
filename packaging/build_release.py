@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baut die Offline-Pakete des ClaudeBuchs für Windows, macOS und Linux.
 
-Jedes Paket enthält die vollständige Website (site/), einen Starter für Doppelklick,
+Jedes Paket enthält das vollständige Handbuch (site/), einen Starter für Doppelklick,
 ein Installations- und ein Deinstallationsskript sowie eine Kurzanleitung (Deutsch/Englisch).
 Es wird nichts heruntergeladen und nichts außerhalb des Benutzerprofils installiert.
 

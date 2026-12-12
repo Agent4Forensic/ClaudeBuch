@@ -49,7 +49,7 @@ Produkte rund um Claude ändern sich schnell. Wenn dir eine veraltete oder falsc
 
 ## Lokal ansehen
 
-Die Website ist reines statisches HTML: kein Build, keine Installation von Paketen, keine Internetverbindung nötig. Schriften (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) liegen in `site/fonts/`; die Seite lädt nichts von aussen.
+Das Handbuch ist reines statisches HTML: kein Build, keine Installation von Paketen, keine Internetverbindung nötig. Schriften (Space Grotesk, Inter, JetBrains Mono, SIL Open Font License) liegen in `site/fonts/`; die Seite lädt nichts von aussen.
 
 ### Offline-Ausgabe: herunterladen, Doppelklick, lesen
 
@@ -125,23 +125,19 @@ Das ClaudeBuch ist darauf ausgelegt, von Menschen und von Claude Code gemeinsam 
 <summary>Dateibaum anzeigen</summary>
 
 ```
-site/                     Website (statisches HTML, Ausgabeverzeichnis)
+site/                     Handbuch (statisches HTML, Inhalt der Offline-Pakete)
 ├── index.html            Sprachwahl nach Browsersprache
 ├── de/ de-ch/ en/ fr/    je 9 Seiten (index.html, teil2.html … teil7.html, skills.html, rechtliches.html) und dieselben als .md
 ├── fonts/                selbst gehostete Schriften mit OFL-Lizenztexten
 ├── downloads/            beide Skills als ZIP
 ├── llms.txt              Übersicht für KI-Assistenten (llmstxt.org), llms-full.txt (Volltext DE/EN/FR)
-├── sitemap.xml, robots.txt
-├── _headers              HTTP-Sicherheitsheader (erzeugt)
-├── og.png                Vorschaubild für Links (1200 × 630)
+├── og.png                Vorschaubild für Links (1200 × 630, nur bei Veröffentlichung im Web eingebunden)
 └── 404.html, favicon.svg
-functions/_middleware.js  Ländersperre (Test: scripts/test_middleware.mjs)
 skills/                   Skill-Builder (inkl. Validator und Packer) und Arbeitsleitfaden (Agent Skills)
 packaging/                build_release.py, windows/, macos/, linux/   Offline-Pakete mit Installation und Deinstallation
 scripts/                  start.sh, start.bat, serve.ps1   lokaler Webserver
                           check_site.py                    Konsistenzprüfung (vor jedem Commit)
-                          site_meta.py                     Metadaten, Markdown, Sitemap, Header
-                          test_middleware.mjs              Test der Ländersperre
+                          site_meta.py                     Metadaten, Markdown, llms.txt
                           test_skill_scripts.py            Test der Skill-Builder-Skripte
 .github/                  workflows/ci.yml           Prüfungen bei Push auf main und bei Pull Requests
                           workflows/maintenance.yml  wöchentliche Prüfung (Seite und externe Links)

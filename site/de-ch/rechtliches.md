@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/de-ch/rechtliches · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, de-ch/rechtliches.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 RECHTLICHES
 
@@ -24,15 +24,15 @@ Für die Inhalte verlinkter Seiten sind deren Betreiber verantwortlich. Hinweise
 
 ### Keine Cookies, kein Tracking
 
-Diese Website ist statisch. Sie setzt keine Cookies, kein Tracking, keine Analyse und keine Formulare ein und lädt keine Inhalte von Drittanbietern nach; auch die Schriften werden von dieser Website selbst geladen.
+Das ClaudeBuch besteht aus statischen Seiten und läuft vollständig auf Ihrem Rechner. Es setzt keine Cookies, kein Tracking, keine Analyse und keine Formulare ein und lädt keine Inhalte von Drittanbietern nach; auch die Schriften sind im Paket enthalten. Eine Verbindung ins Internet entsteht erst, wenn Sie einen externen Link anklicken.
 
-### Hosting bei Cloudflare
+### Bezug über GitHub
 
-Die Website wird über Cloudflare Pages ausgeliefert. Dabei verarbeitet Cloudflare technisch notwendige Verbindungsdaten wie IP-Adresse, Zeitpunkt und aufgerufene Adresse; nach eigener Angabe handelt Cloudflare dabei als Auftragsverarbeiter und stützt Übermittlungen in die USA auf das EU-US- bzw. Swiss-US-Data-Privacy-Framework und Standardvertragsklauseln ([Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/privacypolicy/)). Der Zugriff ist auf die Länder der EU, die Schweiz, die USA und Kanada beschränkt; dafür wertet Cloudflare das aus der IP-Adresse abgeleitete Land aus. Lässt sich kein Land bestimmen, wird der Zugriff ebenfalls abgelehnt (Fehler 403). Der Betreiber dieser Website wertet keine Besucherdaten aus und legt keine eigenen Kopien davon an; wie lange Cloudflare Verbindungsdaten aufbewahrt, regelt dessen Datenschutzerklärung.
+Das ClaudeBuch wird nicht als Website betrieben, sondern als Offline-Paket für Windows, macOS und Linux über die [Releases des Repositorys auf GitHub](https://github.com/Agent4Forensic/ClaudeBuch/releases) verteilt. Beim Aufruf des Repositorys und beim Herunterladen verarbeitet GitHub technisch notwendige Verbindungsdaten wie die IP-Adresse; dafür gilt die [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Der Betreiber erhält dabei keine personenbezogenen Daten, GitHub zeigt ihm nur zusammengefasste Zahlen wie die Downloads je Datei. Der mitgelieferte Starter öffnet das Handbuch über einen Webserver, der nur auf dem eigenen Rechner erreichbar ist (127.0.0.1 bzw. localhost); Installation und Deinstallation arbeiten ausschliesslich im Benutzerprofil.
 
 ### Rechtsgrundlage und Rechte
 
-Für Besucher aus der EU ist Rechtsgrundlage das berechtigte Interesse an einer sicheren, kostenfreien Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO); für Besucher aus der Schweiz gilt das schweizerische Datenschutzgesetz (DSG), das für diese Bearbeitung keine Rechtsgrundlage verlangt. Sie haben die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 21 DSGVO) sowie ein Beschwerderecht bei einer Aufsichtsbehörde, in der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB). Wer das Repository auf GitHub besucht, für den gilt die [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Beim Herunterladen und Lesen verarbeitet der Betreiber keine personenbezogenen Daten. Wer eine Korrekturmeldung oder ein anderes Issue auf GitHub anlegt, veröffentlicht dort seinen GitHub-Namen und den Inhalt der Meldung; der Betreiber nutzt diese Angaben nur zur Bearbeitung. Rechtsgrundlage für Personen aus der EU ist das berechtigte Interesse an der Bearbeitung von Hinweisen (Art. 6 Abs. 1 lit. f DSGVO); für Personen aus der Schweiz gilt das schweizerische Datenschutzgesetz (DSG), das für diese Bearbeitung keine Rechtsgrundlage verlangt. Sie haben die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 21 DSGVO) sowie ein Beschwerderecht bei einer Aufsichtsbehörde, in der Schweiz beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB).
 
 ## Einsatz von KI
 
@@ -44,14 +44,14 @@ Die Texte dieses Handbuchs sind mit Unterstützung von Claude (Anthropic) entsta
 
 ### Lizenz
 
-Texte, Grafiken und Gestaltung stehen unter [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): © 2026 Jan (Agent4Forensic). Unveränderte Weitergabe mit Namensnennung („ClaudeBuch, Jan (Agent4Forensic)“ samt Link) für nichtkommerzielle Zwecke erlaubt; die Weitergabe bearbeiteter Fassungen und kommerzielle Nutzung nur mit Zustimmung. Das gilt auch für den Skill-Builder. Skills, die Sie damit für sich erstellen, sind Ihre eigenen Inhalte. Die Schriften Space Grotesk, Inter und JetBrains Mono stehen unter der SIL Open Font License 1.1 (Lizenztexte im Ordner fonts, z. B. [OFL-inter.txt](https://claudebuch.pages.dev/fonts/OFL-inter.txt)).
+Texte, Grafiken und Gestaltung stehen unter [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): © 2026 Jan (Agent4Forensic). Unveränderte Weitergabe mit Namensnennung („ClaudeBuch, Jan (Agent4Forensic)“ samt Link) für nichtkommerzielle Zwecke erlaubt; die Weitergabe bearbeiteter Fassungen und kommerzielle Nutzung nur mit Zustimmung. Das gilt auch für den Skill-Builder. Skills, die Sie damit für sich erstellen, sind Ihre eigenen Inhalte. Die Schriften Space Grotesk, Inter und JetBrains Mono stehen unter der SIL Open Font License 1.1 (Lizenztexte im Ordner fonts, z. B. [OFL-inter.txt](../fonts/OFL-inter.txt)).
 
 ### Marken
 
 Claude ist eine Marke von Anthropic. Das ClaudeBuch ist nicht von Anthropic erstellt, geprüft oder freigegeben und verwendet keine Logos von Anthropic ([Markenrichtlinien von Anthropic](https://www.anthropic.com/legal/trademark-guidelines)).
 
-[← Teil 6 · Cutting Edge](https://claudebuch.pages.dev/de-ch/teil6)[Zurück zum Anfang](https://claudebuch.pages.dev/de-ch/)
+[← Teil 6 · Cutting Edge](teil6.md)[Zurück zum Anfang](index.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Anhang [↑ Zum Anfang dieser Seite](https://claudebuch.pages.dev/de-ch/rechtliches#rechtliches)
+MADE IN SWITZERLAND ClaudeBuch · Anhang [↑ Zum Anfang dieser Seite](#rechtliches)
 
 Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude ist eine Marke von Anthropic. Mit Unterstützung von Claude erstellt, redaktionell verantwortet von Jan (Agent4Forensic). Stand der Angaben: Dezember 2026.

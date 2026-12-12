@@ -268,7 +268,6 @@ Installationszahlen von Skills sind Momentaufnahmen der jeweils genannten Verzei
 ## Rechtliches & Datenschutz
 
 - [github.com/Agent4Forensic](https://github.com/Agent4Forensic)
-- [Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/privacypolicy/)
 - [Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
 - [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 - [Markenrichtlinien von Anthropic](https://www.anthropic.com/legal/trademark-guidelines)

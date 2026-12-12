@@ -1,4 +1,4 @@
-<!-- Quelle: https://claudebuch.pages.dev/fr/teil2 · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-06 -->
+<!-- Quelle: ClaudeBuch, fr/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
 
 PARTIE 2
 
@@ -6,7 +6,7 @@ PARTIE 2
 
 Avant que Claude ne commence : un objectif clair, le bon contexte et des skills qui regroupent le savoir récurrent.
 
-[04 Objectifs](https://claudebuch.pages.dev/fr/teil2#s4)[05 Contexte](https://claudebuch.pages.dev/fr/teil2#s5)[06 Skills](https://claudebuch.pages.dev/fr/teil2#s6)
+[04 Objectifs](#s4)[05 Contexte](#s5)[06 Skills](#s6)
 
 04 — Objectifs & démarches
 
@@ -797,8 +797,8 @@ ANTI-PATTERNS
 
 Sources : [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) · [Agent Skills Specification](https://agentskills.io/specification) · [Claude.ai : créer des skills](https://claude.com/docs/skills/how-to.md) · [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) · [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) · [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator)
 
-[← Partie 1 · Fondamentaux](https://claudebuch.pages.dev/fr/)[Suite : Partie 3 · Outils & code](https://claudebuch.pages.dev/fr/teil3)
+[← Partie 1 · Fondamentaux](index.md)[Suite : Partie 3 · Outils & code](teil3.md)
 
-MADE IN SWITZERLAND ClaudeBuch · Feuille 2 sur 7 [↑ Retour au début de cette partie](https://claudebuch.pages.dev/fr/teil2#s4)
+MADE IN SWITZERLAND ClaudeBuch · Feuille 2 sur 7 [↑ Retour au début de cette partie](#s4)
 
 Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claude est une marque d'Anthropic. Rédigé avec l'aide de Claude ; responsabilité éditoriale : Jan (Agent4Forensic). Informations à jour en décembre 2026.
