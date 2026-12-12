@@ -3,6 +3,9 @@ name: Wöchentliche Wartung
 # Prüft jede Woche die Konsistenz der Seite (scripts/check_site.py) und alle
 # externen Links (lychee). Bei Fehlern wird das Issue
 # "Wöchentlicher Wartungsbericht" angelegt bzw. aktualisiert.
+# Die eigene Domain (canonical, hreflang, og:url) prüft lychee nicht: Sie ist
+# vom Runner aus nicht zuverlässig erreichbar, und interne Links prüft
+# check_site.py. --root-dir löst die Links ab Wurzel in site/404.html auf.
 
 on:
   schedule:
@@ -55,6 +58,8 @@ jobs:
             --max-retries 3
             --retry-wait-time 10
             --exclude-loopback
+            --exclude '^https?://claudebuch\.pages\.dev'
+            --root-dir ${{ github.workspace }}/site
             'site/**/*.html'
             README.md
             README.de.md

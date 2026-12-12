@@ -107,6 +107,7 @@ So vorgehen:
 1. **check_site.py-Fehler:** Seite korrigieren (nicht das Skript lockern), lokal erneut prüfen.
 2. **Defekter externer Link:** Primärquelle aufrufen und neue Adresse suchen (Hersteller-Sitemap, Doku-Navigation). Gefunden: Link in allen vier Sprachen ersetzen, `--fix-sources` ausführen. Nicht gefunden: Aussage mit anderer Primärquelle belegen oder als nicht mehr verifizierbar kennzeichnen bzw. streichen.
 3. **Timeouts oder 403/429:** häufig Bot-Schutz; im Browser gegenprüfen, nur echte Fehler beheben.
+   Die eigene Domain ist von der Linkprüfung ausgenommen (interne Links prüft `check_site.py`); ob die veröffentlichte Seite erreichbar ist, nach dem Deployment im Browser prüfen.
 4. Issue schließen, wenn der nächste Lauf grün ist.
 
 ## Korrekturmeldung bearbeiten
