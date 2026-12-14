@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen am ClaudeBuch. Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [1.13.0] – 2026-12-14
+
+### Geprüft
+- Befehlsreferenz (code.claude.com/docs/en/commands, 129 Einträge) und Seite zum Advisor-Tool (code.claude.com/docs/en/advisor) am 2026-12-14 gegen Teil 7 abgeglichen, in beide Richtungen: Alle rund 50 im Handbuch genannten Slash-Befehle gibt es in der Referenz noch; `/ultraplan` und `/vim` sind dort als entfernt vermerkt und stehen nicht im Handbuch.
+
+### Geändert
+- Teil 7, C-21 (Modell, Effort, Tempo, Berater): Advisor ausführlich – `/advisor opus|off`, `claude --advisor`, Einstellung `advisorModel`, Rangregel (Berater mindestens so hoch eingestuft wie das Hauptmodell, Haiku 4.5 kann ihn aufrufen, aber nicht sein), Wahl des Zeitpunkts durch Claude und Anforderung im Prompt, Verbrauch (zählt in `/usage`, Prompt-Cache bleibt beim Umschalten erhalten), nicht verfügbar auf Amazon Bedrock, Google Cloud Agent Platform und Microsoft Foundry.
+- Teil 7, weitere Befehle in den Karten und in der Kurzübersicht: `/fewer-permission-prompts` (C-05), `/security-review` und `/simplify` (C-20), `/rename`, `/export`, `/cd`, `/add-dir` (C-23), `/recap`, `/copy`, `/tasks` (C-24), `/cost`, `/stats`, `/insights` (C-26), `/powerup` (C-27). Alle Angaben aus der Befehlsreferenz; keine neuen Quellen nötig.
+
 ## [1.12.0] – 2026-12-12
 
 ### Geprüft (Recherche am 2026-12-12)

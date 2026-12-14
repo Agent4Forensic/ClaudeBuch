@@ -1,10 +1,10 @@
 # ClaudeBuch – Volltext (Deutsch, Englisch und Französisch)
 
-Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12
+Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14
 
 ---
 
-<!-- Quelle: ClaudeBuch, de/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, de/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 In Entwicklung
 
@@ -306,7 +306,7 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 ---
 
-<!-- Quelle: ClaudeBuch, de/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, de/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 TEIL 2
 
@@ -1113,7 +1113,7 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 ---
 
-<!-- Quelle: ClaudeBuch, de/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, de/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 TEIL 3
 
@@ -1537,7 +1537,7 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 ---
 
-<!-- Quelle: ClaudeBuch, de/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, de/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 TEIL 4
 
@@ -2038,7 +2038,7 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 ---
 
-<!-- Quelle: ClaudeBuch, de/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, de/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 TEIL 5
 
@@ -3323,7 +3323,7 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 ---
 
-<!-- Quelle: ClaudeBuch, de/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, de/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 TEIL 6
 
@@ -4153,7 +4153,7 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 ---
 
-<!-- Quelle: ClaudeBuch, de/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, de/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 TEIL 7
 
@@ -4692,7 +4692,7 @@ C-05
 
 ### Permission-Modi und Regeln
 
-Der Modus legt das Grundverhalten bei Freigaben fest: default (in der Oberfläche „Manual“), acceptEdits, plan, auto, dontAsk, bypassPermissions; Wechsel mit Shift+Tab. Darüber liegen Regeln für einzelne Werkzeugaufrufe, ausgewertet in der Reihenfolge deny → ask → allow. Im Plan-Modus recherchiert Claude und legt einen Plan vor; die Dateiwerkzeuge bearbeiten bis zur Freigabe nichts, Shell-Befehle beim Erkunden können aber Dateien ändern.
+Der Modus legt das Grundverhalten bei Freigaben fest: default (in der Oberfläche „Manual“), acceptEdits, plan, auto, dontAsk, bypassPermissions; Wechsel mit Shift+Tab. Darüber liegen Regeln für einzelne Werkzeugaufrufe, ausgewertet in der Reihenfolge deny → ask → allow. Im Plan-Modus recherchiert Claude und legt einen Plan vor; die Dateiwerkzeuge bearbeiten bis zur Freigabe nichts, Shell-Befehle beim Erkunden können aber Dateien ändern. Der mitgelieferte Skill /fewer-permission-prompts wertet frühere Sitzungen aus und trägt häufige lesende Bash- und MCP-Aufrufe als Allowlist in die .claude/settings.json des Projekts ein; Empfehlung des Handbuchs: das Ergebnis vor dem Übernehmen lesen.
 
 C-06
 
@@ -4790,13 +4790,13 @@ C-20
 
 ### Code-Review in vier Stufen
 
-Während des Schreibens: das Plugin security-guidance lässt Claude eigene Änderungen auf Schwachstellen prüfen. In der Sitzung: /code-review prüft die Änderungen des Branches. In der Cloud: /code-review ultra (Ultrareview, Research Preview) startet viele Prüf-Agenten. Auf GitHub: der verwaltete Dienst Code Review prüft jeden Pull Request. Keine Stufe ersetzt die menschliche Abnahme (Kapitel 15).
+Während des Schreibens: das Plugin security-guidance lässt Claude eigene Änderungen auf Schwachstellen prüfen. In der Sitzung: /code-review prüft die Änderungen des Branches; ergänzend untersucht /security-review den Unterschied zum Standard-Branch von origin auf Schwachstellen wie Injection, Fehler bei der Anmeldung und Datenabfluss (braucht einen origin-Remote), und /simplify räumt Änderungen auf, sucht aber keine Fehler. In der Cloud: /code-review ultra (Ultrareview, Research Preview) startet viele Prüf-Agenten. Auf GitHub: der verwaltete Dienst Code Review prüft jeden Pull Request. Keine Stufe ersetzt die menschliche Abnahme (Kapitel 15).
 
 C-21
 
 ### Modell, Effort, Tempo, Berater
 
-/model wählt das Modell, /effort die Denktiefe, /fast den Fast Mode (schneller, teurer, gleiche Qualität; nur bestimmte Modelle). Das Advisor-Tool (experimentell) lässt das Hauptmodell an Schlüsselstellen ein stärkeres Modell befragen. Code Mode (experimentell, standardmäßig aus) lässt Claude JavaScript schreiben, das mehrere Werkzeugaufrufe in einem Schritt ausführt.
+/model wählt das Modell, /effort die Denktiefe, /fast den Fast Mode (schneller, teurer, gleiche Qualität; nur bestimmte Modelle). Das Advisor-Tool (experimentell) lässt das Hauptmodell an Schlüsselstellen ein stärkeres Modell befragen: /advisor opus (auch fable, sonnet oder eine vollständige Modell-ID) schaltet es ein und speichert die Wahl als advisorModel, /advisor off schaltet es aus, claude --advisor opus gilt nur für eine Sitzung. Der Berater muss mindestens so hoch eingestuft sein wie das Hauptmodell; Haiku 4.5 kann ihn aufrufen, aber nicht sein. Claude entscheidet selbst, wann es ihn befragt, Sie können eine Befragung aber im Prompt verlangen. Laut Doku lohnt er sich bei langen, mehrschrittigen Aufgaben, bei kurzen kaum. Jeder Aufruf liest das ganze Gespräch und zählt zum Verbrauch (/usage); anders als ein Wechsel mit /model verwirft das Ein- und Ausschalten den Prompt-Cache nicht. Nicht verfügbar auf Amazon Bedrock, in Google Clouds Agent Platform und in Microsoft Foundry. Code Mode (experimentell, standardmäßig aus) lässt Claude JavaScript schreiben, das mehrere Werkzeugaufrufe in einem Schritt ausführt.
 
 C-22
 
@@ -4810,13 +4810,13 @@ C-23
 
 ### Sitzungen fortsetzen und verzweigen
 
-Eine Sitzung ist ein gespeichertes Gespräch, gebunden an ein Projektverzeichnis. claude --continue öffnet die letzte, claude --resume eine Auswahl, --from-pr die Auswahl der Sitzungen zu einem Pull Request. /branch kopiert das bisherige Gespräch und wechselt in die Kopie; das Original bleibt unverändert – nützlich, um einen zweiten Weg zu versuchen. Desktop-App, Web und VS-Code-Erweiterung führen eigene Sitzungslisten.
+Eine Sitzung ist ein gespeichertes Gespräch, gebunden an ein Projektverzeichnis. claude --continue öffnet die letzte, claude --resume eine Auswahl, --from-pr die Auswahl der Sitzungen zu einem Pull Request. /branch kopiert das bisherige Gespräch und wechselt in die Kopie; das Original bleibt unverändert – nützlich, um einen zweiten Weg zu versuchen. Desktop-App, Web und VS-Code-Erweiterung führen eigene Sitzungslisten. /rename benennt die Sitzung (ohne Namen erzeugt Claude Code einen), /export schreibt das Gespräch als Klartext, /cd verlegt die Sitzung in ein anderes Arbeitsverzeichnis, /add-dir gibt ein zusätzliches Verzeichnis für Dateizugriffe frei; dessen .claude/-Konfiguration wird größtenteils nicht übernommen.
 
 C-24
 
 ### Interaktiver Modus: /btw, ! und Warteschlange
 
-/btw stellt eine Nebenfrage zur laufenden Arbeit, ohne den Verlauf zu verlängern; sie hat keinen Werkzeugzugriff und antwortet nur aus dem, was schon im Kontext steht. Ein ! am Zeilenanfang führt einen Shell-Befehl direkt aus, ohne Umweg über Claude; die Ausgabe landet im Kontext. Eine Nachricht während der Arbeit wird eingereiht, statt den Turn zu unterbrechen. /diff zeigt die Änderungen.
+/btw stellt eine Nebenfrage zur laufenden Arbeit, ohne den Verlauf zu verlängern; sie hat keinen Werkzeugzugriff und antwortet nur aus dem, was schon im Kontext steht. Ein ! am Zeilenanfang führt einen Shell-Befehl direkt aus, ohne Umweg über Claude; die Ausgabe landet im Kontext. Eine Nachricht während der Arbeit wird eingereiht, statt den Turn zu unterbrechen. /diff zeigt die Änderungen. /recap fasst die Sitzung in einer Zeile zusammen, /copy kopiert die letzte Antwort (mit Zahl eine frühere; in der Auswahl schreibt w in eine Datei, nützlich über SSH), /tasks zeigt Hintergrundarbeit einschließlich beendeter Subagenten.
 
 C-25
 
@@ -4828,13 +4828,13 @@ C-26
 
 ### Verbrauch und Statuszeile
 
-/usage zeigt unter „Session“ den Tokenverbrauch der laufenden Sitzung. Die Statuszeile ist eine frei gestaltbare Leiste: Ein eigenes Skript erhält die Sitzungsdaten als JSON über stdin und gibt aus, was angezeigt wird – etwa Modell, Kontextfüllstand oder Git-Zweig. Zum Senken des Verbrauchs: Kapitel 11.
+/usage zeigt unter „Session“ den Tokenverbrauch der laufenden Sitzung. Die Statuszeile ist eine frei gestaltbare Leiste: Ein eigenes Skript erhält die Sitzungsdaten als JSON über stdin und gibt aus, was angezeigt wird – etwa Modell, Kontextfüllstand oder Git-Zweig. /cost und /stats sind Aliasse. /insights erzeugt einen HTML-Bericht über Ihre jüngsten Sitzungen auf diesem Rechner (Projekte, Nutzung, Problemstellen, Funktionen zum Ausprobieren); in Cloud-Sitzungen nicht verfügbar. Zum Senken des Verbrauchs: Kapitel 11.
 
 C-27
 
 ### Bedienung anpassen und teilen
 
-/keybindings öffnet die Datei für eigene Tastenbelegungen. Die Vollbilddarstellung (/tui fullscreen) ist Research Preview. Ein Screenreader-Modus lässt sich ausdrücklich einschalten. Cloud- und Remote-Control-Sitzungen lassen sich per Link teilen, damit andere das Gespräch lesen können – vorher prüfen, was darin steht.
+/keybindings öffnet die Datei für eigene Tastenbelegungen. Die Vollbilddarstellung (/tui fullscreen) ist Research Preview. Ein Screenreader-Modus lässt sich ausdrücklich einschalten. Cloud- und Remote-Control-Sitzungen lassen sich per Link teilen, damit andere das Gespräch lesen können – vorher prüfen, was darin steht. /powerup bietet kurze interaktive Lektionen mit animierten Demos zu Funktionen von Claude Code; Empfehlung des Handbuchs: ein guter Einstieg für neue Nutzer.
 
 Team, Cloud und Auslieferung
 
@@ -4897,8 +4897,16 @@ KURZÜBERSICHT · Befehle aus diesem KapitelClaude Code
 /goal    Arbeiten, bis die Bedingung erfüllt ist
 /loop    Prompt wiederholt ausführen
 /code-review        Änderungen des Branches prüfen
+/security-review    Änderungen auf Schwachstellen prüfen
+/simplify           Änderungen aufräumen (keine Fehlersuche)
 /model  /effort  /fast   Modell · Denktiefe · Tempo
+/advisor opus|off   Stärkeres Modell als Berater (experimentell)
 /mcp  /config       MCP-Server · Einstellungen
+/recap  /copy       Einzeiler zur Sitzung · letzte Antwort kopieren
+/rename  /export    Sitzung benennen · Gespräch als Text speichern
+/cd  /add-dir       Verzeichnis wechseln · Verzeichnis ergänzen
+/usage  /tasks      Verbrauch · Hintergrundarbeit
+/powerup            Interaktive Lektionen zu Funktionen
 
 claude -p "…"       Nicht-interaktiv (CI, Skripte)
 claude -w           Sitzung in eigenem Git-Worktree
@@ -4930,7 +4938,7 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 ---
 
-<!-- Quelle: ClaudeBuch, de/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, de/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 ANHANG
 
@@ -6297,7 +6305,7 @@ Unabhängiges Lernprojekt, nicht von Anthropic erstellt oder geprüft. Claude is
 
 ---
 
-<!-- Quelle: ClaudeBuch, en/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, en/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 In development
 
@@ -6599,7 +6607,7 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 ---
 
-<!-- Quelle: ClaudeBuch, en/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, en/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PART 2
 
@@ -7406,7 +7414,7 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 ---
 
-<!-- Quelle: ClaudeBuch, en/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, en/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PART 3
 
@@ -7830,7 +7838,7 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 ---
 
-<!-- Quelle: ClaudeBuch, en/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, en/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PART 4
 
@@ -8331,7 +8339,7 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 ---
 
-<!-- Quelle: ClaudeBuch, en/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, en/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PART 5
 
@@ -9616,7 +9624,7 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 ---
 
-<!-- Quelle: ClaudeBuch, en/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, en/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PART 6
 
@@ -10446,7 +10454,7 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 ---
 
-<!-- Quelle: ClaudeBuch, en/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, en/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PART 7
 
@@ -10985,7 +10993,7 @@ C-05
 
 ### Permission modes and rules
 
-The mode sets the baseline approval behaviour: default (labelled “Manual” in the interface), acceptEdits, plan, auto, dontAsk, bypassPermissions; cycle with Shift+Tab. On top sit rules for individual tool calls, evaluated in the order deny → ask → allow. In plan mode Claude researches and presents a plan; its file tools edit nothing until you approve, but shell commands run while exploring can change files.
+The mode sets the baseline approval behaviour: default (labelled “Manual” in the interface), acceptEdits, plan, auto, dontAsk, bypassPermissions; cycle with Shift+Tab. On top sit rules for individual tool calls, evaluated in the order deny → ask → allow. In plan mode Claude researches and presents a plan; its file tools edit nothing until you approve, but shell commands run while exploring can change files. The bundled skill /fewer-permission-prompts scans earlier sessions and adds common read-only Bash and MCP calls as an allowlist to the project’s .claude/settings.json; handbook recommendation: read the result before you keep it.
 
 C-06
 
@@ -11083,13 +11091,13 @@ C-20
 
 ### Code review at four levels
 
-While writing: the security-guidance plugin has Claude check its own changes for vulnerabilities. In the session: /code-review reviews the branch’s changes. In the cloud: /code-review ultra (ultrareview, research preview) launches a fleet of reviewer agents. On GitHub: the managed Code Review service reviews every pull request. No level replaces human sign-off (Chapter 15).
+While writing: the security-guidance plugin has Claude check its own changes for vulnerabilities. In the session: /code-review reviews the branch’s changes; in addition, /security-review examines the difference to origin’s default branch for vulnerabilities such as injection, authentication flaws and data exposure (needs an origin remote), and /simplify tidies changes but does not look for bugs. In the cloud: /code-review ultra (ultrareview, research preview) launches a fleet of reviewer agents. On GitHub: the managed Code Review service reviews every pull request. No level replaces human sign-off (Chapter 15).
 
 C-21
 
 ### Model, effort, speed, advisor
 
-/model selects the model, /effort the depth of thinking, /fast fast mode (faster, costlier, same quality; certain models only). The advisor tool (experimental) lets the main model consult a stronger model at key moments. Code Mode (experimental, off by default) lets Claude write JavaScript that makes several tool calls in one step.
+/model selects the model, /effort the depth of thinking, /fast fast mode (faster, costlier, same quality; certain models only). The advisor tool (experimental) lets the main model consult a stronger model at key moments: /advisor opus (also fable, sonnet or a full model ID) turns it on and saves the choice as advisorModel, /advisor off turns it off, claude --advisor opus applies to one session only. The advisor must rank at or above the main model; Haiku 4.5 can call an advisor but cannot be one. Claude decides when to consult it, but you can ask for a consultation in your prompt. According to the docs it pays off on long, multi-step tasks and adds little on short ones. Each call reads the whole conversation and counts toward usage (/usage); unlike switching with /model, turning it on or off does not discard the prompt cache. Not available on Amazon Bedrock, Google Cloud’s Agent Platform or Microsoft Foundry. Code Mode (experimental, off by default) lets Claude write JavaScript that makes several tool calls in one step.
 
 C-22
 
@@ -11103,13 +11111,13 @@ C-23
 
 ### Resuming and branching sessions
 
-A session is a saved conversation tied to a project directory. claude --continue opens the most recent one, claude --resume a picker, --from-pr the picker filtered to a pull request’s sessions. /branch copies the conversation so far and switches into the copy, leaving the original intact – useful for trying a second approach. The desktop app, web and VS Code extension keep their own session lists.
+A session is a saved conversation tied to a project directory. claude --continue opens the most recent one, claude --resume a picker, --from-pr the picker filtered to a pull request’s sessions. /branch copies the conversation so far and switches into the copy, leaving the original intact – useful for trying a second approach. The desktop app, web and VS Code extension keep their own session lists. /rename names the session (without a name, Claude Code generates one), /export writes the conversation as plain text, /cd moves the session to another working directory, /add-dir grants file access to an additional directory; most of its .claude/ configuration is not picked up.
 
 C-24
 
 ### Interactive mode: /btw, ! and the queue
 
-/btw asks a side question about the current work without adding to the conversation history; it has no tool access and answers only from what is already in context. A leading ! runs a shell command directly, without going through Claude; its output is added to the context. A message sent while Claude is working is queued instead of interrupting the turn. /diff shows the changes.
+/btw asks a side question about the current work without adding to the conversation history; it has no tool access and answers only from what is already in context. A leading ! runs a shell command directly, without going through Claude; its output is added to the context. A message sent while Claude is working is queued instead of interrupting the turn. /diff shows the changes. /recap summarises the session in one line, /copy copies the last response (with a number, an earlier one; in the picker, w writes to a file, useful over SSH), /tasks shows background work including finished subagents.
 
 C-25
 
@@ -11121,13 +11129,13 @@ C-26
 
 ### Usage and status line
 
-/usage shows the current session’s token usage under “Session”. The status line is a customisable bar: your own script receives the session data as JSON on stdin and prints what is displayed – for example model, context fill or git branch. For reducing usage: Chapter 11.
+/usage shows the current session’s token usage under “Session”. The status line is a customisable bar: your own script receives the session data as JSON on stdin and prints what is displayed – for example model, context fill or git branch. /cost and /stats are aliases. /insights generates an HTML report on your recent sessions on this machine (projects, usage, where things go wrong, features to try); not available in cloud sessions. For reducing usage: Chapter 11.
 
 C-27
 
 ### Customising and sharing
 
-/keybindings opens the file for custom key bindings. Fullscreen rendering (/tui fullscreen) is a research preview. A screen reader mode is opt-in. Cloud and Remote Control sessions can be shared with a link so that others can read the conversation – check what it contains first.
+/keybindings opens the file for custom key bindings. Fullscreen rendering (/tui fullscreen) is a research preview. A screen reader mode is opt-in. Cloud and Remote Control sessions can be shared with a link so that others can read the conversation – check what it contains first. /powerup offers short interactive lessons with animated demos of Claude Code features; handbook recommendation: a good start for new users.
 
 Team, cloud and delivery
 
@@ -11190,8 +11198,16 @@ CHEAT SHEET · Commands from this chapterClaude Code
 /goal    Work until the condition holds
 /loop     Run a prompt repeatedly
 /code-review        Review the branch's changes
+/security-review    Check the changes for vulnerabilities
+/simplify           Tidy the changes (no bug hunting)
 /model  /effort  /fast   Model · thinking depth · speed
+/advisor opus|off   Stronger model as advisor (experimental)
 /mcp  /config       MCP servers · settings
+/recap  /copy       One-line session summary · copy last response
+/rename  /export    Name the session · save conversation as text
+/cd  /add-dir       Change directory · add a directory
+/usage  /tasks      Usage · background work
+/powerup            Interactive lessons on features
 
 claude -p "…"       Non-interactive (CI, scripts)
 claude -w           Session in its own git worktree
@@ -11223,7 +11239,7 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 ---
 
-<!-- Quelle: ClaudeBuch, en/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, en/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 APPENDIX
 
@@ -12590,7 +12606,7 @@ Independent learning project, not created or reviewed by Anthropic. Claude is a 
 
 ---
 
-<!-- Quelle: ClaudeBuch, fr/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, fr/index.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 En développement
 
@@ -12892,7 +12908,7 @@ Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claud
 
 ---
 
-<!-- Quelle: ClaudeBuch, fr/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, fr/teil2.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PARTIE 2
 
@@ -13699,7 +13715,7 @@ Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claud
 
 ---
 
-<!-- Quelle: ClaudeBuch, fr/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, fr/teil3.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PARTIE 3
 
@@ -14123,7 +14139,7 @@ Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claud
 
 ---
 
-<!-- Quelle: ClaudeBuch, fr/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, fr/teil4.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PARTIE 4
 
@@ -14624,7 +14640,7 @@ Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claud
 
 ---
 
-<!-- Quelle: ClaudeBuch, fr/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, fr/teil5.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PARTIE 5
 
@@ -15909,7 +15925,7 @@ Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claud
 
 ---
 
-<!-- Quelle: ClaudeBuch, fr/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, fr/teil6.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PARTIE 6
 
@@ -16739,7 +16755,7 @@ Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claud
 
 ---
 
-<!-- Quelle: ClaudeBuch, fr/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, fr/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PARTIE 7
 
@@ -17278,7 +17294,7 @@ C-05
 
 ### Modes de permission et règles
 
-Le mode fixe le comportement de base pour les validations : default (appelé « Manual » dans l’interface), acceptEdits, plan, auto, dontAsk, bypassPermissions ; on en change avec Shift+Tab. S’y ajoutent des règles pour chaque appel d’outil, évaluées dans l’ordre deny → ask → allow. En mode plan, Claude explore et présente un plan ; ses outils de fichiers ne modifient rien avant la validation, mais les commandes shell lancées pour explorer peuvent modifier des fichiers.
+Le mode fixe le comportement de base pour les validations : default (appelé « Manual » dans l’interface), acceptEdits, plan, auto, dontAsk, bypassPermissions ; on en change avec Shift+Tab. S’y ajoutent des règles pour chaque appel d’outil, évaluées dans l’ordre deny → ask → allow. En mode plan, Claude explore et présente un plan ; ses outils de fichiers ne modifient rien avant la validation, mais les commandes shell lancées pour explorer peuvent modifier des fichiers. Le skill fourni /fewer-permission-prompts analyse les sessions précédentes et ajoute les appels Bash et MCP courants en lecture seule comme liste d’autorisations dans le .claude/settings.json du projet ; recommandation du manuel : relire le résultat avant de le conserver.
 
 C-06
 
@@ -17376,13 +17392,13 @@ C-20
 
 ### Revue de code à quatre niveaux
 
-Pendant l’écriture : le plugin security-guidance fait vérifier à Claude ses propres modifications à la recherche de vulnérabilités. Dans la session : /code-review examine les modifications de la branche. Dans le cloud : /code-review ultra (ultrareview, research preview) lance de nombreux agents de revue. Sur GitHub : le service géré Code Review examine chaque pull request. Aucun niveau ne remplace la validation humaine (chapitre 15).
+Pendant l’écriture : le plugin security-guidance fait vérifier à Claude ses propres modifications à la recherche de vulnérabilités. Dans la session : /code-review examine les modifications de la branche ; en complément, /security-review examine la différence avec la branche par défaut d’origin à la recherche de vulnérabilités comme l’injection, les failles d’authentification et l’exposition de données (nécessite un remote origin), et /simplify remet les modifications au propre sans chercher de bogues. Dans le cloud : /code-review ultra (ultrareview, research preview) lance de nombreux agents de revue. Sur GitHub : le service géré Code Review examine chaque pull request. Aucun niveau ne remplace la validation humaine (chapitre 15).
 
 C-21
 
 ### Modèle, effort, vitesse, conseiller
 
-/model choisit le modèle, /effort la profondeur de réflexion, /fast le mode rapide (plus rapide, plus cher, même qualité ; certains modèles seulement). L’advisor tool (expérimental) permet au modèle principal de consulter un modèle plus fort aux moments clés. Code Mode (expérimental, désactivé par défaut) fait écrire à Claude du JavaScript qui exécute plusieurs appels d’outils en une étape.
+/model choisit le modèle, /effort la profondeur de réflexion, /fast le mode rapide (plus rapide, plus cher, même qualité ; certains modèles seulement). L’advisor tool (expérimental) permet au modèle principal de consulter un modèle plus fort aux moments clés : /advisor opus (aussi fable, sonnet ou un identifiant de modèle complet) l’active et enregistre le choix sous advisorModel, /advisor off le désactive, claude --advisor opus ne vaut que pour une session. Le conseiller doit être classé au moins au niveau du modèle principal ; Haiku 4.5 peut en appeler un, mais ne peut pas l’être. Claude décide lui-même quand le consulter, mais vous pouvez demander une consultation dans le prompt. Selon la doc, il est utile pour les tâches longues en plusieurs étapes et apporte peu aux tâches courtes. Chaque appel lit toute la conversation et compte dans la consommation (/usage) ; contrairement à un changement avec /model, l’activer ou le désactiver ne vide pas le cache de prompt. Indisponible sur Amazon Bedrock, dans l’Agent Platform de Google Cloud et dans Microsoft Foundry. Code Mode (expérimental, désactivé par défaut) fait écrire à Claude du JavaScript qui exécute plusieurs appels d’outils en une étape.
 
 C-22
 
@@ -17396,13 +17412,13 @@ C-23
 
 ### Reprendre et dupliquer des sessions
 
-Une session est une conversation enregistrée, liée à un répertoire de projet. claude --continue ouvre la dernière, claude --resume un sélecteur, --from-pr le sélecteur limité aux sessions d’une pull request. /branch copie la conversation en cours et bascule dans la copie ; l’original reste intact – utile pour tenter une seconde approche. L’application de bureau, le web et l’extension VS Code tiennent leurs propres listes de sessions.
+Une session est une conversation enregistrée, liée à un répertoire de projet. claude --continue ouvre la dernière, claude --resume un sélecteur, --from-pr le sélecteur limité aux sessions d’une pull request. /branch copie la conversation en cours et bascule dans la copie ; l’original reste intact – utile pour tenter une seconde approche. L’application de bureau, le web et l’extension VS Code tiennent leurs propres listes de sessions. /rename nomme la session (sans nom, Claude Code en génère un), /export écrit la conversation en texte brut, /cd déplace la session vers un autre répertoire de travail, /add-dir ouvre l’accès aux fichiers d’un répertoire supplémentaire ; l’essentiel de sa configuration .claude/ n’est pas reprise.
 
 C-24
 
 ### Mode interactif : /btw, ! et file d’attente
 
-/btw pose une question annexe sur le travail en cours sans allonger l’historique ; elle n’a pas accès aux outils et ne répond qu’à partir de ce qui est déjà dans le contexte. Un ! en début de ligne exécute une commande shell directement, sans passer par Claude ; sa sortie entre dans le contexte. Un message envoyé pendant le travail est mis en file au lieu d’interrompre le tour. /diff montre les modifications.
+/btw pose une question annexe sur le travail en cours sans allonger l’historique ; elle n’a pas accès aux outils et ne répond qu’à partir de ce qui est déjà dans le contexte. Un ! en début de ligne exécute une commande shell directement, sans passer par Claude ; sa sortie entre dans le contexte. Un message envoyé pendant le travail est mis en file au lieu d’interrompre le tour. /diff montre les modifications. /recap résume la session en une ligne, /copy copie la dernière réponse (avec un nombre, une réponse antérieure ; dans le sélecteur, w écrit dans un fichier, utile par SSH), /tasks affiche le travail en arrière-plan, y compris les sous-agents terminés.
 
 C-25
 
@@ -17414,13 +17430,13 @@ C-26
 
 ### Consommation et ligne d’état
 
-/usage affiche sous « Session » la consommation de tokens de la session en cours. La ligne d’état est une barre personnalisable : votre script reçoit les données de session en JSON sur stdin et imprime ce qui s’affiche – par exemple le modèle, le remplissage du contexte ou la branche git. Pour réduire la consommation : chapitre 11.
+/usage affiche sous « Session » la consommation de tokens de la session en cours. La ligne d’état est une barre personnalisable : votre script reçoit les données de session en JSON sur stdin et imprime ce qui s’affiche – par exemple le modèle, le remplissage du contexte ou la branche git. /cost et /stats sont des alias. /insights génère un rapport HTML sur vos sessions récentes sur cet ordinateur (projets, usage, points de friction, fonctions à essayer) ; indisponible dans les sessions cloud. Pour réduire la consommation : chapitre 11.
 
 C-27
 
 ### Personnaliser et partager
 
-/keybindings ouvre le fichier des raccourcis personnalisés. L’affichage plein écran (/tui fullscreen) est en research preview. Un mode lecteur d’écran s’active sur demande. Les sessions cloud et Remote Control se partagent par un lien pour que d’autres lisent la conversation – vérifiez d’abord ce qu’elle contient.
+/keybindings ouvre le fichier des raccourcis personnalisés. L’affichage plein écran (/tui fullscreen) est en research preview. Un mode lecteur d’écran s’active sur demande. Les sessions cloud et Remote Control se partagent par un lien pour que d’autres lisent la conversation – vérifiez d’abord ce qu’elle contient. /powerup propose de courtes leçons interactives avec démos animées sur les fonctions de Claude Code ; recommandation du manuel : une bonne entrée en matière pour les nouveaux utilisateurs.
 
 Équipe, cloud et livraison
 
@@ -17483,8 +17499,16 @@ AIDE-MÉMOIRE · Commandes de ce chapitreClaude Code
 /goal    Travailler jusqu’à ce que la condition soit remplie
 /loop   Exécuter un prompt de façon répétée
 /code-review        Examiner les modifications de la branche
+/security-review    Chercher des vulnérabilités dans les modifications
+/simplify           Remettre les modifications au propre (sans chasse aux bogues)
 /model  /effort  /fast   Modèle · profondeur de réflexion · vitesse
+/advisor opus|off   Modèle plus fort comme conseiller (expérimental)
 /mcp  /config       Serveurs MCP · réglages
+/recap  /copy       Résumé en une ligne · copier la dernière réponse
+/rename  /export    Nommer la session · enregistrer la conversation en texte
+/cd  /add-dir       Changer de répertoire · ajouter un répertoire
+/usage  /tasks      Consommation · travail en arrière-plan
+/powerup            Leçons interactives sur les fonctions
 
 claude -p "…"       Non interactif (CI, scripts)
 claude -w           Session dans son propre worktree git
@@ -17516,7 +17540,7 @@ Projet d'apprentissage indépendant, ni créé ni vérifié par Anthropic. Claud
 
 ---
 
-<!-- Quelle: ClaudeBuch, fr/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, fr/skills.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 ANNEXE
 

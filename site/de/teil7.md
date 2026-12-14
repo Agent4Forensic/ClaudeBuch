@@ -1,4 +1,4 @@
-<!-- Quelle: ClaudeBuch, de/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, de/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 TEIL 7
 
@@ -537,7 +537,7 @@ C-05
 
 ### Permission-Modi und Regeln
 
-Der Modus legt das Grundverhalten bei Freigaben fest: default (in der Oberfläche „Manual“), acceptEdits, plan, auto, dontAsk, bypassPermissions; Wechsel mit Shift+Tab. Darüber liegen Regeln für einzelne Werkzeugaufrufe, ausgewertet in der Reihenfolge deny → ask → allow. Im Plan-Modus recherchiert Claude und legt einen Plan vor; die Dateiwerkzeuge bearbeiten bis zur Freigabe nichts, Shell-Befehle beim Erkunden können aber Dateien ändern.
+Der Modus legt das Grundverhalten bei Freigaben fest: default (in der Oberfläche „Manual“), acceptEdits, plan, auto, dontAsk, bypassPermissions; Wechsel mit Shift+Tab. Darüber liegen Regeln für einzelne Werkzeugaufrufe, ausgewertet in der Reihenfolge deny → ask → allow. Im Plan-Modus recherchiert Claude und legt einen Plan vor; die Dateiwerkzeuge bearbeiten bis zur Freigabe nichts, Shell-Befehle beim Erkunden können aber Dateien ändern. Der mitgelieferte Skill /fewer-permission-prompts wertet frühere Sitzungen aus und trägt häufige lesende Bash- und MCP-Aufrufe als Allowlist in die .claude/settings.json des Projekts ein; Empfehlung des Handbuchs: das Ergebnis vor dem Übernehmen lesen.
 
 C-06
 
@@ -635,13 +635,13 @@ C-20
 
 ### Code-Review in vier Stufen
 
-Während des Schreibens: das Plugin security-guidance lässt Claude eigene Änderungen auf Schwachstellen prüfen. In der Sitzung: /code-review prüft die Änderungen des Branches. In der Cloud: /code-review ultra (Ultrareview, Research Preview) startet viele Prüf-Agenten. Auf GitHub: der verwaltete Dienst Code Review prüft jeden Pull Request. Keine Stufe ersetzt die menschliche Abnahme (Kapitel 15).
+Während des Schreibens: das Plugin security-guidance lässt Claude eigene Änderungen auf Schwachstellen prüfen. In der Sitzung: /code-review prüft die Änderungen des Branches; ergänzend untersucht /security-review den Unterschied zum Standard-Branch von origin auf Schwachstellen wie Injection, Fehler bei der Anmeldung und Datenabfluss (braucht einen origin-Remote), und /simplify räumt Änderungen auf, sucht aber keine Fehler. In der Cloud: /code-review ultra (Ultrareview, Research Preview) startet viele Prüf-Agenten. Auf GitHub: der verwaltete Dienst Code Review prüft jeden Pull Request. Keine Stufe ersetzt die menschliche Abnahme (Kapitel 15).
 
 C-21
 
 ### Modell, Effort, Tempo, Berater
 
-/model wählt das Modell, /effort die Denktiefe, /fast den Fast Mode (schneller, teurer, gleiche Qualität; nur bestimmte Modelle). Das Advisor-Tool (experimentell) lässt das Hauptmodell an Schlüsselstellen ein stärkeres Modell befragen. Code Mode (experimentell, standardmäßig aus) lässt Claude JavaScript schreiben, das mehrere Werkzeugaufrufe in einem Schritt ausführt.
+/model wählt das Modell, /effort die Denktiefe, /fast den Fast Mode (schneller, teurer, gleiche Qualität; nur bestimmte Modelle). Das Advisor-Tool (experimentell) lässt das Hauptmodell an Schlüsselstellen ein stärkeres Modell befragen: /advisor opus (auch fable, sonnet oder eine vollständige Modell-ID) schaltet es ein und speichert die Wahl als advisorModel, /advisor off schaltet es aus, claude --advisor opus gilt nur für eine Sitzung. Der Berater muss mindestens so hoch eingestuft sein wie das Hauptmodell; Haiku 4.5 kann ihn aufrufen, aber nicht sein. Claude entscheidet selbst, wann es ihn befragt, Sie können eine Befragung aber im Prompt verlangen. Laut Doku lohnt er sich bei langen, mehrschrittigen Aufgaben, bei kurzen kaum. Jeder Aufruf liest das ganze Gespräch und zählt zum Verbrauch (/usage); anders als ein Wechsel mit /model verwirft das Ein- und Ausschalten den Prompt-Cache nicht. Nicht verfügbar auf Amazon Bedrock, in Google Clouds Agent Platform und in Microsoft Foundry. Code Mode (experimentell, standardmäßig aus) lässt Claude JavaScript schreiben, das mehrere Werkzeugaufrufe in einem Schritt ausführt.
 
 C-22
 
@@ -655,13 +655,13 @@ C-23
 
 ### Sitzungen fortsetzen und verzweigen
 
-Eine Sitzung ist ein gespeichertes Gespräch, gebunden an ein Projektverzeichnis. claude --continue öffnet die letzte, claude --resume eine Auswahl, --from-pr die Auswahl der Sitzungen zu einem Pull Request. /branch kopiert das bisherige Gespräch und wechselt in die Kopie; das Original bleibt unverändert – nützlich, um einen zweiten Weg zu versuchen. Desktop-App, Web und VS-Code-Erweiterung führen eigene Sitzungslisten.
+Eine Sitzung ist ein gespeichertes Gespräch, gebunden an ein Projektverzeichnis. claude --continue öffnet die letzte, claude --resume eine Auswahl, --from-pr die Auswahl der Sitzungen zu einem Pull Request. /branch kopiert das bisherige Gespräch und wechselt in die Kopie; das Original bleibt unverändert – nützlich, um einen zweiten Weg zu versuchen. Desktop-App, Web und VS-Code-Erweiterung führen eigene Sitzungslisten. /rename benennt die Sitzung (ohne Namen erzeugt Claude Code einen), /export schreibt das Gespräch als Klartext, /cd verlegt die Sitzung in ein anderes Arbeitsverzeichnis, /add-dir gibt ein zusätzliches Verzeichnis für Dateizugriffe frei; dessen .claude/-Konfiguration wird größtenteils nicht übernommen.
 
 C-24
 
 ### Interaktiver Modus: /btw, ! und Warteschlange
 
-/btw stellt eine Nebenfrage zur laufenden Arbeit, ohne den Verlauf zu verlängern; sie hat keinen Werkzeugzugriff und antwortet nur aus dem, was schon im Kontext steht. Ein ! am Zeilenanfang führt einen Shell-Befehl direkt aus, ohne Umweg über Claude; die Ausgabe landet im Kontext. Eine Nachricht während der Arbeit wird eingereiht, statt den Turn zu unterbrechen. /diff zeigt die Änderungen.
+/btw stellt eine Nebenfrage zur laufenden Arbeit, ohne den Verlauf zu verlängern; sie hat keinen Werkzeugzugriff und antwortet nur aus dem, was schon im Kontext steht. Ein ! am Zeilenanfang führt einen Shell-Befehl direkt aus, ohne Umweg über Claude; die Ausgabe landet im Kontext. Eine Nachricht während der Arbeit wird eingereiht, statt den Turn zu unterbrechen. /diff zeigt die Änderungen. /recap fasst die Sitzung in einer Zeile zusammen, /copy kopiert die letzte Antwort (mit Zahl eine frühere; in der Auswahl schreibt w in eine Datei, nützlich über SSH), /tasks zeigt Hintergrundarbeit einschließlich beendeter Subagenten.
 
 C-25
 
@@ -673,13 +673,13 @@ C-26
 
 ### Verbrauch und Statuszeile
 
-/usage zeigt unter „Session“ den Tokenverbrauch der laufenden Sitzung. Die Statuszeile ist eine frei gestaltbare Leiste: Ein eigenes Skript erhält die Sitzungsdaten als JSON über stdin und gibt aus, was angezeigt wird – etwa Modell, Kontextfüllstand oder Git-Zweig. Zum Senken des Verbrauchs: Kapitel 11.
+/usage zeigt unter „Session“ den Tokenverbrauch der laufenden Sitzung. Die Statuszeile ist eine frei gestaltbare Leiste: Ein eigenes Skript erhält die Sitzungsdaten als JSON über stdin und gibt aus, was angezeigt wird – etwa Modell, Kontextfüllstand oder Git-Zweig. /cost und /stats sind Aliasse. /insights erzeugt einen HTML-Bericht über Ihre jüngsten Sitzungen auf diesem Rechner (Projekte, Nutzung, Problemstellen, Funktionen zum Ausprobieren); in Cloud-Sitzungen nicht verfügbar. Zum Senken des Verbrauchs: Kapitel 11.
 
 C-27
 
 ### Bedienung anpassen und teilen
 
-/keybindings öffnet die Datei für eigene Tastenbelegungen. Die Vollbilddarstellung (/tui fullscreen) ist Research Preview. Ein Screenreader-Modus lässt sich ausdrücklich einschalten. Cloud- und Remote-Control-Sitzungen lassen sich per Link teilen, damit andere das Gespräch lesen können – vorher prüfen, was darin steht.
+/keybindings öffnet die Datei für eigene Tastenbelegungen. Die Vollbilddarstellung (/tui fullscreen) ist Research Preview. Ein Screenreader-Modus lässt sich ausdrücklich einschalten. Cloud- und Remote-Control-Sitzungen lassen sich per Link teilen, damit andere das Gespräch lesen können – vorher prüfen, was darin steht. /powerup bietet kurze interaktive Lektionen mit animierten Demos zu Funktionen von Claude Code; Empfehlung des Handbuchs: ein guter Einstieg für neue Nutzer.
 
 Team, Cloud und Auslieferung
 
@@ -742,8 +742,16 @@ KURZÜBERSICHT · Befehle aus diesem KapitelClaude Code
 /goal    Arbeiten, bis die Bedingung erfüllt ist
 /loop    Prompt wiederholt ausführen
 /code-review        Änderungen des Branches prüfen
+/security-review    Änderungen auf Schwachstellen prüfen
+/simplify           Änderungen aufräumen (keine Fehlersuche)
 /model  /effort  /fast   Modell · Denktiefe · Tempo
+/advisor opus|off   Stärkeres Modell als Berater (experimentell)
 /mcp  /config       MCP-Server · Einstellungen
+/recap  /copy       Einzeiler zur Sitzung · letzte Antwort kopieren
+/rename  /export    Sitzung benennen · Gespräch als Text speichern
+/cd  /add-dir       Verzeichnis wechseln · Verzeichnis ergänzen
+/usage  /tasks      Verbrauch · Hintergrundarbeit
+/powerup            Interaktive Lektionen zu Funktionen
 
 claude -p "…"       Nicht-interaktiv (CI, Skripte)
 claude -w           Sitzung in eigenem Git-Worktree

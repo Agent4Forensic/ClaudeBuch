@@ -1,4 +1,4 @@
-<!-- Quelle: ClaudeBuch, en/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-12 -->
+<!-- Quelle: ClaudeBuch, en/teil7.html · Autor: Jan (Agent4Forensic) · Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/) · Stand: 2026-12-14 -->
 
 PART 7
 
@@ -537,7 +537,7 @@ C-05
 
 ### Permission modes and rules
 
-The mode sets the baseline approval behaviour: default (labelled “Manual” in the interface), acceptEdits, plan, auto, dontAsk, bypassPermissions; cycle with Shift+Tab. On top sit rules for individual tool calls, evaluated in the order deny → ask → allow. In plan mode Claude researches and presents a plan; its file tools edit nothing until you approve, but shell commands run while exploring can change files.
+The mode sets the baseline approval behaviour: default (labelled “Manual” in the interface), acceptEdits, plan, auto, dontAsk, bypassPermissions; cycle with Shift+Tab. On top sit rules for individual tool calls, evaluated in the order deny → ask → allow. In plan mode Claude researches and presents a plan; its file tools edit nothing until you approve, but shell commands run while exploring can change files. The bundled skill /fewer-permission-prompts scans earlier sessions and adds common read-only Bash and MCP calls as an allowlist to the project’s .claude/settings.json; handbook recommendation: read the result before you keep it.
 
 C-06
 
@@ -635,13 +635,13 @@ C-20
 
 ### Code review at four levels
 
-While writing: the security-guidance plugin has Claude check its own changes for vulnerabilities. In the session: /code-review reviews the branch’s changes. In the cloud: /code-review ultra (ultrareview, research preview) launches a fleet of reviewer agents. On GitHub: the managed Code Review service reviews every pull request. No level replaces human sign-off (Chapter 15).
+While writing: the security-guidance plugin has Claude check its own changes for vulnerabilities. In the session: /code-review reviews the branch’s changes; in addition, /security-review examines the difference to origin’s default branch for vulnerabilities such as injection, authentication flaws and data exposure (needs an origin remote), and /simplify tidies changes but does not look for bugs. In the cloud: /code-review ultra (ultrareview, research preview) launches a fleet of reviewer agents. On GitHub: the managed Code Review service reviews every pull request. No level replaces human sign-off (Chapter 15).
 
 C-21
 
 ### Model, effort, speed, advisor
 
-/model selects the model, /effort the depth of thinking, /fast fast mode (faster, costlier, same quality; certain models only). The advisor tool (experimental) lets the main model consult a stronger model at key moments. Code Mode (experimental, off by default) lets Claude write JavaScript that makes several tool calls in one step.
+/model selects the model, /effort the depth of thinking, /fast fast mode (faster, costlier, same quality; certain models only). The advisor tool (experimental) lets the main model consult a stronger model at key moments: /advisor opus (also fable, sonnet or a full model ID) turns it on and saves the choice as advisorModel, /advisor off turns it off, claude --advisor opus applies to one session only. The advisor must rank at or above the main model; Haiku 4.5 can call an advisor but cannot be one. Claude decides when to consult it, but you can ask for a consultation in your prompt. According to the docs it pays off on long, multi-step tasks and adds little on short ones. Each call reads the whole conversation and counts toward usage (/usage); unlike switching with /model, turning it on or off does not discard the prompt cache. Not available on Amazon Bedrock, Google Cloud’s Agent Platform or Microsoft Foundry. Code Mode (experimental, off by default) lets Claude write JavaScript that makes several tool calls in one step.
 
 C-22
 
@@ -655,13 +655,13 @@ C-23
 
 ### Resuming and branching sessions
 
-A session is a saved conversation tied to a project directory. claude --continue opens the most recent one, claude --resume a picker, --from-pr the picker filtered to a pull request’s sessions. /branch copies the conversation so far and switches into the copy, leaving the original intact – useful for trying a second approach. The desktop app, web and VS Code extension keep their own session lists.
+A session is a saved conversation tied to a project directory. claude --continue opens the most recent one, claude --resume a picker, --from-pr the picker filtered to a pull request’s sessions. /branch copies the conversation so far and switches into the copy, leaving the original intact – useful for trying a second approach. The desktop app, web and VS Code extension keep their own session lists. /rename names the session (without a name, Claude Code generates one), /export writes the conversation as plain text, /cd moves the session to another working directory, /add-dir grants file access to an additional directory; most of its .claude/ configuration is not picked up.
 
 C-24
 
 ### Interactive mode: /btw, ! and the queue
 
-/btw asks a side question about the current work without adding to the conversation history; it has no tool access and answers only from what is already in context. A leading ! runs a shell command directly, without going through Claude; its output is added to the context. A message sent while Claude is working is queued instead of interrupting the turn. /diff shows the changes.
+/btw asks a side question about the current work without adding to the conversation history; it has no tool access and answers only from what is already in context. A leading ! runs a shell command directly, without going through Claude; its output is added to the context. A message sent while Claude is working is queued instead of interrupting the turn. /diff shows the changes. /recap summarises the session in one line, /copy copies the last response (with a number, an earlier one; in the picker, w writes to a file, useful over SSH), /tasks shows background work including finished subagents.
 
 C-25
 
@@ -673,13 +673,13 @@ C-26
 
 ### Usage and status line
 
-/usage shows the current session’s token usage under “Session”. The status line is a customisable bar: your own script receives the session data as JSON on stdin and prints what is displayed – for example model, context fill or git branch. For reducing usage: Chapter 11.
+/usage shows the current session’s token usage under “Session”. The status line is a customisable bar: your own script receives the session data as JSON on stdin and prints what is displayed – for example model, context fill or git branch. /cost and /stats are aliases. /insights generates an HTML report on your recent sessions on this machine (projects, usage, where things go wrong, features to try); not available in cloud sessions. For reducing usage: Chapter 11.
 
 C-27
 
 ### Customising and sharing
 
-/keybindings opens the file for custom key bindings. Fullscreen rendering (/tui fullscreen) is a research preview. A screen reader mode is opt-in. Cloud and Remote Control sessions can be shared with a link so that others can read the conversation – check what it contains first.
+/keybindings opens the file for custom key bindings. Fullscreen rendering (/tui fullscreen) is a research preview. A screen reader mode is opt-in. Cloud and Remote Control sessions can be shared with a link so that others can read the conversation – check what it contains first. /powerup offers short interactive lessons with animated demos of Claude Code features; handbook recommendation: a good start for new users.
 
 Team, cloud and delivery
 
@@ -742,8 +742,16 @@ CHEAT SHEET · Commands from this chapterClaude Code
 /goal    Work until the condition holds
 /loop     Run a prompt repeatedly
 /code-review        Review the branch's changes
+/security-review    Check the changes for vulnerabilities
+/simplify           Tidy the changes (no bug hunting)
 /model  /effort  /fast   Model · thinking depth · speed
+/advisor opus|off   Stronger model as advisor (experimental)
 /mcp  /config       MCP servers · settings
+/recap  /copy       One-line session summary · copy last response
+/rename  /export    Name the session · save conversation as text
+/cd  /add-dir       Change directory · add a directory
+/usage  /tasks      Usage · background work
+/powerup            Interactive lessons on features
 
 claude -p "…"       Non-interactive (CI, scripts)
 claude -w           Session in its own git worktree

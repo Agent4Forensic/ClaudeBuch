@@ -2,7 +2,7 @@
 
 > Unabhängiges, mit Primärquellen belegtes Lernhandbuch für die Arbeit mit Claude, Claude Code und Agent Skills (Prompting, Kontext, Skills, MCP, Orchestrierung, Qualität, Sicherheit). Vier Sprachfassungen: Deutsch, Deutsch (Schweiz), Englisch, Französisch. Nicht von Anthropic erstellt oder geprüft.
 
-Autor: Jan (Agent4Forensic) (https://github.com/Agent4Forensic). Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Stand: 2026-12-12. Quellcode: https://github.com/Agent4Forensic/ClaudeBuch. Jede Seite gibt es zusätzlich als Markdown (.md).
+Autor: Jan (Agent4Forensic) (https://github.com/Agent4Forensic). Lizenz: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). Stand: 2026-12-14. Quellcode: https://github.com/Agent4Forensic/ClaudeBuch. Jede Seite gibt es zusätzlich als Markdown (.md).
 
 ## Deutsch
 

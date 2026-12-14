@@ -46,7 +46,7 @@ REPO = "https://github.com/Agent4Forensic/ClaudeBuch"
 AUTHOR = "Jan (Agent4Forensic)"
 AUTHOR_URL = "https://github.com/Agent4Forensic"
 LICENSE_URL = "https://creativecommons.org/licenses/by-nc-nd/4.0/"
-DATE_MODIFIED = "2026-12-12"
+DATE_MODIFIED = "2026-12-14"
 DATE_PUBLISHED = "2026-12-06"
 
 LANGS = ["de", "de-ch", "en", "fr"]
